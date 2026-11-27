@@ -2362,6 +2362,8 @@ jobs:
           test -f inkling.exe || { echo "inkling CUDA_DLL=1 reported success but produced no exe" >&2; exit 1; }
           echo "inkling.exe built against the DLL loader"
           make olmoe.exe CUDA_DLL=1
+          make dory.exe CUDA_DLL=1
+          test -f dory.exe || { echo "dory CUDA_DLL=1 produced no exe" >&2; exit 1; }
           test -f olmoe.exe || { echo "olmoe CUDA_DLL=1 reported success but produced no exe" >&2; exit 1; }
           echo "olmoe.exe built against the DLL loader"
           make laya.exe CUDA_DLL=1
@@ -2422,6 +2424,7 @@ jobs:
             c/mimo.exe
             c/inkling.exe
             c/olmoe.exe
+            c/dory.exe
             c/laya.exe
             c/gliner_decide.exe
 
