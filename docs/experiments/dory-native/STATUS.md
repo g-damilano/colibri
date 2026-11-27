@@ -148,6 +148,24 @@ Active after publication:
   configuration was altered. A separate Node runtime/automation discovery
   is the next diagnostic, not a claim of an executed OpenBot task.
 
+### Real-client qualification checkpoint
+
+- Added `c/tools/dory_opencode_accept.py` as an **experimental** test runner.
+  Python compilation passes. The first actual OpenCode 2.4.2 run is active:
+  private standalone service, isolated home/XDG paths, cloud providers denied,
+  custom restricted primary agent, native CUDA Dory at one loop/context 8192.
+  The model must really read a synthetic file containing an unseen random
+  marker and return it. Both an actual read-tool event and final marker are
+  required. This is not yet a passed gate and does not qualify the default
+  broad coding agent or four-loop client performance.
+- The installed OpenBot local-script CLI is reachable using an existing
+  separate Node 26.12.1 runtime. Its list operation succeeds. Only one
+  existing non-Dory agent is exposed; it has not been reconfigured, run or
+  reset. The documented CLI supports list/run/settings/new-chat, not agent
+  creation. A disposable Dory qualification agent is needed before using
+  OpenBot without disturbing unrelated user work. No automation tokens,
+  existing agent names or private transcripts are published.
+
 Commands and structured evidence are in [README.md](README.md). Run the
 publication scanner before each push; verify `git ls-remote origin` against
 the local full commit ID afterward. Do not publish raw logs, weights, build
