@@ -131,6 +131,6 @@ Single-token decoding is the simplest well-defined initial oracle.
   learned normalized residual interpolation and Dory GQA/cache execution.
 - `tools/gguf_import.py`: existing lossless link directory and tokenizer/chat
   template extraction. Add an actual validated Dory profile, not an alias.
-- `model_family.py`, `coli` and `openai_server.py`: inspect dispatch and
+- `family_registry.py`, `coli` and `openai_server.py`: inspect dispatch and
   engine framing before serving integration. An imported directory is not
   evidence of functional inference or tool calling.
