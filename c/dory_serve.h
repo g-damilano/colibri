@@ -48,7 +48,7 @@ static int dory_control(const ColiServeWireProfile *wire, const char *id, int *e
     return cancel;
 }
 
-static int dory_serve(const char *dir) {
+static int dory_serve(const char *dir, const char *context_text) {
     int rc = 1, eof = 0;
     DoryModel *m = calloc(1, sizeof *m);
     DoryState state = {0};
@@ -59,7 +59,8 @@ static int dory_serve(const char *dir) {
     coli_serve_stdio_init();
     int loops = dory_env_int("DORY_LOOPS", 0, 1, 4);
     int threads = dory_env_int("THREADS", 8, 1, 256);
-    int context = dory_env_int("CTX", 2048, 1, 1048576);
+    int context = 2048;
+    if (context_text && dory_arg_int(context_text, 1, 1048576, &context)) context = -1;
     int slots = dory_env_int("KV_SLOTS", 1, 1, 1);
     if (loops < 0 || threads < 0 || context < 0 || slots < 0) {
         dory_fail(m, "invalid DORY_LOOPS/THREADS/CTX/KV_SLOTS"); goto done;

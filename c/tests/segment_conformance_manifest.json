@@ -63,6 +63,13 @@
       "real_adapter_required": true
     },
     {
+      "family_id": "dory",
+      "state_schema": "fixture/dory-virtual-kv-v1",
+      "state_components": ["virtual_layer_kv", "sliding_window", "position"],
+      "oracle": {"kind": "generated_tiny", "path": "tools/make_tiny_dory.py"},
+      "real_adapter_required": true
+    },
+    {
       "family_id": "olmoe",
       "state_schema": "fixture/olmoe-kv-v1",
       "state_components": [

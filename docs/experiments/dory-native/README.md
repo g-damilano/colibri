@@ -307,6 +307,9 @@ both PASS on the original checkpoint: token streaming, a different prompt
 followed by exact replay, cancellation after the first emitted chunk,
 recovery after cancellation, STOP acknowledgement and natural EOS (`OK`).
 Both use depth 1 and context 128; numerical depth 1-4 coverage is separate.
+`cuda-default-depth-serve-acceptance.json` repeats the complete protocol gate
+without `DORY_LOOPS`: the engine reports and executes the GGUF default of
+four loops, with the same successful replay, STOP, cancellation and EOS checks.
 
 `cpu-api-acceptance.json` and `cuda-api-acceptance.json` both PASS through
 the real existing HTTP gateway: `/health` identifies `dory`, `/v1/models`,
@@ -316,6 +319,21 @@ raw `/v1/completions`, and explicit HTTP 400 for unqualified tool requests.
 The temporary API process and its engine are stopped after each gate.
 Windows log release is awaited with a bounded deadline; the runner launches
 the real base Python executable rather than a venv redirector PID.
+
+Post-integration regression initially found seven failures (3,767 tests,
+723 skipped). Five were newly required registry contracts: conversion guard,
+context-variable visibility, generic segment fixture inventory, setup CUDA
+object inventory and tuning-renderer inventory. These were repaired without
+removing the contracts. Dory's generic `fixture/` segment entry is a contract
+fixture only, **not** a production snapshot/restore adapter; actual Dory
+state coverage remains the native state harness.
+
+Installing Jinja enabled 17 previously skipped cases and exposed two unrelated
+template checksum failures from Windows `autocrlf`. Canonical LF bytes match
+both pinned upstream SHA-256 values exactly. The checksum tests now normalize
+only CRLF to LF; fixtures and pinned hashes are unchanged. The focused set
+covering all seven failures passes: 45 tests (`regression-serving-repairs.log`).
+A repaired full Python run and the native C regression are pending.
 
 Example development-only PowerShell launch after link import:
 

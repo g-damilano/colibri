@@ -63,8 +63,8 @@ class TuneChatPrompt(unittest.TestCase):
             self.assertNotIn("<think>", openai_server.tune_chat_prompt(
                 self.checkpoint("qwen3_moe", CODER_TEMPLATE), "hello"))
 
-    def test_only_the_qwen36_family_renders_through_the_gateway(self):
-        self.assertEqual([f.id for f in FAMILIES if f.tune_renders_chat], ["qwen36"])
+    def test_gateway_rendered_families(self):
+        self.assertEqual([f.id for f in FAMILIES if f.tune_renders_chat], ["dory", "qwen36"])
 
 
 if __name__ == "__main__":

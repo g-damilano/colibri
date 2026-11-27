@@ -22,7 +22,7 @@ static void dory_trace_write(const float *x, int n, int layer, void *arg) {
 int main(int argc, char **argv) {
     if ((argc == 1 || (argc == 2 && !strcmp(argv[1], "0"))) &&
         getenv("SERVE") && !strcmp(getenv("SERVE"), "1") && getenv("SNAP"))
-        return dory_serve(getenv("SNAP"));
+        return dory_serve(getenv("SNAP"), getenv("CTX"));
     if (argc < 6) {
         fprintf(stderr, "usage: dory MODEL.gguf OUT.f32 LOOPS CACHE [--cuda] [--trace FILE] TOKEN_ID...\n");
         return 2;

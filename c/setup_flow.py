@@ -488,6 +488,7 @@ VULKAN_IGPU_MEASURED = frozenset({"qwen36", "qwen38"})
 #: The remaining engine, qwenimage, has no CUDA path (Vulkan and the CPU): it is not
 #: here, so it is not built with CUDA.
 CUDA_ENGINES = {
+    "dory": {"object": "backend_cuda.o"},
     "qwen36": {"object": "backend_cuda.o"},
     "qwen38": {"object": "backend_cuda.o"},
     "glm": {"object": "backend_cuda.o"},
