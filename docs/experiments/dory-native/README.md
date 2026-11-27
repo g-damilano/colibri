@@ -335,6 +335,20 @@ only CRLF to LF; fixtures and pinned hashes are unchanged. The focused set
 covering all seven failures passes: 45 tests (`regression-serving-repairs.log`).
 A repaired full Python run and the native C regression are pending.
 
+The C rerun first stopped before executing tests because `python` resolved to
+Windows' Store alias. Passing the real base Python executable fixes that.
+The subsequent run exposed one stale C expected-family list (10 vs 11 generic
+Segment fixtures); after adding Dory to that list, **full `make test-c` PASS**,
+including all 11 generic conformance fixtures and existing family kernels.
+Evidence: `regression-c-serving-final.log`.
+
+The second full Python run reduced the failures to one packaging contract:
+Dory was listed in the CUDA build table but not the Windows CUDA bundle.
+Source build/upload/package checks now include it. Dory is explicitly
+CUDA-only in those backend checks; it does not falsely claim Vulkan support.
+The release-version guard records that existing v2.2.0 bundles lack Dory.
+Package-contract focused tests pass (5 tests).
+
 Example development-only PowerShell launch after link import:
 
 ```powershell
@@ -390,3 +404,13 @@ reported as a successful source build. No CUDA kernel source changed for
 this offload implementation; the tested existing backend supplies the
 required primitives. `build_dory_cuda.cmd` documents the optional source
 build when the C++ workload is available.
+
+The Makefile host path is now verified too: `make -C c dory CUDA_DLL=1`
+builds successfully without nvcc/MSVC because it links the existing DLL
+loader, not new CUDA kernels. Its image is correctly identified as
+`{"cuda"}`, loading `coli_cuda.dll` (not falsely advertising Vulkan).
+`make-cuda-checkpoint-acceptance.json` repeats all eight original-checkpoint
+depth/cache cases with that Makefile-built executable, comparing CPU,
+CUDA and NVIDIA's FP32-controlled graph. All PASS with exact operation
+counts, tensor residency and top tokens; worst CUDA/reference logit error
+remains 0.000104904175.
