@@ -58,7 +58,7 @@ execution from the passing small tool task.
 | Python regression | Latest completed run: 3,770 tests, OK, 723 skipped; `regression-python-tools-final.log` remains local/private |
 | Native C regression | Latest `make -C c test-c` PASS; platform-specific skips are not passes |
 | Default dependency-free CPU build | Fresh detached-worktree `portable dory EXTRA_CFLAGS=-Werror` PASS; no Python/package installation required to build the native hosts |
-| Mandatory upstream GLM numerical oracle | **Outstanding**: CONTRIBUTING.md TF + greedy + regression; Dory's oracle is not a substitute |
+| Mandatory upstream GLM numerical oracle | PASS on current source: 32/32 strict TF, 20/20 strict greedy, 17/17 oracle tests; `upstream-glm-oracle.json`. Must repeat on integrated PR source |
 | Warning-free compilation | Fresh default colibri + Dory CPU hosts PASS, zero warnings under `-Werror`; integrated contribution build and other-platform coverage remain open |
 | End-to-end OpenCode / OpenBot | **Outstanding**; HTTP stub-tool qualification is not this gate |
 | Latest upstream overlap/integration | Outstanding; initial remote `dev` observed at `ab98f29f8acef3a48dc37838c3d896c9acc9b908` |
@@ -128,15 +128,25 @@ Active after publication:
   artifact/log hashes: `default-cpu-strict-build.json`; binaries and raw
   build output remain local. Method: fresh source checkout, unchanged
   default flags plus warning-as-error, no Python used by this build.
-- Separate temporary Python environment is installing CPU PyTorch plus the
-  oracle's required `transformers>=5.11`, safetensors and NumPy. This changes
-  neither the default runtime dependencies nor the earlier test environment.
+- Separate temporary Python environment generated the mandatory fixture with
+  PyTorch 2.15.0+cpu, Transformers 5.24.1, safetensors 0.8.0 and NumPy 2.5.5.
+  Canonical strict oracle commands PASS: TF 32/32 (zero actual mismatches,
+  allowance 2), greedy 20/20, plus 17 regression tests. Structured commands,
+  versions and hashes: `upstream-glm-oracle.json`. This changes neither the
+  default runtime dependencies nor the earlier test environment.
 - Fetching upstream `dev` for overlap inspection only; no merge/rebase or PR
-  branch has been performed.
+  branch has been performed. At `ab98f29`, it is 382 commits beyond the initial
+  base. No `dory` or `nemotron.labs` text matches were found under its `c/` or
+  `docs/`; this is only an initial search, not a semantic compatibility proof.
 - OpenCode V2 CLI was found outside PATH; `--version` reports **2.4.2**.
   Only discovery/help has run; no Dory-backed client gate has passed yet.
   Client tests will use an isolated project/private server, not modify the
-  user's active session/global configuration. OpenBot identity is unresolved.
+  user's active session/global configuration. OpenBot is installed: its
+  bundled `resources/cli/openbot-cli.mjs` supports local-script agent tasks.
+  Its Electron binary does not expose RunAsNode; a probe reported the
+  already-running app rather than executing the CLI. No existing agent
+  configuration was altered. A separate Node runtime/automation discovery
+  is the next diagnostic, not a claim of an executed OpenBot task.
 
 Commands and structured evidence are in [README.md](README.md). Run the
 publication scanner before each push; verify `git ls-remote origin` against
@@ -145,10 +155,10 @@ outputs or credentials.
 
 1. DONE: publish and verify the complete development history. Continue
    publishing every meaningful checkpoint and verifying remote identity.
-2. Generate the mandatory GLM fixture if prerequisites permit; run both
-   strict upstream numerical comparisons and `tests/test_glm_oracle.py`.
-3. Verify a clean warning-free dependency-free CPU build without destroying
-   existing user work or losing the qualified Dory artifacts.
+2. DONE on development source: generate the mandatory GLM fixture; run both
+   strict comparisons and `tests/test_glm_oracle.py`. Repeat on PR integration.
+3. DONE on development source: fresh warning-free dependency-free CPU hosts.
+   Preserve existing user work and qualified Dory artifacts.
 4. Qualify actual OpenCode and OpenBot end-to-end, identifying the exact
    clients and versions rather than substituting HTTP test stubs.
 5. Inspect latest upstream `dev` for overlap, then create `pr/dory-native`

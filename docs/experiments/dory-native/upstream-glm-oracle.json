@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "date": "2026-11-28",
+  "source_commit": "cc140f8a7853ae235160a8893abe5edcb38a3740",
+  "platform": "native Windows x86_64",
+  "engine_build": "default-cpu-strict-build.json",
+  "fixture_generation": {
+    "command": "python tools/make_glm_oracle.py",
+    "cwd": "<fresh-worktree>/c",
+    "exit_code": 0,
+    "test_only_packages": {
+      "torch": "2.15.0+cpu",
+      "transformers": "5.24.1",
+      "safetensors": "0.8.0",
+      "numpy": "2.5.5"
+    },
+    "reference_sha256": "6b07bf6c1d4a840ccc585b74122dddc6dc0e4ebd0e59866f757115a0ae9a7188"
+  },
+  "teacher_forcing": {
+    "command": "SNAP=./glm_tiny TF=1 COLI_TEMP=0 ORACLE_STRICT=1 ORACLE_TF_MAX_MISMATCHES=2 ./colibri 64 16 16",
+    "exit_code": 0,
+    "matched": 32,
+    "total": 32,
+    "allowed_mismatches": 2,
+    "actual_mismatches": 0,
+    "private_log_sha256": "94cfccac0f4cf4f48332108f563b924b8ee8f495e2e1de0f3e8178ba60198d98"
+  },
+  "greedy": {
+    "command": "SNAP=./glm_tiny COLI_TEMP=0 ORACLE_STRICT=1 ./colibri 64 16 16",
+    "exit_code": 0,
+    "matched": 20,
+    "total": 20,
+    "private_log_sha256": "e76c8d8dd57d5e6b6cc617f5af8307ba4051fe58b9088f59fa7c496a4e204b0b"
+  },
+  "regression": {
+    "command": "python tests/test_glm_oracle.py",
+    "exit_code": 0,
+    "tests": 17,
+    "result": "OK",
+    "private_log_sha256": "dc7aac72a2282fff4161f31d40b7e586b40b6676aa2a81c9f7874972ce2d9ea2"
+  },
+  "limitations": "Satisfies the original checkout's CONTRIBUTING.md oracle. Must repeat after integrating latest upstream dev. Generated model weights and raw logs remain local."
+}
