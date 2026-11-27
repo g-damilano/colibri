@@ -57,9 +57,9 @@ execution from the passing small tool task.
 | Autonomous tool execution | Small model-level and real HTTP gates PASS: `a555733`; inventory → multiply → 42, streamed arguments and tool choices |
 | Python regression | Latest completed run: 3,770 tests, OK, 723 skipped; `regression-python-tools-final.log` remains local/private |
 | Native C regression | Latest `make -C c test-c` PASS; platform-specific skips are not passes |
-| Default dependency-free CPU build | Preserved by design; fresh strict default-build verification still required |
+| Default dependency-free CPU build | Fresh detached-worktree `portable dory EXTRA_CFLAGS=-Werror` PASS; no Python/package installation required to build the native hosts |
 | Mandatory upstream GLM numerical oracle | **Outstanding**: CONTRIBUTING.md TF + greedy + regression; Dory's oracle is not a substitute |
-| Warning-free compilation | Dory host compiled with `-Werror`; full suite emitted existing warnings; clean contribution build still outstanding |
+| Warning-free compilation | Fresh default colibri + Dory CPU hosts PASS, zero warnings under `-Werror`; integrated contribution build and other-platform coverage remain open |
 | End-to-end OpenCode / OpenBot | **Outstanding**; HTTP stub-tool qualification is not this gate |
 | Latest upstream overlap/integration | Outstanding; initial remote `dev` observed at `ab98f29f8acef3a48dc37838c3d896c9acc9b908` |
 | Separate PR branch and PR documentation | Outstanding; no upstream PR submitted; human review gate required |
@@ -123,16 +123,20 @@ execution from the passing small tool task.
 Active after publication:
 
 - Fresh detached validation worktree at `cc140f8`, outside the development
-  checkout: `make -C c portable dory EXTRA_CFLAGS=-Werror`. Build output is
-  retained locally, not published as a private log. Result pending.
+  checkout: `make -C c portable dory EXTRA_CFLAGS=-Werror` **PASS, 0 warnings**.
+  Both native images have no optional GPU backend. Structured evidence and
+  artifact/log hashes: `default-cpu-strict-build.json`; binaries and raw
+  build output remain local. Method: fresh source checkout, unchanged
+  default flags plus warning-as-error, no Python used by this build.
 - Separate temporary Python environment is installing CPU PyTorch plus the
   oracle's required `transformers>=5.11`, safetensors and NumPy. This changes
   neither the default runtime dependencies nor the earlier test environment.
 - Fetching upstream `dev` for overlap inspection only; no merge/rebase or PR
   branch has been performed.
-- No OpenCode/OpenBot executable was found on the initial shell PATH. Actual
-  client discovery is pending; the executing OpenCode harness itself is not
-  evidence of a Dory-backed client session.
+- OpenCode V2 CLI was found outside PATH; `--version` reports **2.4.2**.
+  Only discovery/help has run; no Dory-backed client gate has passed yet.
+  Client tests will use an isolated project/private server, not modify the
+  user's active session/global configuration. OpenBot identity is unresolved.
 
 Commands and structured evidence are in [README.md](README.md). Run the
 publication scanner before each push; verify `git ls-remote origin` against

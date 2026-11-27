@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "date": "2026-11-28",
+  "source_commit": "cc140f8a7853ae235160a8893abe5edcb38a3740",
+  "fresh_detached_worktree": true,
+  "platform": "native Windows x86_64",
+  "compiler": "WinLibs GCC 16.2.0, POSIX/UCRT",
+  "command": "make -C <fresh-worktree>/c portable dory EXTRA_CFLAGS=-Werror",
+  "exit_code": 0,
+  "warning_count": 0,
+  "optional_backend_build_flags": [],
+  "python_required_for_native_build": false,
+  "backend_image_inspection": {
+    "colibri.exe": [],
+    "dory.exe": []
+  },
+  "binary_sha256": {
+    "colibri.exe": "e2bd6e699fe1129b781ce9409aa04af8b01f0c18340e25dea03c4d1c7c4b17de",
+    "dory.exe": "e0822bcc4121ae44f7bce9ae998e026e99dc87eebaa915c3a723c0368ebb6430"
+  },
+  "private_build_log_sha256": "187072f1441738dd5b66a654f8920c7dc00989a8db3feda1b47c45ea8e7fc5cb",
+  "scope": "Fresh default portable colibri and Dory CPU hosts, using the project's existing warning flags plus -Werror. Not a claim about every test executable, other platform or integrated upstream PR build."
+}
