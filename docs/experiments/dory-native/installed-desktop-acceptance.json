@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "desktop_discovery",
+      "profiles": 4,
+      "windows_switch_enabled": true
+    },
+    {
+      "check": "desktop_switch",
+      "target": "dory-4b-q5-k-m-loops1",
+      "tier": "gpu",
+      "previous": "dory-4b-q5-k-m-loops2"
+    },
+    {
+      "check": "cuda_inference",
+      "model": "dory-4b-q5_k_m-loops1",
+      "text": "Hello! How can"
+    },
+    {
+      "check": "streaming",
+      "matches_nonstream": true
+    },
+    {
+      "check": "cancellation_and_recovery",
+      "cancellation_recorded": true
+    },
+    {
+      "check": "desktop_switch",
+      "target": "dory-4b-q5-k-m-loops1",
+      "tier": "ram",
+      "previous": "dory-4b-q5-k-m-loops1"
+    },
+    {
+      "check": "cpu_reload_inference",
+      "model": "dory-4b-q5_k_m-loops1",
+      "text": "Hello! How can"
+    },
+    {
+      "check": "desktop_switch",
+      "target": "qwen35-9b-q6",
+      "tier": "gpu",
+      "previous": "dory-4b-q5-k-m-loops1"
+    },
+    {
+      "check": "existing_qwen_inference",
+      "model": "qwen-qwen3.5-9b-colibri",
+      "nonempty": true
+    },
+    {
+      "check": "desktop_switch",
+      "target": "dory-4b-q5-k-m-loops4",
+      "tier": "gpu",
+      "previous": "qwen35-9b-q6"
+    },
+    {
+      "check": "four_loop_reload_inference",
+      "model": "dory-4b-q5_k_m-loops4",
+      "text": "Hello! How can"
+    },
+    {
+      "check": "desktop_switch",
+      "target": "dory-4b-q5-k-m-loops1",
+      "tier": "gpu",
+      "previous": "dory-4b-q5-k-m-loops4"
+    },
+    {
+      "check": "cuda_final_reload",
+      "model": "dory-4b-q5_k_m-loops1"
+    }
+  ]
+}

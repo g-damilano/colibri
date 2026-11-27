@@ -270,8 +270,11 @@ def _alive(pid):
     if sys.platform == "win32":
         try:
             import psutil
+        except ImportError:
+            return False
+        try:
             return psutil.pid_exists(pid) and psutil.Process(pid).is_running()
-        except (ImportError, OSError):
+        except psutil.Error:
             return False
     try:
         if os.waitpid(pid, os.WNOHANG)[0] == pid:

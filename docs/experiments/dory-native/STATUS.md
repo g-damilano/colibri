@@ -60,7 +60,7 @@ execution from the passing small tool task.
 | Default dependency-free CPU build | Fresh detached-worktree `portable dory EXTRA_CFLAGS=-Werror` PASS; no Python/package installation required to build the native hosts |
 | Mandatory upstream GLM numerical oracle | PASS on current source: 32/32 strict TF, 20/20 strict greedy, 17/17 oracle tests; `upstream-glm-oracle.json`. Must repeat on integrated PR source |
 | Warning-free compilation | Fresh default colibri + Dory CPU hosts PASS, zero warnings under `-Werror`; integrated contribution build and other-platform coverage remain open |
-| End-to-end OpenCode / OpenBot | **Outstanding**; HTTP stub-tool qualification is not this gate |
+| End-to-end OpenCode / OpenBot | OpenCode 2.4.2 installed text and isolated restricted read-agent PASS; OpenBot execution and broad autonomous agents remain unqualified |
 | Latest upstream overlap/integration | Outstanding; initial remote `dev` observed at `ab98f29f8acef3a48dc37838c3d896c9acc9b908` |
 | Separate PR branch and PR documentation | Outstanding; no upstream PR submitted; human review gate required |
 | CUDA-capable Linux `cuda-test` | Outstanding external platform requirement from CONTRIBUTING.md; Windows GPU results do not establish this |
@@ -186,15 +186,37 @@ Active after publication:
   configuration was extended additively with a text-only provider/agent, with
   private backup and existing defaults/providers/MCP/permissions retained.
   No general-purpose Dory agent tools are enabled.
+- **Installed desktop lifecycle rerun PASS**: five real model switches across
+  Dory CUDA/CPU, existing Qwen CUDA, Dory four-loop CUDA and back to one-loop
+  CUDA; inference at each relevant checkpoint, exact streaming replay and
+  disconnect cancellation/recovery. `installed-desktop-acceptance.json`.
+- Actual installed HTML UI text generation PASS (`Hello!`), after diagnosing
+  its inherited default-on reasoning: Dory now has a separate default-off
+  thinking preference, preserving other models' setting. Its JavaScript
+  regression passes. Selected Python integration suites ran 247 tests with
+  12 Windows skips and zero failures; this is not a rerun of every prior gate.
+- Actual OpenCode text-only agent using the newly registered provider against
+  the existing installed desktop API PASS (`Dory is ready.`), exit 0.
+  `installed-opencode-text.json`. An unsupported `--dir` CLI flag was first
+  rejected before inference; corrected by setting the subprocess directory.
+- Original GGUF rehash, original engines, setup, auth, compatibility gateway
+  and previous model metadata all unchanged; one final Dory engine and no
+  Qwen orphan. `installation-preservation.json`. Rollback dry run validates
+  every deployed file and four registrations before any restore.
+- Interactive testing is available now, not blocked by agent qualification.
+  OpenBot remains explicitly unverified: its supported automation API cannot
+  create a disposable agent. Existing unrelated agent left untouched.
+  See `INSTALLED-INTEGRATION.md` for access/settings, scope and rollback.
 
-- Added `c/tools/dory_opencode_accept.py` as an **experimental** test runner.
-  Python compilation passes. The first actual OpenCode 2.4.2 run is active:
+- Historical initial checkpoint: added `c/tools/dory_opencode_accept.py` as an
+  **experimental** test runner; Python compilation passed. That first actual
+  OpenCode 2.4.2 run subsequently passed (see evidence above):
   private standalone service, isolated home/XDG paths, cloud providers denied,
   custom restricted primary agent, native CUDA Dory at one loop/context 8192.
   The model must really read a synthetic file containing an unseen random
   marker and return it. Both an actual read-tool event and final marker are
-  required. This is not yet a passed gate and does not qualify the default
-  broad coding agent or four-loop client performance.
+  required. Its restricted gate passed; it does not qualify the default broad
+  coding agent or four-loop client performance.
 - The installed OpenBot local-script CLI is reachable using an existing
   separate Node 26.12.1 runtime. Its list operation succeeds. Only one
   existing non-Dory agent is exposed; it has not been reconfigured, run or

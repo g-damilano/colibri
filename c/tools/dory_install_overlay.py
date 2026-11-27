@@ -30,12 +30,13 @@ def main():
         raise RuntimeError("Complete the installation/configuration backup first")
     files = [
         "c/coli", "c/family_registry.py", "c/openai_server.py", "c/setup_flow.py",
-        "c/tools/gguf_import.py", "c/tools/dory_schema.py", "ui/models.py", "ui/server.py",
+        "c/tools/gguf_import.py", "c/tools/dory_schema.py", "ui/models.py", "ui/server.py", "ui/index.html",
     ]
     operations = [(source / name, args.install / name) for name in files]
     if (args.install / "c/ui/models.py").exists():
         operations.append((source / "ui/models.py", args.install / "c/ui/models.py"))
         operations.append((source / "ui/server.py", args.install / "c/ui/server.py"))
+        operations.append((source / "ui/index.html", args.install / "c/ui/index.html"))
     operations += [
         (args.cuda_engine, args.install / "c/dory.exe"),
         (args.cpu_engine, args.install / "c/dory-cpu.exe"),

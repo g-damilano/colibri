@@ -1,0 +1,12 @@
+{
+  "original_checkpoint_sha256": "96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0",
+  "original_size": 3673288864,
+  "original_weights_unchanged": true,
+  "setup_unchanged": true,
+  "existing_engines_unchanged": true,
+  "compatibility_gateway_unchanged": true,
+  "compatibility_auth_unchanged": true,
+  "existing_model_metadata_unchanged": true,
+  "active_dory_processes": 1,
+  "active_old_qwen_processes": 0
+}

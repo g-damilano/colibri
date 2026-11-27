@@ -1301,10 +1301,14 @@ thread.addEventListener('click',e=>{const cc=e.target.closest('[data-copycode]')
 let pending=[];
 const fileIn=document.createElement('input');fileIn.type='file';fileIn.accept='image/*';fileIn.multiple=true;fileIn.hidden=true;document.body.appendChild(fileIn);
 function readsImages(){const m=MODELS.find(x=>x.id===model);return !!m&&(m.input_modalities||[]).includes('image')}
+// Dory's serial prefill/recurrent decode makes long thinking expensive. Keep
+// its opt-in separate from the user's existing setting for every other model.
+function reasonEnabled(){return /^dory(?:-|$)/.test(model||'')?!!ST.doryReason:!!ST.reason}
+function setReasonEnabled(value){if(/^dory(?:-|$)/.test(model||''))ST.doryReason=!!value;else ST.reason=!!value}
 function renderPlus(){const reads=readsImages(),gen=MODELS.some(x=>(x.capabilities||[]).includes('image_generation'));
   const a=$('#plusPop [data-k=attach]'),g=$('#plusPop [data-k=image]');a.hidden=!reads;a.disabled=!reads;g.hidden=!gen;
   if(!reads&&pending.length){pending=[];chips.innerHTML=''}g.disabled=!gen;g.querySelector('small')||g.insertAdjacentHTML('beforeend','<small></small>');g.querySelector('small').textContent=gen?'':'serve un modello di immagini';
-  $('#reasonText').textContent=ST.reason?'Acceso':'Spento';
+  $('#reasonText').textContent=reasonEnabled()?'Acceso':'Spento';
   const w=$('#plusPop [data-k=web]');w.hidden=!WEBOK;$('#webText').textContent=ST.web?'Acceso':'Spento';$('#webChip').hidden=!(WEBOK&&ST.web)}
 $('#plusPop [data-k=reason]').insertAdjacentHTML('beforebegin','<button data-k="web"><svg class="ic ic--sm"><use href="#i-search"/></svg>Ricerca web<small id="webText">Spento</small></button>');
 /* under the box, left of the send hint: the composer's top edge is the mascot's */
@@ -1345,7 +1349,7 @@ document.addEventListener('drop',e=>{const fs=[...(e.dataTransfer&&e.dataTransfe
 $('#plusPop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$('#plusPop').classList.remove('open');
   if(b.dataset.k==='attach'&&readsImages())fileIn.click();
   if(b.dataset.k==='doc')docIn.click();
-  if(b.dataset.k==='reason'){ST.reason=!ST.reason;saveST();renderPlus();renderSettings()}
+  if(b.dataset.k==='reason'){setReasonEnabled(!reasonEnabled());saveST();renderPlus();renderSettings()}
   if(b.dataset.k==='web'){ST.web=!ST.web;saveST();renderPlus()}});
 $('#modeOff').onclick=()=>{app.dataset.mode='text'};
 
@@ -1415,7 +1419,7 @@ async function generate(cont){
      as its result instead. Not on a continued turn. */
   const webOn=!!(ST.web&&WEBOK&&!cont);const msgs=hist.map(apiMsg);
   if(webOn){msgs.unshift({role:'system',content:webSystem()});a.steps=[];a.sources=[]}
-  const body={model,messages:msgs,temperature:ST.temp,enable_thinking:!!ST.reason,stream:true,stream_options:{include_usage:true}};
+  const body={model,messages:msgs,temperature:ST.temp,enable_thinking:reasonEnabled(),stream:true,stream_options:{include_usage:true}};
   if(ST.maxTok)body.max_completion_tokens=ST.maxTok;
   if(HEALTH&&HEALTH.kv_slots>1)body.cache_slot=ST.slot;if(HEALTH&&HEALTH.context_compaction)body.context_compaction='auto';
   let outTot=0,sawUsage=false;
@@ -1768,10 +1772,10 @@ function renderSystem(){const h=HEALTH||{},sc=h.scheduler||{};const ss=$('#sched
   $('#sysTiers').innerHTML=h.tiers?`<div class="field"><span>Dove stanno gli esperti</span><div class="tierbar" style="width:100%"><i style="flex:${h.tiers.vram};background:rgb(78,214,165)"></i><i style="flex:${h.tiers.ram};background:rgb(90,155,216)"></i><i style="flex:${h.tiers.disk};background:rgb(58,71,80)"></i></div><small>VRAM ${nf(h.tiers.vram)} · RAM ${nf(h.tiers.ram)} · Disco ${nf(h.tiers.disk)}</small></div>`:'';
   const sel=$('#setSlot');const n=h.kv_slots||1;sel.innerHTML=Array.from({length:n},(_,i)=>`<option value="${i}" ${i===ST.slot?'selected':''}>Sessione ${i}</option>`).join('');sel.disabled=n<2}
 function renderSettings(){$('#baseIn').value=ST.base;$('#keyIn').value=ST.key;$('#tempIn').value=ST.temp;$('#tempOut').textContent=fmt(ST.temp);$('#maxTokIn').value=ST.maxTok||'';
-  $$('#segReason button').forEach((b,i)=>b.setAttribute('aria-pressed',String(!!i===!!ST.reason)));$$('#segTheme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===root.dataset.theme)))}
+  $$('#segReason button').forEach((b,i)=>b.setAttribute('aria-pressed',String(!!i===reasonEnabled())));$$('#segTheme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===root.dataset.theme)))}
 $('#tempIn').oninput=e=>{ST.temp=+e.target.value;$('#tempOut').textContent=fmt(ST.temp);saveST()};
 $('#maxTokIn').onchange=e=>{const v=parseInt(e.target.value,10);ST.maxTok=v>0?Math.max(16,v):null;e.target.value=ST.maxTok||'';saveST()};
-$$('#segReason button').forEach((b,i)=>b.onclick=()=>{ST.reason=i===1;saveST();renderSettings();renderPlus()});
+$$('#segReason button').forEach((b,i)=>b.onclick=()=>{setReasonEnabled(i===1);saveST();renderSettings();renderPlus()});
 $$('#segTheme button').forEach(b=>b.onclick=()=>{setTheme(b.dataset.t);renderSettings()});$('#themeBtn').addEventListener('click',renderSettings);
 $('#setModel').onchange=e=>chooseModel(e.target.value,true);$('#setSlot').onchange=e=>{ST.slot=+e.target.value;saveST()};
 $('#baseIn').onchange=e=>{ST.base=e.target.value.trim()||location.origin;saveST();refresh()};$('#keyIn').onchange=e=>{ST.key=e.target.value;saveST();refresh()};

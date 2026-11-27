@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "client": "OpenCode 2.4.2",
+  "provider": "colibri-dory",
+  "model": "dory-4b-q5_k_m-loops1",
+  "agent": "dory-text",
+  "api": "existing desktop endpoint",
+  "tools_enabled": false,
+  "client_exit": 0,
+  "final_text": "Dory is ready.",
+  "initial_cli_attempt": "Unrecognized --dir flag; corrected by setting subprocess cwd, no inference occurred on that attempt"
+}
