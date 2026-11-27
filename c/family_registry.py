@@ -1552,7 +1552,7 @@ FAMILIES = (
         expert_inventory=lambda _name, _size, _config, _dtype=None: (),
         config_section="root",
         limits=FamilyLimits(2048, 32768, 1024, 2048, 1, 0, "CTX"),
-        capabilities=FamilyCapabilities(False, False, False, True),
+        capabilities=FamilyCapabilities(True, False, False, True),
         has_gateway_adapter=True,
         has_cli_adapter=False,
         tune_renders_chat=True,

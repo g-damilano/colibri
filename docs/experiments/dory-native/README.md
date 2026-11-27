@@ -1,8 +1,8 @@
 # Native Dory implementation qualification
 
-This directory records work against the original NVIDIA Q5_K_M GGUF. It is
-a record of numerical forward-pass qualification, not complete API or tool
-calling qualification. No installed Colibri files are changed.
+This directory records bounded CPU/CUDA, state, API and tool qualification
+against the original NVIDIA Q5_K_M GGUF, with the limitations stated below.
+No installed Colibri files are changed.
 The reference repository is read-only; build artifacts live outside it.
 
 ## Gates (in order)
@@ -227,8 +227,6 @@ against the recorded reference revision's public and internal headers,
 with the `llama` static library and its GGML libraries. It is test tooling,
 not a runtime dependency of Colibri.
 
-## CUDA matrix-offload qualification
-
 ## Depth/cache and regression gates
 
 The native engine executes one token per step, including prefill. Thus
@@ -295,8 +293,9 @@ Serving configuration:
   prefill. EOF ends the engine. EOS and `<|im_end|>` end generation.
 - The gateway owns UTF-8 incremental decoding, HTTP SSE, user stop strings,
   request scheduling and API response shapes.
-- Tools remain explicitly rejected. Text generation does not qualify tool
-  choice, argument validity or autonomous execution.
+- At the initial text-serving milestone tools were explicitly rejected.
+  The separately qualified tool adapter described below now supersedes that
+  restriction; successful text generation alone was not counted as tool coverage.
 
 `template-acceptance.json` records 40 byte-exact comparisons with the actual
 GGUF Jinja template (text-only histories, thinking toggles, medium effort,
@@ -316,6 +315,7 @@ the real existing HTTP gateway: `/health` identifies `dory`, `/v1/models`,
 non-streaming and streaming `/v1/chat/completions` agree exactly, `[DONE]`,
 repeated-request isolation, user stop string with `finish_reason=stop`,
 raw `/v1/completions`, and explicit HTTP 400 for unqualified tool requests.
+These are the initial text-only milestone captures, before enabling tools.
 The temporary API process and its engine are stopped after each gate.
 Windows log release is awaited with a bounded deadline; the runner launches
 the real base Python executable rather than a venv redirector PID.
@@ -333,7 +333,7 @@ template checksum failures from Windows `autocrlf`. Canonical LF bytes match
 both pinned upstream SHA-256 values exactly. The checksum tests now normalize
 only CRLF to LF; fixtures and pinned hashes are unchanged. The focused set
 covering all seven failures passes: 45 tests (`regression-serving-repairs.log`).
-A repaired full Python run and the native C regression are pending.
+Subsequent full regression outcomes are recorded below.
 
 The C rerun first stopped before executing tests because `python` resolved to
 Windows' Store alias. Passing the real base Python executable fixes that.
@@ -349,6 +349,12 @@ CUDA-only in those backend checks; it does not falsely claim Vulkan support.
 The release-version guard records that existing v2.2.0 bundles lack Dory.
 Package-contract focused tests pass (5 tests).
 
+Final post-tool-integration Python regression: **3,770 tests, OK, 723 skipped**,
+553.781 seconds (`regression-python-tools-final.log`). The 17 fewer skips
+relative to the earlier baseline come from installing Jinja in the isolated
+test environment, not from dropping checks. All previously exposed registry,
+package and canonical-template-hash failures are repaired.
+
 Example development-only PowerShell launch after link import:
 
 ```powershell
@@ -360,6 +366,69 @@ python c/openai_server.py --model C:\path\to\dory-link --engine C:\path\to\dory.
 
 For CPU, use the Makefile-built `c/dory.exe` and `COLI_CUDA=0`.
 Neither command needs NVIDIA's reference runner or another inference server.
+
+The verified local development artifacts (temporary, not an installation)
+can be launched from this checkout with:
+
+```powershell
+$py = 'C:\Users\giaco\AppData\Local\hermes\tools\python-3.14.9+20261021-win32-x64\python.exe'
+$tmp = "$env:LOCALAPPDATA\Temp\opencode"
+$env:COLI_CUDA = '1'
+$env:GQ_EXACT = '1'
+$env:DORY_LOOPS = '4'
+& $py c/openai_server.py --model "$tmp\dory-serve-link" --engine "$tmp\dory-make-final-run\dory.exe" --host 127.0.0.1 --port 8000
+```
+
+Final preservation check: `final-link-verification.json` PASS, all 507
+tensors accounted for, original SHA-256 unchanged, zero copied weight bytes.
+All temporary acceptance servers and native engine processes have exited.
+
+## Separate tool-calling qualification
+
+`tool-model-acceptance.json` first qualifies the model independently of the
+API renderer, using the GGUF's official Jinja template. At four loops with
+thinking disabled, it autonomously calls a local `get_inventory` stub,
+consumes the returned count 7, calls `multiply` with integer arguments 7 and
+6, and reports 42. A separate request with the same tools available chooses
+not to call them. Only these two harmless test functions can execute.
+
+The native Dory renderer now includes the checkpoint's own enum/required-aware
+tool declarations, assistant call history and grouped tool results.
+`template-tools-acceptance.json`: **112 byte-exact template cases PASS**,
+including nested declarations, enums, reasoning history and tool-result runs.
+OpenAI JSON-string arguments are read as objects before history serialization.
+Dory reuses the shared XML parameter decoder/stream filter because its wire
+syntax matches; its architecture, equations and prompt renderer remain Dory.
+
+`cuda-tool-api-acceptance.json`: **PASS** through the actual existing HTTP
+gateway and the Makefile-built CUDA host, four loops, context 2048:
+
+- Autonomous two-tool task, tool-result continuation and final answer 42.
+- Declared function names, exact required arguments and integer types checked
+  before the acceptance runner executes its local stubs.
+- Non-streaming `finish_reason=tool_calls`; streamed typed argument deltas,
+  correct terminal reason and `[DONE]`, without raw XML leaking into content.
+- `auto`, `none`, `required` and named-function choices.
+- The basic text/SSE, raw completion, stop-string and isolation gates pass
+  again in the same server process.
+
+Malformed/incomplete boxes, duplicate arguments, undeclared functions,
+missing required arguments, non-finite values and top-level type/enum
+mismatches fail closed in the Dory parser. This is not a complete JSON Schema
+validator; clients must validate their full schemas before executing tools.
+`required` and named choices are prompt-level instructions, **not**
+grammar-constrained guarantees. This small deterministic task is not a
+general agent benchmark or an assertion of reliability on arbitrary tools.
+The autonomous model/API task was tested on CUDA matrix offload; CPU text
+serving and CPU/CUDA numerical agreement are separate gates.
+
+Performance limit: the three autonomous HTTP turns took 87.54, 110.93 and
+126.42 seconds. The last explains the first harness run's 120-second
+timeout. The diagnosed rerun used a bounded 600-second per-request limit,
+recorded timings/partial results and verified cleanup on exception. No
+runtime hang was observed. Serial prefill, host attention/KV and lack of
+prefix reuse make long tool histories slow; this path is correctness-first,
+not a fully GPU-resident or performance-qualified implementation.
 
 ## CUDA matrix-offload details
 

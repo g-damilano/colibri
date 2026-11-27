@@ -1185,6 +1185,8 @@ def _parse_arch_tool_calls(reply, tools, tool_reply, track_spans):
             _sideband_text, calls = parse_k3_tool_calls(tool_reply, tools)
             return reply.strip(), calls, None, None
         return parse_k3_tool_calls(reply, tools) + (None, None)  # pre-#1147 engines
+    if ARCH == "dory":
+        return parse_dory_tool_calls(reply, tools) + (None, None)
     if chat_flavor() in ("qwen36", "qwen38", "qwen3_coder", "lfm3"):
         return parse_qwen_tool_calls(reply, tools) + (None, None)
     if chat_flavor() == "muse":
@@ -2506,33 +2508,167 @@ def _flint_tool_preamble(tools):
             "<arg_value>{arg-value-1}</arg_value>...</tool_call>\n")
 
 
+def _dory_tool_block(tools):
+    """Dory's enum/required-aware declaration block from its GGUF template."""
+    out = ["# Tools\n\nYou have access to the following functions:\n\n<tools>"]
+    for i, tool in enumerate(tools):
+        fn = tool.get("function", tool) if isinstance(tool, dict) else None
+        if not isinstance(fn, dict) or not isinstance(fn.get("name"), str):
+            raise APIError(400, "Each tool needs a function name.", f"tools.{i}")
+        out.append("\n<function>\n<name>" + fn["name"] + "</name>")
+        if "description" in fn:
+            out.append("\n<description>" + _jinja_string(fn["description"]).strip() + "</description>")
+        out.append("\n<parameters>")
+        params = fn.get("parameters", {})
+        if isinstance(params, dict):
+            properties = params.get("properties", {})
+            for name, field in (properties.items() if isinstance(properties, dict) else ()):
+                out.append("\n<parameter>\n<name>" + name + "</name>")
+                if isinstance(field, dict):
+                    for key in ("type", "description", "enum"):
+                        if key in field:
+                            value = (json.dumps(field[key], ensure_ascii=False) if key == "enum"
+                                     else _jinja_string(field[key]))
+                            if key == "description":
+                                value = value.strip()
+                            out.append(f"\n<{key}>{value}</{key}>")
+                out.append(_qwen3_coder_extra_keys(field, ("name", "type", "description", "enum")))
+                out.append("\n</parameter>")
+            out.append(_qwen3_coder_extra_keys(params, ("type", "properties", "required")))
+            if "required" in params:
+                out.append("\n<required>" + json.dumps(params["required"], ensure_ascii=False) + "</required>")
+        out.append("\n</parameters>")
+        out.append(_qwen3_coder_extra_keys(fn, ("type", "name", "description", "parameters")))
+        out.append("\n</function>")
+    out.append("\n</tools>")
+    out.append(QWEN3_CODER_TOOL_RULES)  # identical wire instructions in Dory's template
+    return "".join(out)
+
+
+def parse_dory_tool_calls(reply, tools=None):
+    """Dory's complete XML boxes, using the shared typed-parameter decoder."""
+    def invalid(reason):
+        raise APIError(502, "Invalid Dory tool call: " + reason, code="invalid_model_tool_call",
+                       error_type="server_error")
+
+    boxes = list(QWEN_CALL_RE.finditer(reply))
+    for box in boxes:
+        params = QWEN_PARAM_RE.findall(box.group(2))
+        if QWEN_PARAM_RE.sub("", box.group(2)).strip():
+            invalid("malformed parameter syntax")
+        if len({name for name, _value in params}) != len(params):
+            invalid("duplicate parameter")
+    outside = QWEN_CALL_RE.sub("", reply)
+    if re.search(r"</?(?:tool_call|function|parameter)(?:[=>\s]|$)", outside):
+        invalid("incomplete or stray tool marker")
+    content, calls = parse_qwen_tool_calls(reply, tools)
+    if len(calls) != len(boxes):
+        invalid("malformed call or undeclared function")
+    declared = {_tool_function(t).get("name"): _tool_function(t).get("parameters") or {}
+                for t in tools or []}
+    for call in calls:
+        fn = call["function"]
+        if fn["name"] not in declared:
+            invalid("undeclared function")
+        schema = declared[fn["name"]]
+        args = json.loads(fn["arguments"])
+        try:
+            json.dumps(args, allow_nan=False)
+        except ValueError:
+            invalid("non-finite parameter")
+        if any(key not in args for key in schema.get("required", [])):
+            invalid("missing required parameter")
+        properties = schema.get("properties", {})
+        if schema.get("additionalProperties") is False and set(args) - set(properties):
+            invalid("undeclared parameter")
+        for key, value in args.items():
+            spec = properties.get(key, {})
+            if not isinstance(spec, dict):
+                invalid("invalid parameter schema")
+            kind = spec.get("type")
+            kinds = kind if isinstance(kind, list) else [kind]
+            actual = ("null" if value is None else "boolean" if type(value) is bool else
+                      "integer" if type(value) is int else "number" if type(value) is float else
+                      "string" if isinstance(value, str) else "array" if isinstance(value, list) else
+                      "object" if isinstance(value, dict) else "")
+            if kind is not None and actual not in kinds and not (actual == "integer" and "number" in kinds):
+                invalid("parameter type mismatch")
+            if "enum" in spec and value not in spec["enum"]:
+                invalid("parameter not in enum")
+    return content, calls
+
+
 def render_chat_dory(messages, enable_thinking=False, reasoning_effort=None,
                      tools=None, tool_choice=None, add_generation_prompt=True):
-    """Dory's GGUF template, text-only gate. Tool qualification is separate."""
+    """Dory's own GGUF template, including typed XML tool history."""
     if not isinstance(messages, list) or not messages:
         raise APIError(400, "`messages` must be a non-empty array.", "messages")
-    if tools and tool_choice != "none":
-        raise APIError(400, "Dory tool calling is not qualified.", "tools", "unsupported_parameter")
+    if tool_choice == "none":
+        tools = None
+    if tools is not None and not isinstance(tools, list):
+        raise APIError(400, "`tools` must be an array.", "tools")
+    tools, forced = _forced_tools(tools, tool_choice)
     for i, message in enumerate(messages):
-        if not isinstance(message, dict) or message.get("role") not in ("system", "user", "assistant"):
-            raise APIError(400, "Dory currently supports system/user/assistant text.", f"messages.{i}")
-        if message.get("tool_calls"):
-            raise APIError(400, "Dory tool history is not qualified.", f"messages.{i}.tool_calls")
+        if not isinstance(message, dict) or message.get("role") not in ("system", "user", "assistant", "tool"):
+            raise APIError(400, "Unsupported Dory message role.", f"messages.{i}")
     system = content_text(messages[0].get("content"), "messages.0.content") if messages[0]["role"] == "system" else ""
     turns = messages[1:] if messages[0]["role"] == "system" else messages
     last_user = max((i for i, m in enumerate(turns) if m["role"] == "user"), default=-1)
-    parts = ["<|im_start|>system\n" + system + "<|im_end|>\n"]
+    parts = ["<|im_start|>system\n" + system]
+    if tools:
+        parts.append(("\n\n" if system else "") + _dory_tool_block(tools))
+        if forced:
+            parts.append(forced_tool_instruction(forced))
+        elif tool_choice == "required":
+            parts.append(TOOL_CHOICE_REQUIRED_INSTRUCTION)
+    parts.append("<|im_end|>\n")
     for i, m in enumerate(turns):
         content = content_text(m.get("content"), f"messages.{i}.content") if m.get("content") is not None else ""
         if m["role"] == "assistant":
+            calls = m.get("tool_calls") or []
+            if not isinstance(calls, list):
+                raise APIError(400, "`tool_calls` must be an array.", f"messages.{i}.tool_calls")
             reasoning = m.get("reasoning_content")
             if isinstance(reasoning, str) and reasoning.strip():
                 content = "<think>\n" + reasoning + "</think>" + content
             elif "<think>" not in content and "</think>" not in content:
                 content = "<think></think>" + content
-            if i < last_user and "<think>" in content and "</think>" in content:
-                content = "<think></think>" + content.split("</think>")[-1]
+            if i < last_user:
+                if calls:
+                    content = ("<think></think>" + content.split("</think>")[-1] if "</think>" in content
+                               else "<think></think>" + content.split("<think>")[0])
+                elif "<think>" in content and "</think>" in content:
+                    content = "<think></think>" + content.split("</think>")[-1]
             content = content.strip()
+            if calls:
+                parts.append("<|im_start|>assistant\n" + (content + "\n" if content else "<think></think>"))
+                for j, call in enumerate(calls):
+                    fn = call.get("function", call) if isinstance(call, dict) else None
+                    if not isinstance(fn, dict) or not isinstance(fn.get("name"), str):
+                        raise APIError(400, "Tool call needs a function name.", f"messages.{i}.tool_calls.{j}")
+                    arguments = fn.get("arguments", {})
+                    if isinstance(arguments, str):
+                        try:
+                            arguments = json.loads(arguments)
+                        except (ValueError, RecursionError):
+                            raise APIError(400, "Tool arguments must be a JSON object.", f"messages.{i}.tool_calls.{j}")
+                    if not isinstance(arguments, dict):
+                        raise APIError(400, "Tool arguments must be a JSON object.", f"messages.{i}.tool_calls.{j}")
+                    parts.append("<tool_call>\n<function=" + fn["name"] + ">\n")
+                    for key, value in arguments.items():
+                        shown = (json.dumps(value, ensure_ascii=False) if isinstance(value, (dict, list, tuple))
+                                 else _jinja_string(value))
+                        parts.append(f"<parameter={key}>\n{shown}\n</parameter>\n")
+                    parts.append("</function>\n</tool_call>\n")
+                parts.append("<|im_end|>\n")
+                continue
+        elif m["role"] == "tool":
+            if i > 0 and turns[i - 1]["role"] != "tool":
+                parts.append("<|im_start|>user\n")
+            parts.append("<tool_response>\n" + content + "\n</tool_response>\n")
+            if i + 1 == len(turns) or turns[i + 1]["role"] != "tool":
+                parts.append("<|im_end|>\n")
+            continue
         elif m["role"] == "user" and i == last_user and reasoning_effort == "medium":
             content += "\n\n{reasoning effort: efficient}"
         parts.append("<|im_start|>" + m["role"] + "\n" + content + "<|im_end|>\n")
@@ -10254,7 +10390,7 @@ class APIHandler(BaseHTTPRequestHandler):
                 sideband = ToolSideband(ARCH == "kimi", stop_sequences,
                                         ignore_leading_stop)
                 qwen_stream = (QwenToolStream(emit, tools) if chat_flavor() in
-                               ("qwen36", "qwen38", "qwen3_coder", "lfm3") else None)
+                               ("dory", "qwen36", "qwen38", "qwen3_coder", "lfm3") else None)
 
                 def feed_content(chunk):               # answer text only (post-</think>)
                     raw.append(chunk)
@@ -10948,7 +11084,7 @@ class APIHandler(BaseHTTPRequestHandler):
                     state["buf"] = state["buf"][flush:]
 
             qwen_stream = (QwenToolStream(emit_text, tools) if tools and chat_flavor() in
-                           ("qwen36", "qwen38", "qwen3_coder", "lfm3") else None)
+                           ("dory", "qwen36", "qwen38", "qwen3_coder", "lfm3") else None)
 
             def emit_thinking(chunk):
                 if not enable_thinking:

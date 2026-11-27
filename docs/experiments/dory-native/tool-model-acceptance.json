@@ -1,0 +1,113 @@
+{
+  "passed": true,
+  "scope": "model-level only; API tools remain disabled",
+  "loops": 4,
+  "turns": [
+    {
+      "raw": "\n<tool_call>\n<function=get_inventory>\n<parameter=item>\nwidget\n</parameter>\n</function>\n</tool_call>\n",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_17760562abbb4420b3789553",
+          "type": "function",
+          "function": {
+            "name": "get_inventory",
+            "arguments": "{\"item\": \"widget\"}"
+          }
+        }
+      ],
+      "stats": {
+        "completion_tokens": 25,
+        "tokens_per_second": 3.047,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.31,
+        "prompt_tokens": 392,
+        "length_limited": false
+      }
+    },
+    {
+      "raw": "\n<tool_call>\n<function=multiply>\n<parameter=a>\n7\n</parameter>\n<parameter=b>\n6\n</parameter>\n</function>\n</tool_call>\n",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_2457719470874727b1c851a4",
+          "type": "function",
+          "function": {
+            "name": "multiply",
+            "arguments": "{\"a\": 7, \"b\": 6}"
+          }
+        }
+      ],
+      "stats": {
+        "completion_tokens": 33,
+        "tokens_per_second": 2.729,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.35,
+        "prompt_tokens": 439,
+        "length_limited": false
+      }
+    },
+    {
+      "raw": "The inventory count for the widget is 7. Multiplying that count by 6 gives 42.",
+      "content": "The inventory count for the widget is 7. Multiplying that count by 6 gives 42.",
+      "tool_calls": [],
+      "stats": {
+        "completion_tokens": 24,
+        "tokens_per_second": 2.497,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.39,
+        "prompt_tokens": 495,
+        "length_limited": false
+      }
+    }
+  ],
+  "executed": [
+    "get_inventory",
+    "multiply"
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_inventory",
+        "description": "Return the current inventory count for an item.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "item"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "multiply",
+        "description": "Multiply two integers.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "a": {
+              "type": "integer"
+            },
+            "b": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "a",
+            "b"
+          ]
+        }
+      }
+    }
+  ],
+  "engine_sha256": "9746fb9c86a4f46632ec359ad8d3fc99fe3c7924da106f70e6752a82673079a2",
+  "template_sha256": "82753bef5cedc4932c1ed509b5c9a12be680fd86d1adb65bc3f7398d11c8eebc",
+  "no_tool_choice": "HELLO"
+}

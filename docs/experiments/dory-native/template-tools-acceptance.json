@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "cases": 112,
+  "scope": "text, declarations, typed tool-call history and grouped results",
+  "gguf_template_sha256": "82753bef5cedc4932c1ed509b5c9a12be680fd86d1adb65bc3f7398d11c8eebc"
+}

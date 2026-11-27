@@ -1,0 +1,400 @@
+{
+  "passed": true,
+  "cuda": true,
+  "health": {
+    "status": "ok",
+    "arch": "dory",
+    "scheduler": {
+      "active": 0,
+      "queued": 0,
+      "capacity": 1,
+      "max_queue": 8,
+      "queue_timeout_seconds": 300.0,
+      "admitted": 0,
+      "completed": 0,
+      "failed": 0,
+      "rejected": 0,
+      "timed_out": 0,
+      "cancelled": 0
+    },
+    "engine_restarts": 0,
+    "kv_slots": 1,
+    "input_modalities": [
+      "text"
+    ],
+    "continue_assistant": false,
+    "context_compaction": true,
+    "context_tokens": 2048,
+    "max_tokens": 2048,
+    "capabilities": [
+      "chat",
+      "systemone"
+    ],
+    "live": [],
+    "system": {
+      "gpus": [
+        {
+          "name": "NVIDIA GeForce RTX 5080",
+          "util": 9.0,
+          "mem_used_gb": 2.47,
+          "mem_total_gb": 15.92,
+          "temp": 38.0,
+          "power_w": 30.25,
+          "power_max_w": 360.0
+        }
+      ]
+    }
+  },
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "dory-colibri",
+        "object": "model",
+        "created": 1795819568,
+        "owned_by": "colibri",
+        "input_modalities": [
+          "text"
+        ],
+        "capabilities": [
+          "chat",
+          "systemone"
+        ],
+        "context_length": 2048,
+        "max_model_len": 2048
+      }
+    ],
+    "models": [
+      {
+        "name": "dory-colibri",
+        "description": "Ss Rl 0927 Rl0923S200 Gbs6144 Lc030 Identity20 Nos35 Cp8 Bf16Kv Lr2E 6_iter21, served by colibri; POST /v1/systemone answers typed questions.",
+        "release_date": "2026-11-27"
+      }
+    ]
+  },
+  "non_streaming": {
+    "id": "chatcmpl-84a18b78fb7545eaa583870dbeddd469",
+    "object": "chat.completion",
+    "created": 1795819570,
+    "model": "dory-colibri",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Hello! How can",
+          "refusal": null
+        },
+        "logprobs": null,
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 19,
+      "completion_tokens": 4,
+      "total_tokens": 23
+    }
+  },
+  "streamed_text": "Hello! How can",
+  "sse_chunks": 6,
+  "request_replay_exact": true,
+  "stop_sequence": {
+    "id": "chatcmpl-4d132789449e4a1da29e61ea165adf16",
+    "object": "chat.completion",
+    "created": 1795819575,
+    "model": "dory-colibri",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Hello",
+          "refusal": null
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 19,
+      "completion_tokens": 2,
+      "total_tokens": 21
+    }
+  },
+  "completion": {
+    "id": "cmpl-924da9ea1af2420f86c9baa9e3cd0ac5",
+    "object": "text_completion",
+    "created": 1795819577,
+    "model": "dory-colibri",
+    "choices": [
+      {
+        "index": 0,
+        "text": " Paris. The capital",
+        "logprobs": null,
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5,
+      "completion_tokens": 4,
+      "total_tokens": 9
+    }
+  },
+  "request_timings": [
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 2.0889273999491706,
+      "stream": false
+    },
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 1.7658873000182211,
+      "stream": true
+    },
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 1.7721971000428312,
+      "stream": false
+    },
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 1.6802236000075936,
+      "stream": false
+    },
+    {
+      "path": "/v1/completions",
+      "seconds": 0.6375961999874562,
+      "stream": false
+    },
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 87.53901900001802,
+      "stream": false
+    },
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 110.9281688000192,
+      "stream": false
+    },
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 126.4214269000222,
+      "stream": false
+    },
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 85.93669780000346,
+      "stream": true
+    },
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 1.9907381999655627,
+      "stream": false
+    },
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 81.01898950000759,
+      "stream": false
+    },
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 55.18139460001839,
+      "stream": false
+    }
+  ],
+  "tool_qualification": {
+    "passed": true,
+    "loops": 4,
+    "executed": [
+      "get_inventory",
+      "multiply"
+    ],
+    "turns": [
+      {
+        "id": "chatcmpl-747ee5f0adfa47f590d59d681b8787a4",
+        "object": "chat.completion",
+        "created": 1795819578,
+        "model": "dory-colibri",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "tool_calls": [
+                {
+                  "id": "call_106947a17f10442eb7394e47",
+                  "type": "function",
+                  "function": {
+                    "name": "get_inventory",
+                    "arguments": "{\"item\": \"widget\"}"
+                  }
+                }
+              ]
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 392,
+          "completion_tokens": 25,
+          "total_tokens": 417
+        }
+      },
+      {
+        "id": "chatcmpl-0ca97037b3ea479d9f32743fb1946b7d",
+        "object": "chat.completion",
+        "created": 1795819665,
+        "model": "dory-colibri",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "tool_calls": [
+                {
+                  "id": "call_6aebac0f62f24a52a93cadd3",
+                  "type": "function",
+                  "function": {
+                    "name": "multiply",
+                    "arguments": "{\"a\": 7, \"b\": 6}"
+                  }
+                }
+              ]
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 439,
+          "completion_tokens": 33,
+          "total_tokens": 472
+        }
+      },
+      {
+        "id": "chatcmpl-986dc4e5ee514c6f8fe48bdc883f40ac",
+        "object": "chat.completion",
+        "created": 1795819776,
+        "model": "dory-colibri",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "The inventory count for the widget is 7. Multiplying that count by 6 gives 42.",
+              "refusal": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 495,
+          "completion_tokens": 24,
+          "total_tokens": 519
+        }
+      }
+    ],
+    "streamed_function": {
+      "name": "get_inventory",
+      "arguments": "{\"item\": \"widget\"}"
+    },
+    "streamed_finish": "tool_calls",
+    "none": {
+      "id": "chatcmpl-4918cd0882ca4b169971973587dd1a5c",
+      "object": "chat.completion",
+      "created": 1795819988,
+      "model": "dory-colibri",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "HELLO",
+            "refusal": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 22,
+        "completion_tokens": 4,
+        "total_tokens": 26
+      }
+    },
+    "required_and_named": {
+      "required": {
+        "id": "chatcmpl-fb8cd09244ce44429d67f6f9aa23e844",
+        "object": "chat.completion",
+        "created": 1795819990,
+        "model": "dory-colibri",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "tool_calls": [
+                {
+                  "id": "call_5041bc344b30464daca924ff",
+                  "type": "function",
+                  "function": {
+                    "name": "get_inventory",
+                    "arguments": "{\"item\": \"widget\"}"
+                  }
+                }
+              ]
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 372,
+          "completion_tokens": 25,
+          "total_tokens": 397
+        }
+      },
+      "{'type': 'function', 'function': {'name': 'get_inventory'}}": {
+        "id": "chatcmpl-0cc796a62742441f9e4fe9523265d88e",
+        "object": "chat.completion",
+        "created": 1795820071,
+        "model": "dory-colibri",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "tool_calls": [
+                {
+                  "id": "call_ebb580e7527f40e792bed5ed",
+                  "type": "function",
+                  "function": {
+                    "name": "get_inventory",
+                    "arguments": "{\"item\": \"widget\"}"
+                  }
+                }
+              ]
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 291,
+          "completion_tokens": 25,
+          "total_tokens": 316
+        }
+      }
+    }
+  }
+}

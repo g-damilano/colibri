@@ -2,7 +2,7 @@
   <img src="assets/colibri-logo.svg" width="560" alt="colibrì：小さなエンジン、巨大なモデル">
 </p>
 
-実験的対応: **Nemotron-Labs Dory 1.0** の Windows ネイティブ CPU/CUDA とテキスト API。[検証と制限](docs/experiments/dory-native/README.md)。ツール呼び出しは未検証です。
+実験的対応: **Nemotron-Labs Dory 1.0** の Windows ネイティブ CPU/CUDA、ストリーミング API、個別に検証したツール呼び出し。[検証と制限](docs/experiments/dory-native/README.md)。
 
 <p align="center">
   <a href="https://justvugg.github.io/colibri"><img src="https://img.shields.io/badge/website-justvugg.github.io%2Fcolibri-1f6feb" alt="ウェブサイト"></a>
