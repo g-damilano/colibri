@@ -123,7 +123,8 @@ class MimoTemplateTest(unittest.TestCase):
         openai_server.ARCH = self.saved_arch
 
     def test_template_fixture_is_the_release(self):
-        digest = hashlib.sha256(TEMPLATE.read_bytes()).hexdigest()
+        # Hash the release's canonical LF text, not git autocrlf's Windows bytes.
+        digest = hashlib.sha256(TEMPLATE.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         self.assertEqual(digest, TEMPLATE_SHA256)
 
     def test_thinking_off_is_byte_identical(self):

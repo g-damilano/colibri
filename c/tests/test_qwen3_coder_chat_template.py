@@ -116,7 +116,9 @@ class Qwen3CoderTemplateTest(unittest.TestCase):
         openai_server.ARCH, openai_server.CHAT_FLAVOR = self.saved
 
     def test_template_fixture_is_the_release(self):
-        self.assertEqual(hashlib.sha256(TEMPLATE.read_bytes()).hexdigest(), TEMPLATE_SHA256)
+        # Hash the release's canonical LF text, not git autocrlf's Windows bytes.
+        self.assertEqual(hashlib.sha256(TEMPLATE.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
+                         TEMPLATE_SHA256)
 
     def test_byte_identical(self):
         for name, case in CASES.items():
