@@ -4,6 +4,31 @@ Updated: 2026-11-28. Development branch: `feature/dory-native`.
 Fork: https://github.com/g-damilano/colibri
 Upstream: https://github.com/JustVugg/colibri (PR target: `dev`).
 
+## Current publication blocker
+
+The fork has been created and verified as a fork of `JustVugg/colibri`.
+Remotes are `origin` = the fork and `upstream` = the original repository;
+the upstream fetch refspec now includes branches, not only the original tag.
+
+The first push of the unchanged complete history was rejected by GitHub:
+the active GitHub CLI OAuth token has `repo` scope but lacks **`workflow`**
+scope, which GitHub requires for the existing CI workflow modifications.
+The development branch is **not yet published**, and remote commit equality
+cannot be claimed. The post-status-commit audit passed (143 new blobs,
+6,986,847 bytes, no heuristic findings). No commits or workflow changes were
+removed to evade the permission requirement.
+
+An alternative batch SSH check stopped at host-key verification: this machine
+does not have a trusted GitHub ED25519 host key. No host-trust check was
+disabled and no key was accepted blindly.
+
+Human authorization is required:
+`gh auth refresh --hostname github.com --scopes workflow`.
+Do not paste tokens into chat or repository files. After authorization,
+repeat the audit, push `feature/dory-native`, verify the full remote SHA, and
+resume the next priorities below. No further implementation has been started
+ahead of the user's publication-first gate.
+
 ## Current state
 
 **Experimental implementation; not yet contribution-ready.** The earlier
