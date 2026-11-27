@@ -2,6 +2,8 @@
   <img src="assets/colibri-logo.svg" width="560" alt="colibrì: motor minúsculo, modelo imenso">
 </p>
 
+Experimental: **Nemotron-Labs Dory 1.0**, CPU/CUDA nativo no Windows e API de texto. [Testes e limites](docs/experiments/dory-native/README.md); chamadas de ferramentas ainda não qualificadas.
+
 <p align="center">
   <a href="https://justvugg.github.io/colibri"><img src="https://img.shields.io/badge/website-justvugg.github.io%2Fcolibri-1f6feb" alt="Website"></a>
   <a href="https://github.com/JustVugg/colibri/releases"><img src="https://img.shields.io/github/v/release/JustVugg/colibri?color=2ea043" alt="Última versão"></a>

@@ -75,6 +75,7 @@ typedef enum { CE_BOOL, CE_INT, CE_FLOAT, CE_STR, CE_PATH } ColiEnvType;
 #define CE_MIMO     0x400
 #define CE_LAYA     0x800
 #define CE_GLINER   0x1000
+#define CE_DORY     0x2000
 /* CE_ALL is retained for declarations shared by the original four engines.
  * New rows use explicit engine masks derived from their actual call sites. */
 #define CE_ALL      (CE_COLIBRI | CE_KIMI | CE_INKLING | CE_OLMOE)
@@ -524,6 +525,8 @@ static const ColiEnvVar coli_env_table[] = {
     {"DISK_SPLIT",                       CE_INT   , CE_COLIBRI                                      , 0             , NULL},
     {"DISPLAY", CE_STR, 0, 0, NULL},   /* colibri-tui: an X11 desktop, its clipboard through xclip or xsel */
     {"DN_DBG",                           CE_STR   , CE_QWEN                                         , 0             , NULL},
+    {"DORY_KV_CACHE", CE_STR, CE_DORY, 0, NULL},
+    {"DORY_LOOPS", CE_INT, CE_DORY, 0, NULL},
     {"DRAFT",                            CE_INT   , CE_COLIBRI                                      , 0             , NULL},
     {"DROP",                             CE_STR   , CE_COLIBRI                                      , 0             , NULL},
     {"DSA",                              CE_INT   , CE_COLIBRI                                      , 0             , NULL},
@@ -897,6 +900,7 @@ static const ColiEnvVar coli_env_table[] = {
     {"TEMP", CE_FLOAT, CE_COLIBRI | CE_OLMOE | CE_KIMI | CE_QWEN | CE_GLM53 | CE_QWEN38 | CE_DSV41 | CE_MIMO | CE_LAYA | CE_GLINER, CE_DEPRECATED, "COLI_TEMP"},
     {"TF",                               CE_STR   , CE_COLIBRI                                      , 0             , NULL},
     {"THINK",                            CE_INT   , CE_COLIBRI | CE_INKLING                         , 0             , NULL},
+    {"THREADS", CE_INT, CE_DORY, 0, NULL},
     {"TOK",                              CE_STR   , CE_QWEN | CE_QWEN38                             , 0             , NULL},
     {"TOKENS",                           CE_INT   , CE_COLIBRI                                      , 0             , NULL},
     {"TOK_ONLY", CE_STR, CE_QWEN, 0, NULL},

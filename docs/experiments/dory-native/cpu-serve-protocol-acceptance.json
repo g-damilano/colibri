@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "family": "dory",
+  "cuda": false,
+  "engine_sha256": "56411e604a950db5bab066d2f29487f4183c4ae38c71edf9b13bb77c9ca28a6e",
+  "cases": [
+    {
+      "name": "first",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 6.507,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 3.81,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "different_prompt",
+      "text": " Paris. The capital",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 5.772,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 3.81,
+        "prompt_tokens": 5,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "replay",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 7.044,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 3.81,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "cancel",
+      "text": "Hello",
+      "chunks": 1,
+      "stats": {
+        "cancelled": true
+      }
+    },
+    {
+      "name": "after_cancel",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 7.141,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 3.81,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "stop",
+      "text": "Hello",
+      "stats": {
+        "completion_tokens": 1,
+        "tokens_per_second": 5.148,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 3.81,
+        "prompt_tokens": 19,
+        "length_limited": false
+      }
+    },
+    {
+      "name": "eos",
+      "text": "OK",
+      "stats": {
+        "completion_tokens": 2,
+        "tokens_per_second": 10.606,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 3.81,
+        "prompt_tokens": 23,
+        "length_limited": false
+      }
+    }
+  ]
+}

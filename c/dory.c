@@ -11,6 +11,7 @@ static int dory_arg_int(const char *text, int min, int max, int *out) {
 }
 
 #ifndef DORY_NO_MAIN
+#include "dory_serve.h"
 static void dory_trace_write(const float *x, int n, int layer, void *arg) {
     (void)layer;
     if (fwrite(x, sizeof(float), (size_t)n, (FILE *)arg) != (size_t)n) {
@@ -19,6 +20,9 @@ static void dory_trace_write(const float *x, int n, int layer, void *arg) {
 }
 
 int main(int argc, char **argv) {
+    if ((argc == 1 || (argc == 2 && !strcmp(argv[1], "0"))) &&
+        getenv("SERVE") && !strcmp(getenv("SERVE"), "1") && getenv("SNAP"))
+        return dory_serve(getenv("SNAP"));
     if (argc < 6) {
         fprintf(stderr, "usage: dory MODEL.gguf OUT.f32 LOOPS CACHE [--cuda] [--trace FILE] TOKEN_ID...\n");
         return 2;

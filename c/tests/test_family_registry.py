@@ -1144,6 +1144,7 @@ class FamilyRegistryTest(unittest.TestCase):
             "glm": "[gMASK]<sop><|user|>hello {world}<|assistant|><think></think>",
             "inkling": "<|user|>hello {world}<|assistant|>",
             "kimi": "K3CHAT1\nM user 13\nhello {world}G 0\n\n",
+            "dory": "hello {world}",
             "olmoe": "<|user|>\nhello {world}\n<|assistant|>\n",
             # qwen36's checkpoints ship different templates: `coli tune` renders
             # through the gateway (tune_renders_chat, tests/test_tune_chat_prompt.py)

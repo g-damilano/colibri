@@ -27,7 +27,8 @@ C_DIR = os.path.dirname(HERE)
 # or the names it reads look unread.
 READERS = ("getenv", "compat_getenv", "compat_getenv_utf8", "getenv_utf8",
            "q38_env_bool", "q38_env_int_in_range", "q38_env_positive_int",
-           "env_int", "env_gb", "vkc_kv_env", "coli_env_on", "coli_omp_env_on")
+           "env_int", "env_gb", "vkc_kv_env", "coli_env_on", "coli_omp_env_on",
+           "dory_env_int")
 GETENV = re.compile(r'\b(?:%s)\s*\(\s*"([A-Z0-9_]+)"' % "|".join(READERS))
 # Consume literals and comments before looking for calls. This is a lexical
 # scan of literal names, not a C preprocessor or dynamic-name evaluator.

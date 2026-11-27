@@ -1,0 +1,151 @@
+{
+  "passed": true,
+  "cuda": true,
+  "health": {
+    "status": "ok",
+    "arch": "dory",
+    "scheduler": {
+      "active": 0,
+      "queued": 0,
+      "capacity": 1,
+      "max_queue": 8,
+      "queue_timeout_seconds": 300.0,
+      "admitted": 0,
+      "completed": 0,
+      "failed": 0,
+      "rejected": 0,
+      "timed_out": 0,
+      "cancelled": 0
+    },
+    "engine_restarts": 0,
+    "kv_slots": 1,
+    "input_modalities": [
+      "text"
+    ],
+    "continue_assistant": false,
+    "context_compaction": true,
+    "context_tokens": 128,
+    "max_tokens": 128,
+    "capabilities": [
+      "chat",
+      "systemone"
+    ],
+    "live": [],
+    "system": {
+      "gpus": [
+        {
+          "name": "NVIDIA GeForce RTX 5080",
+          "util": 4.0,
+          "mem_used_gb": 2.02,
+          "mem_total_gb": 15.92,
+          "temp": 41.0,
+          "power_w": 41.6,
+          "power_max_w": 360.0
+        }
+      ]
+    }
+  },
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "dory-colibri",
+        "object": "model",
+        "created": 1795817602,
+        "owned_by": "colibri",
+        "input_modalities": [
+          "text"
+        ],
+        "capabilities": [
+          "chat",
+          "systemone"
+        ],
+        "context_length": 128,
+        "max_model_len": 128
+      }
+    ],
+    "models": [
+      {
+        "name": "dory-colibri",
+        "description": "Ss Rl 0927 Rl0923S200 Gbs6144 Lc030 Identity20 Nos35 Cp8 Bf16Kv Lr2E 6_iter21, served by colibri; POST /v1/systemone answers typed questions.",
+        "release_date": "2026-11-27"
+      }
+    ]
+  },
+  "non_streaming": {
+    "id": "chatcmpl-5e37aa2f312941ddbba92768959bb5c8",
+    "object": "chat.completion",
+    "created": 1795817603,
+    "model": "dory-colibri",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Hello! How can",
+          "refusal": null
+        },
+        "logprobs": null,
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 19,
+      "completion_tokens": 4,
+      "total_tokens": 23
+    }
+  },
+  "streamed_text": "Hello! How can",
+  "sse_chunks": 6,
+  "request_replay_exact": true,
+  "stop_sequence": {
+    "id": "chatcmpl-3f7f7dbc2958430393960c56d27143c2",
+    "object": "chat.completion",
+    "created": 1795817605,
+    "model": "dory-colibri",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Hello",
+          "refusal": null
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 19,
+      "completion_tokens": 2,
+      "total_tokens": 21
+    }
+  },
+  "completion": {
+    "id": "cmpl-d593e81dc8ac4e21afcc1806c9838fd9",
+    "object": "text_completion",
+    "created": 1795817606,
+    "model": "dory-colibri",
+    "choices": [
+      {
+        "index": 0,
+        "text": " Paris. The capital",
+        "logprobs": null,
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5,
+      "completion_tokens": 4,
+      "total_tokens": 9
+    }
+  },
+  "unqualified_tools_rejected": {
+    "error": {
+      "message": "Dory tool calling is not qualified.",
+      "type": "invalid_request_error",
+      "param": "tools",
+      "code": "unsupported_parameter"
+    }
+  }
+}

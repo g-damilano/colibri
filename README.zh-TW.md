@@ -2,6 +2,8 @@
   <img src="assets/colibri-logo.svg" width="560" alt="colibrì：小巧引擎，龐大模型">
 </p>
 
+實驗性支援：**Nemotron-Labs Dory 1.0** Windows 原生 CPU/CUDA 與文字 API。[驗證與限制](docs/experiments/dory-native/README.md)；工具呼叫尚未驗證。
+
 <p align="center">
   <a href="https://justvugg.github.io/colibri"><img src="https://img.shields.io/badge/website-justvugg.github.io%2Fcolibri-1f6feb" alt="網站"></a>
   <a href="https://github.com/JustVugg/colibri/releases"><img src="https://img.shields.io/github/v/release/JustVugg/colibri?color=2ea043" alt="最新版本"></a>

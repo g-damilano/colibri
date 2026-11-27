@@ -2506,6 +2506,41 @@ def _flint_tool_preamble(tools):
             "<arg_value>{arg-value-1}</arg_value>...</tool_call>\n")
 
 
+def render_chat_dory(messages, enable_thinking=False, reasoning_effort=None,
+                     tools=None, tool_choice=None, add_generation_prompt=True):
+    """Dory's GGUF template, text-only gate. Tool qualification is separate."""
+    if not isinstance(messages, list) or not messages:
+        raise APIError(400, "`messages` must be a non-empty array.", "messages")
+    if tools and tool_choice != "none":
+        raise APIError(400, "Dory tool calling is not qualified.", "tools", "unsupported_parameter")
+    for i, message in enumerate(messages):
+        if not isinstance(message, dict) or message.get("role") not in ("system", "user", "assistant"):
+            raise APIError(400, "Dory currently supports system/user/assistant text.", f"messages.{i}")
+        if message.get("tool_calls"):
+            raise APIError(400, "Dory tool history is not qualified.", f"messages.{i}.tool_calls")
+    system = content_text(messages[0].get("content"), "messages.0.content") if messages[0]["role"] == "system" else ""
+    turns = messages[1:] if messages[0]["role"] == "system" else messages
+    last_user = max((i for i, m in enumerate(turns) if m["role"] == "user"), default=-1)
+    parts = ["<|im_start|>system\n" + system + "<|im_end|>\n"]
+    for i, m in enumerate(turns):
+        content = content_text(m.get("content"), f"messages.{i}.content") if m.get("content") is not None else ""
+        if m["role"] == "assistant":
+            reasoning = m.get("reasoning_content")
+            if isinstance(reasoning, str) and reasoning.strip():
+                content = "<think>\n" + reasoning + "</think>" + content
+            elif "<think>" not in content and "</think>" not in content:
+                content = "<think></think>" + content
+            if i < last_user and "<think>" in content and "</think>" in content:
+                content = "<think></think>" + content.split("</think>")[-1]
+            content = content.strip()
+        elif m["role"] == "user" and i == last_user and reasoning_effort == "medium":
+            content += "\n\n{reasoning effort: efficient}"
+        parts.append("<|im_start|>" + m["role"] + "\n" + content + "<|im_end|>\n")
+    if add_generation_prompt:
+        parts.append("<|im_start|>assistant\n" + ("<think>\n" if enable_thinking else "<think></think>"))
+    return "".join(parts)
+
+
 def render_chat_flint(messages, tools=None, tool_choice=None, add_generation_prompt=True):
     """Flint's chat_template.jinja (RecursiveSI/flint), byte for byte: role tokens with no
     separators, the `# Tools` system block after the leading system turns, assistant
@@ -5491,6 +5526,9 @@ def render_chat_for_arch(messages, enable_thinking=False, reasoning_effort=None,
     if ARCH == "glm":
         return render_chat(messages, enable_thinking, reasoning_effort, tools,
                            tool_choice, add_generation_prompt)
+    if ARCH == "dory":
+        return render_chat_dory(messages, enable_thinking, reasoning_effort, tools,
+                                tool_choice, add_generation_prompt)
     if ARCH == "olmoe":
         return render_chat_olmoe(messages, enable_thinking, reasoning_effort, tools,
                                  tool_choice, add_generation_prompt)

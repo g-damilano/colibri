@@ -105,7 +105,7 @@ hashes. Reference output files are temporary, not duplicate checkpoints.
   tests.test_gguf_split_path tests.test_makefile_platform` from `c/`: exit 0.
   Initial attempt omitted the process PATH and failed to find the compiler;
   correcting PATH and CC fixed that environmental failure.
-- Full upstream `make check` remains pending. No existing engine source
+- At this earlier checkpoint, full upstream `make check` was pending. No existing engine source
   has been changed while that baseline runs.
 
 Raw `.log` files are retained locally in this directory (the repository
@@ -145,7 +145,7 @@ decoding of UTF-8 source; and the virtualenv Python redirector's child PID
 not matching the actual interpreter PID. Recheck using the base Python
 executable with the isolated venv's site-packages on process-only PYTHONPATH,
 `PYTHONUTF8=1`, and no inherited CC/MAKEFLAGS/MAKEOVERRIDES/OMP_NUM_THREADS.
-The final clean-environment suite result is still pending.
+The eventual clean-environment result is recorded in the regression gate below.
 
 One further baseline issue was a Windows fixture teardown race: three
 `test_setup_flow.ServerControl` cases could finish while `serve.log` remained
@@ -153,7 +153,7 @@ locked. The fixture now tracks and waits for its actual child handles and
 requires bounded successful deletion of its own log before removing the
 temporary directory. No assertion is skipped or suppressed. The complete
 ServerControl class passes: 10 tests, 28.407 seconds (`baseline-server-cleanup.log`).
-The full Python suite is being rerun with this test-only repair.
+The subsequent full Python suite passed with this test-only repair.
 
 ## Link import qualification
 
@@ -272,6 +272,62 @@ explicit no-automatic-BOS policy. The reference tokenizer harness uses the
 same w64devkit C++ ABI as its static libraries; attempting to link them with
 the newer WinLibs C++ runtime failed and was diagnosed as an ABI mismatch.
 Existing Tekken-num3: encode/decode 99/99 each. Existing o200k: 40/40 each.
+
+## Native dispatch and serving
+
+The `dory` family selects `c/dory.exe`, never an architecture alias. Serving
+uses the existing `openai_server.py` gateway and `serve_codec.h` transport.
+The engine accepts the gateway's `SNAP`, `SERVE=1` and dense cap sentinel `0`.
+`coli run` uses the registry's gateway path rather than a second generation
+implementation. Its plain text prompts use Dory's own ChatML template.
+
+Serving configuration:
+
+- `DORY_LOOPS=1..4`; unset uses the original GGUF value (4).
+- `DORY_KV_CACHE=per_loop|last_loop`; unset uses GGUF metadata.
+- `CTX` defaults to 2048; `THREADS` defaults to 8.
+- `COLI_CUDA=1` explicitly requests CUDA matrices; it requires a CUDA-linked
+  executable, an adjacent Colibri backend DLL, and `GQ_EXACT=1`.
+- One admitted request / KV slot. Every request resets the state; no prefix
+  reuse is advertised. Multi-slot execution, grammar, vision, audio,
+  logprobs, pins and batched prefill are not implemented.
+- Cancellation and STOP are checked between native token steps, including
+  prefill. EOF ends the engine. EOS and `<|im_end|>` end generation.
+- The gateway owns UTF-8 incremental decoding, HTTP SSE, user stop strings,
+  request scheduling and API response shapes.
+- Tools remain explicitly rejected. Text generation does not qualify tool
+  choice, argument validity or autonomous execution.
+
+`template-acceptance.json` records 40 byte-exact comparisons with the actual
+GGUF Jinja template (text-only histories, thinking toggles, medium effort,
+reasoning-history truncation and generation-prompt toggle).
+
+`cpu-serve-protocol-acceptance.json` and `cuda-serve-protocol-acceptance.json`
+both PASS on the original checkpoint: token streaming, a different prompt
+followed by exact replay, cancellation after the first emitted chunk,
+recovery after cancellation, STOP acknowledgement and natural EOS (`OK`).
+Both use depth 1 and context 128; numerical depth 1-4 coverage is separate.
+
+`cpu-api-acceptance.json` and `cuda-api-acceptance.json` both PASS through
+the real existing HTTP gateway: `/health` identifies `dory`, `/v1/models`,
+non-streaming and streaming `/v1/chat/completions` agree exactly, `[DONE]`,
+repeated-request isolation, user stop string with `finish_reason=stop`,
+raw `/v1/completions`, and explicit HTTP 400 for unqualified tool requests.
+The temporary API process and its engine are stopped after each gate.
+Windows log release is awaited with a bounded deadline; the runner launches
+the real base Python executable rather than a venv redirector PID.
+
+Example development-only PowerShell launch after link import:
+
+```powershell
+$env:COLI_CUDA = '1'
+$env:GQ_EXACT = '1'
+$env:DORY_LOOPS = '4'
+python c/openai_server.py --model C:\path\to\dory-link --engine C:\path\to\dory.exe --host 127.0.0.1 --port 8000
+```
+
+For CPU, use the Makefile-built `c/dory.exe` and `COLI_CUDA=0`.
+Neither command needs NVIDIA's reference runner or another inference server.
 
 ## CUDA matrix-offload details
 
