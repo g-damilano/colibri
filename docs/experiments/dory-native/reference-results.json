@@ -1,0 +1,38 @@
+[
+  {
+    "loops": 1,
+    "positions": 4,
+    "finite": true,
+    "top_tokens": [
+      1044,
+      1049,
+      1032,
+      1357
+    ],
+    "sha256": "f32b2cf22455a7d8c5028ce3b0749441ad911759e0eb5f1c9807ef3f82871af2"
+  },
+  {
+    "loops": 2,
+    "positions": 4,
+    "finite": true,
+    "top_tokens": [
+      1044,
+      1034,
+      1032,
+      1357
+    ],
+    "sha256": "eeb60f3028c663666c0e0f951f46c5dcda478468f7101841adbc66358fb05f3c"
+  },
+  {
+    "loops": 4,
+    "positions": 4,
+    "finite": true,
+    "top_tokens": [
+      1044,
+      1050,
+      1032,
+      2905
+    ],
+    "sha256": "181fc06c63ccd934caf39bf3ef0390cf3220b25a5730a6fcea62168cd8fcdb2c"
+  }
+]
