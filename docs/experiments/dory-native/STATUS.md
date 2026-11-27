@@ -207,6 +207,12 @@ Active after publication:
   OpenBot remains explicitly unverified: its supported automation API cannot
   create a disposable agent. Existing unrelated agent left untouched.
   See `INSTALLED-INTEGRATION.md` for access/settings, scope and rollback.
+- Final JavaScript validation: two tests PASS (model-specific preference and
+  syntax of actual executable scripts). An auxiliary regex/text-pipe checker
+  first hit Windows cp1252 encoding and then misclassified the HTML template
+  script as JavaScript; it was stopped without touching inference processes.
+  The reproducible test now parses HTML script types and sends UTF-8 bytes
+  with bounded subprocess timeouts. No model/runtime defect was implicated.
 
 - Historical initial checkpoint: added `c/tools/dory_opencode_accept.py` as an
   **experimental** test runner; Python compilation passed. That first actual
