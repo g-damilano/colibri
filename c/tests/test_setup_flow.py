@@ -2039,6 +2039,17 @@ class ServerControl(HomeTestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
         self.pids = []              # pids start_server returned: known before the pidfile exists
+        self.children = []
+        spawn = setup_flow.spawn_detached
+
+        def track_child(*args, **kwargs):
+            child = spawn(*args, **kwargs)
+            self.children.append(child)
+            return child
+
+        tracker = mock.patch.object(setup_flow, "spawn_detached", side_effect=track_child)
+        tracker.start()
+        self.addCleanup(tracker.stop)
         self.addCleanup(self.cleanup_server)
 
     def cleanup_server(self):
@@ -2053,11 +2064,29 @@ class ServerControl(HomeTestCase):
                 os.kill(pid, 15)    # TerminateProcess on Windows: the handler never runs
             except OSError:
                 pass
+        # Wait on the actual handles too: an exited Windows PID can disappear
+        # before the redirected log handle has finished closing.
+        for child in self.children:
+            if child.poll() is None:
+                child.terminate()
+            child.wait(timeout=10)
+        self.children.clear()
         # On Windows TerminateProcess returns before the process is gone, and a
         # server that still has serve.log open keeps the folder from being removed.
         deadline = time.time() + 10
         while any(setup_flow._pid_alive(pid) for pid in pids) and time.time() < deadline:
             time.sleep(0.05)
+        if sys.platform == "win32":
+            log = Path(setup_flow.log_path("serve"))
+            deadline = time.monotonic() + 10
+            while True:
+                try:
+                    log.unlink(missing_ok=True)
+                    break
+                except PermissionError:
+                    if time.monotonic() >= deadline:
+                        raise
+                    time.sleep(0.05)
         self.pids.clear()
         try:
             os.unlink(pidfile)      # so no stale pidfile outlives the test there

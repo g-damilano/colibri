@@ -146,6 +146,14 @@ executable with the isolated venv's site-packages on process-only PYTHONPATH,
 `PYTHONUTF8=1`, and no inherited CC/MAKEFLAGS/MAKEOVERRIDES/OMP_NUM_THREADS.
 The final clean-environment suite result is still pending.
 
+One further baseline issue was a Windows fixture teardown race: three
+`test_setup_flow.ServerControl` cases could finish while `serve.log` remained
+locked. The fixture now tracks and waits for its actual child handles and
+requires bounded successful deletion of its own log before removing the
+temporary directory. No assertion is skipped or suppressed. The complete
+ServerControl class passes: 10 tests, 28.407 seconds (`baseline-server-cleanup.log`).
+The full Python suite is being rerun with this test-only repair.
+
 ## Link import qualification
 
 The `dory` import profile validates the complete metadata/tensor contract.
