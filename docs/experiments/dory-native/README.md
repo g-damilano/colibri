@@ -225,3 +225,47 @@ comparison, not for native inference. The reference harness is compiled
 against the recorded reference revision's public and internal headers,
 with the `llama` static library and its GGML libraries. It is test tooling,
 not a runtime dependency of Colibri.
+
+## CUDA matrix-offload qualification
+
+`dory ... --cuda TOKEN_ID...` uses Colibri's existing CUDA tensor upload,
+packed GGUF decode and matrix primitives. It does not launch another engine.
+All matrix projections, FFNs and the output head run on CUDA; embeddings,
+normalization, attention and KV management remain on the host in this first
+offload path. This is **not** a fully GPU-resident graph.
+
+CUDA selection is explicit. `GQ_EXACT=1` is required so the existing backend
+uses FP32 block decoding/activation arithmetic. Failed CUDA initialization
+or matvecs are fatal, not CPU fallbacks. CPU-only builds reject `--cuda`.
+The Dory error-path suite now includes this rejection (8 Python tests).
+
+`cuda-checkpoint-acceptance.json` records all depths 1-4 and both cache modes,
+four tokens each, compared against native CPU and the controlled NVIDIA
+FP32 graph. All 8 cases PASS with the same strict limits as CPU:
+
+- Worst logit error vs NVIDIA FP32 graph: 0.000104904175.
+- Worst logit error vs native CPU: 0.000184535980.
+- Every top token matches both oracles; all logits are finite.
+- 289 resident CUDA matrices, 2,992,046,080 tensor bytes at every depth.
+- Four-token CUDA matvec counts: 1,156 / 1,796 / 2,436 / 3,076 at depths 1-4.
+  The acceptance runner requires these exact counts and nonzero residency.
+- `tiny-cuda-acceptance.json`: all 8 synthetic depth/cache cases PASS too.
+
+The host is built natively with MinGW and `COLI_CUDA`, using
+`backend_loader.c`. Tests use private copies of the existing v2.2.0 backend
+and CUDA 12 runtime from the installed distribution; original files are
+never changed. Backend SHA-256:
+`e73e6c5aa2d6d5ef6486265b3db6582676b893017937f5e0cd5aaed9f8420cf6`.
+The acceptance manifest records DLL hashes and both executable hashes.
+
+A temporary CUDA 13.2.2 compiler/runtime/header toolkit was also assembled
+from NVIDIA's individually checksum-verified archives. See
+`cuda-toolchain-manifest.json` and `c/tools/dory_cuda_toolchain.py`.
+`nvcc --version` reports 13.2.86. No driver or system installation changed.
+Rebuilding the shared backend from source stopped at the prerequisite gate:
+the Visual Studio installation lacks both `cl.exe` and `vcvars64.bat`
+(the C++ tools workload is absent). This is not repeatedly retried or
+reported as a successful source build. No CUDA kernel source changed for
+this offload implementation; the tested existing backend supplies the
+required primitives. `build_dory_cuda.cmd` documents the optional source
+build when the C++ workload is available.

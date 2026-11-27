@@ -9,12 +9,18 @@
 #include <omp.h>
 #endif
 #include "gguf.h"
+#ifdef COLI_CUDA
+#include "backend_cuda.h"
+#endif
 
 #define DORY_MAX_LAYERS 512
 
 typedef struct {
     const gguf_tensor *t;
     uint8_t *raw;
+#ifdef COLI_CUDA
+    ColiCudaTensor *gpu;
+#endif
 } DoryWeight;
 
 typedef struct {
@@ -31,6 +37,8 @@ typedef struct {
     int profile[DORY_MAX_LAYERS];
     DoryWeight embedding, output;
     float *output_scale;
+    int cuda_enabled, cuda_device;
+    uint64_t cuda_matvecs;
     DoryLayer layer[DORY_MAX_LAYERS];
 } DoryModel;
 
@@ -116,6 +124,16 @@ static int dory_weight_read(DoryModel *m, DoryWeight *w) {
 }
 
 static void dory_model_free(DoryModel *m) {
+#ifdef COLI_CUDA
+    if (m->embedding.gpu) coli_cuda_tensor_free(m->embedding.gpu);
+    if (m->output.gpu) coli_cuda_tensor_free(m->output.gpu);
+    for (int i = 0; i < DORY_MAX_LAYERS; i++) {
+        DoryLayer *l = &m->layer[i];
+        DoryWeight *weights[] = {&l->q, &l->k, &l->v, &l->gate, &l->out, &l->up, &l->down};
+        for (int j = 0; j < 7; j++) if (weights[j]->gpu) coli_cuda_tensor_free(weights[j]->gpu);
+    }
+    if (m->cuda_enabled) coli_cuda_shutdown();
+#endif
     free(m->embedding.raw); free(m->output.raw); free(m->output_scale);
     for (int i = 0; i < DORY_MAX_LAYERS; i++) {
         DoryLayer *l = &m->layer[i];
@@ -226,6 +244,18 @@ static int dory_model_load(DoryModel *m, const char *path, int loops, const char
     return 0;
 }
 
+static int dory_cuda_enable(DoryModel *m, int device) {
+#ifdef COLI_CUDA
+    if (!gq_exact_mode()) return dory_fail(m, "Dory CUDA requires GQ_EXACT=1 for FP32 block decoding");
+    if (!coli_cuda_init(&device, 1)) return dory_fail(m, "CUDA initialization failed; no CPU fallback");
+    m->cuda_enabled = 1; m->cuda_device = device;
+    return 0;
+#else
+    (void)device;
+    return dory_fail(m, "this Dory binary has no CUDA backend");
+#endif
+}
+
 static int dory_physical(const DoryModel *m, int virtual_layer) {
     int end = m->ni + m->nr * m->loops;
     return virtual_layer < m->ni ? virtual_layer :
@@ -292,11 +322,21 @@ static int dory_state_init(DoryState *s, DoryModel *m, int capacity, int threads
     return 0;
 }
 
-static int dory_matvec(DoryState *s, const DoryWeight *w, float *out, const float *x) {
+static int dory_matvec(DoryState *s, DoryWeight *w, float *out, const float *x) {
     int in = (int)w->t->ne[0], nout = (int)w->t->ne[1];
     int64_t rb = gq_row_bytes(w->t->type, in);
     for (int i = 0; i < in; i++) if (!isfinite(x[i]))
         return dory_fail(s->model, "non-finite matrix input");
+#ifdef COLI_CUDA
+    if (s->model->cuda_enabled) {
+        int fmt = w->t->type == GQ_F32 ? 0 : 100 + w->t->type;
+        if (!coli_cuda_matmul(&w->gpu, out, x, w->raw, NULL, fmt, 1, in, nout,
+                              s->model->cuda_device, 0))
+            return dory_fail(s->model, "CUDA matvec failed: %s; no CPU fallback", w->t->name);
+        s->model->cuda_matvecs++;
+        return 0;
+    }
+#endif
     int bad = 0;
     #pragma omp parallel for num_threads(s->threads) reduction(|:bad) schedule(static)
     for (int o = 0; o < nout; o++) {

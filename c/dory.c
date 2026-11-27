@@ -20,7 +20,7 @@ static void dory_trace_write(const float *x, int n, int layer, void *arg) {
 
 int main(int argc, char **argv) {
     if (argc < 6) {
-        fprintf(stderr, "usage: dory MODEL.gguf OUT.f32 LOOPS CACHE [--trace FILE] TOKEN_ID...\n");
+        fprintf(stderr, "usage: dory MODEL.gguf OUT.f32 LOOPS CACHE [--cuda] [--trace FILE] TOKEN_ID...\n");
         return 2;
     }
     int loops;
@@ -32,13 +32,19 @@ int main(int argc, char **argv) {
     FILE *out = NULL;
     FILE *trace = NULL;
     int first = 5;
-    if (!strcmp(argv[first], "--trace")) {
-        if (argc < 8) { free(m); return 2; }
-        trace = fopen(argv[6], "wb");
-        if (!trace) { free(m); return 1; }
-        first = 7;
+    int cuda = 0;
+    while (first < argc) {
+        if (!strcmp(argv[first], "--cuda")) { cuda = 1; first++; }
+        else if (!strcmp(argv[first], "--trace")) {
+            if (trace || first + 2 >= argc) { if (trace) fclose(trace); free(m); return 2; }
+            trace = fopen(argv[first + 1], "wb");
+            if (!trace) { free(m); return 1; }
+            first += 2;
+        } else break;
     }
+    if (first >= argc) { if (trace) fclose(trace); free(m); return 2; }
     if (dory_model_load(m, argv[1], loops, argv[4])) goto done;
+    if (cuda && dory_cuda_enable(m, 0)) goto done;
     if (dory_state_init(&state, m, argc - first, 8)) goto done;
     if (trace) { state.trace = dory_trace_write; state.trace_arg = trace; }
     out = fopen(argv[2], "wb");
@@ -59,6 +65,14 @@ int main(int argc, char **argv) {
         fflush(stdout);
     }
     rc = 0;
+    if (cuda) {
+        size_t count = 0, bytes = 0;
+#ifdef COLI_CUDA
+        coli_cuda_stats(m->cuda_device, &count, &bytes);
+#endif
+        fprintf(stderr, "DORY_BACKEND cuda matvecs=%llu tensors=%zu bytes=%zu\n",
+                (unsigned long long)m->cuda_matvecs, count, bytes);
+    }
 done:
     if (out && fclose(out)) rc = 1;
     if (trace && fclose(trace)) rc = 1;

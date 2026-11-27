@@ -860,10 +860,10 @@ all: colibri$(EXE)
 ifneq ($(EXE),)
 dory: dory$(EXE)
 endif
-dory$(EXE): dory.c dory.h gguf.h ggml_quants.h .build-config
-	$(CC) $(NOCUDA_CFLAGS) -ffp-contract=off $< -o $@ $(NOCUDA_LDFLAGS)
+dory$(EXE): dory.c $(CUDA_OBJ) .build-config
+	$(CC) $(CFLAGS) -ffp-contract=off $< $(CUDA_OBJ) -o $@ $(LDFLAGS)
 
-tests/test_dory$(EXE): tests/test_dory.c dory.h gguf.h ggml_quants.h
+tests/test_dory$(EXE): tests/test_dory.c
 	$(CC) $(NOCUDA_CFLAGS) -ffp-contract=off $< -o $@ $(NOCUDA_LDFLAGS)
 
 dory-check: dory$(EXE) tests/test_dory$(EXE)

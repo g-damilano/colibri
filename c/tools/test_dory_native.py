@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import math
+import os
 import struct
 import subprocess
 import tempfile
@@ -44,6 +45,15 @@ class NativeDory(unittest.TestCase):
         for token in ("-1", "32", "nan", "2147483648"):
             with self.subTest(token=token):
                 self.assertNotEqual(self.run_engine(tokens=(token,)).returncode, 0)
+
+    def test_cuda_request_does_not_fall_back_to_cpu(self):
+        result = subprocess.run([str(ENGINE), str(self.model), str(self.out),
+                                 "2", "per_loop", "--cuda", "1"],
+                                env=dict(os.environ, GQ_EXACT="0"),
+                                capture_output=True, timeout=20)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(self.out.exists())
+        self.assertNotIn(b"position=", result.stdout)
 
     def test_wrong_tensor_shape(self):
         data = bytearray(self.model.read_bytes())
