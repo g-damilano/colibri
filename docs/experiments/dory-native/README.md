@@ -255,6 +255,24 @@ do not establish numerical coverage of other full-size checkpoints.
 This run includes the Windows fixture cleanup and Makefile dependency
 repairs; later serving/tokenizer changes require another regression gate.
 
+## Text-tokenizer gate
+
+The GGUF declares `tokenizer.ggml.pre=pixtral`. NVIDIA maps this to Tekken:
+case-aware letter splitting without contraction suffixes, single digits,
+and ignore-merges. The generic importer previously fell back to GPT-2 for
+this name, which is not valid for Dory. The explicit mapping now reuses
+Colibri's case-aware tokenizer with a distinct single-digit Tekken mode.
+It does not change the existing `tekken-num3` mode.
+
+`tokenizer-acceptance.json`: exact native/imported token IDs against NVIDIA's
+vocabulary-only tokenizer for 12 cases, including numbers, contractions,
+multilingual text, combining marks, emoji, whitespace and chat/tool markers.
+Both runners use `add_special=false, parse_special=true`, matching the GGUF's
+explicit no-automatic-BOS policy. The reference tokenizer harness uses the
+same w64devkit C++ ABI as its static libraries; attempting to link them with
+the newer WinLibs C++ runtime failed and was diagnosed as an ABI mismatch.
+Existing Tekken-num3: encode/decode 99/99 each. Existing o200k: 40/40 each.
+
 ## CUDA matrix-offload details
 
 `dory ... --cuda TOKEN_ID...` uses Colibri's existing CUDA tensor upload,

@@ -64,8 +64,8 @@ typedef struct {
     uint32_t byte2cp[256]; int byte2cp_len[256]; char byte2str[256][3];
     int16_t cp2byte[1024];
     int o200k;           /* pre_tokenizer regex family: 0 = cl100k (GLM), 1 = o200k (Inkling) */
-    int tekken;          /* 1 = Mistral's Tekken (tekken-num3, with o200k): no contractions on the
-                          * letter runs, numbers in groups of three counted from their end */
+    int tekken;          /* 1 = tekken-num3, 2 = Tekken/Pixtral: no contractions.
+                          * num3 groups digits from the end; Pixtral splits each digit. */
     int kimi;            /* 1 = Kimi (K3) family: o200k rules + a leading \p{Han}-run rule,
                           * Han excluded from the letter classes, no '/' tail in the punct rule */
     int gpt2;            /* 1 = GPT-2 family (OLMoE / GPT-NeoX): a bare ByteLevel pre_tokenizer
@@ -261,6 +261,8 @@ static void tok_load(Tok *T, const char *path){
             jval *rx=pat?json_get(pat,"Regex"):NULL;
             if(rx&&rx->t==J_STR&&strstr(rx->str,"\\p{Lu}")) T->o200k=1;
             if(rx&&rx->t==J_STR&&strstr(rx->str,"\\p{N}{1,3}(?=(?:\\p{N}{3})*(?!\\p{N}))")) T->tekken=1;
+            if(rx&&rx->t==J_STR&&strstr(rx->str,"\\p{Lu}")&&
+               strstr(rx->str,"|\\p{N}|")&&!strstr(rx->str,"(?i:")) T->tekken=2;
             if(rx&&rx->t==J_STR&&strstr(rx->str,"\\p{Han}")) T->kimi=1;
             if(rx&&rx->t==J_STR&&strstr(rx->str,"|\\p{N}|")) T->ndig1=1;
             /* DeepSeek's third Split: ASCII punctuation takes the ASCII letters after
@@ -451,7 +453,8 @@ static void pretok_chunk_o200k(Tok *T, const unsigned char *p, int a, int b, int
         }
         /* C: \p{N}{1,3}; Tekken's \p{N}{1,3}(?=(?:\p{N}{3})*(?!\p{N})): the run's first group takes
          * what a multiple of three leaves, the rest go by three */
-        if(is_N(c) && T->tekken){ int r=0; while(i+r<n && is_N(cp[i+r])) r++;
+        if(is_N(c) && T->tekken==2){ i++; bpe_piece(T,p,off[start],off[i],out,no,max); continue; }
+        if(is_N(c) && T->tekken==1){ int r=0; while(i+r<n && is_N(cp[i+r])) r++;
             int k=r%3 ? r%3 : 3; i+=k; bpe_piece(T,p,off[start],off[i],out,no,max); continue; }
         if(is_N(c)){ int j=i,k=0; while(j<n && is_N(cp[j]) && k<3){ j++; k++; } i=j; bpe_piece(T,p,off[start],off[i],out,no,max); continue; }
         /* D: ' ?[^\s\p{L}\p{N}]+[\r\n/]*' */
