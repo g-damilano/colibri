@@ -1,7 +1,8 @@
 # Native Dory implementation qualification
 
 This directory records work against the original NVIDIA Q5_K_M GGUF. It is
-not a claim that Dory inference works. No installed Colibri files are changed.
+a record of numerical forward-pass qualification, not complete API or tool
+calling qualification. No installed Colibri files are changed.
 The reference repository is read-only; build artifacts live outside it.
 
 ## Gates (in order)
@@ -227,6 +228,34 @@ with the `llama` static library and its GGML libraries. It is test tooling,
 not a runtime dependency of Colibri.
 
 ## CUDA matrix-offload qualification
+
+## Depth/cache and regression gates
+
+The native engine executes one token per step, including prefill. Thus
+`last_loop` follows the NVIDIA single-token-chunk semantics; multi-token
+batched reference prefill equivalence is not claimed. Prefill optimization
+must preserve this explicitly selected semantic contract.
+
+`cpu-state-acceptance.json` and `cuda-state-acceptance.json` each cover
+depths 1-4 and both cache modes using the sliding-window fixture:
+independent interleaved states, bit-exact replay after reset, reset followed
+by a different prompt compared to fresh state, thread-count invariance,
+invalid-token/capacity errors without position advance, and exact allocated
+KV bytes. Per-loop cache grows with depth; last-loop cache stays constant.
+The NVIDIA tiny-fixture logit gates separately check causality across the
+two-token sliding-window boundary. `make dory-check` includes the state gate.
+
+`make-cpu-checkpoint-acceptance.json` confirms that the Makefile-built
+`c/dory.exe`, not just the manually compiled binary, passes the original
+checkpoint at all four depths.
+
+Full native Windows Python regression: **3,762 tests, OK, 740 skipped**,
+521.709 seconds (`regression-python-final.log`). Skips are not passes and
+do not establish numerical coverage of other full-size checkpoints.
+This run includes the Windows fixture cleanup and Makefile dependency
+repairs; later serving/tokenizer changes require another regression gate.
+
+## CUDA matrix-offload details
 
 `dory ... --cuda TOKEN_ID...` uses Colibri's existing CUDA tensor upload,
 packed GGUF decode and matrix primitives. It does not launch another engine.

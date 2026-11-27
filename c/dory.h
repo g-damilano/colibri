@@ -322,6 +322,21 @@ static int dory_state_init(DoryState *s, DoryModel *m, int capacity, int threads
     return 0;
 }
 
+static void dory_state_reset(DoryState *s) {
+    /* Entries after position are invisible; every new position is overwritten. */
+    s->position = 0;
+}
+
+static size_t dory_state_kv_bytes(const DoryState *s) {
+    size_t row = (size_t)s->capacity * s->model->nk * s->model->hd * sizeof(float);
+    size_t bytes = 0;
+    for (int i = 0; i < s->model->virtual_layers; i++) {
+        if (s->keys[i]) bytes += row;
+        if (s->values[i]) bytes += row;
+    }
+    return bytes;
+}
+
 static int dory_matvec(DoryState *s, DoryWeight *w, float *out, const float *x) {
     int in = (int)w->t->ne[0], nout = (int)w->t->ne[1];
     int64_t rb = gq_row_bytes(w->t->type, in);

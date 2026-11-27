@@ -1,0 +1,220 @@
+{
+  "passed": true,
+  "oracle": "NVIDIA Dory graph; GGML decodes original matrices to FP32 in RAM",
+  "native_arithmetic": "original GGUF packed weights; FP32 activations and KV",
+  "backend": "CPU",
+  "not_qualified": "default NVIDIA Q8_K/BF16 activation-kernel parity",
+  "limits": {
+    "max_error": 0.001,
+    "max_rmse": 0.0001,
+    "min_cosine": 0.99999999,
+    "top1_exact": true
+  },
+  "model": {
+    "path": "C:\\Users\\giaco\\.lmstudio\\models\\nvidia\\NVIDIA-Nemotron-Labs-Dory1.0-4B-GGUF\\NVIDIA-Nemotron-Labs-Dory1.0-4B-Q5_K_M.gguf",
+    "sha256": "96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0"
+  },
+  "binaries": {
+    "native": {
+      "path": "C:\\Users\\giaco\\Development\\colibri-dory\\c\\dory.exe",
+      "sha256": "e9b04961eaa025e70f8c1afe193392768dad7e9a51c4ea3ca7197a8cb5a32351"
+    },
+    "reference": {
+      "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\dory-reference-build\\dory-reference-logits.exe",
+      "sha256": "a90c17513062d415b0392875d4816ecf7df78691c572ed4e39293779d4ccd4a0"
+    }
+  },
+  "tokens": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "cases": [
+    {
+      "loops": 1,
+      "cache": "per_loop",
+      "passed": true,
+      "native_logits_sha256": "a6352ec70dfb994ffe1a68cb21d722e3290447e733eda43414a31e9023c97a58",
+      "reference_logits_sha256": "a2cfb76b2d8543b9a0ec3a75ca8842fb739fca72a958754e5a3a3522423afa26",
+      "rows": [
+        {
+          "position": 0,
+          "native_top": 1044,
+          "reference_top": 1044,
+          "max_absolute_error": 2.193450927734375e-05,
+          "rmse": 3.5647440876435505e-06,
+          "max_scaled_error": 1.2437701848701947e-05,
+          "cosine_similarity": 0.9999999999992863
+        },
+        {
+          "position": 1,
+          "native_top": 1049,
+          "reference_top": 1049,
+          "max_absolute_error": 0.00013017654418945312,
+          "rmse": 2.4122079359951377e-05,
+          "max_scaled_error": 9.391770145822593e-05,
+          "cosine_similarity": 0.9999999999354985
+        },
+        {
+          "position": 2,
+          "native_top": 1047,
+          "reference_top": 1047,
+          "max_absolute_error": 4.00543212890625e-05,
+          "rmse": 8.000558107147768e-06,
+          "max_scaled_error": 3.516222559777844e-05,
+          "cosine_similarity": 0.9999999999970105
+        },
+        {
+          "position": 3,
+          "native_top": 1357,
+          "reference_top": 1357,
+          "max_absolute_error": 3.707408905029297e-05,
+          "rmse": 7.259018412288519e-06,
+          "max_scaled_error": 2.8298411141301613e-05,
+          "cosine_similarity": 0.9999999999982473
+        }
+      ]
+    },
+    {
+      "loops": 2,
+      "cache": "per_loop",
+      "passed": true,
+      "native_logits_sha256": "613529dd13f8f33fe77f3caeba46d1aa7468b568ef3aede043fe8d562e1fe631",
+      "reference_logits_sha256": "cfccff0afc4b6e0fd0eaab67038a2f467f7fdd8f0e5c35ed79019b8cea15bc96",
+      "rows": [
+        {
+          "position": 0,
+          "native_top": 1044,
+          "reference_top": 1044,
+          "max_absolute_error": 8.821487426757812e-06,
+          "rmse": 1.7370068453870098e-06,
+          "max_scaled_error": 8.592058154699445e-06,
+          "cosine_similarity": 0.9999999999998391
+        },
+        {
+          "position": 1,
+          "native_top": 25229,
+          "reference_top": 25229,
+          "max_absolute_error": 7.903575897216797e-05,
+          "rmse": 1.3969599218839722e-05,
+          "max_scaled_error": 5.523441126450229e-05,
+          "cosine_similarity": 0.9999999999752867
+        },
+        {
+          "position": 2,
+          "native_top": 1032,
+          "reference_top": 1032,
+          "max_absolute_error": 5.340576171875e-05,
+          "rmse": 9.772203828265658e-06,
+          "max_scaled_error": 3.65020681573433e-05,
+          "cosine_similarity": 0.9999999999968677
+        },
+        {
+          "position": 3,
+          "native_top": 1357,
+          "reference_top": 1357,
+          "max_absolute_error": 4.76837158203125e-05,
+          "rmse": 8.646929774752071e-06,
+          "max_scaled_error": 3.3061998436115395e-05,
+          "cosine_similarity": 0.9999999999976118
+        }
+      ]
+    },
+    {
+      "loops": 3,
+      "cache": "per_loop",
+      "passed": true,
+      "native_logits_sha256": "9f672d7a5045f7ee62e368aa8af78b7ba84fed70b1063b9deede0b180895d3b0",
+      "reference_logits_sha256": "e4ef9a16e55ef37a5f56de7f003a8721a2f551c7effbf88d67b8962bb0632587",
+      "rows": [
+        {
+          "position": 0,
+          "native_top": 1044,
+          "reference_top": 1044,
+          "max_absolute_error": 1.1205673217773438e-05,
+          "rmse": 1.8785048365500453e-06,
+          "max_scaled_error": 7.065108362544082e-06,
+          "cosine_similarity": 0.9999999999998136
+        },
+        {
+          "position": 1,
+          "native_top": 25229,
+          "reference_top": 25229,
+          "max_absolute_error": 7.942318916320801e-05,
+          "rmse": 1.572540827237222e-05,
+          "max_scaled_error": 7.497148695333379e-05,
+          "cosine_similarity": 0.9999999999694112
+        },
+        {
+          "position": 2,
+          "native_top": 1032,
+          "reference_top": 1032,
+          "max_absolute_error": 4.863739013671875e-05,
+          "rmse": 9.191269557500365e-06,
+          "max_scaled_error": 3.9732904457809956e-05,
+          "cosine_similarity": 0.999999999997144
+        },
+        {
+          "position": 3,
+          "native_top": 2905,
+          "reference_top": 2905,
+          "max_absolute_error": 4.553794860839844e-05,
+          "rmse": 9.75415903726967e-06,
+          "max_scaled_error": 3.756750646859304e-05,
+          "cosine_similarity": 0.9999999999972986
+        }
+      ]
+    },
+    {
+      "loops": 4,
+      "cache": "per_loop",
+      "passed": true,
+      "native_logits_sha256": "768018e97df414a2ce03122f4110c92207180f2c1b822219da04b90a6364ccf2",
+      "reference_logits_sha256": "05694d5499089623c9d028807141123221901c371607023b27c30f370376b803",
+      "rows": [
+        {
+          "position": 0,
+          "native_top": 1044,
+          "reference_top": 1044,
+          "max_absolute_error": 9.059906005859375e-06,
+          "rmse": 1.7897795479865965e-06,
+          "max_scaled_error": 8.689908184291735e-06,
+          "cosine_similarity": 0.9999999999998306
+        },
+        {
+          "position": 1,
+          "native_top": 25229,
+          "reference_top": 25229,
+          "max_absolute_error": 8.404254913330078e-05,
+          "rmse": 1.6056077655001133e-05,
+          "max_scaled_error": 6.405076550710226e-05,
+          "cosine_similarity": 0.9999999999688948
+        },
+        {
+          "position": 2,
+          "native_top": 1032,
+          "reference_top": 1032,
+          "max_absolute_error": 4.6662986278533936e-05,
+          "rmse": 8.427577418690765e-06,
+          "max_scaled_error": 4.347087182627671e-05,
+          "cosine_similarity": 0.9999999999973485
+        },
+        {
+          "position": 3,
+          "native_top": 2905,
+          "reference_top": 2905,
+          "max_absolute_error": 3.147125244140625e-05,
+          "rmse": 5.847914898655969e-06,
+          "max_scaled_error": 2.080262528471739e-05,
+          "cosine_similarity": 0.9999999999988373
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "c\\dory.c": "57ce0be17318018d7e741de84a3a007cd7e6da3bac4542432db7b1a17e28f727",
+    "c\\dory.h": "bcd397a011a9a5c8784e1a585d50c5442234ead87177eedaa8be3af7d29cb623",
+    "c\\tools\\dory_reference_logits.cpp": "1a9705c1e0f5356d555434355e41fe6825030176d8599fe7a36200f534f6da9b"
+  }
+}

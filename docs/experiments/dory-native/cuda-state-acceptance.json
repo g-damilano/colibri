@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "backend": "CUDA matvec",
+  "cases": 8,
+  "output": "depth=1 cache=per_loop kv_bytes=1152 isolation/reset/thread-exact/capacity=PASS\ndepth=2 cache=per_loop kv_bytes=1536 isolation/reset/thread-exact/capacity=PASS\ndepth=3 cache=per_loop kv_bytes=1920 isolation/reset/thread-exact/capacity=PASS\ndepth=4 cache=per_loop kv_bytes=2304 isolation/reset/thread-exact/capacity=PASS\ndepth=1 cache=last_loop kv_bytes=1152 isolation/reset/thread-exact/capacity=PASS\ndepth=2 cache=last_loop kv_bytes=1152 isolation/reset/thread-exact/capacity=PASS\ndepth=3 cache=last_loop kv_bytes=1152 isolation/reset/thread-exact/capacity=PASS\ndepth=4 cache=last_loop kv_bytes=1152 isolation/reset/thread-exact/capacity=PASS\n",
+  "fixture_sha256": "3f0e166cc69ea1b44800e3e7f97f69f325edf58f6dcd14c830cddc2c4f164f6f",
+  "harness_sha256": "e704b8c261540e39962ed3132424d262ee6fe34638c3051e25b7f1a1b797e7e3"
+}

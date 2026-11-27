@@ -866,10 +866,14 @@ dory$(EXE): dory.c $(CUDA_OBJ) .build-config
 tests/test_dory$(EXE): tests/test_dory.c
 	$(CC) $(NOCUDA_CFLAGS) -ffp-contract=off $< -o $@ $(NOCUDA_LDFLAGS)
 
-dory-check: dory$(EXE) tests/test_dory$(EXE)
+tests/dory_state_harness$(EXE): tests/dory_state_harness.c
+	$(CC) $(NOCUDA_CFLAGS) -ffp-contract=off $< -o $@ $(NOCUDA_LDFLAGS)
+
+dory-check: dory$(EXE) tests/test_dory$(EXE) tests/dory_state_harness$(EXE)
 	./tests/test_dory$(EXE)
 	$(PYTHON) tools/test_dory_schema.py
 	$(PYTHON) tools/test_dory_native.py --engine ./dory$(EXE)
+	$(PYTHON) tools/test_dory_state.py --harness ./tests/dory_state_harness$(EXE)
 
 # Tiny Kimi K3 fixture + vendor oracle (and K3.1's, the same weights plus the DSA
 # indexer, checked against tools/k3_ref.py: Moonshot ships no K3.1 modeling code).  The generator is numpy-only and
