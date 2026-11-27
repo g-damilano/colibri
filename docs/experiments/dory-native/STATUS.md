@@ -4,7 +4,18 @@ Updated: 2026-11-28. Development branch: `feature/dory-native`.
 Fork: https://github.com/g-damilano/colibri
 Upstream: https://github.com/JustVugg/colibri (PR target: `dev`).
 
-## Current publication blocker
+## Publication: authorization resolved and first push verified
+
+GitHub CLI authorization now includes `workflow`. The complete unchanged
+development history was pushed successfully and `git ls-remote` independently
+confirmed local/remote equality at
+`cc140f8a7853ae235160a8893abe5edcb38a3740`.
+
+Development URL:
+https://github.com/g-damilano/colibri/tree/feature/dory-native
+
+The following describes the resolved first-publication failure, retained
+for chronology rather than a current blocker:
 
 The fork has been created and verified as a fork of `JustVugg/colibri`.
 Remotes are `origin` = the fork and `upstream` = the original repository;
@@ -13,8 +24,8 @@ the upstream fetch refspec now includes branches, not only the original tag.
 The first push of the unchanged complete history was rejected by GitHub:
 the active GitHub CLI OAuth token has `repo` scope but lacks **`workflow`**
 scope, which GitHub requires for the existing CI workflow modifications.
-The development branch is **not yet published**, and remote commit equality
-cannot be claimed. The post-status-commit audit passed (143 new blobs,
+At that point the development branch was **not yet published**, and remote
+commit equality could not be claimed. The post-status-commit audit passed (143 new blobs,
 6,986,847 bytes, no heuristic findings). No commits or workflow changes were
 removed to evade the permission requirement.
 
@@ -22,7 +33,7 @@ An alternative batch SSH check stopped at host-key verification: this machine
 does not have a trusted GitHub ED25519 host key. No host-trust check was
 disabled and no key was accepted blindly.
 
-Human authorization is required:
+Human authorization was required and has now completed:
 `gh auth refresh --hostname github.com --scopes workflow`.
 Do not paste tokens into chat or repository files. After authorization,
 repeat the audit, push `feature/dory-native`, verify the full remote SHA, and
@@ -109,12 +120,27 @@ execution from the passing small tool task.
 
 ## Reproduction and next priorities
 
+Active after publication:
+
+- Fresh detached validation worktree at `cc140f8`, outside the development
+  checkout: `make -C c portable dory EXTRA_CFLAGS=-Werror`. Build output is
+  retained locally, not published as a private log. Result pending.
+- Separate temporary Python environment is installing CPU PyTorch plus the
+  oracle's required `transformers>=5.11`, safetensors and NumPy. This changes
+  neither the default runtime dependencies nor the earlier test environment.
+- Fetching upstream `dev` for overlap inspection only; no merge/rebase or PR
+  branch has been performed.
+- No OpenCode/OpenBot executable was found on the initial shell PATH. Actual
+  client discovery is pending; the executing OpenCode harness itself is not
+  evidence of a Dory-backed client session.
+
 Commands and structured evidence are in [README.md](README.md). Run the
 publication scanner before each push; verify `git ls-remote origin` against
 the local full commit ID afterward. Do not publish raw logs, weights, build
 outputs or credentials.
 
-1. Publish and verify this complete development history immediately.
+1. DONE: publish and verify the complete development history. Continue
+   publishing every meaningful checkpoint and verifying remote identity.
 2. Generate the mandatory GLM fixture if prerequisites permit; run both
    strict upstream numerical comparisons and `tests/test_glm_oracle.py`.
 3. Verify a clean warning-free dependency-free CPU build without destroying
