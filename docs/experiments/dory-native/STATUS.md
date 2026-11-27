@@ -1,0 +1,106 @@
+# Dory native development status
+
+Updated: 2026-11-28. Development branch: `feature/dory-native`.
+Fork: https://github.com/g-damilano/colibri
+Upstream: https://github.com/JustVugg/colibri (PR target: `dev`).
+
+## Current state
+
+**Experimental implementation; not yet contribution-ready.** The earlier
+bounded Dory qualification passed, but the additional acceptance criteria
+below remain open. Do not infer general agent readiness or complete GPU
+execution from the passing small tool task.
+
+| Criterion | Evidence / status |
+|---|---|
+| Native GGUF link import, no weight duplication | PASS: `be52a43`, `final-link-verification.json`; 507 tensors; zero copied weight bytes |
+| Native CPU logits | PASS against NVIDIA's controlled FP32 graph, depths 1–4: `9c58a05`, Makefile CPU evidence |
+| Native CUDA logits | PASS: `7008a16`, **`aadc967` preserved unchanged**; both cache modes, depths 1–4 |
+| Recurrence, KV/reset/isolation | Bounded gates PASS: `eb6cf2d`; single-token prefill semantics only |
+| HTTP, streaming, cancellation, termination | Bounded CPU/CUDA gates PASS: `08e10df`, `3cf9be4` |
+| Autonomous tool execution | Small model-level and real HTTP gates PASS: `a555733`; inventory → multiply → 42, streamed arguments and tool choices |
+| Python regression | Latest completed run: 3,770 tests, OK, 723 skipped; `regression-python-tools-final.log` remains local/private |
+| Native C regression | Latest `make -C c test-c` PASS; platform-specific skips are not passes |
+| Default dependency-free CPU build | Preserved by design; fresh strict default-build verification still required |
+| Mandatory upstream GLM numerical oracle | **Outstanding**: CONTRIBUTING.md TF + greedy + regression; Dory's oracle is not a substitute |
+| Warning-free compilation | Dory host compiled with `-Werror`; full suite emitted existing warnings; clean contribution build still outstanding |
+| End-to-end OpenCode / OpenBot | **Outstanding**; HTTP stub-tool qualification is not this gate |
+| Latest upstream overlap/integration | Outstanding; initial remote `dev` observed at `ab98f29f8acef3a48dc37838c3d896c9acc9b908` |
+| Separate PR branch and PR documentation | Outstanding; no upstream PR submitted; human review gate required |
+| CUDA-capable Linux `cuda-test` | Outstanding external platform requirement from CONTRIBUTING.md; Windows GPU results do not establish this |
+
+## Important limitations and diagnoses
+
+- CUDA currently offloads matrices only. Attention, normalization and KV live
+  on CPU. There is one admitted slot and no prefix reuse.
+- NVIDIA's default activation-quantized kernel parity remains unqualified.
+  The successful numerical gate independently decodes weights to FP32 **in
+  RAM**, using NVIDIA/GGML, and executes NVIDIA's graph. No converted weights
+  are written. Failed quantization/rounding hypotheses remain in history.
+- Last-loop cache qualification uses one token per native prefill step.
+  Multi-token reference batch equivalence is not claimed.
+- HTTP tool turns took 87.54 / 110.93 / 126.42 seconds. The first 120-second
+  harness timeout was diagnosed using a bounded instrumented rerun, not
+  hidden or called a serving success. Long prefill is not performance-ready.
+- Tool choices are prompt instructions, not grammar guarantees. The parser
+  is not a complete JSON Schema validator.
+- Rebuilding CUDA kernel DLLs locally is blocked by missing MSVC C++ tools.
+  Qualified Windows runs use a private, hash-recorded copy of Colibri's
+  existing backend DLL; installed Colibri was not changed.
+- Temporary acceptance servers are stopped. Original GGUF SHA-256 remains
+  `96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0`.
+
+## Publication audit and provenance
+
+- Initial source base: Colibri `e479104ae01bdc40ce81e675299b1d230891b321`.
+- Independent NVIDIA reference: `8481bd0fde646c3f0423cd09320fe9b85b5fb0a5`.
+  The older model-card pin differs; see `README.md` and `architecture.md`.
+- Human direction, requirements and review: GitHub account `g-damilano`.
+  Do not attribute unperformed code review or manual testing to the human.
+- Implementation, experiments and documentation: OpenCode agent,
+  **OpenAI GPT-6.1 Sol (`openai/gpt-6.1-sol`)**, using Git, GitHub CLI,
+  native Windows GCC/MinGW, Python, CMake/Ninja, NVIDIA/GGML reference
+  libraries and an existing Colibri CUDA DLL. No delegated subagents.
+- Original commits use `OpenCode <opencode@localhost>`. Preserve authorship
+  and chronology; this document supplies missing detailed AI provenance
+  without rewriting old commit messages.
+- Colibri is Apache-2.0. Existing computational components keep their
+  upstream attribution and notices. NVIDIA's llama.cpp/GGML reference
+  checkout is MIT, copyright 2023–2026 the ggml authors; test-only harnesses
+  link it externally. No reference libraries or compiler binaries are
+  committed. Model weights and their separate licence are not redistributed.
+  A final contribution attribution/licence review is still required.
+- Initial publication audit covered all 141 new reachable blobs from the
+  base through `a555733d710b52ae3699b2803d809b6bef4819f5`: 6,977,529 bytes,
+  no heuristic credential, binary, model, archive or private `.log` findings.
+  `c/tools/dory_publication_audit.py` reproduces the scan; this is not a
+  guarantee of secret detection. Human-readable source/evidence review also
+  checked the 99 changed paths. Curated hardware/tool versions, model tensor
+  metadata, synthetic test responses, hashes and non-secret local paths are
+  reproducibility data, not private raw logs.
+- No publication-history rewrite is currently necessary. Original commits,
+  including failed hypotheses, remain intact. Untracked `c/tmp_gm_*`
+  fixtures and ignored local logs/builds are not published.
+
+## Reproduction and next priorities
+
+Commands and structured evidence are in [README.md](README.md). Run the
+publication scanner before each push; verify `git ls-remote origin` against
+the local full commit ID afterward. Do not publish raw logs, weights, build
+outputs or credentials.
+
+1. Publish and verify this complete development history immediately.
+2. Generate the mandatory GLM fixture if prerequisites permit; run both
+   strict upstream numerical comparisons and `tests/test_glm_oracle.py`.
+3. Verify a clean warning-free dependency-free CPU build without destroying
+   existing user work or losing the qualified Dory artifacts.
+4. Qualify actual OpenCode and OpenBot end-to-end, identifying the exact
+   clients and versions rather than substituting HTTP test stubs.
+5. Inspect latest upstream `dev` for overlap, then create `pr/dory-native`
+   separately, integrate and repeat contribution validation.
+6. Prepare the official PR-template document for human review. Do not submit
+   the upstream PR without the review gate.
+
+For every substantive increment: implement → test → document actual outcome
+here → commit → push → verify remote commit identity → continue. Publish
+meaningful incomplete/blocked checkpoints too, clearly labelled.
