@@ -1378,7 +1378,7 @@ def switch_model(path, force=False, tier=None):
                 if nvidia and env.get("COLI_CUDA") != "1" and not _argval(argv, "--gpu"):
                     argv += ["--gpu", "auto"]
             if old and old["coli"]:
-                if old["pid"] == os.getppid():
+                if old["pid"] in (os.getppid(), LIFE["pid"]):
                     LIFE["switching"] = True   # `coli web` started this UI: it stays while that stops
                 stop_gateway(old, job)
             log = spath("serve.log")

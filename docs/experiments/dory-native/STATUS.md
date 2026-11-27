@@ -172,6 +172,20 @@ Active after publication:
   context tokens. Automatic resource planning remains uncalibrated: Dory uses
   explicit CPU/CUDA selection, with a visible warning if auto-tier is requested.
   Local installation manifests, paths, credentials and backups are not committed.
+- First installed lifecycle attempt: actual CUDA inference, exact SSE replay,
+  cancellation accounting/recovery, CPU switching/reloading/inference PASS.
+  The second switch exposed the UI lifetime watcher following the *previous*
+  switched gateway, so the UI exited while the existing Qwen loaded normally.
+  Evidence retained in `installed-desktop-first-attempt.json`; not marked PASS.
+  Fix: enter the switching guard when stopping either the original parent or
+  the currently followed gateway. Separate direct API check confirmed the
+  existing Qwen3.5-9B still generates text. A repeated full lifecycle run is
+  active through the actual installed desktop's UI service.
+- Actual desktop Models page displays all four Dory profiles, and clicking
+  **Use** with the normal confirmation successfully selected loops 2. OpenCode
+  configuration was extended additively with a text-only provider/agent, with
+  private backup and existing defaults/providers/MCP/permissions retained.
+  No general-purpose Dory agent tools are enabled.
 
 - Added `c/tools/dory_opencode_accept.py` as an **experimental** test runner.
   Python compilation passes. The first actual OpenCode 2.4.2 run is active:

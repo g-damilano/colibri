@@ -1,0 +1,35 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "check": "desktop_discovery",
+      "profiles": 4,
+      "windows_switch_enabled": true
+    },
+    {
+      "check": "cuda_inference",
+      "model": "dory-4b-q5_k_m-loops1",
+      "text": "Hello! How can"
+    },
+    {
+      "check": "streaming",
+      "matches_nonstream": true
+    },
+    {
+      "check": "cancellation_and_recovery",
+      "cancellation_recorded": true
+    },
+    {
+      "check": "desktop_switch",
+      "target": "dory-4b-q5-k-m-loops1",
+      "tier": "ram",
+      "previous": "dory-4b-q5-k-m-loops1"
+    },
+    {
+      "check": "cpu_reload_inference",
+      "model": "dory-4b-q5_k_m-loops1",
+      "text": "Hello! How can"
+    }
+  ],
+  "failure": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+}
