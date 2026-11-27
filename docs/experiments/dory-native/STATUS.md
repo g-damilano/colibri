@@ -150,6 +150,29 @@ Active after publication:
 
 ### Real-client qualification checkpoint
 
+- **Actual OpenCode 2.4.2 restricted read-agent PASS**, CUDA/one loop:
+  the real CLI called `read` and returned the unseen random file contents,
+  exit 0 in 281.49 seconds. See `opencode-client-acceptance.json`.
+  This supersedes the pending-run note below; it is not general-agent readiness.
+- User-authorized in-place desktop integration is in progress. A complete
+  private installation/configuration/model-metadata backup precedes the
+  overlay; existing model weights and engines are unchanged. Four metadata-only
+  profiles link the original official NVIDIA Q5_K_M GGUF for loops 1–4.
+  Installed CUDA Dory loads on the existing desktop API endpoint; all four
+  profiles are discoverable. The standalone CPU executable is retained beside
+  the CUDA-capable executable (which also runs with CUDA disabled).
+- Discovered upstream desktop switching was Linux-only. Added optional-psutil
+  Windows discovery, launch-environment/auth preservation, process-creation-time
+  validation, foreign-process refusal and owned-engine teardown. No new
+  dependency is imposed on the default CPU engine. This machine's existing
+  Anaconda Python already supplies psutil. Five mocked Windows safety tests
+  and three metadata-profile tests pass; actual switch/lifecycle checks are next.
+- The desktop model selector exposes recurrent depth as four named profiles;
+  switching to Dory drops another family's API alias/context and uses 2048
+  context tokens. Automatic resource planning remains uncalibrated: Dory uses
+  explicit CPU/CUDA selection, with a visible warning if auto-tier is requested.
+  Local installation manifests, paths, credentials and backups are not committed.
+
 - Added `c/tools/dory_opencode_accept.py` as an **experimental** test runner.
   Python compilation passes. The first actual OpenCode 2.4.2 run is active:
   private standalone service, isolated home/XDG paths, cloud providers denied,

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "scope": "real OpenCode V2, restricted read-only primary agent",
+  "loops": 1,
+  "context": 8192,
+  "source_commit": "fa68ee9e2cd7696305fe4742811d4c24a8359fc4",
+  "engine_sha256": "d3bd178353f886c6bc99a7400e06d98191398e9e79aebc298cdf4d4d50c11f12",
+  "client_version": "opencode v2.4.2",
+  "client_exit": 0,
+  "seconds": 281.48747339996044,
+  "event_types": [
+    "step_finish",
+    "step_start",
+    "text",
+    "tool_use"
+  ],
+  "tool_names": [
+    "read"
+  ],
+  "final_contains_fixture": true
+}

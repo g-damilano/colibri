@@ -712,7 +712,15 @@ def env_for_engine(a, arch, plan=None):
                       else "the engine binary is CPU-only"))
         env["COLI_CUDA"] = "1"
         env["CUDA_EXPERT_GB"] = str(vram)
-    if getattr(a, "auto_tier", False) and family.modality in ("image", "decision"):
+    if arch == "dory":
+        from family_registry import dory_runtime_settings
+        settings = dory_runtime_settings(resolve_model(a.model).family_config)
+        env.setdefault("DORY_LOOPS", str(settings["loops"]))
+        env.setdefault("DORY_KV_CACHE", "per_loop")
+    if getattr(a, "auto_tier", False) and arch == "dory":
+        print(f"  {C.dim}[Dory] experimental explicit matrix offload; "
+              f"automatic resource tuning is not calibrated{C.r}", file=sys.stderr)
+    elif getattr(a, "auto_tier", False) and family.modality in ("image", "decision"):
         # The tier plan places experts and KV state; an image or decision model
         # has neither, and build_plan would stop on "no safetensors shards".
         print(f"  {C.dim}[PLAN] --auto-tier has nothing to place for "

@@ -267,6 +267,12 @@ class Handler(BaseHTTPRequestHandler):
 def _alive(pid):
     """a process that runs: the gateway a model switch started is this process's child, and once
     it exits it stays in /proc as a zombie until reaped"""
+    if sys.platform == "win32":
+        try:
+            import psutil
+            return psutil.pid_exists(pid) and psutil.Process(pid).is_running()
+        except (ImportError, OSError):
+            return False
     try:
         if os.waitpid(pid, os.WNOHANG)[0] == pid:
             return False

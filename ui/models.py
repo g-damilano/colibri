@@ -55,6 +55,14 @@ import model_fit  # noqa: E402
 
 GB = 1_000_000_000
 LINUX = sys.platform.startswith("linux")
+try:
+    import psutil as _psutil
+except ImportError:
+    _psutil = None
+
+
+def can_switch():
+    return LINUX or (sys.platform == "win32" and _psutil is not None)
 # The share of the measured RAM bandwidth a decode forward reaches, until this machine's own
 # turns on the CPU calibrate it (calibrate below). The one measured: Qwen3.6 int4-g64 on an
 # i5-13500 writes 13.8 tok/s reading 2.5 GB a token, 0.9 of the 41 GB/s measured there; a little
@@ -270,8 +278,21 @@ _gw = {"pid": None, "at": 0, "info": None}
 def gateway_proc():
     """{pid, argv, cwd, env, key} of the process listening on the gateway's port, when it is
     on this machine and /proc shows it (Linux); None otherwise. Found, it is kept a few seconds."""
-    if not LINUX or CFG.host not in ("127.0.0.1", "localhost", "::1", "0.0.0.0"):
+    if not can_switch() or CFG.host not in ("127.0.0.1", "localhost", "::1", "0.0.0.0"):
         return None
+    if sys.platform == "win32":
+        try:
+            listeners = {c.pid for c in _psutil.net_connections(kind="tcp")
+                         if c.status == _psutil.CONN_LISTEN and c.laddr.port == CFG.port and c.pid}
+            if len(listeners) != 1:
+                return None
+            process = _psutil.Process(listeners.pop())
+            argv, env = process.cmdline(), process.environ()
+            return {"pid": process.pid, "argv": argv, "cwd": process.cwd(), "env": env,
+                    "created": process.create_time(), "coli": coli_command(argv) is not None,
+                    "key": _argval(argv, "--api-key") or env.get("COLI_API_KEY")}
+        except (_psutil.Error, OSError):
+            return None
     now = time.time()
     if _gw["info"] and now - _gw["at"] < 3:
         return _gw["info"]
@@ -1212,6 +1233,25 @@ def proc_children(pid):
 
 
 def stop_gateway(p, job):
+    if sys.platform == "win32":
+        process = _psutil.Process(p["pid"])
+        if (not p["coli"] or process.create_time() != p["created"]
+                or coli_command(process.cmdline()) is None):
+            raise RuntimeError("gateway identity changed: refusing to stop it")
+        kids = [child for child in process.children() if child.pid != os.getpid()]
+        job.update(state="stopping", msg="fermo il server attuale")
+        process.terminate()
+        process.wait(timeout=30)
+        # The gateway's kill-on-close job normally already ended its engine.
+        for child in kids:
+            try:
+                if child.is_running():
+                    child.terminate()
+                    child.wait(timeout=15)
+            except _psutil.NoSuchProcess:
+                pass
+        _gw["at"] = 0
+        return
     kids = [k for k in proc_children(p["pid"]) if k != os.getpid()]   # under `coli web` this UI is one
     job.update(state="stopping", msg="fermo il server attuale")
     os.kill(p["pid"], signal.SIGTERM)
@@ -1320,6 +1360,12 @@ def switch_model(path, force=False, tier=None):
                 argv = [sys.executable, COLI, "serve", "--model", path,
                         "--host", CFG.host, "--port", str(CFG.port)]
                 cwd, env = COLI_DIR, dict(os.environ)
+            if getattr(d, "id", "") == "dory":
+                # Do not inherit another family's 64K context or API identity.
+                # Profiles select recurrent depth without copying any weights.
+                argv = _without(argv, ("--ctx", "--model-id")) + ["--ctx", "2048"]
+                env.pop("DORY_LOOPS", None)
+                env.pop("DORY_KV_CACHE", None)
             if tier == "ram":
                 argv = _without(argv, ("--gpu", "--vram")) + ["--gpu", "none"]
                 env["COLI_VULKAN"] = "0"
@@ -1385,7 +1431,7 @@ def get(path, q):
         return 200, {"machine": MACHINE, "eta": CAL["eta"], "cal": CAL, "catalog": rows, "installed": inst,
                      "best": best_per_tier(rows + [r for r in inst if r.get("tiers")]),
                      "in_use": gateway_model_dir(), "in_use_tier": gateway_tier(), "roots": roots(),
-                     "can_switch": LINUX, "gguf_arches": sorted(gguf_arches())}
+                     "can_switch": can_switch(), "gguf_arches": sorted(gguf_arches())}
     if path == "/models/search":
         return 200, {"q": q.get("q", ""), "results": hf_search(q.get("q", ""))}
     if path == "/models/files":

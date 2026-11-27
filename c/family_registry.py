@@ -2223,12 +2223,26 @@ def _gguf_name(resolved):
     return gg["name"].strip(), size.strip() if isinstance(size, str) else ""
 
 
+def dory_runtime_settings(config):
+    """Optional metadata-only desktop profiles; never rewrite checkpoint geometry."""
+    settings = config.get("colibri_dory", {})
+    if not isinstance(settings, dict):
+        raise ValueError("colibri_dory must be an object")
+    loops = settings.get("loops", 4)
+    if type(loops) is not int or not 1 <= loops <= 4:
+        raise ValueError("Dory profile loops must be an integer from 1 to 4")
+    return {"loops": loops}
+
+
 def default_model_id(resolved):
     """The API model id for what was actually loaded: its display variant's, if it has
     one of its own; for an imported GGUF that matches no variant, its own name
     (Qwen3-0.6B: qwen3-0.6b-colibri) rather than a sibling's id; else the family's."""
     family = resolved.descriptor
     config = resolved.family_config
+    if family.id == "dory":
+        loops = dory_runtime_settings(config)["loops"]
+        return f"dory-4b-q5_k_m-loops{loops}" if "colibri_dory" in config else family.default_model_id
     head = decision_head_of(resolved)
     if head:
         return head.model_id
