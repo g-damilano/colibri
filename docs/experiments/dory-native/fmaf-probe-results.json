@@ -1,0 +1,18 @@
+[
+  {
+    "toolchain": "w64devkit",
+    "command": [
+      "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\fmaf-w64devkit.exe"
+    ],
+    "exit_code": 1,
+    "output": "libm=0x1.0d8eep+85 hardware=0x1.0d8ee2p+85 software=0x1.0d8ee2p+85"
+  },
+  {
+    "toolchain": "winlibs",
+    "command": [
+      "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\fmaf-winlibs.exe"
+    ],
+    "exit_code": 0,
+    "output": "libm=0x1.0d8ee20000000p+85 hardware=0x1.0d8ee20000000p+85 software=0x1.0d8ee20000000p+85"
+  }
+]

@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Qualify native CPU logits against NVIDIA's controlled FP32 graph oracle."""
+import argparse
+import hashlib
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+
+from dory_compare_logits import compare
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--native", type=Path, required=True)
+    parser.add_argument("--reference", type=Path, required=True)
+    parser.add_argument("--model", type=Path, required=True)
+    parser.add_argument("--vocab", type=int, default=131072)
+    parser.add_argument("--loops", type=int, nargs="+", default=[1, 2, 3, 4])
+    parser.add_argument("--cache", nargs="+", default=["per_loop"])
+    parser.add_argument("--tokens", nargs="+", default=["1", "2", "3", "4"])
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    cases = []
+    with tempfile.TemporaryDirectory(prefix="dory-cpu-") as scratch:
+        work = Path(scratch)
+        for cache in args.cache:
+            for loops in args.loops:
+                native_out, reference_out = work / "native.f32", work / "reference.f32"
+                commands = [
+                    [str(args.reference.resolve()), str(args.model.resolve()),
+                     str(reference_out), str(loops), cache, "--f32-weights", *args.tokens],
+                    [str(args.native.resolve()), str(args.model.resolve()),
+                     str(native_out), str(loops), cache, *args.tokens],
+                ]
+                for label, command in zip(("reference", "native"), commands):
+                    result = subprocess.run(command, stdout=subprocess.PIPE,
+                                            stderr=subprocess.STDOUT, timeout=600)
+                    log = args.out.parent / f"{args.out.stem}-{loops}-{cache}-{label}.log"
+                    log.write_bytes(result.stdout)
+                    if result.returncode:
+                        raise RuntimeError(f"{label} exited {result.returncode}: {log}")
+                rows = compare(native_out, reference_out, args.vocab)
+                passed = all(r["native_top"] == r["reference_top"] and
+                             r["max_absolute_error"] <= .001 and
+                             r["rmse"] <= .0001 and
+                             r["cosine_similarity"] >= .99999999 for r in rows)
+                case = {"loops": loops, "cache": cache, "passed": passed,
+                        "native_logits_sha256": digest(native_out),
+                        "reference_logits_sha256": digest(reference_out), "rows": rows}
+                cases.append(case)
+                print(f"depth={loops} cache={cache}: {'PASS' if passed else 'FAIL'}, "
+                      f"max_error={max(r['max_absolute_error'] for r in rows):.9g}")
+    result = {
+        "passed": all(c["passed"] for c in cases),
+        "oracle": "NVIDIA Dory graph; GGML decodes original matrices to FP32 in RAM",
+        "native_arithmetic": "original GGUF packed weights; FP32 activations and KV",
+        "not_qualified": "default NVIDIA Q8_K/BF16 activation-kernel parity",
+        "limits": {"max_error": .001, "max_rmse": .0001,
+                   "min_cosine": .99999999, "top1_exact": True},
+        "model": {"path": str(args.model.resolve()), "sha256": digest(args.model)},
+        "binaries": {name: {"path": str(path.resolve()), "sha256": digest(path)}
+                     for name, path in (("native", args.native), ("reference", args.reference))},
+        "tokens": args.tokens, "cases": cases,
+    }
+    root = Path(__file__).resolve().parents[2]
+    result["source_sha256"] = {
+        str(path.relative_to(root)): digest(path)
+        for path in (root / "c/dory.c", root / "c/dory.h",
+                     root / "c/tools/dory_reference_logits.cpp")
+    }
+    args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    raise SystemExit(0 if result["passed"] else 1)
+
+
+if __name__ == "__main__":
+    main()

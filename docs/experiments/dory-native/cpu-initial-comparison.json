@@ -1,0 +1,57 @@
+{
+  "passed": false,
+  "inputs": {
+    "native": {
+      "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\dory-native-1.f32",
+      "sha256": "d39e7a767d12b6bc07beebeba3f71070af58016cd21b23b66be72ddc9e3e327b"
+    },
+    "reference": {
+      "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\dory-reference-1.f32",
+      "sha256": "f32b2cf22455a7d8c5028ce3b0749441ad911759e0eb5f1c9807ef3f82871af2"
+    }
+  },
+  "limits": {
+    "max_error": 0.2,
+    "max_rmse": 0.025,
+    "min_cosine": 0.99999,
+    "top1_exact": true
+  },
+  "rows": [
+    {
+      "position": 0,
+      "native_top": 1044,
+      "reference_top": 1044,
+      "max_absolute_error": 1.038400650024414,
+      "rmse": 0.18857832607174266,
+      "max_scaled_error": 0.7865695632625238,
+      "cosine_similarity": 0.9980358818616354
+    },
+    {
+      "position": 1,
+      "native_top": 1049,
+      "reference_top": 1049,
+      "max_absolute_error": 3.449256420135498,
+      "rmse": 0.6177022190144879,
+      "max_scaled_error": 2.3841556112640037,
+      "cosine_similarity": 0.9567421141173568
+    },
+    {
+      "position": 2,
+      "native_top": 1047,
+      "reference_top": 1032,
+      "max_absolute_error": 2.088904857635498,
+      "rmse": 0.43437936557428297,
+      "max_scaled_error": 1.4324599581330222,
+      "cosine_similarity": 0.9937740062279484
+    },
+    {
+      "position": 3,
+      "native_top": 1357,
+      "reference_top": 1357,
+      "max_absolute_error": 2.2126731872558594,
+      "rmse": 0.289764705065656,
+      "max_scaled_error": 1.3244008576967434,
+      "cosine_similarity": 0.9973743948481836
+    }
+  ]
+}

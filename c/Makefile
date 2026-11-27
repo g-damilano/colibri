@@ -856,6 +856,21 @@ endif
 
 all: colibri$(EXE)
 
+.PHONY: dory dory-check
+ifneq ($(EXE),)
+dory: dory$(EXE)
+endif
+dory$(EXE): dory.c dory.h gguf.h ggml_quants.h .build-config
+	$(CC) $(NOCUDA_CFLAGS) -ffp-contract=off $< -o $@ $(NOCUDA_LDFLAGS)
+
+tests/test_dory$(EXE): tests/test_dory.c dory.h gguf.h ggml_quants.h
+	$(CC) $(NOCUDA_CFLAGS) -ffp-contract=off $< -o $@ $(NOCUDA_LDFLAGS)
+
+dory-check: dory$(EXE) tests/test_dory$(EXE)
+	./tests/test_dory$(EXE)
+	$(PYTHON) tools/test_dory_schema.py
+	$(PYTHON) tools/test_dory_native.py --engine ./dory$(EXE)
+
 # Tiny Kimi K3 fixture + vendor oracle (and K3.1's, the same weights plus the DSA
 # indexer, checked against tools/k3_ref.py: Moonshot ships no K3.1 modeling code).  The generator is numpy-only and
 # deterministic; ref.json is committed and comes from Moonshot's own modeling

@@ -110,3 +110,110 @@ hashes. Reference output files are temporary, not duplicate checkpoints.
 Raw `.log` files are retained locally in this directory (the repository
 ignores logs). The compact JSON evidence is versioned. These preparation
 results do not satisfy the native Colibri CPU forward-pass milestone.
+
+## Baseline failure diagnosis
+
+The first full `make check` exited 2 during DeepSeek-V4 unit-test compilation:
+w64devkit deliberately omits LTO, while `Makefile.deepseek-v4` defaults to
+`-flto`. The portable Colibri CPU engine built, and the environment registry
+check passed (873 entries), but no full-suite pass can be claimed.
+
+Resuming `make -j8 test LTO=0` fixed compilation and exposed unresolved
+references in the Windows DeepSeek-V4 GPU test object. The unit-test link
+depends on LTO removing unused GPU functions that refer to unlinked runtime
+units. Do not change unrelated model implementations to mask this.
+
+Selected alternative: checksum-verified WinLibs GCC 16.2.0, POSIX threads,
+MinGW-w64 UCRT 14.0.0, release 3, with LTO support, installed only in the
+OpenCode temporary tooling directory. Archive identity:
+`winlibs-x86_64-posix-seh-gcc-16.2.0-mingw-w64ucrt-14.0.0-r3.zip`,
+SHA-256 `3c69305081e4a647144339a936244fcf7d3d9e558319e1ad7be2cd2886d4b6a1`.
+Its baseline result must be recorded after the build.
+
+WinLibs completed the C unit-test suite. Four initially failing binaries were
+still the old w64devkit build: make did not rebuild those forced-ISA targets
+when the compiler changed. A direct probe proves the old scalar `fmaf` differs
+from hardware FMA; WinLibs agrees with hardware and the software oracle.
+See `fmaf-probe-results.json`. Force-rebuilding those four targets repaired
+the C baseline without changing existing model source or weakening tests.
+
+The subsequent Python run reached 3,756 tests but had 8 assertion failures
+and 9 errors (740 skips). Diagnoses: inherited `OMP_NUM_THREADS=8`; recursive
+make's forced CC leaking into platform-mocking tests; default Windows cp1252
+decoding of UTF-8 source; and the virtualenv Python redirector's child PID
+not matching the actual interpreter PID. Recheck using the base Python
+executable with the isolated venv's site-packages on process-only PYTHONPATH,
+`PYTHONUTF8=1`, and no inherited CC/MAKEFLAGS/MAKEOVERRIDES/OMP_NUM_THREADS.
+The final clean-environment suite result is still pending.
+
+## Link import qualification
+
+The `dory` import profile validates the complete metadata/tensor contract.
+It does not map Dory to another architecture or engine. Copy mode is refused.
+The original file is read in place; tokenizer and configuration sidecars go
+in a temporary development model directory, not beside the installed model.
+
+Actual original-GGUF link import: exit 0. Independent verification re-read
+the source header, compared imported config, checked sidecar JSON and
+recomputed the original SHA-256. `link-results.json` records PASS and zero
+copied weight bytes. Dispatch and inference remain separate gates.
+
+## CPU forward-pass milestone: controlled FP32
+
+Implemented `c/dory.h` and the low-level `c/dory.c` runner. It loads the
+original GGUF with existing checked read-only storage and decoders, retains
+packed weights in RAM, and computes Dory's own graph on the CPU. No alias,
+llama library or inference server is linked into the native runner.
+
+Build and synthetic/error-path tests:
+
+```
+make dory-check
+```
+
+Use an LTO-capable native MinGW compiler on Windows for the broad suite.
+Dory's target explicitly uses `-ffp-contract=off` for separate graph
+operations; the shared dot primitive retains its explicit SIMD FMA.
+
+Low-level token-ID runner (not yet chat/API serving):
+
+```
+c/dory MODEL.gguf logits.f32 2 per_loop 1 2 3 4
+```
+
+The first attempted comparison with NVIDIA's default quantized CPU kernels
+FAILED (`cpu-initial-comparison.json`). NVIDIA rounds activations to Q8_K
+or BF16 for those kernels. Small roundoff differences cross activation
+quantization thresholds and propagate through the graph. Merely matching
+operand rounding and integer group sums did not qualify that mode; those
+experimental paths were removed rather than shipped as verified.
+
+To independently test architectural computation, the test-only NVIDIA
+runner supports `--f32-weights`: GGML, not Colibri, decodes the **same
+original checkpoint's matrices in RAM**, then NVIDIA's unchanged Dory graph
+runs with FP32 matrix inputs. No converted checkpoint is written.
+Colibri continues to read the original packed rows, decoding them through
+its own existing primitives. Both use F32 KV and single-token calls.
+
+The FP32 controlled comparison uses **stricter** limits than the initial
+mixed-precision attempt: max error 0.001, RMSE 0.0001, cosine >=0.99999999,
+all finite and exact top-1 agreement. `cpu-checkpoint-acceptance.json`
+records a PASS for depths 1,2,3,4: 16 positions, **2,097,152 logits**,
+worst absolute error 0.000130176544. Binary, source and checkpoint hashes
+are included. This establishes a numerically verified FP32 CPU forward
+pass, not parity with NVIDIA's default activation-quantized kernel path.
+
+`tiny-cpu-acceptance.json` separately covers depths 1-4 and both per-loop
+and last-loop caching, with six positions and a two-token sliding window.
+All eight cases pass against NVIDIA; worst error below 1.6e-7.
+Native C gates cover normalization, physical/virtual/cache index separation
+and invalid capacity. Seven native subprocess tests cover finite forward,
+source preservation, invalid depth/cache/token, shape, non-finite metadata,
+capacity and truncated-file refusals.
+
+Reproduce the actual-checkpoint test with `c/tools/dory_cpu_accept.py`
+(`--native`, `--reference`, `--model`, `--out`); it requires NumPy only for
+comparison, not for native inference. The reference harness is compiled
+against the recorded reference revision's public and internal headers,
+with the `llama` static library and its GGML libraries. It is test tooling,
+not a runtime dependency of Colibri.

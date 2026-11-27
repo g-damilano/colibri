@@ -1,0 +1,545 @@
+{
+  "passed": true,
+  "oracle": "NVIDIA Dory graph; GGML decodes original matrices to FP32 in RAM",
+  "native_arithmetic": "original GGUF packed weights; FP32 activations and KV",
+  "not_qualified": "default NVIDIA Q8_K/BF16 activation-kernel parity",
+  "limits": {
+    "max_error": 0.001,
+    "max_rmse": 0.0001,
+    "min_cosine": 0.99999999,
+    "top1_exact": true
+  },
+  "model": {
+    "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\dory-tiny.gguf",
+    "sha256": "3f0e166cc69ea1b44800e3e7f97f69f325edf58f6dcd14c830cddc2c4f164f6f"
+  },
+  "binaries": {
+    "native": {
+      "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\dory-native.exe",
+      "sha256": "a230f894ba78824485e4fb40a635b58ff210625a5eb1624bd3813980fe9c9502"
+    },
+    "reference": {
+      "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\dory-reference-build\\dory-reference-logits.exe",
+      "sha256": "a90c17513062d415b0392875d4816ecf7df78691c572ed4e39293779d4ccd4a0"
+    }
+  },
+  "tokens": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "cases": [
+    {
+      "loops": 1,
+      "cache": "per_loop",
+      "passed": true,
+      "native_logits_sha256": "0caa5a5c48d227d84fce27c60dc6956c42dbd7708b851cc3dcdc15095e001a5d",
+      "reference_logits_sha256": "db413820d2f5ef93f35ef1808b972e36cb499b24202643d8c6c06869e9e5d5da",
+      "rows": [
+        {
+          "position": 0,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 5.960464477539063e-08,
+          "rmse": 2.9188109537076485e-08,
+          "max_scaled_error": 5.1758872596518525e-08,
+          "cosine_similarity": 0.9999999999999901
+        },
+        {
+          "position": 1,
+          "native_top": 28,
+          "reference_top": 28,
+          "max_absolute_error": 4.470348358154297e-08,
+          "rmse": 1.7594511226485482e-08,
+          "max_scaled_error": 3.908170397584167e-08,
+          "cosine_similarity": 0.9999999999999939
+        },
+        {
+          "position": 2,
+          "native_top": 19,
+          "reference_top": 19,
+          "max_absolute_error": 1.043081283569336e-07,
+          "rmse": 5.066113389731815e-08,
+          "max_scaled_error": 9.464862740032696e-08,
+          "cosine_similarity": 0.9999999999999394
+        },
+        {
+          "position": 3,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 1.1920928955078125e-07,
+          "rmse": 3.3528016903588006e-08,
+          "max_scaled_error": 7.813943442911778e-08,
+          "cosine_similarity": 0.9999999999999857
+        },
+        {
+          "position": 4,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 7.450580596923828e-08,
+          "rmse": 3.477041823270644e-08,
+          "max_scaled_error": 6.230115263237883e-08,
+          "cosine_similarity": 0.9999999999999875
+        },
+        {
+          "position": 5,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 5.960464477539063e-08,
+          "rmse": 2.0367026076306625e-08,
+          "max_scaled_error": 4.5806931935525645e-08,
+          "cosine_similarity": 0.9999999999999953
+        }
+      ]
+    },
+    {
+      "loops": 2,
+      "cache": "per_loop",
+      "passed": true,
+      "native_logits_sha256": "e7ed8ded7927dff06ea571c7b594eb0cd5d43663ccef2f25f9417faa1d1d069b",
+      "reference_logits_sha256": "9c3d1dbeadd92976dd37629659620bad6f9c3f4ca463917156c342c6b63b6060",
+      "rows": [
+        {
+          "position": 0,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 5.960464477539063e-08,
+          "rmse": 3.12064727877669e-08,
+          "max_scaled_error": 5.232457004050524e-08,
+          "cosine_similarity": 0.9999999999999946
+        },
+        {
+          "position": 1,
+          "native_top": 28,
+          "reference_top": 28,
+          "max_absolute_error": 2.9802322387695312e-08,
+          "rmse": 8.067170222788311e-09,
+          "max_scaled_error": 2.605045191021451e-08,
+          "cosine_similarity": 0.9999999999999989
+        },
+        {
+          "position": 2,
+          "native_top": 19,
+          "reference_top": 19,
+          "max_absolute_error": 1.043081283569336e-07,
+          "rmse": 4.126139045964464e-08,
+          "max_scaled_error": 8.614554013339809e-08,
+          "cosine_similarity": 0.9999999999999636
+        },
+        {
+          "position": 3,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 1.043081283569336e-07,
+          "rmse": 5.118171523109146e-08,
+          "max_scaled_error": 9.809109223820913e-08,
+          "cosine_similarity": 0.9999999999999581
+        },
+        {
+          "position": 4,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 6.705522537231445e-08,
+          "rmse": 3.0337864138507224e-08,
+          "max_scaled_error": 6.231986184268281e-08,
+          "cosine_similarity": 0.999999999999989
+        },
+        {
+          "position": 5,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 5.960464477539063e-08,
+          "rmse": 2.2862499149376947e-08,
+          "max_scaled_error": 4.9725084216533707e-08,
+          "cosine_similarity": 0.9999999999999956
+        }
+      ]
+    },
+    {
+      "loops": 3,
+      "cache": "per_loop",
+      "passed": true,
+      "native_logits_sha256": "ec14884fe2dc3a46db9f472ad00af0776b0e4c2d0853303470a443b3dd2010da",
+      "reference_logits_sha256": "cc251cb4d3b9a35233cf51772c4948e0bca8e852f2b2b1506a7b436f93a65bb3",
+      "rows": [
+        {
+          "position": 0,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 2.983504623107863e-08,
+          "max_scaled_error": 7.003376397795141e-08,
+          "cosine_similarity": 0.9999999999999895
+        },
+        {
+          "position": 1,
+          "native_top": 28,
+          "reference_top": 28,
+          "max_absolute_error": 1.4901161193847656e-08,
+          "rmse": 5.452911569099114e-09,
+          "max_scaled_error": 1.4280021657080845e-08,
+          "cosine_similarity": 0.9999999999999993
+        },
+        {
+          "position": 2,
+          "native_top": 19,
+          "reference_top": 19,
+          "max_absolute_error": 7.450580596923828e-08,
+          "rmse": 3.150387143330612e-08,
+          "max_scaled_error": 6.889577096400134e-08,
+          "cosine_similarity": 0.99999999999998
+        },
+        {
+          "position": 3,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 5.960464477539063e-08,
+          "rmse": 2.766719788538547e-08,
+          "max_scaled_error": 5.1382119276833156e-08,
+          "cosine_similarity": 0.9999999999999886
+        },
+        {
+          "position": 4,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 3.9959675801825165e-08,
+          "max_scaled_error": 7.596963148513032e-08,
+          "cosine_similarity": 0.9999999999999868
+        },
+        {
+          "position": 5,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 7.450580596923828e-08,
+          "rmse": 2.708464447186395e-08,
+          "max_scaled_error": 6.976088612175049e-08,
+          "cosine_similarity": 0.999999999999992
+        }
+      ]
+    },
+    {
+      "loops": 4,
+      "cache": "per_loop",
+      "passed": true,
+      "native_logits_sha256": "9e5d6647e818af4599f3a68254eb86ce3d9ebf26d76cd39c4d96a98006a1ed57",
+      "reference_logits_sha256": "7680af294602f807483f5191598bfc3fde0c7e4be79b059a28458b063553438a",
+      "rows": [
+        {
+          "position": 0,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 7.450580596923828e-08,
+          "rmse": 3.001585708495961e-08,
+          "max_scaled_error": 6.518496036949965e-08,
+          "cosine_similarity": 0.9999999999999892
+        },
+        {
+          "position": 1,
+          "native_top": 28,
+          "reference_top": 28,
+          "max_absolute_error": 4.470348358154297e-08,
+          "rmse": 1.7656025307069955e-08,
+          "max_scaled_error": 3.9372952138934965e-08,
+          "cosine_similarity": 0.9999999999999939
+        },
+        {
+          "position": 2,
+          "native_top": 19,
+          "reference_top": 19,
+          "max_absolute_error": 1.0093208402395248e-07,
+          "rmse": 4.730593309265729e-08,
+          "max_scaled_error": 1.0080703655495013e-07,
+          "cosine_similarity": 0.9999999999999528
+        },
+        {
+          "position": 3,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 5.960464477539063e-08,
+          "rmse": 3.005229458261757e-08,
+          "max_scaled_error": 5.016097930197121e-08,
+          "cosine_similarity": 0.9999999999999929
+        },
+        {
+          "position": 4,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 1.2479722499847412e-07,
+          "rmse": 5.100000991953556e-08,
+          "max_scaled_error": 1.2359097286774999e-07,
+          "cosine_similarity": 0.9999999999999667
+        },
+        {
+          "position": 5,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 1.043081283569336e-07,
+          "rmse": 4.6373937876562844e-08,
+          "max_scaled_error": 8.862285897896072e-08,
+          "cosine_similarity": 0.9999999999999767
+        }
+      ]
+    },
+    {
+      "loops": 1,
+      "cache": "last_loop",
+      "passed": true,
+      "native_logits_sha256": "0caa5a5c48d227d84fce27c60dc6956c42dbd7708b851cc3dcdc15095e001a5d",
+      "reference_logits_sha256": "db413820d2f5ef93f35ef1808b972e36cb499b24202643d8c6c06869e9e5d5da",
+      "rows": [
+        {
+          "position": 0,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 5.960464477539063e-08,
+          "rmse": 2.9188109537076485e-08,
+          "max_scaled_error": 5.1758872596518525e-08,
+          "cosine_similarity": 0.9999999999999901
+        },
+        {
+          "position": 1,
+          "native_top": 28,
+          "reference_top": 28,
+          "max_absolute_error": 4.470348358154297e-08,
+          "rmse": 1.7594511226485482e-08,
+          "max_scaled_error": 3.908170397584167e-08,
+          "cosine_similarity": 0.9999999999999939
+        },
+        {
+          "position": 2,
+          "native_top": 19,
+          "reference_top": 19,
+          "max_absolute_error": 1.043081283569336e-07,
+          "rmse": 5.066113389731815e-08,
+          "max_scaled_error": 9.464862740032696e-08,
+          "cosine_similarity": 0.9999999999999394
+        },
+        {
+          "position": 3,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 1.1920928955078125e-07,
+          "rmse": 3.3528016903588006e-08,
+          "max_scaled_error": 7.813943442911778e-08,
+          "cosine_similarity": 0.9999999999999857
+        },
+        {
+          "position": 4,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 7.450580596923828e-08,
+          "rmse": 3.477041823270644e-08,
+          "max_scaled_error": 6.230115263237883e-08,
+          "cosine_similarity": 0.9999999999999875
+        },
+        {
+          "position": 5,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 5.960464477539063e-08,
+          "rmse": 2.0367026076306625e-08,
+          "max_scaled_error": 4.5806931935525645e-08,
+          "cosine_similarity": 0.9999999999999953
+        }
+      ]
+    },
+    {
+      "loops": 2,
+      "cache": "last_loop",
+      "passed": true,
+      "native_logits_sha256": "2f84e6b4f1a50e9f5b57b74592103c6f2b7e656541082d5698da59a4dc753d58",
+      "reference_logits_sha256": "57d10f858aab18920b444d446632ed94f18eedf6f02e0b83d7c40d297419f34d",
+      "rows": [
+        {
+          "position": 0,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 5.960464477539063e-08,
+          "rmse": 3.12064727877669e-08,
+          "max_scaled_error": 5.232457004050524e-08,
+          "cosine_similarity": 0.9999999999999946
+        },
+        {
+          "position": 1,
+          "native_top": 28,
+          "reference_top": 28,
+          "max_absolute_error": 4.470348358154297e-08,
+          "rmse": 2.512629946964553e-08,
+          "max_scaled_error": 4.096690638679533e-08,
+          "cosine_similarity": 0.9999999999999877
+        },
+        {
+          "position": 2,
+          "native_top": 19,
+          "reference_top": 19,
+          "max_absolute_error": 1.564621925354004e-07,
+          "rmse": 7.561620994962277e-08,
+          "max_scaled_error": 1.4657444323680288e-07,
+          "cosine_similarity": 0.9999999999998715
+        },
+        {
+          "position": 3,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 4.0978193283081055e-08,
+          "rmse": 1.9765251017906133e-08,
+          "max_scaled_error": 4.01920317546866e-08,
+          "cosine_similarity": 0.999999999999994
+        },
+        {
+          "position": 4,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 3.474407429829381e-08,
+          "max_scaled_error": 6.843501997903379e-08,
+          "cosine_similarity": 0.9999999999999867
+        },
+        {
+          "position": 5,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 2.9802322387695312e-08,
+          "rmse": 1.3818650716658608e-08,
+          "max_scaled_error": 2.4881569637896402e-08,
+          "cosine_similarity": 0.9999999999999984
+        }
+      ]
+    },
+    {
+      "loops": 3,
+      "cache": "last_loop",
+      "passed": true,
+      "native_logits_sha256": "269a410ae31bedaf360848b96fca2fa27211292cdeb9871d3ba81d5242ec553e",
+      "reference_logits_sha256": "1931fe9251ffc515cd984e14591999fe9a0374792c8371300117b1425595b8fc",
+      "rows": [
+        {
+          "position": 0,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 2.983504623107863e-08,
+          "max_scaled_error": 7.003376397795141e-08,
+          "cosine_similarity": 0.9999999999999895
+        },
+        {
+          "position": 1,
+          "native_top": 28,
+          "reference_top": 28,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 3.2907874968354216e-08,
+          "max_scaled_error": 7.531375238532775e-08,
+          "cosine_similarity": 0.9999999999999788
+        },
+        {
+          "position": 2,
+          "native_top": 19,
+          "reference_top": 19,
+          "max_absolute_error": 4.470348358154297e-08,
+          "rmse": 2.5497480344932096e-08,
+          "max_scaled_error": 3.7773240288273284e-08,
+          "cosine_similarity": 0.9999999999999858
+        },
+        {
+          "position": 3,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 1.1920928955078125e-07,
+          "rmse": 5.47535800856344e-08,
+          "max_scaled_error": 1.1608299938083323e-07,
+          "cosine_similarity": 0.9999999999999573
+        },
+        {
+          "position": 4,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 4.0867747541703975e-08,
+          "max_scaled_error": 6.698487010506108e-08,
+          "cosine_similarity": 0.999999999999981
+        },
+        {
+          "position": 5,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 1.1827796697616577e-07,
+          "rmse": 4.850315540217638e-08,
+          "max_scaled_error": 1.1761923732494128e-07,
+          "cosine_similarity": 0.9999999999999799
+        }
+      ]
+    },
+    {
+      "loops": 4,
+      "cache": "last_loop",
+      "passed": true,
+      "native_logits_sha256": "ca41ab0a2b4fc4982c684632a33ce512f47c6d46f58865f179c479a6bac58d7e",
+      "reference_logits_sha256": "54831bedc138cc77b2f04ccf6fd3dae863f431d98f6f7a0e1cb9486b4876504e",
+      "rows": [
+        {
+          "position": 0,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 7.450580596923828e-08,
+          "rmse": 3.001585708495961e-08,
+          "max_scaled_error": 6.518496036949965e-08,
+          "cosine_similarity": 0.9999999999999892
+        },
+        {
+          "position": 1,
+          "native_top": 28,
+          "reference_top": 28,
+          "max_absolute_error": 5.960464477539063e-08,
+          "rmse": 2.0250912861958643e-08,
+          "max_scaled_error": 4.354881468291836e-08,
+          "cosine_similarity": 0.9999999999999944
+        },
+        {
+          "position": 2,
+          "native_top": 19,
+          "reference_top": 19,
+          "max_absolute_error": 7.450580596923828e-08,
+          "rmse": 2.7898446706562822e-08,
+          "max_scaled_error": 6.166258129455977e-08,
+          "cosine_similarity": 0.9999999999999857
+        },
+        {
+          "position": 3,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 5.960464477539063e-08,
+          "rmse": 2.7323645729907977e-08,
+          "max_scaled_error": 4.9046985798482045e-08,
+          "cosine_similarity": 0.99999999999999
+        },
+        {
+          "position": 4,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 7.078051567077637e-08,
+          "rmse": 3.2491347392023244e-08,
+          "max_scaled_error": 6.730003199053889e-08,
+          "cosine_similarity": 0.9999999999999887
+        },
+        {
+          "position": 5,
+          "native_top": 21,
+          "reference_top": 21,
+          "max_absolute_error": 1.1920928955078125e-07,
+          "rmse": 5.734267085897895e-08,
+          "max_scaled_error": 1.1169412574833231e-07,
+          "cosine_similarity": 0.9999999999999633
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "c\\dory.c": "f4b45604f21ee26877d8e8ddb8198afa64fff002e6507137abce07037de9c2df",
+    "c\\dory.h": "55e43c8841d4659b60eec5275e4f4210f22c8b890b3855dda2fd4399a106f1f1",
+    "c\\tools\\dory_reference_logits.cpp": "1a9705c1e0f5356d555434355e41fe6825030176d8599fe7a36200f534f6da9b"
+  }
+}
