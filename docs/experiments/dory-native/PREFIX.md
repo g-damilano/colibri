@@ -44,6 +44,9 @@ Use a private scratch directory and the same development executable/backend.
 GPU runs require `GQ_EXACT=1`, `DORY_CUDA_RESIDENT=1`; qualified batch capacity
 is `DORY_PREFILL_BATCH=8`. Serialize GPU workloads, disable device timing, and
 unset `DORY_ACTIVITY_DLL` / `DORY_ACTIVITY_OUT` for latency measurements.
+The qualified backend now specializes multi-row exact Q5_K/Q6_K decoding by
+default; `COLI_CUDA_BD_FLOAT_STATIC=0` selects the generic matrix reference.
+This does not enable prefix reuse or resident execution by itself.
 
 From the repository root, substitute existing paths:
 
@@ -77,6 +80,9 @@ application replay, no cache flushing or clock locking, dynamic pipeline
 boost, and no CUPTI activity subscriber. `--number-format eu` parses a host
 locale with decimal commas; default `en` expects decimal points.
 `--summarize-existing` re-parses completed private captures without GPU work.
+`--default-format` leaves the format selector unset, verifying actual backend
+defaults; `--static-format` explicitly enables specialization. With neither
+flag the collector explicitly selects the generic reference.
 
 For the validated checkpoint/depth-four experiment only, serial `<1>` kernels
 skip 769 warmup matrices and collect eight; prefill `<4>` kernels skip zero

@@ -1585,9 +1585,10 @@ __global__ static void __launch_bounds__(256) bd_gemv_rows_i8_k(float *__restric
 /* The float form for every block type (bdf_decode): x as floats in shared memory (float4s
  * with gx4's padding), a warp a row, a 32-weight unit a lane, decoded once for the nr rows. */
 __host__ __device__ inline size_t bd_gemv_f_smem(int I, int nr) { return (size_t)nr * (size_t)(bd_x4(I / 4) + 1) * 16; }
-template <int NR>
-__global__ static void __launch_bounds__(256) bd_gemv_f_k(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
-        const bd_u32 *__restrict__ tab, int fmt, int I, int O, int rowWords, int S, int nr) {
+template <int NR, int FMT>
+__device__ __forceinline__ void bd_gemv_f_body(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
+        const bd_u32 *__restrict__ tab, int format, int I, int O, int rowWords, int S, int nr) {
+    const int fmt = FMT ? FMT : format;
     COLI_PDL_WAIT();
     extern __shared__ float4 bd_smf[];
     int s0 = (int)blockIdx.y * nr, nrow = min(nr, S - s0);
@@ -1650,6 +1651,17 @@ __global__ static void __launch_bounds__(256) bd_gemv_f_k(float *__restrict__ y,
             if (lane == 0) y[(size_t)(s0 + r) * O + o] = v;
         }
     }
+}
+
+template <int NR>
+__global__ static void __launch_bounds__(256) bd_gemv_f_k(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
+        const bd_u32 *__restrict__ tab, int fmt, int I, int O, int rowWords, int S, int nr) {
+    bd_gemv_f_body<NR, 0>(y, x, W, tab, fmt, I, O, rowWords, S, nr);
+}
+template <int NR, int FMT>
+__global__ static void __launch_bounds__(256) bd_gemv_f_fixed_k(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
+        const bd_u32 *__restrict__ tab, int fmt, int I, int O, int rowWords, int S, int nr) {
+    bd_gemv_f_body<NR, FMT>(y, x, W, tab, fmt, I, O, rowWords, S, nr);
 }
 
 /* BF16 rows (fmt 130) for a decode step's or a verify's rows: a warp a row, each lane eight weights
@@ -1873,6 +1885,14 @@ static int bd_gemv_rows_i8_launch(float *y, const float *x, const bd_u32 *W, con
     coli_launch(bd_gemv_rows_i8_k<T>, dim3((unsigned)bx), 256, sm, st, y, x, W, tab, ids, I, O, rowWords, n, lpr);
     return 1;
 }
+template <int NR, int FMT>
+static int bd_gemv_f_fixed_launch(float *y, const float *x, const bd_u32 *W, const bd_u32 *tab, int I, int O, int rowWords, int S,
+                                int nr, dim3 g, size_t sm, size_t smem_max, cudaStream_t st) {
+    static unsigned raised;
+    bd_smem_raise((const void *)bd_gemv_f_fixed_k<NR, FMT>, sm, smem_max, &raised);
+    coli_launch(bd_gemv_f_fixed_k<NR, FMT>, g, 256, sm, st, y, x, W, tab, FMT, I, O, rowWords, S, nr);
+    return 1;
+}
 static int bd_gemv_f_launch(float *y, const float *x, const bd_u32 *W, const bd_u32 *tab, int fmt, int I, int O, int rowWords, int S,
                             size_t smem_max, cudaStream_t st) {
     int nr = S < BD_GEMV_NR ? S : BD_GEMV_NR;
@@ -1882,6 +1902,18 @@ static int bd_gemv_f_launch(float *y, const float *x, const bd_u32 *W, const bd_
     int bx = (O + 7) / 8;
     if (bx > 4 * BD_GEMV_BLOCKS) bx = 4 * BD_GEMV_BLOCKS;
     dim3 g((unsigned)bx, (unsigned)((S + nr - 1) / nr));
+    /* Constant-fold format decoding without changing the
+     * float accumulation tree, packed weights, activation precision or layout.
+     * Only multi-row execution showed a benefit; serial decode retains the
+     * original generic kernel name/path. Keep the generic reference selectable. */
+    static const bool fixed = []() {
+        const char *v = getenv("COLI_CUDA_BD_FLOAT_STATIC");
+        return !v || strcmp(v, "0");
+    }();
+    if (fixed && nr > 1 && fmt == 113)
+        return bd_gemv_f_fixed_launch<BD_GEMV_NR, 113>(y, x, W, tab, I, O, rowWords, S, nr, g, sm, smem_max, st);
+    if (fixed && nr > 1 && fmt == 114)
+        return bd_gemv_f_fixed_launch<BD_GEMV_NR, 114>(y, x, W, tab, I, O, rowWords, S, nr, g, sm, smem_max, st);
     if (nr > 1) {
         static unsigned raised;   /* past 48 KiB a kernel asks for it, once a device */
         bd_smem_raise((const void *)bd_gemv_f_k<BD_GEMV_NR>, sm, smem_max, &raised);

@@ -8,6 +8,47 @@ production objective. No production-performance completion or competitive
 throughput claim is made. Installed binaries/configuration are not being
 replaced during profiling.
 
+## Retained exact multi-row format specialization
+
+The final strict build specializes Q5_K/Q6_K format decoding only for multiple
+activation rows, sharing the original arithmetic body. Serial execution keeps
+the generic kernel; `COLI_CUDA_BD_FLOAT_STATIC=0` retains the selectable generic
+reference. Default selection is verified with this variable **unset**.
+No arithmetic-expression/precision, packed-weight/layout, shared-memory
+geometry, depth, context, matrix-call or output-projection changes.
+
+Six rotating-order trace-free repetitions per mode, four loops / `per_loop`,
+capacity 256, batch 8, identical complete final benchmark logits:
+
+| Workload | Original backend (tok/s) | Fresh generic (tok/s) | Final default (tok/s) |
+|---|---:|---:|---:|
+| Decode, 32 tokens, full logits | 32.0854 | 31.9650 | 32.0361 |
+| Prefill, 64 positions, final logits only | 86.1375 | 86.4994 | 94.2050 |
+
+Prefill improves **9.37%**; decode is effectively unchanged (-0.154% against
+the original, not a claimed decode improvement). Tracing and event timing
+are disabled. These are internal workload rates, not external-reference
+throughput or agent latency. `exact-float-static-final.json`.
+
+The final build passes 257 existing / 515 Dory checks, 16 independent NVIDIA
+depth/cache comparisons, both-cache gateway/HTTP/SSE/stops/replay/cancellation,
+HTTP tools, eight short prefix cases and both wrapped-window prefix cases.
+`exact-float-static-final-validation.json`. The selector-unset Nsight run
+verifies eight actual specialized kernel launches and bitwise-invariant final
+logits. Matching original launch shapes execute **2.40–3.69% fewer warp
+instructions**; no cache flush/clock lock, strict application replay.
+`exact-matrix-counters-prefill-static-final.json`.
+
+Earlier v1 specialized serial kernels as well, but showed no serial benefit;
+that path was removed rather than promoted. V2 restricted specialization to
+multiple rows and passed a separate six-repetition test (+9.59% prefill,
+unchanged decode). Both exact trial sources/results are retained as source
+patches and structured summaries; v2's zero-context patch requires
+`git apply --unidiff-zero`. The general suite's four failures when forced into
+`GQ_EXACT=1` reproduce on the unchanged original backend; the general suite's
+default integer-activation bit comparisons and Dory's exact-mode checks are
+run with their appropriate settings, without suppressing the failed attempt.
+
 ## Historical hardware-counter gate (now resolved)
 
 The user subsequently enabled access; successful authorization and actual

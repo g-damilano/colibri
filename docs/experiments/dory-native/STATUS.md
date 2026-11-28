@@ -42,7 +42,60 @@ ahead of the user's publication-first gate.
 
 ## Current state
 
-### Latest publication and active exact-decoder experiment
+### Qualified exact multi-row decoder
+
+The final default-on build passes all gates and is retained. Multi-row exact
+Q5_K/Q6_K decoding is format-specialized; serial decode retains the generic
+kernel, and `COLI_CUDA_BD_FLOAT_STATIC=0` selects the generic reference.
+No activation precision, packed weights, accumulation expression, row layout,
+depth, context limit or output-projection count changed. Dynamic shared-memory
+geometry is unchanged; other formats keep their existing fallback.
+
+Final six-repetition rotating-order measurements, four loops / `per_loop`:
+32-token full-logit decode **32.0854 → 32.0361 tok/s** (-0.154%, effectively
+unchanged), 64-position batch-8 prefill **86.1375 → 94.2050 tok/s**
+(**+9.37%**). Full benchmark logits are bitwise invariant.
+`exact-float-static-final.json`.
+
+`exact-float-static-final-validation.json` verifies the exact final source and
+backend identities with the selector **unset**, not a hidden experimental
+override:
+
+- Strict CUDA/MSVC warnings-as-errors build.
+- **257/257** general-chain and **515/515** Dory checks.
+- **16 NVIDIA comparisons** across depths one through four / both cache modes:
+  worst absolute error **0.00005138**, RMSE **0.000009692**, minimum cosine
+  **0.99999999999285**, exact top-1.
+- Both-cache gateway cancellation/stop/EOS/replay/recovery and HTTP/SSE parity,
+  stops and text completion; `per_loop` also passes real HTTP tools.
+- Eight original-checkpoint short prefix cases and both wrapped-window cases
+  (prompt 1,025 / window 1,024), zero reported prefix logit error.
+- Eight actual default specialized prefill kernels, strict application replay
+  and unchanged final-logit checksums. Compared with the original matching
+  launch shapes, warp instructions fall **2.40–3.69%**.
+  `exact-matrix-counters-prefill-static-final.json`.
+
+The published trial/budget checkpoint was remote-verified at
+`e1d59352d9d8478751e5009e179650a1cc57cfb4`. Installed Colibri, model files,
+registrations and authentication remain untouched. This is a measured
+increment, not completion of the production objective: arithmetic-equivalent
+GPU reference throughput, constrained-VRAM scheduling and broader hardware/
+configuration qualification still remain.
+
+Next concrete priorities:
+
+1. Reprofile the retained default, then test removal of repeated Q5_K input
+   group sums while preserving their exact addition order. Prefer reusing
+   existing shared-layout padding over increasing shared memory or lowering
+   row reuse; reject if synchronization/storage costs erase the gain.
+2. Establish a precision-controlled GPU reference without a complete second
+   packed GPU copy; measure actual VRAM admission and reject insufficient
+   capacity rather than reducing depth/precision/context.
+3. Constrained-VRAM transfer scheduling, wider compatible configurations and
+   quantizations, arithmetic/hardware bounds and real agent latency remain
+   outstanding. Linux/CUDA/upstream gates and human review precede any PR.
+
+### Exact-decoder experiment chronology
 
 Prefix implementation/evidence and counter measurements are published and
 local/remote equality is verified at
@@ -55,10 +108,10 @@ The full regression record is subsequently published and remote-verified at
 `8b817173e05c17aef7e4fc3acd5b9dae641bee57` (two additional audited text blobs,
 no findings).
 
-The next counter-motivated experiment constant-folds Q5_K/Q6_K format decoding
+The counter-motivated experiment began by constant-folding Q5_K/Q6_K format decoding
 in the existing exact float kernel (`COLI_CUDA_BD_FLOAT_STATIC=1`), without
 changing accumulation expressions, activation precision, row layout, packed
-weights or supported fallback formats. Default remains generic. The strict
+weights or supported fallback formats. Its initial default remained generic. The strict
 private CUDA build passes warnings-as-errors. The configured Python regression
 passes **3,041 tests / 4,004 subtests, 806 skipped, 477 warnings**, in 388.25 s;
 `prefix-python-regression.json`. The CUDA candidate's first general-chain run under `GQ_EXACT=1` reports
@@ -100,14 +153,11 @@ applicability was checked in a private source-only directory.
 The final build changes only the host selector default: multi-row exact
 Q5_K/Q6_K specialization on, `COLI_CUDA_BD_FLOAT_STATIC=0` retaining the generic
 reference. Serial decode and unsupported format fallbacks are unchanged.
-This final build must still pass default-selection primitive/numerical/API/
-wrapped-context gates before committing the production kernel change. Its
-strict private compilation passes. The final, selector-unset gate sequence is
-running serially, including fresh 16-case NVIDIA/longer throughput comparisons,
-both-cache HTTP/gateway checks, wrapped prefix state and actual default-kernel
-counters. CPU tool/launcher regression after the profiling selector changes:
-**40 passed, 11 subtests passed**. The published production branch still
-contains the original CUDA header at this checkpoint.
+This final build subsequently passes all default-selection primitive/numerical/
+API/wrapped-context/counter gates listed above, including a fresh 16-case
+NVIDIA comparison and longer six-repetition benchmark. CPU tool/launcher
+regression after the profiling selector changes: **40 passed, 11 subtests
+passed**.
 
 Independent metadata-only reference budgeting now records **3,975,229,440
 parameter elements**, **15,900,917,760 bytes** for all weights materialized as
@@ -590,7 +640,10 @@ execution from the passing small tool task.
 
 ## Reproduction and next priorities
 
-### Active: architecture-general production-performance objective
+### Historical start of the production-performance objective
+
+The following preserves the initial profiling/build chronology. Current
+qualified implementations and next priorities are at the top of this file.
 
 - User requested continued production-grade optimisation after desktop access.
   The installed experimental runtime is preserved unchanged as the correctness
