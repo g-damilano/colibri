@@ -1,0 +1,42 @@
+{
+  "experiment_id": "EXP-NR4-RR-WORKER-CPU-001",
+  "passed": true,
+  "scope": "CPU-only separate reference worker/identity/containment/recorder qualification;no live diagnostic result",
+  "command": "python -m pytest tests/test_dory_nr4_rr_worker.py tests/test_dory_nr4_rr_runner.py tests/test_dory_nr4_rr_noise_protocol.py tests/test_dory_nr4_g2_worker.py tests/test_dory_nr4_g2_runner.py tests/test_dory_nr4_performance_protocol.py tests/test_dory_nr4_g1_process.py tests/test_dory_nr4_g1_admission.py -q",
+  "summary": "61 passed, 96 subtests passed in 18.69s",
+  "plan_sha256": "d21a122ea6b1e585fa91bfba89fac7e5f610d3b1d7167a3cda22aab13efb97b1",
+  "failed_result_lf_sha256": "b7e2e3296df65ec9913ed4456645d6b3a95cbd1de0a7e5c94cfc90423a62afd2",
+  "source_lf_sha256": {
+    "c/tests/dory_nr4_rr_contract.h": "893575e87c06ccdf40d75e8821ef38d7170f5287710e23907dbfc3b3d45be8ca",
+    "c/tests/dory_nr4_rr_worker.cpp": "fb70476b8f427826684f4b74f8d733f3868b51f3eedc9c122c5f93a01a743432",
+    "c/tests/nr4_rr_cpu_cuda_stub.h": "3889c87b04ca4d8824e43dc80b03b947edaa59fcde59220681e60029e22bf3ed",
+    "c/tools/dory_nr4_rr_runner.py": "567a8fdfa92dc04f7eab313af7c4aa3b0b6c100464de1e6c1302ceda5604c9ac",
+    "c/tests/test_dory_nr4_rr_worker.py": "b8014f9cf8dae88177a2fcf316f51a15a3b8bf166822634a2e2d160440958e45",
+    "c/tests/test_dory_nr4_rr_runner.py": "62b2bab48f3063f1e7b92ebd942b654c3abf358212d72c190e98e311dc1214e5"
+  },
+  "private_root": "Temp/opencode/dory-nr4-rr-worker-cpu-v1",
+  "real_driver_host_build": {
+    "exit_code": 0,
+    "compile_link_warnings": 0,
+    "options": "MSVC O2,c++17,EHsc,W3/WX,MT;link WX,cuda.lib",
+    "kernel_recompiled": false,
+    "executable_sha256": "f5c4f87e707f32c89263c38a5023501def478b5648a22aeb3015328fb70361b0",
+    "build_script_sha256": "27441586311f981d942871cd87aa722e9f801380c4230e3f912068c046d1566c",
+    "executed": false
+  },
+  "prepared_identity_sha256": "182f4be08f6af56fa0b3d0358ff946359ec32175e8aec01b269c687df75d7140",
+  "reference_cubin_sha256": "8c4e7b724a9c837edc7cbf28137311ddc772516d2904a9618b8c17ae1a77a1c5",
+  "bound_files": 17,
+  "sealed_schedule_files": 4,
+  "CPU_tests_use_actual_native_source": true,
+  "CPU_tests_use_real_nonce_Job_success_and_timeout": true,
+  "native_output_injection_scope": "CPU stubs exercise parity/guard/control flow;not GPU arithmetic",
+  "rr_max_absolute_reduction_gate": 0.02,
+  "GPU_runs": 0,
+  "live_diagnostic_observations": 0,
+  "candidate_timing_allowed": false,
+  "performance_qualified": false,
+  "strict_admission_qualified": false,
+  "promotion": false,
+  "decision": "CPU_REFERENCE_WORKER_QUALIFIED_LIVE_DIAGNOSTIC_NOT_RUN"
+}

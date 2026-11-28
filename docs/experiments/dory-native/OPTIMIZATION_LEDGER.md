@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-NR4-RR-WORKER-CPU-001:separate reference-only worker/adapter implemented,
+61CPUtests/96subtests pass. Warning-clean host PE built/notrun,17boundfiles/
+4schedules verified.0GPUruns/no conditioning benefit/performance credit.
+Retained parity before warmup,guard/counters/bounds,actual nonce/Jobtimeout
+and failure-stop tests pass. OldG2failure/2%gate/NO_CHANGE unchanged.
+
 EXP-NR4-RR-CONDITIONING-CPU-001:distinct reference-only diagnostic plan;
 35CPUtests/48subtests pass,0GPUruns. Fixed2%maximum/1%median/5%drift gates,
 4mirrored64/4096warmup workers,48RRquartets,max57476launches planned.

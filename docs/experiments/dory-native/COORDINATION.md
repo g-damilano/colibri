@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Separate RRworker CPUqualified61tests/96subtests;real driver PE notrun.
+No live launch queued/executed this increment. Identity17files/4schedules
+prepared;requires explicit reference-only release with unchanged2%gate.
+OldG2remains CLOSED_INVALID_NOISE;no candidate route reopened.
+
 No new GPUrun:reference-only conditioning proposal35CPUtests/48subtests
 validated;oldG2remains CLOSED_INVALID_NOISE. Separate native reference-only
 path/containment must be qualified before diagnostic execution. No retryqueued.

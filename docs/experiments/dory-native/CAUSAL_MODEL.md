@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Reference-only diagnostic implementation/containment uncertainty narrowed:
+actual source with CPUstubs,parity-before-warmup/guard/bounds/Jobtimeout
+passes61tests/96subtests. No live observations;conditioning mechanism still
+untested. Prepared identity excludes candidatecubins;2%gate and all-outcome
+candidate denial unchanged. See`nr4-rr-worker.md`.
+
 H-NOISE-CONDITIONING now has a distinct CPU-validated minimal design:
 64vs4096reference warmups,mirrored4worker order,early/late RRblocks at fixed
 N1geometry/cache. Gates unchanged;two replicates are descriptive,not causal

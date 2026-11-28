@@ -94,6 +94,11 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+Separate reference-only native worker/recorder/retained-parity/Job path now
+CPUqualified61tests/96subtests;17file identity prepared,real-driver PE built
+but not executed. See`nr4-rr-worker.md`. Next one sealed reference-only
+diagnostic after explicit release/review,not candidate timing or oldG2retry.
+
 Reference-only conditioning design CPU-validated35tests/48subtests:
 `nr4-rr-noise-protocol.md`. Fixed4worker mirrored64/4096warmups,48RRquartets,
 2%gate unchanged,all outcomes keep candidate timing disabled. No GPU run.

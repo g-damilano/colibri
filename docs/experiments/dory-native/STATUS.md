@@ -2,6 +2,11 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
+Latest:`nr4-rr-worker.md`;separate reference-only worker/adapter CPUqualified
+61tests/96subtests. Warning-clean driver-linked host PE built/NOT executed;
+17file identity/four schedules verified. No new GPUrun,conditioning result or
+candidate timing. Fixed2%gate/failedG2/installedNO_CHANGE retained.
+
 Latest CPU-only increment:`nr4-rr-noise-protocol.md`;35tests/48subtests pass.
 Distinct reference-only64/4096warmup diagnostic designed;2%gate unchanged.
 No new GPU runs,no candidate timing reopened,native diagnostic not yet built.
