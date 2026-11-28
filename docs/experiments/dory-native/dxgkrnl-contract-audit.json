@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "scope": "Authoritative WDK contract/source evaluation, not implementation/trace validation",
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/d3dkmddi/nc-d3dkmddi-dxgkddi_setschedulinglogbuffer",
+      "snapshot_commit": "5ea3c2ebb6627443093da84cf357fead33d1b950"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/d3dkmddi/ns-d3dkmddi-_dxgkarg_setschedulinglogbuffer",
+      "snapshot_commit": "5ea3c2ebb6627443093da84cf357fead33d1b950"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/d3dkmddi/ns-d3dkmddi-_dxgk_scheduling_log_buffer",
+      "snapshot_commit": "5ea3c2ebb6627443093da84cf357fead33d1b950"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/d3dkmddi/ns-d3dkmddi-_dxgk_scheduling_log_header",
+      "snapshot_commit": "5ea3c2ebb6627443093da84cf357fead33d1b950"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/d3dkmddi/ns-d3dkmddi-_dxgk_scheduling_log_entry",
+      "snapshot_commit": "5ea3c2ebb6627443093da84cf357fead33d1b950"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/d3dkmddi/ns-d3dkmddi-_dxgkargcb_notify_interrupt_data",
+      "snapshot_commit": "f3d4750496ec51e57cdcf0f9641201ff97acae4b"
+    }
+  ],
+  "found_contract": {
+    "symbol": "DXGKDDI_SETSCHEDULINGLOGBUFFER",
+    "synchronous": true,
+    "previous_log_no_further_GPU_writes_after_return": true,
+    "scope": "specified scheduling buffer/node+engine at OS/miniport boundary"
+  },
+  "not_established": [
+    "Installed621.40 driver uses this DDI for the observed432v0 format/mode",
+    "User-mode control or observation of correlated buffer-switch completion",
+    "432v0 serializes that exact closed buffer without omitted/truncated records",
+    "All engine/queue/context membership and rundown completion",
+    "Producer/ETW/consumer delivery through a common QPC cutoff",
+    "Bounded latency satisfying read/final-fence deadlines"
+  ],
+  "monitor_defaults_seconds": {
+    "max_read": 0.5,
+    "max_age": 0.9,
+    "max_gap": 0.75,
+    "final_fence_wait": 1
+  },
+  "monitor_lf_sha256": "296f477bf85cd441961d0c895dac9bd1054fd8bb36a890b5dd80633aa12f4870",
+  "installed432_schema_metadata_sha256": "6140e899b5811331c2a2ac59d47d9d8d651ddc87f8ef25e6f21beb88bda592e0",
+  "installed432_property_names": [
+    "hAdapter",
+    "NodeOrdinal",
+    "EngineOrdinal",
+    "CpuTimestamp0",
+    "GpuTimestamp0",
+    "CpuTimestamp1",
+    "GpuTimestamp1",
+    "SchedulingLogSize",
+    "SchedulingLogData"
+  ],
+  "explicit_driver_control_DDI_calls": 0,
+  "trace_sessions_started": 0,
+  "model_inference_runs": 0,
+  "all_producer_publication_verified": false,
+  "rundown_complete_verified": false,
+  "qualified_monitor_budget_match": false,
+  "decision": "PARTIAL_AUTHORITATIVE_CONTRACT_FOUND_NO_LIVE_COLLECTOR_ADMISSION"
+}

@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+New WDK contract narrows provider uncertainty: a synchronous per-node/engine
+scheduling-log switch prevents further GPU writes to the old buffer. It
+does not prove complete432 serialization, cross-producer rundown/cutoff or
+monitor deadlines. Authorized real identity diagnostics now match CUDA0 to
+NVIDIA UUID/PCI and DXGI raw LUID; scheduler-engine namespace/coverage still
+unresolved. GPU permission granted; gaming/coexistence is not idle exclusivity.
+
 TDH closes metadata availability, not physical coverage:all714 installed
 schemas readable and descriptor-bound. Context/device/queue keys are candidate
 correlations; SchedulingLog432 binary data requires an inner-format/producer

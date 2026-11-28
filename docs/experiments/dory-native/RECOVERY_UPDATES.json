@@ -5,6 +5,56 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-AUTHORIZED-DEVICE-IDENTITY",
+      "path": "docs/experiments/dory-native/authorized-device-identity.json",
+      "sha256": "c1f64ac5b9e87807caa4c4db6a6b0d4c599f4738d8eadd3ac690b6fc8e0adefe",
+      "lf_normalized_sha256": "d89fe19327bff073d1527736a422f20dc9f0f44599d76bfff70d2b88b0522e5a",
+      "bytes": 1597,
+      "procedural_passed": true,
+      "experiment_id": "EXP-DXGKRNL-CONTRACT-IDENTITY-001",
+      "interpretation": "User-authorized CUDA/DXGI identity diagnostic, exit0; zero explicit kernels/allocations. Not an exclusive interval, inference or performance experiment."
+    },
+    {
+      "id": "EVD-AUTHORIZED-DEVICE-IDENTITY-CHECK",
+      "path": "docs/experiments/dory-native/authorized-device-identity-check.json",
+      "sha256": "bce769ff54c95db69a98e93abc9dcb4178bc18b90956a70050d02699ca3a24a8",
+      "lf_normalized_sha256": "cca7aa585bff0e8f233d38df101bd65840cd4aa5890d8af83897ad6ebdf18438",
+      "bytes": 2113,
+      "procedural_passed": true,
+      "experiment_id": "EXP-DXGKRNL-CONTRACT-IDENTITY-001",
+      "interpretation": "Actual CUDA/NVIDIA UUID+fullPCI and DXGI rawLUID match. Scheduler-engine/interval/exclusivity remain unverified; gaming disclosed, no app stopped."
+    },
+    {
+      "id": "EVD-DEVICE-IDENTITY-TESTS",
+      "path": "docs/experiments/dory-native/device-identity-tests.json",
+      "sha256": "ad27f01aa33ffe695f13867fb123bb5af6bb08c0cfcdb401ce6bcdab2dc17869",
+      "lf_normalized_sha256": "a7bc22f61ec84a9b634313e899a4ddc110bf103605f3ac553cab5952c9b5c250",
+      "bytes": 675,
+      "procedural_passed": true,
+      "experiment_id": "EXP-DXGKRNL-CONTRACT-IDENTITY-001",
+      "interpretation": "5 CPU tests/12 subtests; UUID/PCI/LUID mismatch and unsupported identity cases. No physical coverage/admission proof."
+    },
+    {
+      "id": "EVD-DXGKRNL-PARTIAL-CONTRACT",
+      "path": "docs/experiments/dory-native/dxgkrnl-contract-audit.json",
+      "sha256": "ccb27f8d36515a6277a7149a5995b24262c39b23e98390c78a832ad963c369a8",
+      "lf_normalized_sha256": "e5708286bdd3e2c95ab1fce22730e0503c27ce9485b963792bb5644f7c7957d9",
+      "bytes": 3035,
+      "procedural_passed": true,
+      "experiment_id": "EXP-DXGKRNL-CONTRACT-IDENTITY-001",
+      "interpretation": "Authoritative WDK per-engine previous-log write closure found; installed OS/432/rundown/all-producer/budget bridge still unproven. DDI not invoked."
+    },
+    {
+      "id": "EVD-DXGKRNL-CONTRACT-IDENTITY-SCOPE",
+      "path": "docs/experiments/dory-native/dxgkrnl-contract-and-authorized-identity.md",
+      "sha256": "f98d621b094fbab642f490de6a86fe8063310289a7ae2dcfeb32fbc742067c1f",
+      "lf_normalized_sha256": "f98d621b094fbab642f490de6a86fe8063310289a7ae2dcfeb32fbc742067c1f",
+      "bytes": 7588,
+      "procedural_passed": null,
+      "experiment_id": "EXP-DXGKRNL-CONTRACT-IDENTITY-001",
+      "interpretation": "New GPU permission and observed partial device identity separated from exclusive measurement qualification; scoped contract and remaining bridge recorded."
+    },
+    {
       "id": "EVD-TDH-SCHEMA-QUERY",
       "path": "docs/experiments/dory-native/tdh-schema-query.json",
       "sha256": "442509ec29fdec89f98ba0aff518be8166bce0c4d1f4fae96fa6fe64ddea41bc",

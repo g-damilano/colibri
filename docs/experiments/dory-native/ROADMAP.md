@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+Authoritative per-engine old-buffer closure found; required OS→432 publication/
+multi-producer rundown/cutoff bridge still open. User allows GPU use: actual
+CUDA0/NVIDIA UUID+PCI/DXGI-LUID matching now verified, engine mapping not.
+5 CPU tests/12 subtests pass; no inference/timing. See
+`dxgkrnl-contract-and-authorized-identity.md`. Next source discriminator is
+the missing OS/ETW bridge, not another general collector/mock.
+
 TDH CPU discriminator completed (`tdh-schema-closure.md`):714/714 schemas
 available,12 tests/8 subtests pass; rundown/final watermark not established.
 Defer live collector implementation. Next useful evidence is an authoritative

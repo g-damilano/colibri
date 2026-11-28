@@ -29,6 +29,13 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+User now explicitly permits GPU use, with minor gaming disclosed. Used it
+for low-impact CUDA/NVIDIA UUID+PCI/DXGI-LUID identity checks (pass);5 CPU
+tests/12 subtests pass. No kernels/allocations requested, inference or timing.
+Found authoritative WDK per-engine old-log-buffer closure, but OS→ETW/
+rundown/common-cutoff/budget bridge remains unproven. Permission is not an
+exclusive idle interval. See`dxgkrnl-contract-and-authorized-identity.md`.
+
 TDH metadata discriminator complete:714/714 schemas parsed, zero failures,
 all descriptors match prior publisher inventory;12 CPU tests/8 subtests pass.
 Actual payloads expose candidate context/device/queue keys and opaque staged

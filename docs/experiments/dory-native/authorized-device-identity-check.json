@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "scope": "Authorized identity diagnostic cross-check only, no controlled experiment or performance result",
+  "nvidia_query": [
+    "nvidia-smi",
+    "--query-gpu=uuid,pci.bus_id,name,driver_version",
+    "--format=csv,noheader,nounits"
+  ],
+  "nvidia_rows": [
+    {
+      "uuid": "GPU-e3bed67b-bc9d-6ec0-37ab-b5378f81681a",
+      "pci_bus_id": "00000000:C1:00.0",
+      "name": "NVIDIA GeForce RTX 5080",
+      "driver_version": "621.40"
+    }
+  ],
+  "nvidia_stdout_sha256": "9e217f38a08950a987d7bb04ce74dc6ee8a8401f3cab95427ebc77c4557e7c27",
+  "join": {
+    "passed": true,
+    "scope": "observed process-local CUDA/NVIDIA UUID+PCI and DXGI adapter join only",
+    "devices": [
+      {
+        "cuda_ordinal": 0,
+        "nvidia_uuid": "GPU-e3bed67b-bc9d-6ec0-37ab-b5378f81681a",
+        "cuda_pci_bus_id": "0000:C1:00.0",
+        "nvidia_pci_bus_id": "00000000:C1:00.0",
+        "luid_hex": "8f78010000000000",
+        "device_node_mask": 1,
+        "uuid_pci_match": true,
+        "dxgi_luid_match": true
+      }
+    ],
+    "scheduler_engine_mapping_verified": false,
+    "exclusive_ownership_verified": false,
+    "interval_coverage_verified": false,
+    "performance_comparison_qualified": false
+  },
+  "initial_occupancy_observation": {
+    "scope": "earlier point-in-time snapshot, not interval/exclusive evidence",
+    "gpu_utilization_percent": 10,
+    "memory_used_mib": 3472,
+    "memory_total_mib": 16303,
+    "game_process_observed": "League of Legends.exe",
+    "full_process_inventory_published": false
+  },
+  "authorization": {
+    "gpu_use_permitted": true,
+    "gaming_coexistence_disclosed": true,
+    "exclusive_interval_grant": false,
+    "processes_stopped": 0
+  },
+  "source_lf_sha256": {
+    "c/tools/dory_device_identity.cpp": "1749d4ea67ec95a3aef1f7f72a93a323c8ec290c50a743ea169edc8286d65dd3",
+    "c/tools/dory_device_identity_check.py": "bf9a54bcd24930106c9357376974396e93ad2f44dddd783e054d13a27c6f5fa6"
+  },
+  "model_inference_runs": 0,
+  "performance_measurements": 0,
+  "trace_sessions_started": 0
+}

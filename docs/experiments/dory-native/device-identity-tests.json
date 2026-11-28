@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "scope": "CPU identity-join validation; separate authorized GPU diagnostic observation, no inference/timing qualification",
+  "command": "python -m pytest tests/test_dory_device_identity_check.py -q",
+  "summary": "5 passed, 12 subtests passed in 0.23s",
+  "exit_code": 0,
+  "source_lf_sha256": {
+    "c/tools/dory_device_identity.cpp": "1749d4ea67ec95a3aef1f7f72a93a323c8ec290c50a743ea169edc8286d65dd3",
+    "c/tools/dory_device_identity_check.py": "bf9a54bcd24930106c9357376974396e93ad2f44dddd783e054d13a27c6f5fa6",
+    "c/tests/test_dory_device_identity_check.py": "2619736ebcd076706967ae1c2b443c5b0e61d0e84df3d945f3e9a9e4fb878917"
+  }
+}

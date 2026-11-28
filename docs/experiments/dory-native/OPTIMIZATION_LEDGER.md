@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-DXGKRNL-CONTRACT-IDENTITY-001: user permitted GPU use, minor gaming allowed.
+Authorized identity diagnostic passes CUDA/NVIDIA UUID+PCI and DXGI-LUID join;
+5 CPU tests/12 subtests pass. No kernel/allocation requests or inference/
+timing. Authoritative WDK synchronous old-buffer closure found, scope limited
+to particular log/node/engine; installed432 publication/rundown/global cutoff/
+budget bridge unknown. No app stopped, collector activation or promotion.
+
 EXP-TDH-SCHEMA-CLOSURE-001: metadata-only enumeration714/714, zero failures;
 SDK ABI checked and12 CPU tests/8 subtests pass. All descriptors match prior
 inventory; selected26 full schemas/all714 hashes archived. Opaque staged

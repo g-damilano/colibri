@@ -47,6 +47,12 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+GPU-use permission now explicit; low-impact identity diagnostics executed
+without interrupting gaming/apps. Fresh point snapshot showed League process/
+nonzeroGPUuse, not exclusivity. No private G1/timing worker activated or
+trace/driver control authorized. Do not confuse broad GPU permission with
+verified exclusive interval or a qualified physical publication provider.
+
 TDH audit used metadata APIs only; no session/controller/capturestate API was
 invoked. Collector/GPU activation stays HOLD pending provider-specific
 rundown and producer-cutoff contract, exact mapping and explicit owner grant.
