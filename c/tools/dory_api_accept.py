@@ -19,14 +19,19 @@ def main():
     p.add_argument("--model", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--cuda", action="store_true")
+    p.add_argument("--resident", action="store_true")
+    p.add_argument("--loops", type=int, choices=range(1,5), default=1)
     p.add_argument("--qualify-tools", action="store_true")
     args = p.parse_args()
+    if args.resident and not args.cuda:
+        p.error("--resident requires --cuda")
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
     url = f"http://127.0.0.1:{port}"
-    env = dict(os.environ, CTX="128", DORY_LOOPS="1", GQ_EXACT="1",
-               COLI_CUDA="1" if args.cuda else "0", PYTHONUTF8="1")
+    env = dict(os.environ, CTX="128", DORY_LOOPS=str(args.loops), GQ_EXACT="1",
+               COLI_CUDA="1" if args.cuda else "0", PYTHONUTF8="1",
+               DORY_CUDA_RESIDENT="1" if args.resident else "0")
     if args.qualify_tools:
         env.update(CTX="2048", DORY_LOOPS="4")
     # Avoid the Windows venv redirector PID: wait for the real server process.
@@ -92,6 +97,7 @@ def main():
                     "max_tokens": 4, "temperature": 0, "top_p": 1}))
                 assert completion["choices"][0]["text"].startswith(" Paris")
                 record = {"passed": not args.qualify_tools, "cuda": args.cuda, "health": health,
+                          "resident": args.resident, "loops": 4 if args.qualify_tools else args.loops,
                           "models": models, "non_streaming": plain,
                           "streamed_text": streamed, "sse_chunks": len(chunks),
                           "request_replay_exact": True, "stop_sequence": stopped,

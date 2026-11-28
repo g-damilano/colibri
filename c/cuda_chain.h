@@ -120,6 +120,15 @@ typedef struct {
     size_t residual_off, branch_off, alpha_off, y_off;
     float eps;
 } CcDoryResidual;
+typedef struct {
+    int mode, n, width; /* 0 vector scale; 1 scaled SwiGLU; 2 scaled sigmoid gate */
+    size_t y_off, a_off, b_off, scale_off, up_scale_off;
+} CcDoryPoint;
+typedef struct {
+    int heads, kv_heads, hd, position, cap, window;
+    size_t q_off, k_off, v_off, kcache_off, vcache_off, score_off, out_off;
+    float sqrt_hd;
+} CcDoryAttention;
 /* chain_qsa.comp (mode 0: nb block keys from b0; mode 1: S rows' selections) */
 typedef struct { int mode, ID, R, b0, half_, S, pos_base, budget, IQ, q_off, q_row, nbmax, sel_row; float eps;
                  int src_off, w_off, pk_off, nb; } CcQsa;
@@ -510,6 +519,9 @@ typedef struct ColiCudaChainOps {
      * the resident Dory path, never silently use an incompatible RMSNorm. */
     int  (*dory_norm)(CcBuf *x, CcBuf *y, const CcDoryNorm *p);
     int  (*dory_residual)(CcBuf *r, CcBuf *b, CcBuf *a, CcBuf *y, const CcDoryResidual *p);
+    int  (*dory_point)(CcBuf *y, CcBuf *a, CcBuf *b, CcBuf *sc, CcBuf *tc, const CcDoryPoint *p);
+    int  (*dory_attention)(CcBuf *q, CcBuf *k, CcBuf *v, CcBuf *kc, CcBuf *vc, CcBuf *sc, CcBuf *o, const CcDoryAttention *p);
+    int  (*dory_embedding)(ColiCudaTensor *t, CcBuf *out, size_t off, int token);
 } ColiCudaChainOps;
 #define CC_INK2_MOE      1   /* cc_moe's act 1, esc_off, planar 2 entries and NVFP4 (fmt 140) in a decode step's rows */
 #define CC_INK2_LOOPGATE 2   /* cc_ew's CC_EW_LOOPGATE */
@@ -538,6 +550,20 @@ static inline int cc_dory_norm(CcBuf *x, CcBuf *y, const CcDoryNorm *p) {
 }
 static inline int cc_dory_residual(CcBuf *r, CcBuf *b, CcBuf *a, CcBuf *y, const CcDoryResidual *p) {
     return cc_dory_ready() ? cc_ops()->dory_residual(r, b, a, y, p) : 0;
+}
+static inline int cc_dory_resident_ready(void) {
+    const ColiCudaChainOps *t = cc_ops();
+    return cc_dory_ready() && t->size >= offsetof(ColiCudaChainOps, dory_embedding) + sizeof t->dory_embedding
+           && t->dory_point && t->dory_attention && t->dory_embedding;
+}
+static inline int cc_dory_point(CcBuf *y, CcBuf *a, CcBuf *b, CcBuf *sc, CcBuf *tc, const CcDoryPoint *p) {
+    return cc_dory_resident_ready() ? cc_ops()->dory_point(y, a, b, sc, tc, p) : 0;
+}
+static inline int cc_dory_attention(CcBuf *q, CcBuf *k, CcBuf *v, CcBuf *kc, CcBuf *vc, CcBuf *sc, CcBuf *o, const CcDoryAttention *p) {
+    return cc_dory_resident_ready() ? cc_ops()->dory_attention(q, k, v, kc, vc, sc, o, p) : 0;
+}
+static inline int cc_dory_embedding(ColiCudaTensor *t, CcBuf *out, size_t off, int token) {
+    return cc_dory_resident_ready() ? cc_ops()->dory_embedding(t, out, off, token) : 0;
 }
 static inline int  cc_init(int device) { const ColiCudaChainOps *t = cc_ops(); return t ? t->init(device) : 0; }
 static inline int  cc_ready(void) { const ColiCudaChainOps *t = cc_ops(); return t ? t->ready() : 0; }

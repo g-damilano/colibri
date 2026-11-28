@@ -1,0 +1,144 @@
+{
+  "passed": true,
+  "loops": 4,
+  "cuda": true,
+  "resident": true,
+  "gateway_cases": [
+    {
+      "name": "first",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 44.473,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "different_prompt",
+      "text": " Paris. The capital",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 44.557,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 5,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "replay",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 44.584,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "cancel",
+      "text": "Hello",
+      "chunks": 1,
+      "stats": {
+        "cancelled": true
+      }
+    },
+    {
+      "name": "after_cancel",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 44.567,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "stop",
+      "text": "Hello",
+      "stats": {
+        "completion_tokens": 1,
+        "tokens_per_second": 32.15,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 19,
+        "length_limited": false
+      }
+    },
+    {
+      "name": "eos",
+      "text": "OK",
+      "stats": {
+        "completion_tokens": 2,
+        "tokens_per_second": 66.634,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 23,
+        "length_limited": false
+      }
+    }
+  ],
+  "http": {
+    "streamed_text": "Hello! How can",
+    "sse_chunks": 6,
+    "request_replay_exact": true,
+    "request_timings": [
+      {
+        "path": "/v1/chat/completions",
+        "seconds": 0.6959154999931343,
+        "stream": false
+      },
+      {
+        "path": "/v1/chat/completions",
+        "seconds": 0.6696708000381477,
+        "stream": true
+      },
+      {
+        "path": "/v1/chat/completions",
+        "seconds": 0.6687688999809325,
+        "stream": false
+      },
+      {
+        "path": "/v1/chat/completions",
+        "seconds": 0.6323686000541784,
+        "stream": false
+      },
+      {
+        "path": "/v1/completions",
+        "seconds": 0.2403063999954611,
+        "stream": false
+      }
+    ]
+  },
+  "non_streamed_text": "Hello! How can",
+  "completion_text": " Paris. The capital",
+  "stop_finish_reason": "stop",
+  "text_only_not_general_tool_agent_qualification": true,
+  "engine_sha256": "03f7fed5f665dd879cee9581128bab775f889847bc44b4d6ca2cf674ad04ec9c",
+  "source_sha256": {
+    "c/tools/dory_serve_accept.py": "62931d35cb2bc2b1f905d2d236a77dcf06b9686ce27449ec1b424befb4115e25",
+    "c/tools/dory_api_accept.py": "22db15ad81a58b9344244f84e98aeaf3562700c5a3e135b3486e7d0d516e69e2"
+  },
+  "private_log_sha256": {
+    "dory-resident-serving.log": "613f7bea4ae3c473e97ac0ac0038be66d8e6b452e7ee45b8bfea30ffc8071be0",
+    "dory-resident-serving-snapshot.log": "452872866fbe49a3e84404706c027113da3644d3264df4a671d2041bb3fafdd9",
+    "dory-resident-http-command-rerun.log": "dc71523bb018e4a982b9d0e8752f27bb762fab89a07d738282d1aab9e8dae753",
+    "dory-resident-http.log": "728a4287e8dbb7af4402940f02905d699de5473e9c74fa37a84146c03b747d5c"
+  },
+  "retained_setup_failures": [
+    "First gateway invocation used raw GGUF rather than metadata snapshot; rejected before inference. Corrected input, no copied weights.",
+    "First HTTP assertions passed but command stderr/stdout was redirected to the same .log path the acceptance tool reserved for its server-log snapshot; Windows denied overwriting the open log. Rerun uses distinct command log and exits zero including cleanup. Initial failing wrapper log was replaced by successful server-log snapshot; failure details are retained here and in the conversation/tool history, not asserted to remain in that log."
+  ],
+  "installed_runtime_changed": false
+}

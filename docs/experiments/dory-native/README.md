@@ -10,7 +10,9 @@ The reference repository is read-only; build artifacts live outside it.
 Current work: [`STATUS.md`](STATUS.md) and
 [`PERFORMANCE.md`](PERFORMANCE.md) track the architecture-general GPU-resident
 optimisation effort. Fresh CUDA compilation/execution is now qualified; the
-complete resident inference path is **not yet implemented or qualified**.
+opt-in serial resident inference path now passes tiny/original-checkpoint
+state and NVIDIA/CPU numerical gates. API/performance qualification and
+production readiness remain separate, outstanding gates.
 
 ## Gates (in order)
 

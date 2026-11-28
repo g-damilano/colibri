@@ -3499,6 +3499,31 @@ extern "C" int coli_cuda_tensor_shape(const ColiCudaTensor *t, int *fmt, int *I,
     if (O) *O = t->O;
     return 1;
 }
+/* Decode one embedding row from the same resident packed tensor used by GEMV.
+ * No full-table conversion, second weight copy, or host staging. */
+__global__ static void dory_embedding_k(const bd_u32 *w, const bd_u32 *tab, float *out, int type, int width) {
+    int i = ((int)blockIdx.x * blockDim.x + threadIdx.x) * 16;
+    if (i >= width) return;
+    float values[16];
+    if (type == 0) {
+        for (int j=0;j<16 && i+j<width;j++) out[i+j] = reinterpret_cast<const float *>(w)[i+j];
+    } else {
+        if (!bd_dec16(type,w,(bd_u32)i,tab,values)) return;
+        for (int j=0;j<16 && i+j<width;j++) out[i+j] = values[j];
+    }
+}
+extern "C" int coli_cuda_dory_embedding_async(ColiCudaTensor *t, float *out, int token, void *stream) {
+    if (!t || !out || token < 0 || token >= t->O) return 0;
+    int type = t->fmt == 0 ? 0 : t->fmt - 100;
+    if (type != 0 && type != 1 && type != 30 && type != 13 && type != 14) return 0;
+    if (type && t->I % 16) return 0;
+    DeviceContext *c = find_ctx(t->device);
+    if (!select_ctx(c) || (type && !bd_table(c))) return 0;
+    size_t rw = type ? (size_t)t->row_words : (size_t)t->I;
+    dory_embedding_k<<<(t->I+4095)/4096,256,0,(cudaStream_t)stream>>>(
+        reinterpret_cast<const bd_u32 *>(t->weights)+(size_t)token*rw,c->bdtab,out,type,t->I);
+    return cudaGetLastError() == cudaSuccess;
+}
 /* ---- a prompt's GEMMs on the tensor cores (TF32 fragments, sm_80 and later) ----------
  * Y[m][n] = sum_k X[xrow(m)][k] * W[n][k] for M rows, N outputs, K inputs (K a multiple of
  * 32): a block of 128 threads (four warps, 2 x 2) takes 64 rows x 64 outputs, K in steps

@@ -24,8 +24,10 @@
 #include <atomic>
 #include <chrono>
 #include <cmath>
+#include <climits>
 #if !defined(__HIP__) && !defined(__HIP_PLATFORM_AMD__)
 #include "dory_cuda_kernels.cuh"
+#include "dory_cuda_attention.cuh"
 #endif
 #ifndef _WIN32
 #include <unistd.h>   /* access: WSL2's /dev/dxg (cc_flush_on) */
@@ -2416,6 +2418,67 @@ static int cc_dory_residual_(CcBuf *r, CcBuf *b, CcBuf *a, CcBuf *y, const CcDor
                   fp(a) + p->alpha_off, fpw(y) + p->y_off, p->rows, p->width, p->stride,
                   p->eps, c->stream), "dory_residual");
 }
+extern "C" int coli_cuda_dory_embedding_async(ColiCudaTensor *, float *, int, void *);
+static int cc_dory_embedding_(ColiCudaTensor *t, CcBuf *out, size_t off, int token) {
+    CcCtx *c = live(); int fmt, in, rows;
+    if (!c || !c->in_frame || !t || !coli_cuda_tensor_shape(t, &fmt, &in, &rows) ||
+        coli_cuda_tensor_device(t) != c->device || token < 0 || token >= rows ||
+        !cc_dory_range(out, c->device, off, 1, in, in)) return 0;
+    g_st.ops++;
+    return coli_cuda_dory_embedding_async(t, fpw(out) + off, token, (void *)c->stream);
+}
+static int cc_dory_point_(CcBuf *y, CcBuf *a, CcBuf *b, CcBuf *sc, CcBuf *tc, const CcDoryPoint *p) {
+    CcCtx *c = live();
+    if (!c || !c->in_frame || !p || p->mode < 0 || p->mode > 2 || p->n < 1 ||
+        p->width < 1 || p->n % p->width ||
+        !cc_dory_range(y,c->device,p->y_off,1,p->n,p->n) ||
+        !cc_dory_range(a,c->device,p->a_off,1,p->n,p->n) ||
+        !cc_dory_range(sc,c->device,p->scale_off,1,p->width,p->width) ||
+        (p->mode && !cc_dory_range(b,c->device,p->b_off,1,p->n,p->n)) ||
+        (p->mode == 1 && !cc_dory_range(tc,c->device,p->up_scale_off,1,p->width,p->width))) return 0;
+    if ((y == a && p->y_off != p->a_off && cc_dory_overlap(p->y_off,p->n,p->a_off,p->n)) ||
+        (p->mode && y == b && p->y_off != p->b_off && cc_dory_overlap(p->y_off,p->n,p->b_off,p->n)) ||
+        (y == sc && cc_dory_overlap(p->y_off,p->n,p->scale_off,p->width)) ||
+        (p->mode == 1 && y == tc && cc_dory_overlap(p->y_off,p->n,p->up_scale_off,p->width))) return 0;
+    g_st.ops++;
+    coli_launch(dory_point_kernel, grid1((size_t)p->n,256),256,0,c->stream,
+                fpw(y),fp(a),fp(b),fp(sc),fp(tc),*p);
+    return launched(c,"dory_point");
+}
+static int cc_dory_attention_(CcBuf *q, CcBuf *k, CcBuf *v, CcBuf *kc, CcBuf *vc, CcBuf *sc, CcBuf *o, const CcDoryAttention *p) {
+    CcCtx *c = live();
+    if (!c || !c->in_frame || !p || p->heads < 1 || p->heads > 65535 ||
+        p->kv_heads < 1 || p->heads % p->kv_heads || p->hd < 1 || p->hd > 8192 ||
+        p->cap < 1 || p->position < 0 || p->position == INT_MAX || p->window < 0 ||
+        !std::isfinite(p->sqrt_hd) || p->sqrt_hd <= 0 ||
+        (p->window ? p->cap < p->window : p->position >= p->cap) ||
+        p->heads > INT_MAX / p->hd || p->kv_heads > INT_MAX / p->hd) return 0;
+    int first = p->window && p->position + 1 > p->window ? p->position + 1 - p->window : 0;
+    int visible = p->position + 1 - first;
+    if ((visible - 1) / 64 >= 65535 ||
+        !cc_dory_range(q,c->device,p->q_off,1,p->heads*p->hd,p->heads*p->hd) ||
+        !cc_dory_range(k,c->device,p->k_off,1,p->kv_heads*p->hd,p->kv_heads*p->hd) ||
+        !cc_dory_range(v,c->device,p->v_off,1,p->kv_heads*p->hd,p->kv_heads*p->hd) ||
+        !cc_dory_range(kc,c->device,p->kcache_off,p->kv_heads,p->hd,p->hd) ||
+        !cc_dory_range(vc,c->device,p->vcache_off,p->kv_heads,p->hd,p->hd) ||
+        !cc_dory_range(o,c->device,p->out_off,1,p->heads*p->hd,p->heads*p->hd)) return 0;
+    /* Product checks use division before multiplication; caches/scratch are distinct. */
+    size_t kn = (size_t)p->kv_heads * p->hd;
+    if (p->kcache_off > kc->bytes/4 || (size_t)p->cap > (kc->bytes/4-p->kcache_off)/kn ||
+        p->vcache_off > vc->bytes/4 || (size_t)p->cap > (vc->bytes/4-p->vcache_off)/kn ||
+        !sc || sc->dev != c->device || p->score_off > sc->bytes/4 ||
+        (size_t)p->cap > (sc->bytes/4-p->score_off)/(size_t)p->heads) return 0;
+    CcBuf *buf[] = {q,k,v,kc,vc,sc,o};
+    for (int i=0;i<7;i++) for (int j=i+1;j<7;j++) if (buf[i] == buf[j]) return 0;
+    g_st.ops += 3;
+    coli_launch(dory_scores_kernel,dim3(p->heads,(visible+63)/64),256,(size_t)p->hd*4,c->stream,
+                fp(q),fp(k),fp(v),fpw(kc),fpw(vc),fpw(sc),*p,first,visible);
+    if (!launched(c,"dory_scores")) return 0;
+    coli_launch(dory_softmax_kernel,dim3(p->heads),256,0,c->stream,fpw(sc),*p,visible);
+    if (!launched(c,"dory_softmax")) return 0;
+    coli_launch(dory_values_kernel,dim3(p->heads,(p->hd+255)/256),256,0,c->stream,fp(vc),fp(sc),fpw(o),*p,first,visible);
+    return launched(c,"dory_values");
+}
 #endif
 static int cc_rope(CcBuf *x, CcBuf *cs, const CcRope *p) {
     CcCtx *c = live();
@@ -3792,9 +3855,9 @@ static const ColiCudaChainOps g_cc_ops = {
     cc_fetch_at, cc_fetch_wait_at, cc_fetch_done_at,
     cc_ink2_caps_,
 #if !defined(__HIP__) && !defined(__HIP_PLATFORM_AMD__)
-    cc_dory_norm_, cc_dory_residual_,
+    cc_dory_norm_, cc_dory_residual_, cc_dory_point_, cc_dory_attention_, cc_dory_embedding_,
 #else
-    nullptr, nullptr,
+    nullptr, nullptr, nullptr, nullptr, nullptr,
 #endif
 };
 extern "C" const ColiCudaChainOps *coli_cuda_chain_ops(void) { return &g_cc_ops; }

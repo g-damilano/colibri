@@ -19,6 +19,7 @@ int main(void) {
     table.dory_norm = norm_stub;
     table.dory_residual = residual_stub;
     assert(!cc_dory_ready());
+    assert(!cc_dory_resident_ready());
     assert(!cc_dory_norm(NULL, NULL, NULL));
     assert(!cc_dory_residual(NULL, NULL, NULL, NULL, NULL));
     assert(calls == 0);
@@ -29,6 +30,7 @@ int main(void) {
     assert(calls == 0);
     table.dory_residual = residual_stub;
     assert(cc_dory_ready());
+    assert(!cc_dory_resident_ready()); /* old Dory norm/residual DLL is not a resident engine */
     assert(cc_dory_norm(NULL, NULL, NULL) == 42);
     assert(cc_dory_residual(NULL, NULL, NULL, NULL, NULL) == 84);
     assert(calls == 2);

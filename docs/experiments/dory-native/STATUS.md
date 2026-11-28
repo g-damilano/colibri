@@ -42,6 +42,95 @@ ahead of the user's publication-first gate.
 
 ## Current state
 
+### Resident-forward integration checkpoint (2026-11-28)
+
+`DORY_CUDA_RESIDENT=1` with the existing CUDA selection opts into a new serial
+device schedule (`c/dory_cuda_resident.h`). The validated host/matrix-offload
+schedule remains the default/reference. Packed physical tensors are uploaded
+once and shared by recurrent virtual layers and request states. Embeddings are
+decoded on device from their original packed tensor, not a converted table.
+Activation/reinjection buffers, normalization, scaled gates, residual fusion,
+attention, FP32 KV and final projection stay on the chain stream. Only requested
+full logits are downloaded; optional debug traces deliberately download hidden
+states. Sliding layers allocate bounded rings, while global layers retain the
+requested context. `last_loop` preserves serial overwrite order.
+
+Fresh backend compilation passed strict CUDA/MSVC warnings. The existing
+257 chain checks still pass. The Dory suite now passes **504 checks**, including
+12 multi-position attention configurations (head widths 7/64/128/256, grouped
+query, full context, window 5 wrapping repeatedly and window 1). Worst attention
+absolute error is `7.4505806e-08` against an independent scalar FP32/FP64 oracle.
+An initial **test compilation** failed because MSVC's `INFINITY` macro overflowed
+under NVCC's strict warning policy; using `numeric_limits<float>::infinity()`
+fixed the fixture, with no numerical threshold or assertion changes.
+
+The tiny full-forward fixture passes all **8 depth/cache cases**, with exact
+top-1, worst hidden/logit error `2.38418579e-07`, reset, isolation, output-head
+deferral and capacity/error guards. Counter assertions prove **0 bytes H2D per
+token** and **128 bytes D2H** (its complete 32-element FP32 logits), excluding
+explicit test-only hidden-state inspection. Its window-2 layers exercise cache
+wraparound.
+
+Original-checkpoint qualification now also **PASSES all 8 depth/cache cases**:
+`resident-forward-state.json` checks reset, isolation, head deferral, capacity,
+hidden/logit numerical gates and exact top-1 over six positions. It asserts
+**0 H2D bytes/token** and **524288 D2H bytes/token** (complete 131072-element
+FP32 logits), excluding explicit test-only hidden inspection. Independent
+NVIDIA FP32-weight oracle plus native CPU comparisons pass all 8 depth/cache
+cases over four positions: `resident-forward-numerical.json`. Worst oracle
+absolute error `0.0001316070556640625`, below the unchanged `0.001` gate.
+All RMSE/cosine/top-1 gates pass. This does not qualify default activation-
+quantized NVIDIA arithmetic or arbitrary long-context/model variants.
+
+Repeated same-binary QPC profiling passes (3 repetitions for each depth/cache
+configuration, 32 full-logit teacher-forced positions, context 256; original
+checkpoint). Four-loop `per_loop` medians improve **14.1655 → 32.0031 tok/s**
+(**2.2592x**); one-loop **37.1183 → 85.1872 tok/s** (**2.2950x**). Four-loop
+mean ITL median is **31.2470 ms**, versus about **70.59 ms** on the preserved
+schedule. Activation round trips drop from **22161408 bytes/token** to **524288
+bytes/token**, entirely the requested full-logit download; H2D is zero.
+`resident-performance-comparison.json` plus its raw structured per-run evidence
+record both cache modes. This is an internal same-binary baseline, **not** an
+external competitive-reference or autonomous-agent throughput claim. Logical
+matrix bytes/time is not measured DRAM bandwidth.
+
+Four-loop resident serving/API qualification also **PASSES**:
+`resident-serving-http.json` records request replay, cancellation/recovery,
+stop/EOS, HTTP non-streamed text, exact SSE agreement, stop strings and
+completions. The temporary API exited and cleaned up successfully. Its first
+invocation mistakenly passed a raw GGUF to the gateway, which
+requires the existing linked metadata snapshot directory; this pre-inference
+setup failure is retained separately and corrected without copying weights.
+An initial HTTP wrapper redirected output onto the acceptance tool's own log
+snapshot path, causing a Windows file-sharing error after assertions passed.
+The distinct-log rerun passes including cleanup; this was not an engine failure.
+Selected Dory gateway/profile/tokenizer/UI Python regressions pass (13 tests,
+2 skips), in addition to the CPU/parser/schema and existing-chain tests.
+Installed Colibri is unchanged. `resident-forward-foundation.json` retains
+fresh-build, device-stage, tiny-state and wide-primitive evidence separately.
+
+The widened primitive suite also completed: **174 cases, zero differing float
+bits**, including widths 65536 and 1048576; the v2 chain rebuild passes. Earlier
+162-case/source-hash evidence remains historical rather than overwritten.
+
+The milestone list below is chronological history; its earlier "active" and
+"not implemented" statements describe those earlier checkpoints, not the
+resident-forward state recorded above.
+
+Remaining priorities: batched prefill; prefix reuse/context continuation;
+device sampling where API-compatible; long-context/quantization/model-shape
+coverage; kernel/device-event profiling and launch/graph reduction; equivalent
+external reference/hardware bandwidth bounds; Linux CUDA and latest-upstream
+integration gates. Resident four-loop full-logit forward still issues **2706 chain-counted
+operations/token**, including **769 matrices**, and **one host wait/token**.
+These counts are not a measured kernel-launch breakdown. No diminishing-return
+or production-completion claim is justified.
+
+Provenance: the resident schedule, parameterized device stages and tests were
+implemented by OpenCode / OpenAI GPT-6.1 Sol, reusing Colibri chain APIs,
+existing device block decoders, RoPE and matrix kernels. No new third-party
+source, weights, binaries, raw private logs or compiler package is published.
+
 **Experimental implementation; not yet contribution-ready.** The earlier
 bounded Dory qualification passed, but the additional acceptance criteria
 below remain open. Do not infer general agent readiness or complete GPU

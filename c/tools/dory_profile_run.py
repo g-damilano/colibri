@@ -32,23 +32,37 @@ def main():
     parser.add_argument("--context", type=int, default=256)
     parser.add_argument("--final-logits", action="store_true",
                         help="Omit intermediate output heads; still serial prefill, not batched")
+    parser.add_argument("--resident", action="store_true",
+                        help="Profile the opt-in device-resident schedule")
+    parser.add_argument("--repeats", type=int, default=1)
     args = parser.parse_args()
+    if args.repeats < 1:
+        parser.error("--repeats must be positive")
     args.scratch.mkdir(parents=True, exist_ok=False)
     smi = os.environ.get("DORY_NVIDIA_SMI", "nvidia-smi")
     hardware = subprocess.check_output([smi, "--query-gpu=name,driver_version,memory.total",
                                         "--format=csv,noheader"], text=True).strip()
     record = {"passed": False, "source_commit": subprocess.check_output(
         ["git", "rev-parse", "HEAD"], text=True).strip(),
+        "source_commit_role": "HEAD at execution; source_sha256 identifies the tested worktree, which may include uncommitted changes",
         "engine_sha256": digest(args.engine), "cuda_backend_sha256": digest(args.engine.parent / "coli_cuda.dll"),
         "model_sha256": digest(args.model), "hardware": hardware,
         "workload": "one warmup token 1, then teacher-forced IDs (42+17*i)%vocab",
-        "output_heads": "final position only" if args.final_logits else "every position",
-        "interpretation": "matvec_seconds includes host copy, launch and blocking result wait; non_matvec is host residual",
-        "instrumentation_limits": "GPU telemetry samples include load/warmup. Transfer bytes derive from API shapes; not measured bus traffic.",
-        "cases": []}
-    env = dict(os.environ, GQ_EXACT="1", OMP_NUM_THREADS="8")
-    for loops, cache in ((1, "per_loop"), (4, "per_loop"), (1, "last_loop"), (4, "last_loop")):
-        name = f"loops{loops}-{cache}"
+         "output_heads": "final position only" if args.final_logits else "every position",
+         "execution": "resident" if args.resident else "matrix-offload",
+         "repeats": args.repeats,
+         "interpretation": ("Resident matrix timing fields unavailable; chain counters measure API transfers, not CUPTI bus traffic."
+                            if args.resident else "matvec_seconds includes host copy, launch and blocking result wait; non_matvec is host residual"),
+         "instrumentation_limits": "GPU telemetry samples include load/warmup and other GPU users. Memory-controller utilization is not DRAM bandwidth. Transfer bytes derive from API shapes; not measured bus traffic.",
+         "cases": []}
+    record["source_sha256"]={p:digest(Path(p)) for p in (
+        "c/dory.h","c/dory_cuda_resident.h","c/tools/dory_profile.c","c/tools/dory_profile_run.py")}
+    env = dict(os.environ, GQ_EXACT="1", OMP_NUM_THREADS="8",
+               DORY_CUDA_RESIDENT="1" if args.resident else "0")
+    configurations=[(loops,cache,repeat) for repeat in range(args.repeats)
+                    for loops,cache in ((1,"per_loop"),(4,"per_loop"),(1,"last_loop"),(4,"last_loop"))]
+    for loops, cache, repeat in configurations:
+        name = f"loops{loops}-{cache}-repeat{repeat}"
         telemetry = args.scratch / f"{name}-gpu.csv"
         with telemetry.open("wb") as output:
             monitor = subprocess.Popen([smi,
@@ -72,6 +86,7 @@ def main():
             raise RuntimeError(f"Profiler failed in {name}, exit={result.returncode}; inspect private logs")
         line = next(line for line in result.stdout.decode().splitlines() if line.startswith("{"))
         case = json.loads(line)
+        case["repeat"]=repeat
         samples = []
         for row in csv.reader(io.StringIO(telemetry.read_text())):
             if len(row) != 7:
@@ -87,7 +102,7 @@ def main():
             case["sampled_gpu_util_max_percent"] = max(x[0] for x in samples)
             case["sampled_memory_controller_util_mean_percent"] = sum(x[1] for x in samples) / len(samples)
             case["sampled_vram_peak_mib"] = max(x[2] for x in samples)
-        case["matvec_time_fraction"] = case["matvec_seconds"] / case["forward_seconds"]
+        case["matvec_time_fraction"] = None if args.resident else case["matvec_seconds"] / case["forward_seconds"]
         case["logical_matrix_gb_per_second"] = (
             case.get("logical_matrix_bytes_total", case["logical_matrix_bytes_per_token"] * case["tokens"])
             / case["forward_seconds"] / 1e9)

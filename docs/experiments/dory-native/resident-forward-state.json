@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "cases": [
+    "PASS resident depth=1 cache=per_loop max=8.77380371e-05 rmse=1.34051756e-05 cosine=0.999999999989 top1=exact H2D/token=0 D2H/token=524288 kv=2064384 reset/isolation/deferral/capacity=PASS",
+    "PASS resident depth=2 cache=per_loop max=7.0810318e-05 rmse=1.0404754e-05 cosine=0.999999999994 top1=exact H2D/token=0 D2H/token=524288 kv=3211264 reset/isolation/deferral/capacity=PASS",
+    "PASS resident depth=3 cache=per_loop max=6.98268414e-05 rmse=9.80521812e-06 cosine=0.999999999994 top1=exact H2D/token=0 D2H/token=524288 kv=4358144 reset/isolation/deferral/capacity=PASS",
+    "PASS resident depth=4 cache=per_loop max=0.000158369541 rmse=1.89744674e-05 cosine=0.999999999978 top1=exact H2D/token=0 D2H/token=524288 kv=5505024 reset/isolation/deferral/capacity=PASS",
+    "PASS resident depth=1 cache=last_loop max=8.77380371e-05 rmse=1.34051756e-05 cosine=0.999999999989 top1=exact H2D/token=0 D2H/token=524288 kv=2064384 reset/isolation/deferral/capacity=PASS",
+    "PASS resident depth=2 cache=last_loop max=9.83476639e-05 rmse=1.32745374e-05 cosine=0.999999999989 top1=exact H2D/token=0 D2H/token=524288 kv=2064384 reset/isolation/deferral/capacity=PASS",
+    "PASS resident depth=3 cache=last_loop max=0.000111341476 rmse=1.62184684e-05 cosine=0.999999999984 top1=exact H2D/token=0 D2H/token=524288 kv=2064384 reset/isolation/deferral/capacity=PASS",
+    "PASS resident depth=4 cache=last_loop max=0.000111579895 rmse=1.25983025e-05 cosine=0.99999999999 top1=exact H2D/token=0 D2H/token=524288 kv=2064384 reset/isolation/deferral/capacity=PASS"
+  ],
+  "scope": "Original checkpoint; resident versus validated matrix-offload schedule; six teacher-forced positions; reset/isolation/deferral/capacity; no per-token H2D; full FP32 logits only D2H",
+  "private_log_sha256": "4d93098a6bcf945fc08f8a09b6b88dd10d998ac721d9a8b90bdaddbe48f4eab5",
+  "binaries": {
+    "native": {
+      "sha256": "03f7fed5f665dd879cee9581128bab775f889847bc44b4d6ca2cf674ad04ec9c"
+    },
+    "reference": {
+      "sha256": "a90c17513062d415b0392875d4816ecf7df78691c572ed4e39293779d4ccd4a0"
+    }
+  },
+  "source_sha256": {
+    "c\\dory.c": "90b3decfcb62dde02009a97231aaab7866226e0b9ace1810789bf2572d704d46",
+    "c\\dory.h": "368cf9dfde9ea10e5a420d3102f8839118076649fbb3a736c10751fef45bf491",
+    "c\\tools\\dory_reference_logits.cpp": "1a9705c1e0f5356d555434355e41fe6825030176d8599fe7a36200f534f6da9b",
+    "c/dory_cuda_resident.h": "23da15ea35a0336be093476d2018b505ae5f4e9d9d1d9fe29261a56a06bc3514",
+    "c/dory_cuda_attention.cuh": "cf941dd73b3cd958e75ee2eaa7040cfff07032a4cceebb07c0eb58350da6df69",
+    "c/dory_cuda_kernels.cuh": "94f1917bfc31a754e9b7bf8daeabd1671c0f0584c29ef19c2ed9d843d9067a94",
+    "c/cuda_chain.h": "868e802976b0da0a8b995fc1c4949104af6384d967525a0ce1209e21c1d6af5a",
+    "c/cuda_chain.cu": "f01d4f81dc6728b5ff061efbbd0164f9fdee601b84473d343b50c4ebaa7434c4",
+    "c/backend_cuda.cu": "1491427803103b8c0efa1b73da53f672f8f7b8962e14db25687fed570d12e59d"
+  },
+  "installed_runtime_changed": false
+}

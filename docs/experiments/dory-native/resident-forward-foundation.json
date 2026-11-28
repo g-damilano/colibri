@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "scope": "Fresh backend, device stages and tiny full-forward transfer/state parity; not yet real-checkpoint or API/performance qualification",
+  "optional_environment": "DORY_CUDA_RESIDENT=1; GQ_EXACT=1; existing CUDA selection",
+  "existing_chain_checks_passed": 257,
+  "dory_chain_checks_passed": 504,
+  "attention_cases": [
+    "PASS Dory attention hd=7 H=4 KVH=2 cap=17 window=0 steps=17 max=5.96046448e-08 rmse=1.18187199e-08 cosine=1",
+    "PASS Dory attention hd=7 H=4 KVH=1 cap=5 window=5 steps=19 max=5.96046448e-08 rmse=1.38464596e-08 cosine=1",
+    "PASS Dory attention hd=7 H=2 KVH=2 cap=1 window=1 steps=7 max=0 rmse=0 cosine=1",
+    "PASS Dory attention hd=64 H=4 KVH=2 cap=17 window=0 steps=17 max=5.96046448e-08 rmse=1.25526037e-08 cosine=1",
+    "PASS Dory attention hd=64 H=4 KVH=1 cap=5 window=5 steps=19 max=7.4505806e-08 rmse=1.39764907e-08 cosine=1",
+    "PASS Dory attention hd=64 H=2 KVH=2 cap=1 window=1 steps=7 max=0 rmse=0 cosine=1",
+    "PASS Dory attention hd=128 H=4 KVH=2 cap=17 window=0 steps=17 max=6.70552254e-08 rmse=1.19072144e-08 cosine=1",
+    "PASS Dory attention hd=128 H=4 KVH=1 cap=5 window=5 steps=19 max=7.4505806e-08 rmse=1.46657394e-08 cosine=1",
+    "PASS Dory attention hd=128 H=2 KVH=2 cap=1 window=1 steps=7 max=0 rmse=0 cosine=1",
+    "PASS Dory attention hd=256 H=4 KVH=2 cap=17 window=0 steps=17 max=5.96046448e-08 rmse=1.3196459e-08 cosine=1",
+    "PASS Dory attention hd=256 H=4 KVH=1 cap=5 window=5 steps=19 max=6.70552254e-08 rmse=1.62427372e-08 cosine=1",
+    "PASS Dory attention hd=256 H=2 KVH=2 cap=1 window=1 steps=7 max=0 rmse=0 cosine=1"
+  ],
+  "tiny_state_cases": [
+    "PASS resident depth=1 cache=per_loop max=1.78813934e-07 rmse=3.79530048e-08 cosine=1 top1=exact H2D/token=0 D2H/token=128 kv=704 reset/isolation/deferral/capacity=PASS",
+    "PASS resident depth=2 cache=per_loop max=1.49011612e-07 rmse=3.06386609e-08 cosine=1 top1=exact H2D/token=0 D2H/token=128 kv=1152 reset/isolation/deferral/capacity=PASS",
+    "PASS resident depth=3 cache=per_loop max=1.1920929e-07 rmse=3.16197789e-08 cosine=1 top1=exact H2D/token=0 D2H/token=128 kv=1600 reset/isolation/deferral/capacity=PASS",
+    "PASS resident depth=4 cache=per_loop max=1.1920929e-07 rmse=3.6207489e-08 cosine=1 top1=exact H2D/token=0 D2H/token=128 kv=2048 reset/isolation/deferral/capacity=PASS",
+    "PASS resident depth=1 cache=last_loop max=1.78813934e-07 rmse=3.79530048e-08 cosine=1 top1=exact H2D/token=0 D2H/token=128 kv=704 reset/isolation/deferral/capacity=PASS",
+    "PASS resident depth=2 cache=last_loop max=1.78813934e-07 rmse=4.14880236e-08 cosine=1 top1=exact H2D/token=0 D2H/token=128 kv=704 reset/isolation/deferral/capacity=PASS",
+    "PASS resident depth=3 cache=last_loop max=1.78813934e-07 rmse=3.53225298e-08 cosine=1 top1=exact H2D/token=0 D2H/token=128 kv=704 reset/isolation/deferral/capacity=PASS",
+    "PASS resident depth=4 cache=last_loop max=2.38418579e-07 rmse=4.76213733e-08 cosine=1 top1=exact H2D/token=0 D2H/token=128 kv=704 reset/isolation/deferral/capacity=PASS"
+  ],
+  "wide_primitive_cases": 174,
+  "wide_primitive_differing_float_bits": 0,
+  "cpu_regressions": {
+    "native_C": true,
+    "optional_ABI_C": true,
+    "schema_tests": 4,
+    "native_parser_tests": 8,
+    "selected_python_CUDA_tests": 21,
+    "selected_python_CUDA_skipped": 11,
+    "failures": 0
+  },
+  "compilation_warnings": 0,
+  "source_sha256": {
+    "c/dory.h": "368cf9dfde9ea10e5a420d3102f8839118076649fbb3a736c10751fef45bf491",
+    "c/dory_cuda_resident.h": "23da15ea35a0336be093476d2018b505ae5f4e9d9d1d9fe29261a56a06bc3514",
+    "c/dory_cuda_attention.cuh": "cf941dd73b3cd958e75ee2eaa7040cfff07032a4cceebb07c0eb58350da6df69",
+    "c/dory_cuda_kernels.cuh": "94f1917bfc31a754e9b7bf8daeabd1671c0f0584c29ef19c2ed9d843d9067a94",
+    "c/cuda_chain.h": "868e802976b0da0a8b995fc1c4949104af6384d967525a0ce1209e21c1d6af5a",
+    "c/cuda_chain.cu": "f01d4f81dc6728b5ff061efbbd0164f9fdee601b84473d343b50c4ebaa7434c4",
+    "c/backend_cuda.cu": "1491427803103b8c0efa1b73da53f672f8f7b8962e14db25687fed570d12e59d",
+    "c/tests/dory_resident_harness.c": "59615512196a926d8be1df18168ec0df42a944ca8fca34020bdaafb8d1e83172",
+    "c/tests/test_dory_cuda_chain.cu": "7c180aafd2d92d83c92824e8c8764eb30ec702edb7ad0d13c9fbf6146dd1089c"
+  },
+  "artifact_sha256": {
+    "coli_cuda.dll": "0398ee945d64c5c554d692f6d9151b674c9361e59861663896db3b1600bac498",
+    "dory.exe": "03f7fed5f665dd879cee9581128bab775f889847bc44b4d6ca2cf674ad04ec9c",
+    "dory_resident_harness.exe": "9c2595766058654f7db0dbd3bf91e0babf940f600c24b6d1257020d732c203e0",
+    "dory_profile.exe": "817d5f911c4f5356c4d2d90b776bc2d7de0cc3fe3b41cffcc558cf3f2c217cae"
+  },
+  "private_log_sha256": {
+    "dory-resident-stages-v1-test-rerun.log": "55e5629a4310e4c1844811e5943a20a2bc8933b4a62d627e495f168298917535",
+    "dory-resident-tiny-state.log": "143cd11c9ce9271aca99807468e659421f2805568ac3defb7616d4cade4ea062",
+    "dory-device-primitives-wide.log": "fb49e07354886f0839f501e56ccb1bb5958dd33be70a88bad2fb762ddeffca30",
+    "dory-resident-stages-v1-build.log": "5bac4690c9e5fa901cc72d47ecdbd3b678023d88f56f95c26d68a4743ce76d57",
+    "dory-resident-stages-v1-test.log": "05c5095a18910e52cf338586fd8eb9ba1da21983668cba109a5897e9a4b170a8"
+  },
+  "retained_failed_probe": "Initial test compilation: MSVC INFINITY macro overflow under NVCC strict policy; replaced fixture macro with numeric_limits<float>::infinity(). No assertion or threshold changes.",
+  "installed_runtime_changed": false
+}

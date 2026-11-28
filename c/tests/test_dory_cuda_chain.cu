@@ -22,11 +22,73 @@ static void norm(float *x, int n, float eps) {
 static int equal(const std::vector<float> &a, const std::vector<float> &b) {
     return a.size() == b.size() && !std::memcmp(a.data(), b.data(), a.size() * sizeof(float));
 }
+static void attention_test(int hd, int heads, int kvh, int cap, int window, int steps) {
+    const int qn=heads*hd, kn=kvh*hd;
+    std::vector<float> q(qn), k(kn), v(kn), got(qn), want(qn);
+    std::vector<float> kh((size_t)steps*kn), vh(kh.size());
+    CcBuf *qb=cc_buf(qn*4,CC_DEV), *kb=cc_buf(kn*4,CC_DEV), *vb=cc_buf(kn*4,CC_DEV);
+    CcBuf *kc=cc_buf((size_t)cap*kn*4,CC_DEV), *vc=cc_buf((size_t)cap*kn*4,CC_DEV);
+    CcBuf *sc=cc_buf((size_t)cap*heads*4,CC_DEV), *ob=cc_buf(qn*4,CC_DEV);
+    ck(qb && kb && vb && kc && vc && sc && ob,"attention buffers");
+    double maxerr=0, squared=0, normgot=0, normwant=0, dot=0;
+    for (int pos=0;pos<steps;pos++) {
+        for (int j=0;j<qn;j++) q[j]=(float)((j*7+pos*3)%31-15)/17.f;
+        for (int j=0;j<kn;j++) {
+            k[j]=(float)((j*11+pos*5)%29-14)/19.f;
+            v[j]=(float)((j*13+pos*7)%37-18)/23.f;
+            kh[(size_t)pos*kn+j]=k[j]; vh[(size_t)pos*kn+j]=v[j];
+        }
+        CcDoryAttention p={heads,kvh,hd,pos,cap,window,0,0,0,0,0,0,0,sqrtf((float)hd)};
+        ck(cc_begin() && cc_write(qb,0,q.data(),qn*4) && cc_write(kb,0,k.data(),kn*4) &&
+           cc_write(vb,0,v.data(),kn*4),"attention inputs");
+        if (!pos) {
+            auto bad=p; bad.cap=cap+1;
+            ck(!cc_dory_attention(qb,kb,vb,kc,vc,sc,ob,&bad),"attention cache bounds");
+            bad=p; bad.q_off=SIZE_MAX;
+            ck(!cc_dory_attention(qb,kb,vb,kc,vc,sc,ob,&bad),"attention offset overflow");
+            ck(!cc_dory_attention(qb,kb,vb,kc,kc,sc,ob,&p),"attention alias refused");
+            bad=p; bad.sqrt_hd=std::numeric_limits<float>::quiet_NaN();
+            ck(!cc_dory_attention(qb,kb,vb,kc,vc,sc,ob,&bad),"attention invalid scale");
+        }
+        ck(cc_dory_attention(qb,kb,vb,kc,vc,sc,ob,&p) && cc_submit(1) &&
+           cc_read(ob,0,got.data(),qn*4),"attention execution");
+        int first=window && pos+1>window ? pos+1-window : 0;
+        for(int h=0;h<heads;h++) {
+            std::vector<float> scores(pos+1); float mx=-std::numeric_limits<float>::infinity(); double total=0;
+            for(int t=first;t<=pos;t++) {
+                float sum=0;
+                for(int j=0;j<hd;j++) sum+=q[h*hd+j]*kh[(size_t)t*kn+(h/(heads/kvh))*hd+j];
+                scores[t]=sum/p.sqrt_hd; mx=fmaxf(mx,scores[t]);
+            }
+            for(int t=first;t<=pos;t++) { scores[t]=expf(scores[t]-mx); total+=scores[t]; }
+            for(int j=0;j<hd;j++) {
+                float sum=0;
+                for(int t=first;t<=pos;t++) sum+=(scores[t]/(float)total)*vh[(size_t)t*kn+(h/(heads/kvh))*hd+j];
+                want[h*hd+j]=sum;
+            }
+        }
+        for(int j=0;j<qn;j++) {
+            double err=(double)want[j]-got[j]; maxerr=fmax(maxerr,fabs(err)); squared+=err*err;
+            normgot+=(double)got[j]*got[j]; normwant+=(double)want[j]*want[j]; dot+=(double)got[j]*want[j];
+        }
+    }
+    double rmse=sqrt(squared/((double)steps*qn)), cosine=dot/sqrt(normgot*normwant);
+    ck(maxerr<=.001 && rmse<=.0001 && cosine>=.99999999,"attention numerical gates");
+    std::printf("PASS Dory attention hd=%d H=%d KVH=%d cap=%d window=%d steps=%d max=%.9g rmse=%.9g cosine=%.12g\n",
+                hd,heads,kvh,cap,window,steps,maxerr,rmse,cosine);
+    for(CcBuf *b:{qb,kb,vb,kc,vc,sc,ob}) cc_free(b);
+}
 int main(void) {
     int device = 0;
     ck(coli_cuda_init(&device, 1), "backend init");
     ck(cc_init(device), "chain init");
     ck(cc_dory_ready(), "Dory optional operations present");
+    ck(cc_dory_resident_ready(), "Dory resident operations present");
+    for(int hd:{7,64,128,256}) {
+        attention_test(hd,4,2,17,0,17);
+        attention_test(hd,4,1,5,5,19);
+        attention_test(hd,2,2,1,1,7);
+    }
     for (int width : {7, 256, 2560, 16384}) {
         const int rows = 3, stride = width + 5, ys = width + 7;
         const size_t off = 3, yoff = 4;

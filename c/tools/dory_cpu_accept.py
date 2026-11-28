@@ -30,7 +30,11 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--cuda", action="store_true",
                         help="require native CUDA matvecs and compare GPU/CPU/reference")
+    parser.add_argument("--resident", action="store_true",
+                        help="qualify opt-in fully device-resident CUDA schedule")
     args = parser.parse_args()
+    if args.resident and not args.cuda:
+        parser.error("--resident requires --cuda")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     cases = []
     with tempfile.TemporaryDirectory(prefix="dory-cpu-") as scratch:
@@ -54,7 +58,8 @@ def main():
                 for label, command in zip(labels, commands):
                     result = subprocess.run(command, stdout=subprocess.PIPE,
                                             stderr=subprocess.STDOUT, timeout=600,
-                                            env=dict(os.environ, GQ_EXACT="1"))
+                                            env=dict(os.environ, GQ_EXACT="1",
+                                                     DORY_CUDA_RESIDENT="1" if args.resident and label=="native" else "0"))
                     log = args.out.parent / f"{args.out.stem}-{loops}-{cache}-{label}.log"
                     log.write_bytes(result.stdout)
                     if result.returncode:
@@ -97,7 +102,8 @@ def main():
         "passed": all(c["passed"] for c in cases),
         "oracle": "NVIDIA Dory graph; GGML decodes original matrices to FP32 in RAM",
         "native_arithmetic": "original GGUF packed weights; FP32 activations and KV",
-        "backend": "CUDA matvecs; host normalization/attention/cache" if args.cuda else "CPU",
+        "backend": ("CUDA resident packed weights/activations/recurrent state/attention/KV" if args.resident else
+                    "CUDA matvecs; host normalization/attention/cache" if args.cuda else "CPU"),
         "not_qualified": "default NVIDIA Q8_K/BF16 activation-kernel parity",
         "limits": {"max_error": .001, "max_rmse": .0001,
                    "min_cosine": .99999999, "top1_exact": True},
@@ -117,6 +123,10 @@ def main():
             path.name: digest(path)
             for path in args.native.parent.glob("*.dll")
         }
+    if args.resident:
+        for name in ("c/dory_cuda_resident.h", "c/dory_cuda_attention.cuh", "c/dory_cuda_kernels.cuh",
+                     "c/cuda_chain.h", "c/cuda_chain.cu", "c/backend_cuda.cu"):
+            result["source_sha256"][name] = digest(root / name)
     args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     raise SystemExit(0 if result["passed"] else 1)
 

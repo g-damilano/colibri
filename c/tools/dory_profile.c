@@ -77,6 +77,9 @@ int main(int argc, char **argv) {
     size_t tensor_count = 0, tensor_bytes = 0;
     coli_cuda_stats(0, &tensor_count, &tensor_bytes);
     profile = (MatvecProfile){0};
+    CcStats chain_before={0},chain_after={0};
+    cc_stats(&chain_before);
+    uint64_t matvecs_before=m->cuda_matvecs;
     double min_s = 1e30, max_s = 0, total_s = 0;
     for (int i = 0; i < tokens; i++) {
         /* Teacher-forced synthetic fixture, exactly the same token sequence
@@ -88,6 +91,12 @@ int main(int argc, char **argv) {
         total_s += elapsed;
         if (elapsed < min_s) min_s = elapsed;
         if (elapsed > max_s) max_s = elapsed;
+    }
+    cc_stats(&chain_after);
+    if(m->cuda_resident) {
+        profile.calls=m->cuda_matvecs-matvecs_before;
+        profile.upload_bytes=chain_after.bytes_up-chain_before.bytes_up;
+        profile.download_bytes=chain_after.bytes_down-chain_before.bytes_down;
     }
     uint64_t checksum = UINT64_C(14695981039346656037);
     const unsigned char *logit_bytes = (const unsigned char *)state.logits;
@@ -106,14 +115,20 @@ int main(int argc, char **argv) {
            "\"logical_matrix_bytes_per_token\":%llu,\"gpu_tensor_count\":%zu,"
            "\"gpu_tensor_bytes\":%zu,\"host_kv_bytes\":%zu,\"output_projection_calls\":%d,"
            "\"logical_matrix_bytes_total\":%llu,\"final_logits_fnv1a64\":\"%016llx\","
-           "\"final_logit0\":%.9g}\n",
+            "\"final_logit0\":%.9g,\"execution\":\"%s\",\"device_kv_bytes\":%zu,"
+            "\"matrix_api_timing_available\":%s,\"chain_waits\":%llu,\"chain_ops\":%llu,"
+            "\"latency_samples\":\"%s\"}\n",
            m->loops, argv[3], context, tokens, load_seconds, cold_forward_seconds,
            total_s, tokens / total_s, total_s * 1000 / tokens, min_s * 1000, max_s * 1000,
            profile.seconds, total_s - profile.seconds, (unsigned long long)profile.calls,
            (unsigned long long)profile.upload_bytes, (unsigned long long)profile.download_bytes,
            (unsigned long long)forward_matrix_bytes(m), tensor_count, tensor_bytes,
-           dory_state_kv_bytes(&state), final_only ? 1 : tokens,
-           (unsigned long long)logical_bytes, (unsigned long long)checksum, state.logits[0]);
+            m->cuda_resident?0:dory_state_kv_bytes(&state), final_only ? 1 : tokens,
+            (unsigned long long)logical_bytes, (unsigned long long)checksum, state.logits[0],
+            m->cuda_resident?"resident":"matrix-offload",m->cuda_resident?dory_state_kv_bytes(&state):0,
+            m->cuda_resident?"false":"true",
+            chain_after.waits-chain_before.waits,chain_after.ops-chain_before.ops,
+            final_only && m->cuda_resident?"enqueue-except-final-sync":"synchronous-logits");
     rc = 0;
 done:
     if (rc) fprintf(stderr, "dory_profile: %s\n", m->err);

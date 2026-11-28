@@ -11,6 +11,7 @@
 #include "gguf.h"
 #ifdef COLI_CUDA
 #include "backend_cuda.h"
+#include "cuda_chain.h"
 #endif
 
 #define DORY_MAX_LAYERS 512
@@ -37,7 +38,7 @@ typedef struct {
     int profile[DORY_MAX_LAYERS];
     DoryWeight embedding, output;
     float *output_scale;
-    int cuda_enabled, cuda_device;
+    int cuda_enabled, cuda_device, cuda_resident;
     uint64_t cuda_matvecs;
     DoryLayer layer[DORY_MAX_LAYERS];
 } DoryModel;
@@ -50,6 +51,9 @@ typedef struct {
     float *scores, *rows, *logits;
     void (*trace)(const float *, int, int, void *);
     void *trace_arg;
+#ifdef COLI_CUDA
+    struct DoryDeviceState *device;
+#endif
 } DoryState;
 
 static int dory_fail(DoryModel *m, const char *fmt, ...) {
@@ -132,6 +136,7 @@ static void dory_model_free(DoryModel *m) {
         DoryWeight *weights[] = {&l->q, &l->k, &l->v, &l->gate, &l->out, &l->up, &l->down};
         for (int j = 0; j < 7; j++) if (weights[j]->gpu) coli_cuda_tensor_free(weights[j]->gpu);
     }
+    if (m->cuda_resident) cc_shutdown();
     if (m->cuda_enabled) coli_cuda_shutdown();
 #endif
     free(m->embedding.raw); free(m->output.raw); free(m->output_scale);
@@ -249,6 +254,13 @@ static int dory_cuda_enable(DoryModel *m, int device) {
     if (!gq_exact_mode()) return dory_fail(m, "Dory CUDA requires GQ_EXACT=1 for FP32 block decoding");
     if (!coli_cuda_init(&device, 1)) return dory_fail(m, "CUDA initialization failed; no CPU fallback");
     m->cuda_enabled = 1; m->cuda_device = device;
+    const char *resident = getenv("DORY_CUDA_RESIDENT");
+    if (resident && strcmp(resident, "0")) {
+        if (strcmp(resident, "1")) return dory_fail(m, "DORY_CUDA_RESIDENT must be 0 or 1");
+        if (!cc_dory_resident_ready() || !cc_init(device))
+            return dory_fail(m, "Dory resident CUDA capability unavailable; no fallback");
+        m->cuda_resident = 1;
+    }
     return 0;
 #else
     (void)device;
@@ -275,7 +287,14 @@ static void dory_norm(float *x, int n) {
     for (int i = 0; i < n; i++) { x[i] *= r; x[i] *= scale; }
 }
 
+#ifdef COLI_CUDA
+#include "dory_cuda_resident.h"
+#endif
+
 static void dory_state_free(DoryState *s) {
+#ifdef COLI_CUDA
+    dory_device_free(s);
+#endif
     if (s->model) for (int i = 0; i < s->model->virtual_layers; i++) {
         if (s->keys) free(s->keys[i]);
         if (s->values) free(s->values[i]);
@@ -292,6 +311,9 @@ static int dory_state_init(DoryState *s, DoryModel *m, int capacity, int threads
     if (capacity < 1 || capacity > m->max_context || threads < 1 || threads > 256)
         return dory_fail(m, "invalid state capacity/thread count");
     s->capacity = capacity; s->threads = threads;
+#ifdef COLI_CUDA
+    if (m->cuda_resident) return dory_device_init(s);
+#endif
     const int q = m->nh * m->hd, k = m->nk * m->hd;
     int wide = m->d > q ? m->d : q;
     if (wide < m->f) wide = m->f;
@@ -328,6 +350,9 @@ static void dory_state_reset(DoryState *s) {
 }
 
 static size_t dory_state_kv_bytes(const DoryState *s) {
+#ifdef COLI_CUDA
+    if (s->device) return dory_device_kv_bytes(s);
+#endif
     size_t row = (size_t)s->capacity * s->model->nk * s->model->hd * sizeof(float);
     size_t bytes = 0;
     for (int i = 0; i < s->model->virtual_layers; i++) {
@@ -384,6 +409,9 @@ static int dory_forward_logits(DoryState *s, int token, int need_logits) {
     DoryModel *m = s->model;
     if (token < 0 || token >= m->vocab || s->position >= s->capacity)
         return dory_fail(m, "invalid token or context capacity exhausted");
+#ifdef COLI_CUDA
+    if (s->device) return dory_device_forward(s, token, need_logits);
+#endif
     const int d = m->d, q = m->nh * m->hd, k = m->nk * m->hd, pos = s->position;
     int64_t rb = gq_row_bytes(m->embedding.t->type, d);
     if (gq_dequant_row(m->embedding.t->type, m->embedding.raw + (int64_t)token * rb, s->h, d))

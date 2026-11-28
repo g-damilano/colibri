@@ -10,6 +10,62 @@ replaced during profiling.
 
 ## Initial baseline (2026-11-28)
 
+### First resident-forward comparison
+
+`resident-performance-comparison.json` summarizes three fresh-process runs
+per configuration, using the **same newly compiled executable/backend** for
+both schedules. Original checkpoint, FP32 activations/KV, unchanged depth,
+context capacity 256, one warmup token and 32 teacher-forced full-logit forwards.
+GPU work was serialized after numerical tests; baseline and resident groups
+were not interleaved. There was no desktop/installed runtime replacement.
+
+| Depth/cache | Matrix offload median tok/s | Resident median tok/s | Ratio |
+|---|---:|---:|---:|
+| 1 / per_loop | 37.1183 | 85.1872 | 2.2950x |
+| 4 / per_loop | 14.1655 | 32.0031 | 2.2592x |
+| 1 / last_loop | 37.1435 | 84.8594 | 2.2846x |
+| 4 / last_loop | 14.2872 | 32.3278 | 2.2627x |
+
+Four-loop per-loop median mean ITL is 31.2470 ms. The chain counters report
+zero H2D and 524288 D2H bytes per token (the entire FP32 logit vector), versus
+22161408 bytes of activation round trips in the matrix-offload schedule.
+Both preserve 769 matrix calls/token; the improvement eliminates their
+host/device activation round trips and host attention/norm/recurrent work,
+not model computation. Device-resident matrices now additionally include the
+packed embedding table, without a second converted copy.
+
+The corresponding 218.749 logical matrix GB/s is **not** measured DRAM
+bandwidth. Sampled GPU/memory-controller utilization and VRAM peaks include
+load/warmup and other GPU users; they do not prove compute-stage occupancy or
+isolated model VRAM. Full records:
+`resident-performance-offload.json`, `resident-performance-device.json`.
+This is not batched prefill, sampled autonomous decode, an external NVIDIA
+reference throughput comparison or diminishing-return evidence. Hundreds of
+matrix calls plus many pointwise/reduction launches remain per token; device
+sampling, prompt batching and launch/graph reduction remain high-priority work.
+The measured resident counter totals are 2706 chain-counted operations and
+one host wait per full-logit token. Matrices account for 769 of those operations.
+These API counters do not measure device execution time or actual kernel
+launch counts (some operations launch several kernels).
+
+Current integration note: `DORY_CUDA_RESIDENT=1` now selects a complete serial
+device forward schedule with shared packed physical weights, device embeddings,
+activations/reinjection, exact-normalization primitives, scaled pointwise gates,
+FP64-softmax-denominator attention and FP32 ring/global KV. The host schedule
+remains the default. This is **not batched prefill** and has not yet been
+promoted into installed Colibri. See the current checkpoint in `STATUS.md`.
+
+The tiny full-forward depth/cache tests assert zero H2D bytes within each token,
+and logits-only D2H; test-only hidden inspection happens outside those counters.
+Device attention is checked against an independent scalar oracle over 12
+configurations and repeated ring wraps. These are correctness/transfer claims,
+not throughput claims. The profiler now distinguishes resident versus
+matrix-offload execution and device versus host KV. Resident chain counters
+replace synchronous-matrix transfer estimates. Synchronous per-matrix timing
+is unavailable in resident mode; its zero-valued legacy timing fields must not
+be interpreted as zero GPU matrix work. Final-head-only runs label intermediate
+latency samples as enqueue times, not completed-token ITL.
+
 `performance-baseline.json` contains the high-resolution Windows QPC run.
 `performance-baseline-coarse-clock.json` retains the preliminary OpenMP-timer
 run; that timer had millisecond granularity and is not the preferred evidence.
