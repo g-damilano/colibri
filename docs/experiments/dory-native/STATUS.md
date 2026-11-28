@@ -42,6 +42,57 @@ ahead of the user's publication-first gate.
 
 ## Current state
 
+### Kernel-active / runtime-launch profiling checkpoint (2026-11-28)
+
+The CUDA-event interval ambiguity is now resolved using a **standalone CUPTI
+activity plugin**, loaded only by the private profiling executable after
+warmup. Concurrent-kernel activity preserves concurrency; no injection,
+installation, registry/global PATH change or production inference dependency.
+The official CUPTI 13.2.23 SDK archive was SHA-256 verified; only original
+collector/analyzer/build sources and structured summaries are published.
+`resident-cupti-baseline.json`.
+
+Three alternating trace-free/traced pairs per workload, four loops/per-loop,
+original checkpoint, context capacity 256:
+
+- Decode-shaped serial full-logit forward: trace-free median **32.0508 tok/s**,
+  traced **31.9121**. Eight tokens produce **17024 kernel launches** (2128/token).
+  Median kernel-active union **194.378 ms**, about **77.5%** of traced ROI.
+  Matrix kernels occupy about **84.3% of kernel duration**, attention about
+  **2.2%**, rather than the larger attention share of event intervals.
+- Batch-8 prefill: trace-free median **85.0186 prompt tok/s**, traced **83.9264**.
+  Sixty-four prompt positions produce **33202 launches**, including **6145
+  matrix kernels** and **18432 attention kernels**. Kernel-active union median
+  **612.528 ms**, about **80.3%** of ROI; matrices occupy about **87%** of kernel
+  duration, attention about **8.5%**.
+- All six traced runs have zero dropped/error records and match their paired
+  complete final-logit hashes. Runtime launch APIs are measured independently
+  (median unions 207.782 ms decode / 709.948 ms prefill) but overlap GPU work
+  and include driver/backpressure/tracer costs. **Do not add CPU/GPU or nested
+  driver/runtime times, or label non-kernel ROI as pure launch overhead.**
+
+Matrices are therefore the dominant active-work target. An optional
+`COLI_CUDA_BD_FLOAT_NR` experiment extends the existing packed-weight exact FP32
+multi-row kernel to up to eight rows, clamped by available shared memory.
+Default remains four rows; GQ_EXACT and scalar arithmetic are unchanged.
+The first fresh candidate passes 257 existing / 515 Dory checks and **24**
+independent NVIDIA depth/cache comparisons (row limits 2/4/8). It **fails the
+performance hypothesis**: three rotating-order trace-free repetitions give
+73.3977 / 85.5353 / 74.4466 prompt tok/s respectively. Row2 is 14.2% slower and
+row8 13.0% slower than default row4. Decode uses the identical single-row kernel;
+its observed variation is noise, not a claimed improvement.
+`exact-float-rows-v1.json`.
+
+CUPTI confirms no reported local allocation for the captured matrix kernels;
+the failed row8 candidate consumes large dynamic shared-input tiles (up to
+92288 bytes) and increases matrix-active time. The revision tests reading the
+same multi-row FP32 inputs through cached global loads rather than staging
+them in shared memory (`COLI_CUDA_BD_FLOAT_X=global`), removing that shared-input
+allocation while keeping arithmetic/packed weights unchanged. Single-row
+decode remains the proven shared path. Defaults remain shared/4; revision
+compilation and qualification are active, not yet claimed passing.
+Installed Colibri remains untouched.
+
 ### Device-timing / batched-prefill checkpoint (2026-11-28)
 
 The opt-in CUDA-event stage profiler is implemented and freshly compiled.

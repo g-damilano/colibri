@@ -67,6 +67,10 @@ int main(int argc, char **argv) {
     DoryModel *m = (DoryModel *)calloc(1, sizeof *m);
     DoryState state = {0};
     int *prompt=NULL;
+#ifdef _WIN32
+    int (*activity_stop)(void)=NULL;
+    int activity_active=0;
+#endif
     int rc = 1;
     if (!m) return 1;
     double start = profile_now();
@@ -76,6 +80,26 @@ int main(int argc, char **argv) {
     start = profile_now();
     if (dory_forward(&state, 1)) goto done;
     double cold_forward_seconds = profile_now() - start;
+#ifdef _WIN32
+    /* Standalone diagnostic plugin: absent from inference binaries and default
+     * profiling runs. Begin after load/warmup; stop only after completed logits. */
+    const char *activity_dll=getenv("DORY_ACTIVITY_DLL");
+    if(activity_dll) {
+        HMODULE activity=LoadLibraryExA(activity_dll,NULL,LOAD_WITH_ALTERED_SEARCH_PATH);
+        int (*activity_start)(const char *)=NULL;
+        FARPROC start_symbol=activity?GetProcAddress(activity,"dory_activity_start"):NULL;
+        FARPROC stop_symbol=activity?GetProcAddress(activity,"dory_activity_stop"):NULL;
+        _Static_assert(sizeof start_symbol==sizeof activity_start,"Windows function-pointer size");
+        _Static_assert(sizeof stop_symbol==sizeof activity_stop,"Windows function-pointer size");
+        memcpy(&activity_start,&start_symbol,sizeof activity_start);
+        memcpy(&activity_stop,&stop_symbol,sizeof activity_stop);
+        const char *output=getenv("DORY_ACTIVITY_OUT");
+        if(!activity_start || !activity_stop || !output || !activity_start(output)) {
+            dory_fail(m,"CUPTI activity probe initialization failed");goto done;
+        }
+        activity_active=1; /* keep module loaded until process exit */
+    }
+#endif
     size_t tensor_count = 0, tensor_bytes = 0;
     coli_cuda_stats(0, &tensor_count, &tensor_bytes);
     profile = (MatvecProfile){0};
@@ -103,6 +127,12 @@ int main(int argc, char **argv) {
         if (elapsed > max_s) max_s = elapsed;
         if(prefill)break;
     }
+#ifdef _WIN32
+    if(activity_active) {
+        activity_active=0;
+        if(!activity_stop()) {dory_fail(m,"CUPTI activity probe lost records/failed");goto done;}
+    }
+#endif
     cc_stats(&chain_after);
     if(m->cuda_resident) {
         profile.calls=m->cuda_matvecs-matvecs_before;
@@ -151,6 +181,9 @@ int main(int argc, char **argv) {
            prefill?"true":"false",prefill?total_s:0.,state.device?state.device->batch_rows:1);
     rc = 0;
 done:
+#ifdef _WIN32
+    if(activity_active && activity_stop)activity_stop();
+#endif
     if (rc) fprintf(stderr, "dory_profile: %s\n", m->err);
     free(prompt);
     dory_state_free(&state);

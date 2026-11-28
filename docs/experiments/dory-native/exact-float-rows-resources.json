@@ -1,0 +1,354 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "passed": true,
+      "roi_ms": 755.8037,
+      "kernel_count": 33202,
+      "kernel_active_union_ms": 610.647765,
+      "kernel_duration_sum_ms": 610.647765,
+      "kernel_active_fraction_of_roi": 0.8079449267051749,
+      "roi_without_traced_kernel_ms": 145.155935,
+      "runtime_api_count": 117349,
+      "runtime_api_union_ms": 733.3549,
+      "runtime_launch_count": 33202,
+      "runtime_launch_union_ms": 703.7726,
+      "runtime_launch_median_us": 4.1,
+      "driver_api_count": 4737,
+      "driver_api_union_ms": 0.4799,
+      "memcpy_bytes": 524288,
+      "memcpy_active_union_ms": 0.011104,
+      "kernel_groups": {
+        "attention": {
+          "count": 18432,
+          "active_sum_ms": 52.100966,
+          "percent_kernel_duration_sum": 8.532081665770118
+        },
+        "copy": {
+          "count": 16,
+          "active_sum_ms": 0.015265,
+          "percent_kernel_duration_sum": 0.00249980444946032
+        },
+        "embedding": {
+          "count": 64,
+          "active_sum_ms": 0.137728,
+          "percent_kernel_duration_sum": 0.022554409906011857
+        },
+        "matrix": {
+          "count": 6145,
+          "active_sum_ms": 531.57582,
+          "percent_kernel_duration_sum": 87.05113659099366
+        },
+        "normalization": {
+          "count": 3136,
+          "active_sum_ms": 10.241565,
+          "percent_kernel_duration_sum": 1.6771640849287315
+        },
+        "pointwise": {
+          "count": 2337,
+          "active_sum_ms": 2.703474,
+          "percent_kernel_duration_sum": 0.4427223278218336
+        },
+        "residual": {
+          "count": 1536,
+          "active_sum_ms": 12.306218,
+          "percent_kernel_duration_sum": 2.0152727489308013
+        },
+        "rope": {
+          "count": 1536,
+          "active_sum_ms": 1.566729,
+          "percent_kernel_duration_sum": 0.25656836719937887
+        }
+      },
+      "top_kernels": [
+        {
+          "name": "_Z11bd_gemv_f_kILi4EEvPfPKfPKjS4_iiiiii",
+          "count": 6144,
+          "active_sum_ms": 530.823622,
+          "median_us": 79.728,
+          "max_registers_per_thread": 80,
+          "max_dynamic_shared_bytes": 96816,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z18dory_scores_kernelPKfS0_S0_PfS1_S1_15CcDoryAttentionii",
+          "count": 6144,
+          "active_sum_ms": 25.199122,
+          "median_us": 4.16,
+          "max_registers_per_thread": 40,
+          "max_dynamic_shared_bytes": 1024,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z18dory_values_kernelPKfS0_Pf15CcDoryAttentionii",
+          "count": 6144,
+          "active_sum_ms": 16.100854,
+          "median_us": 2.592,
+          "max_registers_per_thread": 40,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z25dory_cuda_residual_kernelILi16EEvPKfS1_S1_Pfiif",
+          "count": 1536,
+          "active_sum_ms": 12.306218,
+          "median_us": 8.0,
+          "max_registers_per_thread": 48,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z19dory_softmax_kernelPf15CcDoryAttentioni",
+          "count": 6144,
+          "active_sum_ms": 10.80099,
+          "median_us": 1.7285,
+          "max_registers_per_thread": 38,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z21dory_cuda_norm_kernelILi32EEvPKfPfiiif",
+          "count": 768,
+          "active_sum_ms": 4.293753,
+          "median_us": 5.6,
+          "max_registers_per_thread": 64,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z21dory_cuda_norm_kernelILi1EEvPKfPfiiif",
+          "count": 1536,
+          "active_sum_ms": 2.996277,
+          "median_us": 1.9365,
+          "max_registers_per_thread": 27,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z21dory_cuda_norm_kernelILi16EEvPKfPfiiif",
+          "count": 832,
+          "active_sum_ms": 2.951535,
+          "median_us": 3.552,
+          "max_registers_per_thread": 48,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z17dory_point_kernelPfPKfS1_S1_S1_11CcDoryPoint",
+          "count": 2305,
+          "active_sum_ms": 2.669489,
+          "median_us": 1.152,
+          "max_registers_per_thread": 17,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z9cc_rope_kPfPKf6CcRope",
+          "count": 1536,
+          "active_sum_ms": 1.566729,
+          "median_us": 0.96,
+          "max_registers_per_thread": 22,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z11bd_gemv_f_kILi1EEvPfPKfPKjS4_iiiiii",
+          "count": 1,
+          "active_sum_ms": 0.752198,
+          "median_us": 752.198,
+          "max_registers_per_thread": 64,
+          "max_dynamic_shared_bytes": 11536,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z16dory_embedding_kPKjS0_Pfii",
+          "count": 64,
+          "active_sum_ms": 0.137728,
+          "median_us": 2.112,
+          "max_registers_per_thread": 40,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        }
+      ],
+      "dropped_records": 0,
+      "collector_errors": 0,
+      "limitations": "Traced-process kernel execution intervals, not device-wide utilization or DRAM bandwidth. Runtime API time includes nested driver work/backpressure and tracer overhead; driver/runtime and CPU/GPU intervals overlap and must not be added. Non-kernel ROI includes transfers, host scheduling/waits and trace effects, not exclusively launch cost. Trace-free runs are required for throughput claims.",
+      "configured_rows": 4
+    },
+    {
+      "passed": true,
+      "roi_ms": 855.2908,
+      "kernel_count": 33202,
+      "kernel_active_union_ms": 706.212309,
+      "kernel_duration_sum_ms": 706.212309,
+      "kernel_active_fraction_of_roi": 0.8256984747176048,
+      "roi_without_traced_kernel_ms": 149.078491,
+      "runtime_api_count": 121958,
+      "runtime_api_union_ms": 832.5495,
+      "runtime_launch_count": 33202,
+      "runtime_launch_union_ms": 796.8691,
+      "runtime_launch_median_us": 4.0,
+      "driver_api_count": 4736,
+      "driver_api_union_ms": 0.4137,
+      "memcpy_bytes": 524288,
+      "memcpy_active_union_ms": 0.011168,
+      "kernel_groups": {
+        "attention": {
+          "count": 18432,
+          "active_sum_ms": 51.990554,
+          "percent_kernel_duration_sum": 7.3618872593170845
+        },
+        "copy": {
+          "count": 16,
+          "active_sum_ms": 0.015264,
+          "percent_kernel_duration_sum": 0.002161389684868832
+        },
+        "embedding": {
+          "count": 64,
+          "active_sum_ms": 0.13776,
+          "percent_kernel_duration_sum": 0.019506881747086625
+        },
+        "matrix": {
+          "count": 6145,
+          "active_sum_ms": 627.255782,
+          "percent_kernel_duration_sum": 88.81971809415177
+        },
+        "normalization": {
+          "count": 3136,
+          "active_sum_ms": 10.228474,
+          "percent_kernel_duration_sum": 1.4483568000228668
+        },
+        "pointwise": {
+          "count": 2337,
+          "active_sum_ms": 2.718902,
+          "percent_kernel_duration_sum": 0.38499782081821515
+        },
+        "residual": {
+          "count": 1536,
+          "active_sum_ms": 12.291434,
+          "percent_kernel_duration_sum": 1.740472920587398
+        },
+        "rope": {
+          "count": 1536,
+          "active_sum_ms": 1.574139,
+          "percent_kernel_duration_sum": 0.22289883367071134
+        }
+      },
+      "top_kernels": [
+        {
+          "name": "_Z11bd_gemv_f_kILi8EEvPfPKfPKjS4_iiiiii",
+          "count": 5376,
+          "active_sum_ms": 478.640758,
+          "median_us": 91.169,
+          "max_registers_per_thread": 80,
+          "max_dynamic_shared_bytes": 92288,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z11bd_gemv_f_kILi4EEvPfPKfPKjS4_iiiiii",
+          "count": 768,
+          "active_sum_ms": 147.862475,
+          "median_us": 191.937,
+          "max_registers_per_thread": 80,
+          "max_dynamic_shared_bytes": 96816,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z18dory_scores_kernelPKfS0_S0_PfS1_S1_15CcDoryAttentionii",
+          "count": 6144,
+          "active_sum_ms": 25.148843,
+          "median_us": 4.128,
+          "max_registers_per_thread": 40,
+          "max_dynamic_shared_bytes": 1024,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z18dory_values_kernelPKfS0_Pf15CcDoryAttentionii",
+          "count": 6144,
+          "active_sum_ms": 16.063087,
+          "median_us": 2.56,
+          "max_registers_per_thread": 40,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z25dory_cuda_residual_kernelILi16EEvPKfS1_S1_Pfiif",
+          "count": 1536,
+          "active_sum_ms": 12.291434,
+          "median_us": 8.0,
+          "max_registers_per_thread": 48,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z19dory_softmax_kernelPf15CcDoryAttentioni",
+          "count": 6144,
+          "active_sum_ms": 10.778624,
+          "median_us": 1.728,
+          "max_registers_per_thread": 38,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z21dory_cuda_norm_kernelILi32EEvPKfPfiiif",
+          "count": 768,
+          "active_sum_ms": 4.28525,
+          "median_us": 5.568,
+          "max_registers_per_thread": 64,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z21dory_cuda_norm_kernelILi1EEvPKfPfiiif",
+          "count": 1536,
+          "active_sum_ms": 3.001311,
+          "median_us": 1.9525,
+          "max_registers_per_thread": 27,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z21dory_cuda_norm_kernelILi16EEvPKfPfiiif",
+          "count": 832,
+          "active_sum_ms": 2.941913,
+          "median_us": 3.552,
+          "max_registers_per_thread": 48,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z17dory_point_kernelPfPKfS1_S1_S1_11CcDoryPoint",
+          "count": 2305,
+          "active_sum_ms": 2.685397,
+          "median_us": 1.152,
+          "max_registers_per_thread": 17,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z9cc_rope_kPfPKf6CcRope",
+          "count": 1536,
+          "active_sum_ms": 1.574139,
+          "median_us": 0.96,
+          "max_registers_per_thread": 22,
+          "max_dynamic_shared_bytes": 0,
+          "max_local_bytes_per_thread": 0
+        },
+        {
+          "name": "_Z11bd_gemv_f_kILi1EEvPfPKfPKjS4_iiiiii",
+          "count": 1,
+          "active_sum_ms": 0.752549,
+          "median_us": 752.549,
+          "max_registers_per_thread": 64,
+          "max_dynamic_shared_bytes": 11536,
+          "max_local_bytes_per_thread": 0
+        }
+      ],
+      "dropped_records": 0,
+      "collector_errors": 0,
+      "limitations": "Traced-process kernel execution intervals, not device-wide utilization or DRAM bandwidth. Runtime API time includes nested driver work/backpressure and tracer overhead; driver/runtime and CPU/GPU intervals overlap and must not be added. Non-kernel ROI includes transfers, host scheduling/waits and trace effects, not exclusively launch cost. Trace-free runs are required for throughput claims.",
+      "configured_rows": 8
+    }
+  ],
+  "interpretation": "Failed row8 performance hypothesis diagnosed with concurrent-kernel activity and kernel resource metadata; not hardware occupancy or measured spill traffic."
+}

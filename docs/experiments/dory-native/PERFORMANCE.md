@@ -8,6 +8,81 @@ production objective. No production-performance completion or competitive
 throughput claim is made. Installed binaries/configuration are not being
 replaced during profiling.
 
+## CUPTI kernel-active versus host API baseline
+
+`resident-cupti-baseline.json` replaces event-interval attribution as the
+preferred kernel-active evidence. An original standalone collector uses the
+official, checksum-verified CUPTI 13.2.23 SDK privately; only the profiling tool
+loads it, after model load and one completed warmup. Concurrent-kernel activity
+does not force kernel serialization. Production inference has no CUPTI
+dependency. Raw traces remain private. No installer, registry, permissions or
+global environment changes were used.
+
+Three alternating trace-free/traced pairs, same executable/backend/checkpoint,
+four loops/per-loop, context capacity 256, FP32 arithmetic:
+
+| Workload | Trace-free tok/s | Traced tok/s | Kernel-active union / ROI | Matrix share of kernel duration |
+|---|---:|---:|---:|---:|
+| 8 serial full-logit forward positions | 32.0508 | 31.9121 | 77.53% | about 84.3% |
+| 64-position batch-8 final-head prefill | 85.0186 | 83.9264 | 80.33% | about 87.1% |
+
+All six traces contain zero dropped/error records and preserve paired complete
+final-logit hashes. Actual launch counts are **17024** for eight decode-shaped
+positions (**2128/token**) and **33202** for the prefill prompt, including 6145
+matrix and 18432 attention launches. Earlier chain counters are **not launch
+counts**, as already qualified; CUPTI now measures the difference.
+
+Decode median active union is 194.378 ms, matrices 163.779 ms and attention
+4.271 ms. Prefill median active union is 612.528 ms, matrices 533.221 ms and
+attention 52.257 ms. These are traced-process execution timestamps, not event
+intervals including host submission gaps. Attention's kernel-active shares
+(about 2.2% decode / 8.5% prefill) are smaller than its event-interval shares.
+
+Host runtime launch API intervals are measured independently: median unions
+207.782 ms decode and 709.948 ms prefill. **These overlap GPU work** and include
+nested driver activity, backpressure and trace costs; they are not pure CPU
+instruction overhead and must not be added to GPU execution time. ROI without
+a traced kernel includes transfers and host scheduling/waits, not exclusively
+launch overhead. Activity tracing does not measure DRAM bandwidth or prove
+device-wide occupancy. A strict synthetic analyzer test checks union overlap,
+ROI clipping, and rejection of dropped/missing/unknown timestamps.
+
+One strict host build initially rejected direct FARPROC-to-function casts;
+size-checked pointer representation copies fixed the Windows loader without
+disabling warnings. The collector itself compiled under MSVC `/W3 /WX /MD`.
+
+### Exact row-reuse candidate
+
+The measured matrix dominance motivates reusing decoded packed weights across
+more FP32 input rows in the existing `bd_gemv_f_k` kernel. Optional
+`COLI_CUDA_BD_FLOAT_NR=1|2|4|8` controls its maximum tile rows; actual rows remain
+bounded by the device's shared-memory limit. Invalid settings fail dispatch.
+The default is still 4 and single-row decode keeps the same kernel. GQ_EXACT
+remains enabled, with no activation quantization or changed scalar arithmetic.
+This extends a reusable Colibri primitive, not a checkpoint-specific matrix
+implementation.
+
+The first candidate builds warning-free and passes 257 existing / 515 Dory
+checks plus 24 independent NVIDIA depth/cache final-vector comparisons.
+However, three rotating-order timing-disabled repetitions **reject** both
+alternatives: row2 73.3977 prompt tok/s, row4 85.5353, row8 74.4466. The observed
+decode variation is not an improvement because all settings execute the same
+single-row kernel. `exact-float-rows-v1.json`. Row4 stays the default.
+
+Resource/activity probes show row4 matrix-active sum 530.824 ms for the prompt;
+row8 totals 626.503 ms (478.641 ms in its row8 kernel plus 147.862 ms in the
+shared-memory-limited row4 fallback). Captured matrix variants use at most 80
+registers/thread, up to about 92–97 KB dynamic shared memory, and report zero
+local bytes/thread. This does not measure occupancy or spill traffic, but
+does not support a claim that observed local-memory allocation caused the loss.
+
+The next revision offers `COLI_CUDA_BD_FLOAT_X=global` for **multi-row only**:
+reuse identical FP32 global input values through the device caches without
+reserving/staging a shared-input tile. Decode remains the reference shared
+path; defaults stay shared/4. Packed decoding, float accumulation order and
+GQ_EXACT do not change. This tests shared-memory/locality tradeoffs rather than
+assuming more row reuse wins. Compilation and qualification remain active.
+
 ## Resident device intervals and prefill scheduling (2026-11-28)
 
 `resident-device-timing.json`: opt-in `DORY_CUDA_TIMING=1` allocates reusable
