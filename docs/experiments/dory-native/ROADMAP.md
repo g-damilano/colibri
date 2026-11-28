@@ -94,9 +94,15 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+EXP-CPU-TOKENIZE-REFERENCE-001 executed once: INVALID_REFERENCE_NOISE on
+long worker2 quartet2 (7.497643% >2%); laterworkers cancelled,0candidate/GPU.
+Defer CPUtiming; do not repeat sealed design or infer cache/usefulness from
+invalid long block. Next only non-timing attribution/eligibility evidence or
+separately justified redesign. NO_CHANGE retained. E117/E118.
+
 EXP-CPU-TOKENIZE-QPC-001: recorder/protocol CPU qualification passes
 44tests/111subtests; real QPC image built but unrun, 48-file seal verified.
-Next: single bounded reference-only campaign against unchanged plan; no
+Its then-next reference-only campaign is now closed negative above; no
 candidate/cache implementation or NR4 reopening. E115/E116.
 
 EXP-CPU-TOKENIZE-BASELINE-001 untimed prep passes:21tests/65subtests,34bound

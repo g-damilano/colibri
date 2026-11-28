@@ -6,10 +6,17 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+H-CPU-TOKENIZE stable-reference prediction failed in sole live CPUcampaign:
+short block locally valid (0.083955ms/encode), long quartet2 RR7.497643%
+violates2%; workers3/4cancelled. Cause unknown, not evidence for cache gain
+or equivalence with GPUnoise causes. Cost/usefulness across histories and
+repeat eligibility unresolved; timing deferred, no retry. E117/E118.
+
 H-CPU-TOKENIZE instrumentation feasibility now supported by synthetic native
 clock/encoder and actual Windows Job failure tests (44tests/111subtests).
 This does not measure encoder cost or qualify actual QPC/desktop stability.
-Real image remains unrun; independent reference-only controls are next.
+That was pre-execution evidence; the live negative above supersedes its
+then-next reference-only control plan.
 
 H-CPU-TOKENIZE now has untimed identity-matched baseline vectors:actual
 serving tokenizer c807fb1d(not earlier748dddee staging copy),TOK_NFCoff,

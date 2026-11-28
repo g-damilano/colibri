@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-CPU-TOKENIZE-REFERENCE-001: single live run,2workers/2576encodes;
+short block passes locally, long quartet2 RR7.497643% fails2%, remaining
+2workers cancelled. 3.8039147s measured spans,5.1567583s outer wall wrapper.
+48file seal/rawstdout/decision/cleanup replay pass; controls not qualified.
+Retain negative; no retry/candidate/GPU/integration. E117/E118.
+
 EXP-CPU-TOKENIZE-QPC-001: reference-only recorder/protocol CPU tests pass
 44tests/111subtests; frozen plan/preparation/build/48-file seal verified.
 Real image compiled/offline QPC imports checked, never executed. Retain

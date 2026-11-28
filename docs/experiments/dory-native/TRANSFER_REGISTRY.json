@@ -35,6 +35,8 @@
     }
   },
   "evidence": [
+    {"id":"E117","path":"docs/experiments/dory-native/cpu-tokenizer-reference-live.md","kind":"negative_actual_CPU_reference_control_campaign","scope":"Single run;short locally valid,long worker2 RR7.497643% exceeds2%;workers3/4cancelled,no retry/candidate/GPU"},
+    {"id":"E118","path":"docs/experiments/dory-native/cpu-tokenizer-reference-live-result.json","kind":"CPU_reference_noise_receipt_and_artifact_replay","scope":"48file seal/2workers/2576encodes/3.8039147s measured spans;controls unqualified,not a gain or cache usefulness estimate"},
     {"id":"E115","path":"docs/experiments/dory-native/cpu-tokenizer-qpc-qualification.md","kind":"CPU_reference_recorder_protocol_qualification","scope":"Synthetic native clock/encoder and actual Job failure tests; real QPC worker built/offline validated, not executed"},
     {"id":"E116","path":"docs/experiments/dory-native/cpu-tokenizer-qpc-qualification-result.json","kind":"CPU_recorder_build_identity_test_receipt","scope":"44tests/111subtests;48file seal;zero actual reference measurements/candidate/GPU/performance credit"},
     {"id":"E113","path":"docs/experiments/dory-native/cpu-tokenization-preparation.md","kind":"actual_CPU_tokenizer_preparation_and_control_declaration","scope":"Qualified serving JSON/build/renderedinputs/complete native+HFIDs;CPUreference plan sealed/notrun,no cache or timing"},
@@ -404,15 +406,15 @@
         "id":"M15","name":"CPU request preparation phase attribution","layer":"shared_tokenizer_observer_with_Dory_scope_adapter","owner":"parent CPU-only G0",
         "sources":[{"path":"c/dory_serve.h","symbols":["dory_serve"]},{"path":"c/tok.h","symbols":["tok_encode"]},{"path":"c/tests/dory_tokenize_harness.c","symbols":["main"]},{"path":"c/tools/dory_lifecycle_g0.py","symbols":["scale_plan","source_contract","DeferredCopies","lifetime_discriminator"]},{"path":"c/tools/dory_tokenizer_baseline.py","symbols":["cases","control_plan","prepare","run_leaf","bootstrap"]},{"path":"c/tests/dory_tokenizer_capacity.c","symbols":["main"]},{"path":"c/tools/dory_tokenizer_qpc.py","symbols":["build","verify_build","verify","normalize","run","invoke","bootstrap"]},{"path":"c/tests/dory_tokenizer_qpc.c","symbols":["main"]},{"path":"c/tests/dory_tokenizer_qpc.h","symbols":["dt_clock_init","dt_read","dt_deadline"]}],
         "commit_anchor":"c3b91d4994297d7cd15e05359b108da9ae0b1acb",
-        "status":"CPU_reference_recorder_protocol_qualified_real_clock_reference_campaign_not_run",
+        "status":"actual_CPU_reference_campaign_noise_failed_timing_deferred_NO_CHANGE",
         "dependencies":["exact rendered UTF8/tokenizer/build macro identity","complete native token IDs and capacity semantics","independently qualified CPU reference controls before candidate timing","actual repeat eligibility unknown"],
         "interactions":["prefix reuse is checked after encoding","NFC/special tokens/BPE boundary semantics","state initialization before READY is not warm preparation","no GPU inference required for tokenizer baseline"],
-        "evidence":["E111","E112","E113","E114","E115","E116"],
-        "local_observation":"Untimed native+HFvectors/capacities passed;actual22/1047screen tokens. CPU recorder/protocol44tests/111subtests passed with synthetic clock/encoder and actual Jobfailures. Real QPCimage built/offline inspected,unrun;48file seal binds preparation/plan/build/observer. No tokenization timing,reference noise qualification or cache value. Prior217upload-lifetime witness remains CPUmodel only.",
+        "evidence":["E111","E112","E113","E114","E115","E116","E117","E118"],
+        "local_observation":"Sole actual CPUreference campaign:short locally valid0.083955ms/encode,longworker2quartet2 RR7.497643% fails2%,laterworkers cancelled.2starts/2576encodes/48file seal/completeID+guard/cleanup replay pass. Campaign controls unqualified;timing deferred,no retry or cache benefit inference. Prior217upload-lifetime witness remains CPUmodel only.",
         "conditional_prior":{"direction":"unknown including negligible preparation cost","range":"no gain estimate or repeat-rate assumption","interaction":"component latency cannot be projected into decode throughput or HTTP TTFT without matched fractions"},
         "reuse":"Lifecycle/metric separation and exact token-ID observer;not a memoization implementation.",
         "adaptation":"Recipient render/template/tokenizer/NFC/mutable state/capacity must be mapped;no copied Dory timing thresholds as measured effects.",
-        "minimal_matched_test_plan":"E115-E116CPU recorder/protocol tests pass;next single independent reference-only CPUcampaign against48file identity/frozen preparation+plan,actual22/1047token inputs. First clock/timer/noise/identity/cleanup failure cancels laterworkers,no retries. No candidate/cache or model inference;2msrule scoped to tested histories.",
+        "minimal_matched_test_plan":"E117-E118single CPUreference campaign failed noise;do not rerun completed design for assurance or candidate timing. Next non-timing ownership/eligibility evidence;any timing reopening needs new decision-specific falsifiable design and independent controls. No recipient runs or cache implementation;2msclosure unresolved.",
         "negative_transfer_flags":["unknown_repeat_eligibility","UTF8_not_token_prefix","BPE_boundary_changes","tokenizer_or_NFC_mismatch","cold_init_not_warm_TTFT","CPU_mock_not_CUDA_proof"],
         "prediction_error":null
       }

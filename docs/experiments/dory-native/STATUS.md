@@ -2,10 +2,15 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
-Latest: reference-only QPC recorder/protocol CPU qualification passes
+Latest: sole CPU reference campaign stopped on worker2 long-input RR noise
+7.497643% >2%. Worker1 short locally valid at0.083955ms/encode; workers3/4
+cancelled. 2576encodes,0candidate/GPU. Campaign controls unqualified; timing
+route deferred, no retry. See `cpu-tokenizer-reference-live.md` (E117/E118).
+
+Preceding evidence: reference-only QPC recorder/protocol CPU qualification passes
 44tests/111subtests, including synthetic native clock and actual Job failures.
-Real worker built/offline inspected, NOT executed; 48-file seal retained.
-Reference controls and cost remain unmeasured. See `cpu-tokenizer-qpc-qualification.md`.
+At that qualification checkpoint the real worker was unexecuted; 48-file
+seal retained. Superseded by the live negative above; see `cpu-tokenizer-qpc-qualification.md`.
 
 Latest CPU tokenizer preparation passes21tests/65subtests. Actual serving
 tokenizer/build/rendered bytes bound;6complete vectors(1167IDs) match native

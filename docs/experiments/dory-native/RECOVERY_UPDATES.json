@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-CPU-TOKENIZER-REFERENCE-LIVE",
+      "path": "docs/experiments/dory-native/cpu-tokenizer-reference-live.md",
+      "sha256": "a0ac443d8b4e0269897d2900525d64b46ba85b7567f3814aeb20103a880b97e7",
+      "lf_normalized_sha256": "a0ac443d8b4e0269897d2900525d64b46ba85b7567f3814aeb20103a880b97e7",
+      "bytes": 6048,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-REFERENCE-001",
+      "interpretation": "Single actual reference-only CPU campaign stopped at longworker2quartet2 RR7.497643%>2%;laterworkers cancelled. Short locally valid but campaign controls unqualified;no retry,cache/candidate/GPU or performance credit."
+    },
+    {
+      "id": "EVD-CPU-TOKENIZER-REFERENCE-LIVE-RECEIPT",
+      "path": "docs/experiments/dory-native/cpu-tokenizer-reference-live-result.json",
+      "sha256": "9c69867e5822299657d4aca2ed545ab79a8c8483fd2d3fa1d3ed3a22772c71fb",
+      "lf_normalized_sha256": "9c69867e5822299657d4aca2ed545ab79a8c8483fd2d3fa1d3ed3a22772c71fb",
+      "bytes": 3338,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-REFERENCE-001",
+      "interpretation": "48file seal/7campaignfiles/rawstdout/noise-stop/cleanup replay pass.2workers/2576encodes/40batches/3.8039147s measuredspans,0candidate/GPU. INVALID_REFERENCE_NOISE retained,timing deferred;negative result not a gain."
+    },
+    {
       "id": "EVD-CPU-TOKENIZER-QPC-QUALIFICATION",
       "path": "docs/experiments/dory-native/cpu-tokenizer-qpc-qualification.md",
       "sha256": "52da4a679637bd39daf36d7742e8620af6fc9c4e454ac4d034752d0ffd60b0ee",

@@ -47,6 +47,10 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Sole CPUreference campaign completed early-stop: longworker2 noise7.497643%
+fails2%; workers3/4cancelled. No owned worker remains, logs released.
+CPUtiming deferred/no retry;0GPU/candidate, installed NO_CHANGE unchanged.
+
 CPU QPC recorder/protocol qualification complete, 44tests/111subtests;
 synthetic clock/encoder only in native execution tests. Real-clock worker
 unrun. Next reference-only CPU campaign is separate; GPU queue unchanged.

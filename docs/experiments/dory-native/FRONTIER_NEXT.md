@@ -1,5 +1,10 @@
 # Residual frontier: next minimum discriminators
 
+CPUreference campaign now closed negative: `cpu-tokenizer-reference-live.md`.
+Long worker2 RR7.497643% fails2%; no retry, no candidate timing/cache patch.
+Next queue is non-timing attribution/eligibility evidence, not another warmup
+search. Any future timing redesign needs distinct falsifiable information.
+
 CPU recorder/protocol now qualified with synthetic native clock and Job
 failures: `cpu-tokenizer-qpc-qualification.md`, 44tests/111subtests.
 Real worker remains unrun. Next single sealed reference-only campaign;
