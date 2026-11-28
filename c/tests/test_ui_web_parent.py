@@ -35,6 +35,18 @@ class CommandTest(unittest.TestCase):
         serve = ["python3", "/c/coli", "serve", "--model", "/m"]
         self.assertEqual(models.serve_argv(serve), serve)
 
+    def test_native_desktop_api_only_flag_is_not_forwarded_to_serve(self):
+        for ui_flags in (["--no-ui"], ["--no-ui", "--no-browser"],
+                         ["--ui-port", "18790", "--no-ui"]):
+            with self.subTest(ui_flags=ui_flags):
+                tail = ["--model", "/registered/dory", "--port", "8001",
+                        "--ctx", "2048", "--gpu", "auto",
+                        "--api-key", "synthetic-test-key"]
+                argv = ["python", "/c/coli", "web", *ui_flags, *tail]
+                self.assertEqual(models.serve_argv(argv),
+                                 ["python", "/c/coli", "serve", *tail])
+                self.assertIn("--no-ui", argv)  # caller's command is not mutated
+
 
 @unittest.skipUnless(sys.platform.startswith("linux"), "Linux /proc")
 class StopTest(unittest.TestCase):

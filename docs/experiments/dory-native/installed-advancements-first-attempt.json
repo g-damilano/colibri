@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "experiment_id": "EXP-INSTALLED-UPDATE-001",
+  "stage": "Actual native desktop model switching",
+  "completed_checks": ["desktop_discovery"],
+  "cause": "The native desktop starts coli web --no-ui. The UI's web-to-serve conversion removed --no-browser and --ui-port but retained --no-ui, which coli serve rejects.",
+  "observed_error": "coli: error: unrecognized arguments: --no-ui",
+  "inference_failure": false,
+  "scope": "Installed switch/lifecycle claim fails. Native numerical/backend evidence remains identity-matched and is not relabelled a failure.",
+  "action": "Repair the earliest command-conversion cause, add adversarial native-desktop tests, rerun regression and actual installed switching.",
+  "streak_credit": 0,
+  "private_credentials_or_generated_text_published": false
+}

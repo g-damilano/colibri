@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "experiment_id": "EXP-INSTALLED-UPDATE-001",
+  "cause": "Native desktop --no-ui leaked through web-to-serve command conversion.",
+  "negative_control_before_repair": {
+    "command": "python -m pytest tests/test_ui_web_parent.py -k native_desktop_api_only -q",
+    "failed_subtests": 3,
+    "unexpected_forwarded_flag": "--no-ui"
+  },
+  "repair": "Drop --no-ui alongside --no-browser during web-to-serve conversion only; retain model, context, GPU, API port and authentication options.",
+  "command_after_repair": "python -m pytest tests/test_ui_web_parent.py tests/test_ui_model_switch.py tests/test_ui_model_windows.py tests/test_ui_owned_gateway_process.py tests/test_ui_gateway.py tests/test_ui_model_jobs.py tests/test_dory_experimental_install.py -q",
+  "working_directory": "c",
+  "tests_passed": 53,
+  "tests_skipped": 15,
+  "subtests_passed": 3,
+  "seconds": 4.58,
+  "limitations": "Focused UI repair evidence; a fresh full regression and installed native desktop rerun are still required."
+}

@@ -218,7 +218,8 @@ def serve_argv(argv):
     if cmd != "web":
         return list(argv)
     at = next(i for i, a in enumerate(argv[:3]) if os.path.basename(a) == "coli") + 1
-    rest = [a for a in _without(argv[at + 1:], ("--ui-port",)) if a != "--no-browser"]
+    rest = [a for a in _without(argv[at + 1:], ("--ui-port",))
+            if a not in ("--no-browser", "--no-ui")]
     return argv[:at] + ["serve"] + rest
 
 
