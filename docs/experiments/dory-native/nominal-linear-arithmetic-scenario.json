@@ -1,0 +1,70 @@
+{
+  "analysis_valid": true,
+  "nominal_fp32_peak_flops_s": 56340480000000.0,
+  "cuda_cores": 10752,
+  "nominal_boost_ghz": 2.62,
+  "rows": [
+    {
+      "prefill": false,
+      "batch": 8,
+      "loops": 4,
+      "cache": "per_loop",
+      "context": 256,
+      "tokens": 32,
+      "output_projections": 32,
+      "conventional_dense_linear_flops": 585189294080,
+      "conventional_dense_linear_flops_per_token": 18287165440.0,
+      "optimistic_linear_only_seconds_at_nominal_peak": 0.01038665794256634,
+      "optimistic_linear_only_tok_s_at_nominal_peak": 3080.8755017201834,
+      "observed_packed_median_tok_s": 31.88694805
+    },
+    {
+      "prefill": true,
+      "batch": 8,
+      "loops": 4,
+      "cache": "per_loop",
+      "context": 256,
+      "tokens": 64,
+      "output_projections": 1,
+      "conventional_dense_linear_flops": 1128100003840,
+      "conventional_dense_linear_flops_per_token": 17626562560.0,
+      "optimistic_linear_only_seconds_at_nominal_peak": 0.02002290367139222,
+      "optimistic_linear_only_tok_s_at_nominal_peak": 3196.3396044021415,
+      "observed_packed_median_tok_s": 94.64332915
+    },
+    {
+      "prefill": true,
+      "batch": 16,
+      "loops": 4,
+      "cache": "per_loop",
+      "context": 256,
+      "tokens": 64,
+      "output_projections": 1,
+      "conventional_dense_linear_flops": 1128100003840,
+      "conventional_dense_linear_flops_per_token": 17626562560.0,
+      "optimistic_linear_only_seconds_at_nominal_peak": 0.02002290367139222,
+      "optimistic_linear_only_tok_s_at_nominal_peak": 3196.3396044021415,
+      "observed_packed_median_tok_s": 103.087644
+    },
+    {
+      "prefill": true,
+      "batch": 64,
+      "loops": 4,
+      "cache": "per_loop",
+      "context": 256,
+      "tokens": 64,
+      "output_projections": 1,
+      "conventional_dense_linear_flops": 1128100003840,
+      "conventional_dense_linear_flops_per_token": 17626562560.0,
+      "optimistic_linear_only_seconds_at_nominal_peak": 0.02002290367139222,
+      "optimistic_linear_only_tok_s_at_nominal_peak": 3196.3396044021415,
+      "observed_packed_median_tok_s": 111.59669199999999
+    }
+  ],
+  "unconstrained_gpu_reference_qualified": false,
+  "diminishing_returns_established": false,
+  "limitations": "Nominal dense-FP32 linear-work roofline from validated profiler accounting.\n\nNo model bytes or GPU execution are needed. F32 logical weight bytes count\nmatrix elements once per activation row and virtual recurrence; divide by\nfour for elements, multiply by two for conventional multiply-add FLOPs.\nThis is NOT a complete inference ceiling, measured utilization or proof of\nphysical residency. It excludes normalization, FP64 sums, attention, gates,\nunpacking, memory traffic, launches and synchronization.\n Nominal boost is a specification, not an observed maximum clock. FMA peak assumes two conventional FLOPs per core-cycle; explicit multiply/add kernels need not attain it. This optimistic arithmetic-only scenario is not an optimal-algorithm bound. Reference timings under memory pressure are deliberately not used as a ceiling. Logical weight bytes are NOT measured DRAM traffic. No bandwidth roofline is inferred.",
+  "evidence_sha256": "b4415dfb9e7a3dbb9720d6da6e806c19f543a060ecb5b4ad2fb6952e998c11c7",
+  "hardware_source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/",
+  "runner_sha256": "0d7257660ba163724620a51a941f77675f6d7ce5bd173dd63d079825d44242c3"
+}
