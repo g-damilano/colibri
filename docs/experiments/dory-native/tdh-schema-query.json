@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "scope": "TDH manifest metadata enumeration/parsing only; not trace/coverage",
+  "descriptors": 714,
+  "all_schema_reads_succeeded": true,
+  "source_lf_sha256": "1fc38233638926e7d48afa611e85517b589a25e7dbd526e71d142b6ba76653ea",
+  "abi": {
+    "descriptor": 16,
+    "property": 24,
+    "info": 136,
+    "property_array_offset": 112
+  },
+  "gpu_queries": 0,
+  "trace_sessions_started": 0,
+  "trace_events_consumed": 0,
+  "gpu_runs": 0,
+  "actual_device_mapping": null,
+  "rundown_closure_verified": false,
+  "final_watermark_verified": false,
+  "live_admission_qualified": false,
+  "gpu_execution": "HOLD",
+  "schema_reads": 714,
+  "schema_failures": 0,
+  "private_schema_json_sha256": "7a0f84c75e217929291be6f9333d21869069bb40f9a5f15ae2dd97375d9c8b16",
+  "exit_code": 0,
+  "elapsed_seconds": 0.5104032000017469,
+  "stdout_sha256": "5aed7bf5400f09ab739477094ea58c1ce2eabbb7a8384afe1615a5f61f59b234",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "collector_snapshot_lf_sha256": "1fc38233638926e7d48afa611e85517b589a25e7dbd526e71d142b6ba76653ea",
+  "replay_source_lf_sha256": "522d9d95d5bcd13e9fc47167c89f767e218da17a6a5478dd26c7f42177a8cc1a",
+  "all714_raw_schemas_replayed_identically": true,
+  "status_hardening": "Original query had0failures; final code now labels partial reads failed and returns nonzero CLI. Replayed retained bytes without repeating TDH query."
+}

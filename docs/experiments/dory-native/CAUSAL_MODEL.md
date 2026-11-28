@@ -6,6 +6,14 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+TDH closes metadata availability, not physical coverage:all714 installed
+schemas readable and descriptor-bound. Context/device/queue keys are candidate
+correlations; SchedulingLog432 binary data requires an inner-format/producer
+contract. No opcode4 in this installed manifest, but absence is not universal
+proof of no runtime completion. Capturestate/callback/transport completion
+does not imply all-producer publication through cleanup. Provider remains
+DEFER/HOLD; do not build around a quiet-period or queue-fence substitute.
+
 Provider audit separates event availability from physical completeness:
 714 installed DxgKrnl metadata definitions do not prove payload/rundown/
 watermark coverage. Zero loss counters or FlushTrace cannot alone certify

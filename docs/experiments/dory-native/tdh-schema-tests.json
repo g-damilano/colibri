@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "scope": "CPU SDK ABI/metadata parser and failure tests; no ETW session/GPU API calls",
+  "command": "python -m pytest tests/test_dory_tdh_schema_audit.py tests/test_dory_provider_feasibility_audit.py -q",
+  "summary": "12 passed, 8 subtests passed in 1.21s",
+  "exit_code": 0,
+  "source_lf_sha256": {
+    "c/tools/dory_tdh_schema_audit.py": "522d9d95d5bcd13e9fc47167c89f767e218da17a6a5478dd26c7f42177a8cc1a",
+    "c/tests/test_dory_tdh_schema_audit.py": "b3426ba85f7a60caa6b0c4c50b7a506ad22a60bf63b15d017998e3c71d0ad137"
+  },
+  "gpu_queries": 0,
+  "trace_sessions_started": 0,
+  "trace_events_consumed": 0,
+  "gpu_runs": 0,
+  "partial_schema_failure_is_failed": true,
+  "abi_helper": "Standalone CPU MSVC sizeof/offsetof executable, no TDH API calls or CUDA link"
+}

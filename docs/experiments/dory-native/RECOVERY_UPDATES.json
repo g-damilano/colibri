@@ -5,6 +5,56 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-TDH-SCHEMA-QUERY",
+      "path": "docs/experiments/dory-native/tdh-schema-query.json",
+      "sha256": "442509ec29fdec89f98ba0aff518be8166bce0c4d1f4fae96fa6fe64ddea41bc",
+      "lf_normalized_sha256": "b3ac738191ae068aadf742771a11eac4364eedffc70b02a2b0549d13e32e76e5",
+      "bytes": 1467,
+      "procedural_passed": true,
+      "experiment_id": "EXP-TDH-SCHEMA-CLOSURE-001",
+      "interpretation": "714/714 installed manifest metadata reads, zero failures; original collector retained and final parser replay verified. No trace/events/GPU calls."
+    },
+    {
+      "id": "EVD-TDH-SCHEMA-PAYLOADS",
+      "path": "docs/experiments/dory-native/tdh-schema-payloads.json",
+      "sha256": "e6ce44957314f5c8794817ca0a57977fa0004552cf92ad218cb68bb0bf6e796c",
+      "lf_normalized_sha256": "937412dcb3aacbd5a321927f2333374e0d8a670b96b271da2774a9f9ff4d46c3",
+      "bytes": 380349,
+      "procedural_passed": true,
+      "experiment_id": "EXP-TDH-SCHEMA-CLOSURE-001",
+      "interpretation": "All714 descriptors/schema hashes plus26 full selected schemas; metadata not actual event payloads, attribution or closure proof."
+    },
+    {
+      "id": "EVD-TDH-SCHEMA-TESTS",
+      "path": "docs/experiments/dory-native/tdh-schema-tests.json",
+      "sha256": "52b18297a8c106b177676f66c287e0dc06eaf865a424a15f17c5c13c7cb0184d",
+      "lf_normalized_sha256": "60cacfab33f71211b32adbbe867837beed2c78239f2851a013a9eac601feebd8",
+      "bytes": 806,
+      "procedural_passed": true,
+      "experiment_id": "EXP-TDH-SCHEMA-CLOSURE-001",
+      "interpretation": "12 CPU tests/8 subtests; native SDK sizeof/offsetof ABI and bounded schema parsing/failure handling, not runtime decoder qualification."
+    },
+    {
+      "id": "EVD-TDH-SCHEMA-SOURCES",
+      "path": "docs/experiments/dory-native/tdh-schema-sources.json",
+      "sha256": "dea9ebd53c954f31e99cf833888f0f8e112e706183e0a6430e8d2ab29b7651d6",
+      "lf_normalized_sha256": "bf705b446f15235a39ceb7eb30d4aca82f249a3fa926ad7e496e8619e59fb9c5",
+      "bytes": 2681,
+      "procedural_passed": true,
+      "experiment_id": "EXP-TDH-SCHEMA-CLOSURE-001",
+      "interpretation": "Local SDK/script and public closure contracts inspected; no callback/control API invoked. Generic transport contracts insufficient for all-producer closure."
+    },
+    {
+      "id": "EVD-TDH-SCHEMA-CLOSURE",
+      "path": "docs/experiments/dory-native/tdh-schema-closure.md",
+      "sha256": "c2e9f26a397a881546ee314cc8b0a2b4f866d9513b42d5d6f2f5625ee7fbb54f",
+      "lf_normalized_sha256": "c2e9f26a397a881546ee314cc8b0a2b4f866d9513b42d5d6f2f5625ee7fbb54f",
+      "bytes": 9341,
+      "procedural_passed": null,
+      "experiment_id": "EXP-TDH-SCHEMA-CLOSURE-001",
+      "interpretation": "Payload availability resolved; authoritative rundown/producer-publication watermark contract still unproven. Defer collector activation; GPU HOLD."
+    },
+    {
       "id": "EVD-PROVIDER-FEASIBILITY-CPU",
       "path": "docs/experiments/dory-native/provider-feasibility-cpu.json",
       "sha256": "6c1191b844520e39ce86b6de983442e6e112cb33c3271cea9c91229a1b3c63d6",

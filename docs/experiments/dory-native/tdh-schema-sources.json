@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "scope": "Static closure-contract and SDK source review; no trace controls invoked",
+  "files": [
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.28000.0\\um\\tdh.h",
+      "sha256": "e6150f4bd7ac46f6a6eaa91b6dafbb6268d7b9a6f115dd9c4c60b42b1862bc2b",
+      "bytes": 51610
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.28000.0\\shared\\evntprov.h",
+      "sha256": "1833dfef1ed1e780b4bfd7141166d02671b86c9412f10409cf6d93d1eaf454f8",
+      "bytes": 37619
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.28000.0\\shared\\evntrace.h",
+      "sha256": "55e215811178ae9de6232fc655720b696ec1b2ab49c1b1c7a3afa43867f2593c",
+      "bytes": 105803
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\gpuview\\log.cmd",
+      "sha256": "1d31a34c446e92c4a8f2687a8d3b15331b529d395d7dab764728e0ee2926bfb4",
+      "bytes": 21125
+    }
+  ],
+  "web_sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/tdh/nf-tdh-tdhgetmanifesteventinformation",
+      "snapshot_commit": "fa53641576e3603fa7b66d3a4ad969d3ce49d6f3"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/tdh/nf-tdh-tdhenumeratemanifestproviderevents",
+      "scope": "TDH size/buffer enumeration contract; local declaration independently inspected"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/evntprov/nc-evntprov-penablecallback",
+      "snapshot_commit": "0bbc807636f66bcedbaa95e8d0b17a0152e6ef70"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-enabletraceex2",
+      "snapshot_commit": "540c1f2da94f9934d5d7e4321d4270e02fe917ec"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/evntprov/ns-evntprov-event_descriptor",
+      "scope": "Manifest identity:decode GUID/eventID/version; no task-name substitution"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-processtrace",
+      "scope": "Transport closure/ordering/stop delay; same source used in provider-feasibility-sources.json"
+    }
+  ],
+  "scoped_sdk_scheduling_log_struct_search": "No SCHEDULING_LOG or SchedulingLogData declarations found in current SDK headers; not a claim about all WDK/vendor sources",
+  "gpu_queries": 0,
+  "trace_sessions_started": 0,
+  "trace_events_consumed": 0,
+  "control_callbacks_invoked": 0,
+  "gpu_runs": 0,
+  "rundown_closure_verified": false,
+  "final_watermark_verified": false
+}

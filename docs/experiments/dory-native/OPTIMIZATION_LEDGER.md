@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-TDH-SCHEMA-CLOSURE-001: metadata-only enumeration714/714, zero failures;
+SDK ABI checked and12 CPU tests/8 subtests pass. All descriptors match prior
+inventory; selected26 full schemas/all714 hashes archived. Opaque staged
+SchedulingLog and missing proven rundown/cutoff contract keep ETW deferred.
+No trace/control/event-consumer/GPU/worker execution or performance credit.
+See`tdh-schema-closure.md`.
+
 EXP-PHYSICAL-PROVIDER-FEASIBILITY-001: CPU source/metadata audit passes4 tests/
 2 subtests and11 exact source hashes. Installed publisher714 definitions/
 26 selected; no payload templates exposed by gp. ETW conditional; scope/

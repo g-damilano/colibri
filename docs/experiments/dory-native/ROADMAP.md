@@ -94,6 +94,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+TDH CPU discriminator completed (`tdh-schema-closure.md`):714/714 schemas
+available,12 tests/8 subtests pass; rundown/final watermark not established.
+Defer live collector implementation. Next useful evidence is an authoritative
+provider/driver-scope closure contract/implementation, not another mock or
+quiet-period heuristic. Native G1 and timings remain HOLD; NO_CHANGE retained.
+
 Provider feasibility now source-audited (`provider-feasibility.md`): ETW is
 conditional, not qualified; actual CUDA/Windows/NVML mapping unknown. Next
 minimum CPU discriminator is TDH payload/version and rundown/fence research,

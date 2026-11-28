@@ -47,6 +47,12 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+TDH audit used metadata APIs only; no session/controller/capturestate API was
+invoked. Collector/GPU activation stays HOLD pending provider-specific
+rundown and producer-cutoff contract, exact mapping and explicit owner grant.
+Do not start diagnostic captures or more generic live-provider scaffolding
+on the strength of714 successful schema reads.
+
 No trace session or GPU identity query was started by feasibility audit.
 Installed GPUView Log.cmd contains fixed names/unqualified stop: do not run it
 or stop other sessions. Next CPU-only discriminator is TDH payload/schema/

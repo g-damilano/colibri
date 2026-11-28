@@ -29,6 +29,13 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+TDH metadata discriminator complete:714/714 schemas parsed, zero failures,
+all descriptors match prior publisher inventory;12 CPU tests/8 subtests pass.
+Actual payloads expose candidate context/device/queue keys and opaque staged
+SchedulingLogData, but no qualified rundown/final-watermark contract.
+No trace/events/GPU queries. Defer collector activation pending authoritative
+closure semantics; retain HOLD. See`tdh-schema-closure.md`.
+
 Physical-provider CPU feasibility audit:11 local source files verified;
 metadata-only gp query finds714 DxgKrnl definitions/26 relevant task entries,
 no payload templates.4 tests/2 subtests pass. ETW is conditional, not qualified;
