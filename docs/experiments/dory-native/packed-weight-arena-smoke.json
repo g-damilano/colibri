@@ -1,0 +1,334 @@
+{
+  "passed": true,
+  "strict_host_builds_passed": 6,
+  "source_sha256": {
+    "c/dory.h": "eb46b6fad96d867c4d64f597e2cd9f5bbc39ea0242c0bbdce27318a396d7ada5",
+    "c/dory_cuda_resident.h": "7fa8e9ae5aab5dc1d98215559db317761f8be0488a652b48ad0509ad841a83b0",
+    "c/dory_cuda_weights.h": "47a7d060771e15b85695d8e4bf580d70d69887b390578aba54d24de13b58e2ec",
+    "c/dory.c": "1e78ab765075696cf5a8744e7338271470e260dde71cdd709a3f72ec8a4b0026",
+    "c/tools/dory_profile.c": "7d6df31ab5665e37caf8861bb5b66a977ab77e3a58bb77bf82ec1f0e1b8458eb",
+    "c/tools/dory_state_profile.c": "805bef9155a06909c532ae591cf81b06e9df2b7e78f051f5807472b2bdfb894a",
+    "c/tests/dory_prefix_harness.c": "19eabc369bf85c11d810060ede1a80b8b2f3c3c1e6b246b680c48d5e6fc56295",
+    "c/tests/dory_prefill_harness.c": "86ce8f1361e66db5a7d1548b0f7811dfaab4e1e4f6b42959e7a01842e61f0a96",
+    "c/tests/dory_weight_arena_gpu_harness.c": "75b3e96fd4b9c0fbb84985096dcf395c14523c6922039268337d4769001d373f",
+    "c/tools/make_tiny_dory.py": "2c585145587444b8535c503309538daaa1c861317a4f70a4992d37846ffc3176"
+  },
+  "backend_sha256": "7122c07e27ec2b1a20774cb72a029a2ff6ab4c27092adbe4c156b8b297ab1882",
+  "cases": [
+    {
+      "name": "bf16-bytes-corrected",
+      "passed": true,
+      "summary": "PASS GPU arena tensors=26 checked_bytes=62464 arena_bytes=62464 exact_upload/padding/state_reuse/lifetime"
+    },
+    {
+      "name": "original-bytes",
+      "passed": true,
+      "summary": "PASS GPU arena tensors=290 checked_bytes=3663134720 arena_bytes=3663134720 exact_upload/padding/state_reuse/lifetime"
+    },
+    {
+      "name": "unsupported-f32",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "name": "requires-resident",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "name": "invalid-flag",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "name": "bf16-prefill",
+      "passed": true,
+      "numerical_cases": 8
+    },
+    {
+      "name": "bf16-cpu-parity-per_loop",
+      "passed": true,
+      "rows": [
+        {
+          "position": 0,
+          "native_top": 0,
+          "reference_top": 0,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 3.774117084883484e-08,
+          "max_scaled_error": 6.444820145950944e-08,
+          "cosine_similarity": 0.999999999999971
+        },
+        {
+          "position": 1,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 5.21540641784668e-08,
+          "rmse": 2.1834934229883645e-08,
+          "max_scaled_error": 4.6786477478192824e-08,
+          "cosine_similarity": 0.9999999999999893
+        },
+        {
+          "position": 2,
+          "native_top": 0,
+          "reference_top": 0,
+          "max_absolute_error": 8.987262845039368e-08,
+          "rmse": 4.634572770426837e-08,
+          "max_scaled_error": 8.930135763947124e-08,
+          "cosine_similarity": 0.9999999999999578
+        },
+        {
+          "position": 3,
+          "native_top": 17,
+          "reference_top": 17,
+          "max_absolute_error": 8.754432201385498e-08,
+          "rmse": 4.362826301854741e-08,
+          "max_scaled_error": 8.622656504946698e-08,
+          "cosine_similarity": 0.9999999999999685
+        },
+        {
+          "position": 4,
+          "native_top": 8,
+          "reference_top": 8,
+          "max_absolute_error": 1.1920928955078125e-07,
+          "rmse": 4.59678006665342e-08,
+          "max_scaled_error": 1.0159443706452577e-07,
+          "cosine_similarity": 0.9999999999999747
+        },
+        {
+          "position": 5,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 3.2464641255882666e-08,
+          "max_scaled_error": 7.897936959040049e-08,
+          "cosine_similarity": 0.9999999999999886
+        },
+        {
+          "position": 6,
+          "native_top": 15,
+          "reference_top": 15,
+          "max_absolute_error": 1.341104507446289e-07,
+          "rmse": 4.77405736575712e-08,
+          "max_scaled_error": 1.0781428342793837e-07,
+          "cosine_similarity": 0.9999999999999641
+        },
+        {
+          "position": 7,
+          "native_top": 28,
+          "reference_top": 28,
+          "max_absolute_error": 9.685754776000977e-08,
+          "rmse": 3.997133255758371e-08,
+          "max_scaled_error": 9.144598145716772e-08,
+          "cosine_similarity": 0.999999999999979
+        },
+        {
+          "position": 8,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 4.3307125603924005e-08,
+          "max_scaled_error": 6.831086874627403e-08,
+          "cosine_similarity": 0.9999999999999765
+        },
+        {
+          "position": 9,
+          "native_top": 9,
+          "reference_top": 9,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 4.057838025855699e-08,
+          "max_scaled_error": 6.820593052839475e-08,
+          "cosine_similarity": 0.9999999999999839
+        },
+        {
+          "position": 10,
+          "native_top": 26,
+          "reference_top": 26,
+          "max_absolute_error": 7.450580596923828e-08,
+          "rmse": 4.4759004072119176e-08,
+          "max_scaled_error": 6.70145045590537e-08,
+          "cosine_similarity": 0.9999999999999648
+        },
+        {
+          "position": 11,
+          "native_top": 4,
+          "reference_top": 4,
+          "max_absolute_error": 7.078051567077637e-08,
+          "rmse": 2.484914972961463e-08,
+          "max_scaled_error": 6.791672595826631e-08,
+          "cosine_similarity": 0.9999999999999922
+        },
+        {
+          "position": 12,
+          "native_top": 4,
+          "reference_top": 4,
+          "max_absolute_error": 8.381903171539307e-08,
+          "rmse": 3.979397293741742e-08,
+          "max_scaled_error": 8.241418954917091e-08,
+          "cosine_similarity": 0.9999999999999756
+        },
+        {
+          "position": 13,
+          "native_top": 3,
+          "reference_top": 3,
+          "max_absolute_error": 1.1548399925231934e-07,
+          "rmse": 3.55360511013159e-08,
+          "max_scaled_error": 1.0996820368716505e-07,
+          "cosine_similarity": 0.9999999999999823
+        },
+        {
+          "position": 14,
+          "native_top": 16,
+          "reference_top": 16,
+          "max_absolute_error": 1.043081283569336e-07,
+          "rmse": 3.7777444588572554e-08,
+          "max_scaled_error": 8.976979331607975e-08,
+          "cosine_similarity": 0.9999999999999795
+        }
+      ]
+    },
+    {
+      "name": "bf16-cpu-parity-last_loop",
+      "passed": true,
+      "rows": [
+        {
+          "position": 0,
+          "native_top": 0,
+          "reference_top": 0,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 3.774117084883484e-08,
+          "max_scaled_error": 6.444820145950944e-08,
+          "cosine_similarity": 0.999999999999971
+        },
+        {
+          "position": 1,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 7.450580596923828e-08,
+          "rmse": 2.42571653647956e-08,
+          "max_scaled_error": 6.300020112184206e-08,
+          "cosine_similarity": 0.999999999999987
+        },
+        {
+          "position": 2,
+          "native_top": 0,
+          "reference_top": 0,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 3.7232615728733645e-08,
+          "max_scaled_error": 8.192139532889665e-08,
+          "cosine_similarity": 0.9999999999999721
+        },
+        {
+          "position": 3,
+          "native_top": 17,
+          "reference_top": 17,
+          "max_absolute_error": 1.043081283569336e-07,
+          "rmse": 4.114487060586263e-08,
+          "max_scaled_error": 9.398238823748651e-08,
+          "cosine_similarity": 0.9999999999999755
+        },
+        {
+          "position": 4,
+          "native_top": 8,
+          "reference_top": 8,
+          "max_absolute_error": 1.1920928955078125e-07,
+          "rmse": 3.9012504503481255e-08,
+          "max_scaled_error": 8.755053115703433e-08,
+          "cosine_similarity": 0.9999999999999858
+        },
+        {
+          "position": 5,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 3.269136256678932e-08,
+          "max_scaled_error": 7.132321345692156e-08,
+          "cosine_similarity": 0.9999999999999831
+        },
+        {
+          "position": 6,
+          "native_top": 15,
+          "reference_top": 15,
+          "max_absolute_error": 5.960464477539063e-08,
+          "rmse": 2.6896222681570748e-08,
+          "max_scaled_error": 4.522330022007919e-08,
+          "cosine_similarity": 0.9999999999999887
+        },
+        {
+          "position": 7,
+          "native_top": 28,
+          "reference_top": 28,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 4.16552176425211e-08,
+          "max_scaled_error": 7.710200186205741e-08,
+          "cosine_similarity": 0.9999999999999776
+        },
+        {
+          "position": 8,
+          "native_top": 7,
+          "reference_top": 7,
+          "max_absolute_error": 1.4901161193847656e-07,
+          "rmse": 5.506758517987327e-08,
+          "max_scaled_error": 1.0848336908728212e-07,
+          "cosine_similarity": 0.9999999999999791
+        },
+        {
+          "position": 9,
+          "native_top": 9,
+          "reference_top": 9,
+          "max_absolute_error": 7.450580596923828e-08,
+          "rmse": 3.001845316812668e-08,
+          "max_scaled_error": 6.06902118146655e-08,
+          "cosine_similarity": 0.9999999999999913
+        },
+        {
+          "position": 10,
+          "native_top": 26,
+          "reference_top": 26,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 3.673140931184117e-08,
+          "max_scaled_error": 7.841225943265829e-08,
+          "cosine_similarity": 0.9999999999999786
+        },
+        {
+          "position": 11,
+          "native_top": 4,
+          "reference_top": 4,
+          "max_absolute_error": 5.960464477539063e-08,
+          "rmse": 3.11945276428423e-08,
+          "max_scaled_error": 5.3935560179346256e-08,
+          "cosine_similarity": 0.9999999999999872
+        },
+        {
+          "position": 12,
+          "native_top": 4,
+          "reference_top": 4,
+          "max_absolute_error": 8.847564458847046e-08,
+          "rmse": 4.066612317017864e-08,
+          "max_scaled_error": 8.783231134260006e-08,
+          "cosine_similarity": 0.9999999999999756
+        },
+        {
+          "position": 13,
+          "native_top": 3,
+          "reference_top": 3,
+          "max_absolute_error": 8.940696716308594e-08,
+          "rmse": 4.184381905850795e-08,
+          "max_scaled_error": 7.627055411530922e-08,
+          "cosine_similarity": 0.999999999999974
+        },
+        {
+          "position": 14,
+          "native_top": 16,
+          "reference_top": 16,
+          "max_absolute_error": 1.043081283569336e-07,
+          "rmse": 4.8296506642668415e-08,
+          "max_scaled_error": 8.728629260549932e-08,
+          "cosine_similarity": 0.9999999999999689
+        }
+      ]
+    }
+  ],
+  "initial_harness_failure": "Readback diagnostic reversed source/destination in existing pipe_download API. Corrected/rebuilt only that harness; five other host binaries were not repeated. No production code failure established by this diagnostic call error.",
+  "limits": "Initial opt-in packed arena qualification only; no new CUDA kernel/format. Individual GPU storage remains default. Fresh model-owned arena and borrowed descriptors; explicit unsupported native-F32 arena mode, no CPU fallback. Performance/API/context gates remain pending.",
+  "default_f32_fixture_byte_identical": true
+}

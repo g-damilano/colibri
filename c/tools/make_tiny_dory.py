@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent deterministic FP32 Dory fixture (no downloaded weights)."""
+"""Independent deterministic Dory fixtures (no downloaded weights)."""
 import argparse
 import math
 import random
@@ -11,8 +11,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tests.gguf_fixture import _encode_string, _encode_value
 
 
-def tiny_dory(path, pattern="S-*-S-", window=2):
-    d, f, nh, nk, hd, vocab = 8, 16, 2, 1, 8, 32
+def tiny_dory(path, pattern="S-*-S-", window=2, *, geometry=(8, 16, 2, 1, 8, 32), matrix_type=0):
+    d, f, nh, nk, hd, vocab = geometry
+    if (any(not isinstance(x, int) or isinstance(x, bool) or x < 1 for x in geometry)
+            or hd % 2 or nh % nk or matrix_type not in (0, 30)):
+        raise ValueError("invalid tiny Dory geometry/matrix type")
     if len(pattern)!=6 or set(pattern)-set("S*-") or "S" not in pattern or "*" not in pattern or window<1:
         raise ValueError("invalid tiny Dory pattern/window")
     meta = [(8, "general.architecture", "dory")]
@@ -45,7 +48,13 @@ def tiny_dory(path, pattern="S-*-S-", window=2):
     def tensor(name, dims, scale=False):
         n = math.prod(dims)
         values = [rng.uniform(.015, .025) if scale else rng.uniform(-.3, .3) for _ in range(n)]
-        tensors.append((name + ".weight", dims, struct.pack("<%df" % n, *values)))
+        kind = matrix_type if len(dims) == 2 else 0
+        if kind == 30:
+            bits = [struct.unpack("<I", struct.pack("<f", x))[0] for x in values]
+            payload = struct.pack("<%dH" % n, *[((x + 0x7FFF + ((x >> 16) & 1)) >> 16) for x in bits])
+        else:
+            payload = struct.pack("<%df" % n, *values)
+        tensors.append((name + ".weight", dims, payload, kind))
 
     tensor("token_embd", [d, vocab])
     tensor("output", [d, vocab])
@@ -68,12 +77,12 @@ def tiny_dory(path, pattern="S-*-S-", window=2):
     for kind, key, value in meta:
         data += _encode_string(key) + struct.pack("<I", kind) + _encode_value(kind, value)
     offset = 0
-    for name, dims, payload in tensors:
+    for name, dims, payload, kind in tensors:
         data += (_encode_string(name) + struct.pack("<I", len(dims)) +
-                 struct.pack("<%dQ" % len(dims), *dims) + struct.pack("<IQ", 0, offset))
+                 struct.pack("<%dQ" % len(dims), *dims) + struct.pack("<IQ", kind, offset))
         offset += (len(payload) + 31) // 32 * 32
     data += bytes((-len(data)) % 32)
-    for _, _, payload in tensors:
+    for _, _, payload, _ in tensors:
         data += payload + bytes((-len(payload)) % 32)
     path.write_bytes(data)
     return len(tensors)

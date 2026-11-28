@@ -72,7 +72,7 @@ int main(int argc, char **argv) {
     if (cuda) {
         size_t count = 0, bytes = 0;
 #ifdef COLI_CUDA
-        coli_cuda_stats(m->cuda_device, &count, &bytes);
+        dory_device_weight_stats(m,&count,&bytes);
 #endif
         fprintf(stderr, "DORY_BACKEND cuda matvecs=%llu tensors=%zu bytes=%zu\n",
                 (unsigned long long)m->cuda_matvecs, count, bytes);

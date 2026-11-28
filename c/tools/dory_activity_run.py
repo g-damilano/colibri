@@ -23,6 +23,7 @@ def main():
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--attention-fused", choices=("default", "0", "1"), default="default",
                    help="Explicit Dory attention selector; default unsets the control")
+    p.add_argument("--weight-arena", choices=("default", "0", "1"), default="default")
     args = p.parse_args()
     if args.repeats < 1:
         p.error("repeats must be positive")
@@ -34,12 +35,15 @@ def main():
             for traced in (False, True):
                 name = f"{'prefill' if prefill else 'decode'}-{repeat}-{int(traced)}"
                 env = dict(os.environ, GQ_EXACT="1", DORY_CUDA_RESIDENT="1",
-                           DORY_PREFILL_BATCH="8", DORY_CUDA_TIMING="0")
+                           DORY_PREFILL_BATCH="8", DORY_CUDA_TIMING="0", COLI_CUDA_F32T="0")
                 env.pop("DORY_ACTIVITY_DLL", None)
                 env.pop("DORY_ACTIVITY_OUT", None)
                 env.pop("COLI_CUDA_DORY_ATTN_FUSED", None)
                 if args.attention_fused != "default":
                     env["COLI_CUDA_DORY_ATTN_FUSED"] = args.attention_fused
+                env.pop("DORY_CUDA_WEIGHT_ARENA", None)
+                if args.weight_arena != "default":
+                    env["DORY_CUDA_WEIGHT_ARENA"] = args.weight_arena
                 trace = args.scratch / (name+".jsonl")
                 if traced:
                     env.update(DORY_ACTIVITY_DLL=str(args.collector.resolve()), DORY_ACTIVITY_OUT=str(trace.resolve()))
@@ -80,6 +84,7 @@ def main():
     result = {
         "passed": True, "cases": cases, "summary": summaries,
         "attention_fused_selection": args.attention_fused,
+        "weight_arena_selection": args.weight_arena,
         "engine_sha256": digest(args.engine), "collector_sha256": digest(args.collector),
         "backend_sha256": digest(args.engine.parent/"coli_cuda.dll"),
         "model_sha256": digest(args.model), "complete_logits_preserved_bitwise": True,

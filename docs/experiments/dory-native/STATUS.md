@@ -235,6 +235,75 @@ borrowed block-tensor API, measuring real uploaded storage, exact outputs,
 allocation lifetime, throughput and API/cache behavior before retaining it.
 The precision-matched F32 materialization issue remains open.
 
+Weight-footprint tooling/evidence is published and remotely verified at
+`a6297184476ec48cf36e37bfd63df1e5326274bb`.
+Audit: **4 text blobs / 99,080 bytes / no findings**; `aadc967` preserved.
+
+### Qualified opt-in packed-weight arena (individual storage remains default)
+
+`DORY_CUDA_WEIGHT_ARENA=1` selects a model-owned, metadata-sized arena with
+256-byte tensor-start alignment and existing word-padded block rows.
+It reuses `coli_cuda_pipe_alloc` / `coli_cuda_tensor_upload_at`; no CUDA
+kernel, packed weight value, quantization or activation precision changes.
+Borrowed descriptors are freed before the model-owned arena; successive
+states reuse the same descriptors/storage. Failed partial initialization
+requires model reload, never CPU fallback or silent mixed storage.
+Native-F32 arenas remain explicitly unsupported by that existing API;
+individual storage/strict native-F32 execution remains available.
+
+CPU planning/upload/ownership mocks pass across all four depths/both caches,
+including exact bytes, 256-byte offsets, cached reuse, partial failures,
+fresh-slot refusal, device-owner cleanup, unsupported formats and overflow.
+The focused suite passes **39 tests / 40 subtests**. An independent BF16
+parameterized fixture retains F32 scale vectors; the default F32 fixture
+generator is intended to remain byte-identical.
+
+Six strict private host builds passed against the unchanged qualified CUDA
+DLL. The initial readback harness reversed the existing download API's
+source/destination arguments; that harness alone was corrected/rebuilt.
+The completed five other host binaries were retained. Corrected actual-GPU
+readback verifies all **3,663,134,720 bytes / 290 tensors** of the original
+checkpoint and **62,464 bytes / 26 tensors** of the BF16 fixture, including
+state reuse and storage lifetime. Eight BF16 prefill depth/cache cases and
+30 CPU/GPU logit vectors pass, along with invalid-flag, nonresident and
+native-F32 refusal controls. The legacy default F32 fixture is byte-identical.
+See `packed-weight-arena-smoke.json`.
+
+Statistics
+explicitly distinguish model-owned borrowed tensor views from backend-owned
+counters. Complete gates are recorded in `packed-weight-arena-validation.json`,
+with separate smoke, performance, memory, context, acceptance and configured
+Python regression evidence.
+
+Six rotating-order repetitions preserve all benchmark final-logit hashes;
+16 full-checkpoint NVIDIA cases pass. Current-host individual/arena medians:
+**34.6147 / 34.6248 tok/s decode** and **103.9659 / 104.0477 tok/s prefill**.
+These negligible differences are not a speedup claim. Four paired repetitions
+at 64/256/1,025 positions preserve exact vectors; timing changes are
+**+0.044% / -0.251% / -0.087%**.
+
+Actual uploaded-model free-memory observations increase by **396,361,728
+bytes (~378 MiB)** with arena storage. Two sequential six-state cohorts
+observe warm init **13.3299 / 13.8740 ms**, cleanup **8.5094 / 8.1841 ms**,
+and cold init **0.2900 / 0.2548 s**, individual/arena respectively. These
+are not rotating timing samples, peak residency measurements or measured
+bandwidth. Empty-arena allocator probes are not substituted for this uploaded
+storage evidence. Arena tensor payload/allocation is 3,663,134,720 bytes.
+
+Both caches pass HTTP/SSE/tools/cancellation/replay, eight short and two
+wrapped prefix cases, and actual-kernel collection. Full configured Windows
+Python regression passes **3,071 tests / 4,040 subtests**, with **806 skips /
+482 warnings**, in **417.94 s**. Additional focused CPU tests explicitly
+exercise word-padded Q4_0 rows, tensor-start gaps and invalid row sizes.
+No Linux/upstream or skipped-gate claim is made.
+
+**Decision:** retain as an opt-in memory-footprint improvement, not a
+throughput improvement; individual storage remains the selectable default.
+No kernel, weight value, depth, context or precision reduction is involved.
+Remaining dominant matrix/bandwidth and launch costs, unconstrained F32
+reference residency, constrained-VRAM scheduling and real agent latency
+remain open; this result does not establish diminishing returns.
+
 ### Precision-matched GPU linear reference: numerical pass, memory limitation
 
 Initial implementation/evidence is published and remotely verified at

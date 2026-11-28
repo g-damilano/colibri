@@ -100,6 +100,8 @@ static int dory_ref_upload_weight(DoryModel *m,DoryWeight *w,float *scratch,Dory
     return 0;
 }
 static int dory_f32_reference_upload(DoryModel *m,DoryF32Reference *p) {
+    if(m->cuda_weight_arena_requested)
+        return dory_fail(m,"expanded F32 reference cannot use the packed weight arena");
     const char *tf32=getenv("COLI_CUDA_F32T");
     if(!m->cuda_resident || !tf32 || strcmp(tf32,"0"))
         return dory_fail(m,"F32 reference requires resident CUDA and COLI_CUDA_F32T=0");

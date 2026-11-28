@@ -54,7 +54,7 @@ int main(int argc,char **argv) {
         double start=dsp_now();
         if(dory_state_init(&state,m,context,8))goto done;
         double init=dsp_now()-start;
-        cc_stats(&after);coli_cuda_stats(m->cuda_device,&tensors,&weights);
+        cc_stats(&after);dory_device_weight_stats(m,&tensors,&weights);
         if(!coli_cuda_mem_info(m->cuda_device,&free_live,&total))goto done;
         size_t kv=dory_device_kv_bytes(&state);
         start=dsp_now();dory_state_free(&state);double release=dsp_now()-start;
@@ -65,10 +65,12 @@ int main(int argc,char **argv) {
                "\"init_seconds\":%.9g,\"free_seconds\":%.9g,\"chain_live_bytes\":%zu,"
                "\"kv_bytes\":%zu,\"parameter_h2d_bytes\":%llu,\"init_waits\":%llu,"
                "\"gpu_tensor_count\":%zu,\"gpu_tensor_bytes\":%zu,"
+               "\"gpu_weight_arena\":%s,\"gpu_weight_arena_bytes\":%zu,"
                "\"free_before_bytes\":%zu,\"free_live_bytes\":%zu,\"free_after_bytes\":%zu}\n",
                i,i?"false":"true",init,release,after.dev_bytes-before.dev_bytes,kv,
                after.bytes_up-before.bytes_up,after.waits-before.waits,
-               tensors,weights,free_before,free_live,free_after);
+               tensors,weights,m->cuda_weight_arena_ready?"true":"false",m->cuda_weight_arena_bytes,
+               free_before,free_live,free_after);
         fflush(stdout);
     }
     /* Existing backend probes estimate per-allocation charging after state

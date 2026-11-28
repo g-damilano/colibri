@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "default_enabled": false,
+  "selector": "DORY_CUDA_WEIGHT_ARENA=1; individual storage remains default",
+  "source_sha256": {
+    "c/dory.h": "eb46b6fad96d867c4d64f597e2cd9f5bbc39ea0242c0bbdce27318a396d7ada5",
+    "c/dory_cuda_resident.h": "7fa8e9ae5aab5dc1d98215559db317761f8be0488a652b48ad0509ad841a83b0",
+    "c/dory_cuda_weights.h": "47a7d060771e15b85695d8e4bf580d70d69887b390578aba54d24de13b58e2ec",
+    "c/dory.c": "1e78ab765075696cf5a8744e7338271470e260dde71cdd709a3f72ec8a4b0026",
+    "c/tools/dory_profile.c": "7d6df31ab5665e37caf8861bb5b66a977ab77e3a58bb77bf82ec1f0e1b8458eb",
+    "c/tools/dory_state_profile.c": "805bef9155a06909c532ae591cf81b06e9df2b7e78f051f5807472b2bdfb894a",
+    "c/tests/dory_prefix_harness.c": "19eabc369bf85c11d810060ede1a80b8b2f3c3c1e6b246b680c48d5e6fc56295",
+    "c/tests/dory_prefill_harness.c": "86ce8f1361e66db5a7d1548b0f7811dfaab4e1e4f6b42959e7a01842e61f0a96",
+    "c/tests/dory_weight_arena_gpu_harness.c": "75b3e96fd4b9c0fbb84985096dcf395c14523c6922039268337d4769001d373f",
+    "c/tools/make_tiny_dory.py": "2c585145587444b8535c503309538daaa1c861317a4f70a4992d37846ffc3176"
+  },
+  "backend_sha256": "7122c07e27ec2b1a20774cb72a029a2ff6ab4c27092adbe4c156b8b297ab1882",
+  "tasks": [
+    {
+      "name": "NVIDIA-and-rotating-performance",
+      "exit_code": 0,
+      "evidence": "packed-weight-arena-performance.json"
+    },
+    {
+      "name": "long-context-regression",
+      "exit_code": 0,
+      "evidence": "packed-weight-arena-context.json"
+    },
+    {
+      "name": "API-prefix-and-actual-kernels",
+      "exit_code": 0,
+      "evidence": "packed-weight-arena-acceptance.json"
+    },
+    {
+      "name": "configured-full-Python-regression",
+      "exit_code": 0,
+      "evidence": "packed-weight-arena-python-regression.json"
+    }
+  ],
+  "initial_evidence": "packed-weight-arena-smoke.json"
+}

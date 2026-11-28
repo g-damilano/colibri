@@ -28,18 +28,22 @@ def main():
     parser.add_argument("--scratch", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--attention-fused", choices=("default", "0", "1"), default="default")
+    parser.add_argument("--weight-arena", choices=("default", "0", "1"), default="default")
     args = parser.parse_args()
     args.scratch.mkdir(parents=True, exist_ok=False)
     args.engine_dir = args.engine_dir.resolve()
     tools = Path(__file__).resolve().parent
     env = dict(os.environ, PYTHONUTF8="1", GQ_EXACT="1", DORY_CUDA_RESIDENT="1",
-               DORY_PREFILL_BATCH="8", DORY_CUDA_TIMING="0")
+               DORY_PREFILL_BATCH="8", DORY_CUDA_TIMING="0", COLI_CUDA_F32T="0")
     for key in ("DORY_ACTIVITY_DLL", "DORY_ACTIVITY_OUT", "COLI_CUDA_DORY_ATTN_FUSED",
-                "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS"):
+                "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS", "DORY_CUDA_WEIGHT_ARENA"):
         env.pop(key, None)
     if args.attention_fused != "default":
         env["COLI_CUDA_DORY_ATTN_FUSED"] = args.attention_fused
+    if args.weight_arena != "default":
+        env["DORY_CUDA_WEIGHT_ARENA"] = args.weight_arena
     result = {"passed": False, "tasks": [], "attention_fused_selection": args.attention_fused,
+              "weight_arena_selection": args.weight_arena,
               "artifact_sha256": {name: digest(args.engine_dir / name) for name in
                                    ("coli_cuda.dll", "dory_final.exe", "prefix_cuda_final.exe",
                                     "dory_activity_profile.exe")},
@@ -97,7 +101,8 @@ def main():
                            "--engine", args.engine_dir / "dory_activity_profile.exe",
                            "--collector", args.collector.resolve(), "--model", args.model.resolve(),
                            "--scratch", args.scratch / "cupti", "--out", evidence.resolve(),
-                           "--attention-fused", args.attention_fused, "--repeats", "3"], evidence)
+                           "--attention-fused", args.attention_fused,
+                           "--weight-arena", args.weight_arena, "--repeats", "3"], evidence)
     result.update(passed=True, runner_sha256=digest(Path(__file__)))
     save()
 

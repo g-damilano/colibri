@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "tasks": [
+    {
+      "name": "serve-per_loop",
+      "exit_code": 0,
+      "private_stdout_sha256": "396df83f6f5a6c00b937f22c3217000b5ceb825a79c0c7172553a505a00923f0",
+      "private_stderr_sha256": "34c2ef41efe2c3cfef3c99f8b74e063bd9b2b9668015cf9f55f06a01bad5e149",
+      "evidence": "packed-weight-arena-acceptance-serve-per_loop.json"
+    },
+    {
+      "name": "api-per_loop",
+      "exit_code": 0,
+      "private_stdout_sha256": "de34473072d2f776f5f9bee407a23ac0bc217dc9e8ea7d1eec501871986dc8d8",
+      "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "packed-weight-arena-acceptance-api-per_loop.json"
+    },
+    {
+      "name": "serve-last_loop",
+      "exit_code": 0,
+      "private_stdout_sha256": "aee50a147b66a3e88c2d9fcbd7b53e6b4b2f1be530a71e93f7241106abdad105",
+      "private_stderr_sha256": "75cd4bbd8add5ad199f06623e49e841e2dac75a69be5ecbe8ebd824eb7bb22f0",
+      "evidence": "packed-weight-arena-acceptance-serve-last_loop.json"
+    },
+    {
+      "name": "api-last_loop",
+      "exit_code": 0,
+      "private_stdout_sha256": "b90930177f541b301fa43e44ab0aa12ce8fb01e7fe9271339e0b8406c8b6a9e5",
+      "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "packed-weight-arena-acceptance-api-last_loop.json"
+    },
+    {
+      "name": "prefix-short",
+      "exit_code": 0,
+      "private_stdout_sha256": "c6ed46d124857d3d7c86a0dca461841d898b365e18ad6fda4dc4671aadbddd7f",
+      "private_stderr_sha256": "fea53907788462fd06c0ac280d5dddc9527bd0d6cd3a2aa4c52c12b4f7a40a06",
+      "prefix_cases_passed": 8
+    },
+    {
+      "name": "prefix-wrapped",
+      "exit_code": 0,
+      "private_stdout_sha256": "806ec5601c5b585afee22dbd8a1607edb2e41c2153bc56d177b5d317b9c5567d",
+      "private_stderr_sha256": "cbf9a3c3259babc0d59255a7f2790d9f0bcf79e30aca7806469da1493a61966b",
+      "prefix_cases_passed": 2
+    },
+    {
+      "name": "actual-kernels",
+      "exit_code": 0,
+      "private_stdout_sha256": "09fceec8dfc9a6be0b14e26bb8089a051794d6e655ee07a345e045ab194a2716",
+      "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "packed-weight-arena-acceptance-cupti.json"
+    }
+  ],
+  "attention_fused_selection": "default",
+  "weight_arena_selection": "1",
+  "artifact_sha256": {
+    "coli_cuda.dll": "7122c07e27ec2b1a20774cb72a029a2ff6ab4c27092adbe4c156b8b297ab1882",
+    "dory_final.exe": "41a42477a1035fac0533c00218814d9df8bf9330213a874548a16abb69bf7590",
+    "prefix_cuda_final.exe": "8b351193a2148e9716280193fa2bd4d6285d22ae708a00bc488dd84722b161c5",
+    "dory_activity_profile.exe": "456d4fc10853b490b0ed5800d8b4fa1697949a0597776fd8905243aff91de2f7"
+  },
+  "method": "Serial child processes, reused API/serve/prefix/CUPTI gates; no simultaneous GPU benchmark. Private test server processes are temporary and owned by their acceptance programs.",
+  "runner_sha256": "e8b23bab02ac7f551237d2f43f020503fae06b00ec900e77171c61bbcfe52703"
+}

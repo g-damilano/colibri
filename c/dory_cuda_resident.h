@@ -4,6 +4,7 @@
  */
 #ifndef COLI_DORY_CUDA_RESIDENT_H
 #define COLI_DORY_CUDA_RESIDENT_H
+#include "dory_cuda_weights.h"
 typedef struct DoryDeviceState {
     CcBuf *h, *input, *branch, *q, *k, *v, *gate, *up, *attn, *scores, *logits;
     CcBuf *keys[DORY_MAX_LAYERS*4], *values[DORY_MAX_LAYERS*4];
@@ -76,6 +77,7 @@ static int dory_device_init(DoryState *s) {
     }
     int rows=g->batch_rows;
     if(dory_device_precision_guard(m,rows))return -1;
+    if(dory_device_prepare_weight_arena(m))return -1;
     if(g->timing && !cc_dory_timing_config(m->virtual_layers*(rows+24)+32))
         return dory_fail(m,"resident CUDA timing event pool unavailable");
     int q=m->nh*m->hd,k=m->nk*m->hd,wide=m->f>q?m->f:q;

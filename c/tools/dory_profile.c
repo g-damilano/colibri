@@ -155,7 +155,7 @@ int main(int argc, char **argv) {
     }
 #endif
     size_t tensor_count = 0, tensor_bytes = 0;
-    coli_cuda_stats(0, &tensor_count, &tensor_bytes);
+    dory_device_weight_stats(m,&tensor_count,&tensor_bytes);
     profile = (MatvecProfile){0};
     CcStats chain_before={0},chain_after={0};
     cc_stats(&chain_before);
@@ -246,13 +246,17 @@ int main(int argc, char **argv) {
            "\"reference_required_bytes\":%zu,\"reference_free_before_bytes\":%zu,"
            "\"reference_total_device_bytes\":%zu,\"reference_free_after_warmup_bytes\":%zu,"
            "\"reference_free_after_upload_bytes\":%zu,\"reference_free_after_state_bytes\":%zu,"
-           "\"reference_free_after_roi_bytes\":%zu,"
+            "\"reference_free_after_roi_bytes\":%zu,"
+            "\"gpu_weight_arena\":%s,\"gpu_weight_arena_bytes\":%zu,"
+            "\"gpu_tensor_accounting\":\"%s\","
            "\"warmup_id\":%d,\"token_start\":%d,\"token_step\":%d,\"logit_vectors_written\":%d}\n",
            prefill?"true":"false",prefill?total_s:0.,state.device?state.device->batch_rows:1,
            f32_reference?"true":"false",reference.linear_bytes,reference.embedding_bytes,
            reference.kv_bytes,reference.state_bytes,reference.reserve_bytes,reference.required_bytes,
             reference.free_before,reference.total_device_bytes,reference.free_after_warmup,
             reference.free_after_upload,reference.free_after_state,reference.free_after_roi,
+            m->cuda_weight_arena_ready?"true":"false",m->cuda_weight_arena_bytes,
+            m->cuda_weight_arena_ready?"model-borrowed-views":"backend-owned-counters",
            warmup_id,token_start,token_step,logits_file?((final_only || dump_last)?1:tokens+1):0);
     rc = 0;
 done:

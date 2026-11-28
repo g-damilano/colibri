@@ -31,6 +31,8 @@ def main():
     parser.add_argument("--repeats", type=int, default=4)
     parser.add_argument("--resume", action="store_true",
                         help="Validate saved artifacts and resume complete-pair checkpoints only")
+    parser.add_argument("--selector", choices=("COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA"),
+                        default="COLI_CUDA_DORY_ATTN_FUSED")
     args = parser.parse_args()
     lengths = list(dict.fromkeys(int(x) for x in args.tokens.split(",")))
     if not lengths or any(n < 1 or n >= 131072 for n in lengths):
@@ -39,7 +41,7 @@ def main():
         parser.error("batch 1..128 and even repeats >=4 required")
     args.scratch.mkdir(parents=True, exist_ok=args.resume)
     result = {"passed": False, "cases": [], "summary": [],
-              "batch": args.batch, "repeats": args.repeats,
+              "batch": args.batch, "repeats": args.repeats, "selector": args.selector,
               "artifacts": {name: {"engine_sha256": digest(engine),
                                    "backend_sha256": digest(engine.parent / "coli_cuda.dll")}
                             for name, engine in (("baseline", args.baseline),
@@ -48,6 +50,8 @@ def main():
     completed = set()
     if args.resume:
         saved = json.loads(args.out.read_text(encoding="utf-8"))
+        if saved.get("selector", "COLI_CUDA_DORY_ATTN_FUSED") != args.selector:
+            raise ValueError("resume selector changed")
         for key in ("batch", "repeats", "artifacts"):
             if saved[key] != result[key]:
                 raise ValueError("resume configuration/artifacts changed: " + key)
@@ -93,10 +97,12 @@ def main():
                 logits = args.scratch / (key + ".f32")
                 env = dict(os.environ, GQ_EXACT="1", DORY_CUDA_RESIDENT="1",
                            DORY_PREFILL_BATCH=str(args.batch), DORY_CUDA_TIMING="0",
-                           COLI_CUDA_F32T="0", COLI_CUDA_DORY_ATTN_FUSED="1" if name == "candidate" else "0")
+                           COLI_CUDA_F32T="0")
                 for knob in ("DORY_ACTIVITY_DLL", "DORY_ACTIVITY_OUT",
-                             "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS"):
+                             "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS",
+                             "COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA"):
                     env.pop(knob, None)
+                env[args.selector] = "1" if name == "candidate" else "0"
                 command = [str(engine.resolve()), str(args.model.resolve()), "4", "per_loop",
                            str(max(256, tokens + 1)), str(tokens), "--prefill",
                            "--last-logits-out", str(logits.resolve())]
@@ -111,6 +117,8 @@ def main():
                 qpc = json.loads(next(s for s in process.stdout.decode().splitlines() if s.startswith("{")))
                 if qpc["execution"] != "resident" or qpc["output_projection_calls"] != 1:
                     raise AssertionError("required resident final-logit prefill schedule changed")
+                if args.selector == "DORY_CUDA_WEIGHT_ARENA" and qpc.get("gpu_weight_arena", False) != (name == "candidate"):
+                    raise AssertionError("requested weight arena mode not active")
                 result["cases"].append(dict(tokens=tokens, repeat=repeat, mode=name, qpc=qpc,
                                             logits_sha256=digest(logits)))
                 outputs.append(logits.read_bytes())

@@ -12,7 +12,8 @@ import dory_attention_context_run as runner
 
 
 class ContextBenchmark(unittest.TestCase):
-    def execute(self, mismatch=False, failed=False, resume=False, corrupt=False):
+    def execute(self, mismatch=False, failed=False, resume=False, corrupt=False,
+                selector="COLI_CUDA_DORY_ATTN_FUSED"):
         with tempfile.TemporaryDirectory(prefix="dory-context-mock-") as tmp:
             tmp = Path(tmp)
             for name in ("baseline", "candidate", "coli_cuda.dll", "model"):
@@ -20,11 +21,13 @@ class ContextBenchmark(unittest.TestCase):
             args = ["context-run", "--baseline", str(tmp / "baseline"),
                     "--candidate", str(tmp / "candidate"), "--model", str(tmp / "model"),
                     "--scratch", str(tmp / "private"), "--out", str(tmp / "result.json"),
-                    "--tokens", "1", "--repeats", "4"]
+                    "--tokens", "1", "--repeats", "4", "--selector", selector]
             modes = []
 
             def run(command, **kwargs):
-                mode = kwargs["env"]["COLI_CUDA_DORY_ATTN_FUSED"]
+                mode = kwargs["env"][selector]
+                other = "DORY_CUDA_WEIGHT_ARENA" if selector == "COLI_CUDA_DORY_ATTN_FUSED" else "COLI_CUDA_DORY_ATTN_FUSED"
+                self.assertNotIn(other, kwargs["env"])
                 modes.append(mode)
                 self.assertIn("--last-logits-out", command)
                 self.assertNotIn("--logits-out", command)
@@ -32,7 +35,8 @@ class ContextBenchmark(unittest.TestCase):
                 self.assertNotIn("DORY_ACTIVITY_DLL", kwargs["env"])
                 Path(command[-1]).write_bytes(b"different" if mismatch and mode == "1" else b"identical")
                 qpc = {"execution": "resident", "output_projection_calls": 1,
-                       "tokens_per_second": 110 if mode == "1" else 100}
+                       "tokens_per_second": 110 if mode == "1" else 100,
+                       "gpu_weight_arena": selector == "DORY_CUDA_WEIGHT_ARENA" and mode == "1"}
                 return subprocess.CompletedProcess(command, 1 if failed else 0,
                                                    json.dumps(qpc).encode(), b"")
 
@@ -82,4 +86,10 @@ class ContextBenchmark(unittest.TestCase):
 
     def test_resume_refuses_changed_complete_vector(self):
         _, modes = self.execute(resume=True, corrupt=True)
+        self.assertEqual(len(modes), 8)
+
+    def test_arena_selector_does_not_change_attention_control(self):
+        result, modes = self.execute(selector="DORY_CUDA_WEIGHT_ARENA")
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["selector"], "DORY_CUDA_WEIGHT_ARENA")
         self.assertEqual(len(modes), 8)

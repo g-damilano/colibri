@@ -40,6 +40,11 @@ typedef struct {
     float *output_scale;
     int cuda_enabled, cuda_device, cuda_resident;
     uint64_t cuda_matvecs;
+#ifdef COLI_CUDA
+    void *cuda_weight_arena;
+    size_t cuda_weight_arena_bytes, cuda_weight_tensor_bytes;
+    int cuda_weight_arena_requested, cuda_weight_arena_ready, cuda_weight_arena_tensors, cuda_weight_arena_device;
+#endif
     DoryLayer layer[DORY_MAX_LAYERS];
 } DoryModel;
 
@@ -137,6 +142,7 @@ static void dory_model_free(DoryModel *m) {
         DoryWeight *weights[] = {&l->q, &l->k, &l->v, &l->gate, &l->out, &l->up, &l->down};
         for (int j = 0; j < 7; j++) if (weights[j]->gpu) coli_cuda_tensor_free(weights[j]->gpu);
     }
+    if (m->cuda_weight_arena) coli_cuda_pipe_free(m->cuda_weight_arena_device,m->cuda_weight_arena);
     if (m->cuda_resident) cc_shutdown();
     if (m->cuda_enabled) coli_cuda_shutdown();
 #endif
@@ -253,6 +259,12 @@ static int dory_model_load(DoryModel *m, const char *path, int loops, const char
 static int dory_cuda_enable(DoryModel *m, int device) {
 #ifdef COLI_CUDA
     if (!gq_exact_mode()) return dory_fail(m, "Dory CUDA requires GQ_EXACT=1 for FP32 block decoding");
+    const char *arena=getenv("DORY_CUDA_WEIGHT_ARENA");
+    const char *requested_resident=getenv("DORY_CUDA_RESIDENT");
+    if(arena && strcmp(arena,"0") && strcmp(arena,"1"))
+        return dory_fail(m,"DORY_CUDA_WEIGHT_ARENA must be 0 or 1");
+    if(arena && !strcmp(arena,"1") && (!requested_resident || strcmp(requested_resident,"1")))
+        return dory_fail(m,"weight arena requires DORY_CUDA_RESIDENT=1; no fallback");
     if (!coli_cuda_init(&device, 1)) return dory_fail(m, "CUDA initialization failed; no CPU fallback");
     m->cuda_enabled = 1; m->cuda_device = device;
     const char *resident = getenv("DORY_CUDA_RESIDENT");
@@ -262,6 +274,7 @@ static int dory_cuda_enable(DoryModel *m, int device) {
             return dory_fail(m, "Dory resident CUDA capability unavailable; no fallback");
         m->cuda_resident = 1;
     }
+    m->cuda_weight_arena_requested=arena && !strcmp(arena,"1");
     return 0;
 #else
     (void)device;

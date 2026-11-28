@@ -860,7 +860,7 @@ all: colibri$(EXE)
 ifneq ($(EXE),)
 dory: dory$(EXE)
 endif
-DORY_HEADERS = dory.h dory_cuda_resident.h dory_prefix.h cuda_chain.h
+DORY_HEADERS = dory.h dory_cuda_resident.h dory_cuda_weights.h dory_prefix.h cuda_chain.h
 dory$(EXE): dory.c $(DORY_HEADERS) $(CUDA_OBJ) .build-config
 	$(CC) $(CFLAGS) -ffp-contract=off $< $(CUDA_OBJ) -o $@ $(LDFLAGS)
 

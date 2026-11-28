@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Qualify exact float-kernel selectors against NVIDIA vectors, then benchmark.
+"""Qualify exact CUDA/weight-storage selectors against NVIDIA vectors, then time.
 
-Uses an unchanged baseline backend plus fresh generic/specialized candidate
-processes. No precision/layout/row-count change, activity tracer or event timing.
+Uses a retained baseline plus fresh control/enabled candidate processes.
+No reduced precision, activity tracer or event timing. Storage/attention
+selectors may change layout/scheduling; complete-vector parity is mandatory.
 """
 import argparse
 import hashlib
@@ -36,7 +37,7 @@ def main():
     p.add_argument("--candidate-default", action="store_true",
                    help="Qualify the candidate with the selected control unset")
     p.add_argument("--selector", choices=("COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS",
-                                         "COLI_CUDA_DORY_ATTN_FUSED"),
+                                         "COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA"),
                    default="COLI_CUDA_BD_FLOAT_STATIC")
     p.add_argument("--candidate-value", choices=("1", "decode", "prefill"), default="1")
     args = p.parse_args()
@@ -64,12 +65,12 @@ def main():
     def save():
         args.out.write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
     def run(command, config, name):
-        env = dict(os.environ, GQ_EXACT="1", DORY_CUDA_RESIDENT="1",
+        env = dict(os.environ, GQ_EXACT="1", DORY_CUDA_RESIDENT="1", COLI_CUDA_F32T="0",
                    DORY_CUDA_TIMING="0", DORY_PREFILL_BATCH="8")
         for key in ("DORY_ACTIVITY_DLL", "DORY_ACTIVITY_OUT",
                     "COLI_CUDA_BD_FLOAT_NR", "COLI_CUDA_BD_FLOAT_X",
                      "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS",
-                     "COLI_CUDA_DORY_ATTN_FUSED"):
+                     "COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA"):
             env.pop(key, None)
         if config[3] is not None:
             env[args.selector] = args.candidate_value if config[3] else "0"
@@ -120,6 +121,10 @@ def main():
                     command.append("--prefill")
                 text = run(command, config, f"perf-{int(prefill)}-{repeat}-{name}")
                 qpc = json.loads(next(line for line in text.splitlines() if line.startswith("{")))
+                if args.selector == "DORY_CUDA_WEIGHT_ARENA":
+                    expected = bool(config[3])  # unset arena selector defaults off
+                    if qpc.get("gpu_weight_arena", False) != expected:
+                        raise ValueError("requested weight arena mode not active")
                 result["performance"].append(dict(mode=name, prefill=prefill, repeat=repeat, qpc=qpc))
         samples = [c for c in result["performance"] if c["prefill"] == prefill]
         if len({c["qpc"]["final_logits_fnv1a64"] for c in samples}) != 1:
