@@ -47,6 +47,10 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+No new GPUrun:reference-only conditioning proposal35CPUtests/48subtests
+validated;oldG2remains CLOSED_INVALID_NOISE. Separate native reference-only
+path/containment must be qualified before diagnostic execution. No retryqueued.
+
 Approved desktop G2attempt CLOSED_INVALID_NOISE after1N1worker/4RRquartets.
 0candidate timed launches;all7later shapes canceled. Job exited/cleaned,
 raw outputs/identities replay pass,no owned worker found,no retry queued.

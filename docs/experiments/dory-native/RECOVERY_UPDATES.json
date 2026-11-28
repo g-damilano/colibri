@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-RR-CONDITIONING-CPU-DESIGN",
+      "path": "docs/experiments/dory-native/nr4-rr-noise-protocol.md",
+      "sha256": "c9df4f1ffcefd66977a772b08782b62596cc4d85f5aa555aacb689f2a6d01bec",
+      "lf_normalized_sha256": "c9df4f1ffcefd66977a772b08782b62596cc4d85f5aa555aacb689f2a6d01bec",
+      "bytes": 7499,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-RR-CONDITIONING-CPU-001",
+      "interpretation": "Distinct reference-only64/4096warmup design;4mirrored workers/48RRquartets;fixed2%gate retained,no oldG2retry. Noise is diagnostic endpoint,never candidate admission;native qualification required."
+    },
+    {
+      "id": "EVD-NR4-RR-CONDITIONING-CPU-TESTS",
+      "path": "docs/experiments/dory-native/nr4-rr-noise-tests.json",
+      "sha256": "93fa2ebb5c599ad012de7ca21528f60c14da5d9cd0e3b29916ec60caba765671",
+      "lf_normalized_sha256": "93fa2ebb5c599ad012de7ca21528f60c14da5d9cd0e3b29916ec60caba765671",
+      "bytes": 1428,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-RR-CONDITIONING-CPU-001",
+      "interpretation": "35CPUtests/48subtests pass plan/budget/order/gates/alloutcome-denial/firstfailure checks plus earlier strict regressions;0GPUruns,no observed conditioning benefit or timing qualification."
+    },
+    {
       "id": "EVD-NR4-G2-DESKTOP-INTERPRETATION",
       "path": "docs/experiments/dory-native/nr4-g2-desktop.md",
       "sha256": "37657c4116ebdb4946017f23c2f47d6147746c66b21127b4dacafa7865a63b59",

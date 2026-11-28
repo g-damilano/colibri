@@ -94,6 +94,11 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+Reference-only conditioning design CPU-validated35tests/48subtests:
+`nr4-rr-noise-protocol.md`. Fixed4worker mirrored64/4096warmups,48RRquartets,
+2%gate unchanged,all outcomes keep candidate timing disabled. No GPU run.
+Next separate reference-only native/containment qualification,not oldG2retry.
+
 G2desktop policy approved;first live RRcontrol invalidated by4.025% variation
 against2%limit. No candidate timing or gain. Reuse code/assets/57CPUtests and
 large-O N1parity;design a new predeclared control-only noise discriminator

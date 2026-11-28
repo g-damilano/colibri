@@ -1,0 +1,27 @@
+{
+  "experiment_id": "EXP-NR4-RR-CONDITIONING-CPU-001",
+  "passed": true,
+  "scope": "CPU-only reference-only diagnostic design/statistical and strict-admission regressions",
+  "command": "python -m pytest tests/test_dory_nr4_rr_noise_protocol.py tests/test_dory_nr4_performance_protocol.py tests/test_dory_nr4_g2_runner.py tests/test_dory_nr4_g1_admission.py -q",
+  "summary": "35 passed, 48 subtests passed in 2.90s",
+  "plan_encoding": "json.dumps(make_plan(),sort_keys=True,separators=(',',':')) plus LF",
+  "plan_sha256": "d21a122ea6b1e585fa91bfba89fac7e5f610d3b1d7167a3cda22aab13efb97b1",
+  "retained_failure_lf_sha256": "b7e2e3296df65ec9913ed4456645d6b3a95cbd1de0a7e5c94cfc90423a62afd2",
+  "source_lf_sha256": {
+    "c/tools/dory_nr4_rr_noise_protocol.py": "49c6d0aebcd9bf060f39bff818ef0407aaf82521a6b0f02f771c31b41c6727ee",
+    "c/tests/test_dory_nr4_rr_noise_protocol.py": "836682f96cc37a2a33417829278f8ec339db7b663c8a3c1932080c726b303e46"
+  },
+  "workers_planned": 4,
+  "reference_only_warmups": [64,4096,4096,64],
+  "quartets_planned": 48,
+  "max_launch_calls": 57476,
+  "max_measured_event_seconds": 3.84,
+  "max_warmup_event_seconds": 0.68,
+  "rr_max_absolute_reduction_gate": 0.02,
+  "native_implementation_qualified": false,
+  "gpu_runs": 0,
+  "candidate_timing_allowed": false,
+  "performance_qualified": false,
+  "promotion": false,
+  "decision": "CPU_REFERENCE_DIAGNOSTIC_DESIGN_PASS_NOT_LIVE_QUALIFICATION"
+}

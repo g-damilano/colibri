@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-NR4-RR-CONDITIONING-CPU-001:distinct reference-only diagnostic plan;
+35CPUtests/48subtests pass,0GPUruns. Fixed2%maximum/1%median/5%drift gates,
+4mirrored64/4096warmup workers,48RRquartets,max57476launches planned.
+Retain noisy blocks as diagnostic endpoints,never candidate admission.
+OldG2failure unchanged;native live qualification still needed.
+
 EXP-NR4-G2-DESKTOP-001:approval resolved;new paired cubin-driver path passes
 57CPUtests/69subtests. N1large-O G1parity passes2560FP32/10240bytes. G2halts at
 fourth RRquartet4.025%apparent slowdown>2%fixedgate:INVALID_NOISE,not regression.

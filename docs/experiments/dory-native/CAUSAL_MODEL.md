@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+H-NOISE-CONDITIONING now has a distinct CPU-validated minimal design:
+64vs4096reference warmups,mirrored4worker order,early/late RRblocks at fixed
+N1geometry/cache. Gates unchanged;two replicates are descriptive,not causal
+thermal proof/CI. Every outcome forbids candidate timing;no observations yet.
+See`nr4-rr-noise-protocol.md`;old4.025%failure remains final.
+
 Actual RRbaseline-stability prediction failed in approved desktop G2screen:
 fourth reference-only quartet apparent slowdown4.025%>2%limit,all later work
 canceled. No RCcontrast;NR4 effect unidentified. Desktop interference,

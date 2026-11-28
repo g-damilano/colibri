@@ -35,6 +35,8 @@
     }
   },
   "evidence": [
+    {"id":"E104","path":"docs/experiments/dory-native/nr4-rr-noise-protocol.md","kind":"distinct_reference_only_noise_design","scope":"4mirrored64/4096warmup workers/48RRquartets;2%gate unchanged,no native qualification or GPUrun;all outcomes forbid candidate timing"},
+    {"id":"E105","path":"docs/experiments/dory-native/nr4-rr-noise-tests.json","kind":"CPU_reference_only_noise_design_tests","scope":"35tests/48subtests;plan/order/budget/gates/reference-only/outcomes/failure stops,strict admission unchanged"},
     {"id":"E101","path":"docs/experiments/dory-native/nr4-g2-desktop.md","kind":"approved_G2_attempt_interpretation","scope":"Authority resolved;RRstability prediction failed,no candidate timing;control-only redesign frontier"},
     {"id":"E102","path":"docs/experiments/dory-native/nr4-g2-desktop-tests.json","kind":"paired_native_CPU_containment_regressions","scope":"57tests/69subtests;actual driver worker compiled against CPUstubs,nonce/Jobtimeout/cleanup/schedule/failure gates"},
     {"id":"E103","path":"docs/experiments/dory-native/nr4-g2-desktop-result.json","kind":"actual_reference_noise_invalidates_G2","scope":"OneN1large-O finitebitwise pair/2560FP32;fourRRquartets,last4.025%>2%;4162launchreports/0candidate timed;no retry/gain"},
@@ -378,12 +380,12 @@
         "status":"isolated_default_off_complete_desktop_fixture_corpus124numerical_4rejects_passed_G2_full_model_pending",
        "dependencies":["actual packed113/114 multirow dispatch","unchanged signed code values and exact FP32 casts","original FP grouping/contraction/scales/unit/reduction","same compiler/ISA and resource feasibility"],
        "interactions":["NR4 template can execute fewer live rows","register allocation versus dynamic shared-memory occupancy","no decode gain predicted for NR1","compiler may rematerialize cached casts"],
-        "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50","E51","E52","E53","E54","E55","E56","E57","E58","E59","E60","E61","E62","E63","E64","E65","E66","E67","E68","E69","E70","E71","E72","E73","E74","E75","E76","E77","E78","E79","E80","E81","E82","E83","E84","E85","E86","E87","E88","E89","E90","E91","E92","E93","E94","E95","E96","E97","E98","E99","E100","E101","E102","E103"],
+        "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50","E51","E52","E53","E54","E55","E56","E57","E58","E59","E60","E61","E62","E63","E64","E65","E66","E67","E68","E69","E70","E71","E72","E73","E74","E75","E76","E77","E78","E79","E80","E81","E82","E83","E84","E85","E86","E87","E88","E89","E90","E91","E92","E93","E94","E95","E96","E97","E98","E99","E100","E101","E102","E103","E104","E105"],
         "local_observation":"Payload casts128->32;allocated80 unchanged/no spills;fresh diagnostic kernels match. Complete desktop-tolerant128case corpus:124finitebitwise/4reject,4752FP32/19008bytes,exactly256targets/32generations,no duplicate cases.56subnormal outputs,no negative-zero outputs,24zero-norm pairs. Deterministic/repeated blocks,not independent draws;no qualified timing/full-model/default gain.",
        "conditional_prior":{"direction":"unknown; less conversion work plausible but register/scheduling regression possible","range":"no numerical gain range assigned","interaction":"static96 duplicate conversions only at4live rows, not whole-model dynamic saving"},
        "reuse":"Inspect actual recipient allocated code before search; share only exact-code conversion recipe where geometry/formats/dispatch match.",
        "adaptation":"Do not apply to NR1, dense heads, other quantization equations or quantized activations by analogy. Keep recipient campaigns deferred.",
-        "minimal_matched_test_plan":"Reuse E98 corpus/E101-E103 approved desktop G2 attempt. FirstRRcontrol failed4.025%>2%,no candidate timing. Design a distinct predeclared control-only noise discriminator before more GPUtime;no retry/threshold relaxation. Original strict admission unchanged;no integration/default/recipient campaigns before gates.",
+        "minimal_matched_test_plan":"Reuse E98corpus/E101-E103closed failedG2. E104-E105reference-only conditioning design CPUvalidated35tests/48subtests;next separate native/containment qualification before diagnostic launch. No retry/threshold relaxation;every descriptive outcome forbids candidate timing. Strict/integration/default/recipient gates unchanged.",
         "negative_transfer_flags":["PTX_not_allocated_SASS","NR1_no_reuse","format_or_arithmetic_mismatch","live_float_cache_resource_cost","static_not_dynamic_count","subnormal_input_not_necessarily_subnormal_output","zero_only_output_scope"],
        "prediction_error":null
      }
