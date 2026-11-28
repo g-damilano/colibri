@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "scope": "CPU-only real process/Job cleanup and synthetic linked-image/protocol checks plus runner/fixture/parser regressions; not device G1",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "tests/test_dory_nr4_g1_process.py",
+    "tests/test_dory_nr4_g1_runner.py",
+    "tests/test_dory_nr4_g1_fixtures.py",
+    "tests/test_dory_packed_compiler_audit.py",
+    "-q"
+  ],
+  "summary": "37 passed, 57 subtests passed in 27.44s",
+  "exit_code": 0,
+  "source_lf_sha256": {
+    "c/tools/dory_nr4_g1_process.py": "23baf1372f82093bb5498aa20ed87b80e99d621121b732462840b1be4da8f683",
+    "c/tools/dory_nr4_g1_linked.py": "0df02e5acf2a224e87a4d5899309cf7bff5b429a30e92ff9d2dfb2e3a7f8b2ce",
+    "c/tools/dory_nr4_g1_runner.py": "d69fcf38c8d9533789aded89ba930a6c7531de72be3430676c90a49be5c90304",
+    "c/tests/test_dory_nr4_g1_process.py": "cd62d91c7db5608c2ce5f109e330b258ba88c663bdc37adf24b54c1a3d9ba4ac",
+    "c/tests/test_dory_nr4_g1_runner.py": "3ca2fe9839ffd8a140c6db4e0f771c8f1a7f26564505c66db206de529a94e6da"
+  },
+  "earlier_failure": "Initial real-process tests2failed:Job exit accounting had not drained at process signal; added bounded .5s drain and suppressed nested console creation. Retained fail-closed orphan cleanup. CPU fixture/lifecycle issue, no device regression.",
+  "gpu_runs": 0,
+  "device_correctness": "UNQUALIFIED",
+  "actual_linked_worker_qualified": false
+}

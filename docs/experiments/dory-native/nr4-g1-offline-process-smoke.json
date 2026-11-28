@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "scope": "Read-only re-extraction of existing DLLs through new contained offline process; NOT a linked worker attestation",
+  "gpu_runs": 0,
+  "worker_executed": false,
+  "linked_worker_qualified": false,
+  "modes": [
+    {
+      "mode": 0,
+      "backend_sha256": "f975bf6c7f09d244f7deb36174cb9c96899232934ef7db1244e90e151db7bbb8",
+      "functions": [
+        {
+          "nr": 1,
+          "format": 113,
+          "copies": 2,
+          "encoding_sha256": "349f083de51006ac97119c86e6f578d379591efed286bae27f682b22b608cac4",
+          "registers": 48
+        },
+        {
+          "nr": 1,
+          "format": 114,
+          "copies": 2,
+          "encoding_sha256": "2106c85e95bd37b1c7c9d922b1b55c787be5f18f2249c5ba68c1905d6dec1238",
+          "registers": 46
+        },
+        {
+          "nr": 4,
+          "format": 113,
+          "copies": 2,
+          "encoding_sha256": "d0ac4eea512632c99e5e8ea094d2fde74e8bf9c1544d3aa9d3e8b9bb73792e93",
+          "registers": 76
+        },
+        {
+          "nr": 4,
+          "format": 114,
+          "copies": 2,
+          "encoding_sha256": "5625583aa66ddb97e02b02c8f8fff2e263b327f865912e680d852d30106dbc99",
+          "registers": 79
+        }
+      ],
+      "cleanup_verified": true
+    },
+    {
+      "mode": 1,
+      "backend_sha256": "47ef04c80ca89849c7f2982165d27d988a562743088fbbfbc715d3bf5f480f31",
+      "functions": [
+        {
+          "nr": 1,
+          "format": 113,
+          "copies": 2,
+          "encoding_sha256": "349f083de51006ac97119c86e6f578d379591efed286bae27f682b22b608cac4",
+          "registers": 48
+        },
+        {
+          "nr": 1,
+          "format": 114,
+          "copies": 2,
+          "encoding_sha256": "2106c85e95bd37b1c7c9d922b1b55c787be5f18f2249c5ba68c1905d6dec1238",
+          "registers": 46
+        },
+        {
+          "nr": 4,
+          "format": 113,
+          "copies": 2,
+          "encoding_sha256": "d9c95ed23a42334f9f30855afad4458261b9c6d8a4ec2f2419c655ba7e56097f",
+          "registers": 78
+        },
+        {
+          "nr": 4,
+          "format": 114,
+          "copies": 2,
+          "encoding_sha256": "c2185a32efeba0670ae53fd4b97e652ada9ebcf7a6e9d2747cc4c22c477eba54",
+          "registers": 80
+        }
+      ],
+      "cleanup_verified": true
+    }
+  ],
+  "source_lf_sha256": {
+    "c/tools/dory_nr4_g1_process.py": "23baf1372f82093bb5498aa20ed87b80e99d621121b732462840b1be4da8f683",
+    "c/tools/dory_nr4_g1_linked.py": "0df02e5acf2a224e87a4d5899309cf7bff5b429a30e92ff9d2dfb2e3a7f8b2ce"
+  }
+}

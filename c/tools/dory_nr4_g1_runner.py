@@ -34,6 +34,12 @@ def check_identity(identity):
         row = identity[mode]
         require(row["macro"] == (0 if mode == "reference" else 1), "compile macro identity")
         require(digest(row["path"]) == row["sha256"], "worker binary identity")
+        if identity["kind"] == "cuda_fixture_worker":
+            try:
+                from .dory_nr4_g1_linked import check_linked_identity
+            except ImportError:
+                from dory_nr4_g1_linked import check_linked_identity
+            check_linked_identity(row)
     require(identity["reference"]["sha256"] != identity["candidate"]["sha256"],
             "reference and candidate must be distinct artifacts")
     require(bool(identity.get("sources")), "missing worker/source provenance")
@@ -70,6 +76,7 @@ def validate_response(case, mode, response, identity):
             "response input identity")
     # Native stdout precedes cleanup; only a successful process exit commits it.
     require(response.get("exit_code") == 0, "worker process/cleanup failed")
+    require(response.get("cleanup_verified") is True, "worker containment cleanup unverified")
     require(response.get("requested_cap") == case["shared_cap"], "requested shared cap")
     if expected is None:
         require(response.get("status") == "rejected" and response.get("launches") == 0,
@@ -129,11 +136,11 @@ def verified_corpus(corpus, identity):
 
 def compare_corpus(corpus, identity, transport, *, cpu_standin=False):
     """Transport is supplied by CPU tests; no CUDA transport is installed here."""
-    check_identity(identity)
     # Admission precedes even fixture reads/transport calls. Caller flags cannot
     # turn a CUDA artifact into a CPU stand-in.
     if not (cpu_standin and identity["kind"] == "cpu_protocol_standin"):
         admit_gpu(identity)
+    check_identity(identity)
     manifest = verified_corpus(corpus, identity)
     results = []
     for case in manifest["cases"]:

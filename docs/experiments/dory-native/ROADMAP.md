@@ -94,6 +94,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+NR4 process prep passes37 CPU tests/57 subtests; contained read-only extraction
+of both existing DLLs reproduces code/resources. See`nr4-g1-process-adapter.md`.
+Saved receipt integrity is not linked-worker attestation. Next CPU work:
+native entry/offline linking plus fresh linked-code identity, preserving HOLD.
+Device G1 still needs qualified ownership/interval integration; no timing yet.
+
 NR4 runner prep:`nr4-g1-runner.md`. CPU identity/dispatch/finite/bitwise gates
 implemented, native float routine prepared, no device execution.
 Next: qualified owner/interval provider + reviewed process adapter/linked-code

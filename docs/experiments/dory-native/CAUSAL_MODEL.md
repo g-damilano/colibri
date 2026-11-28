@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+NR4 process/identity learning: Windows Job exit accounting can lag process
+signal; bounded drain fixes a CPU lifecycle false failure, not a device
+regression. Receipt hashes alone cannot prove PE-to-SASS extraction provenance;
+fresh trusted re-extraction is a separate gate. Actual read-only extraction
+of existing DLLs through the new contained process matches prior code.
+No linked-worker/device/parity/speedup evidence inferred.
+
 NR4 device-output qualification now has CPU-tested full-buffer finite/bitwise
 and identity/dispatch failure gates, but callable CPU stand-ins do not
 establish device correctness. Native float-path routine is prepared, not

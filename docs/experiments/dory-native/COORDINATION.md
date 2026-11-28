@@ -47,6 +47,12 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+New NR4 process adapter runs only CPU stand-ins; native identity is denied
+before spawn. Offline pinned disassembler processes are separately contained
+and read binaries only. No CUDA worker executed or installed session changed.
+Next CPU option is native entry/offline linking and fresh linked-code binding;
+provider/exclusive-owner admission remains HOLD.
+
 NR4 runner has no enabled GPU path: CLI admission and native executable main
 unconditionally refuse device execution pending provider/process/code-identity
 integration. CPU adapter tests and offline object compilation are not GPU

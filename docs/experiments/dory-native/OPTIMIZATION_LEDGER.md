@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-NR4-FLOAT-CODES-PROCESS-PREP-001:37 CPU tests/57 subtests, real process
+pair/deadline/descendant/exit/cleanup failures and synthetic linked-image
+integrity checks pass. Four contained read-only re-extractions match existing
+macro0/1 DLL code/resources. Initial two Job-accounting false failures repaired.
+No linked worker, device G1 or performance qualification; GPU HOLD retained.
+See`nr4-g1-process-adapter.md`.
+
 EXP-NR4-FLOAT-CODES-G1-RUNNER-PREP-001: CPU identity-bound orchestration and
 complete-buffer finite/bitwise comparison implemented; failure injection
 covers admission, integrity, dispatch, synchronization and signed-zero/

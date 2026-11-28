@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-G1-PROCESS-TESTS",
+      "path": "docs/experiments/dory-native/nr4-g1-process-tests.json",
+      "sha256": "7bd11288c0c89b39ad626ce9d7ae437915e1a3854c1fd84a537db6bbc223e2f4",
+      "lf_normalized_sha256": "ee68d327b9101d7580e5c062117a2400db164df7c63558c5804a8ed588484cbb",
+      "bytes": 1434,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-PROCESS-PREP-001",
+      "interpretation": "37 CPU tests/57 subtests; real process containment/failure handling and synthetic linked receipt checks. Not device or genuine linked-worker qualification."
+    },
+    {
+      "id": "EVD-NR4-G1-OFFLINE-PROCESS-SMOKE",
+      "path": "docs/experiments/dory-native/nr4-g1-offline-process-smoke.json",
+      "sha256": "a6a082ec925c73fff2bba190d904f45ff7f6ff74dfc02f9a837031e92e5993d1",
+      "lf_normalized_sha256": "3446e68514b20cbdf108099bb8824d8e0ef24340404784044854946685d859ce",
+      "bytes": 2619,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-PROCESS-PREP-001",
+      "interpretation": "Four contained read-only disassembler processes reproduce existing DLL code/resources; no worker or device execution."
+    },
+    {
+      "id": "EVD-NR4-G1-PROCESS-SCOPE",
+      "path": "docs/experiments/dory-native/nr4-g1-process-adapter.md",
+      "sha256": "1f7c3ac6118ca56b7f9db35850dcebba1ab4f34c863c3bbf9c36b6cff03639a2",
+      "lf_normalized_sha256": "1f7c3ac6118ca56b7f9db35850dcebba1ab4f34c863c3bbf9c36b6cff03639a2",
+      "bytes": 6365,
+      "procedural_passed": null,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-PROCESS-PREP-001",
+      "interpretation": "Process/identity preparation limits, failures and next CPU entry/link frontier; ownership/provider GPU HOLD retained."
+    },
+    {
       "id": "EVD-NR4-G1-RUNNER-TESTS",
       "path": "docs/experiments/dory-native/nr4-g1-runner-tests.json",
       "sha256": "236415bc5c44b42bf4d5be522aa9aee2e3116fb8a772cb218c435bcf0d1e5a26",

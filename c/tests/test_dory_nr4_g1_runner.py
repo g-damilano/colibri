@@ -34,6 +34,7 @@ class RunnerTests(unittest.TestCase):
         return dict(schema=1, case_id=case["id"], mode=mode,
                     macro=identity[mode]["macro"],
                     exit_code=0,
+                    cleanup_verified=True,
                     worker_sha256=identity[mode]["sha256"],
                     input_sha256={k: v["sha256"] for k, v in case["files"].items()},
                     requested_cap=case["shared_cap"], queried_cap=99 * 1024,
@@ -90,7 +91,8 @@ class RunnerTests(unittest.TestCase):
                        launch_error_checked=False, threads=32, device=1,
                        grid=[1, 99], worker_sha256="wrong", input_sha256={},
                        dispatch={}, queried_cap=0, requested_cap=-1,
-                       mode="candidate", macro=1, status="rejected", launches=0, exit_code=1)
+                       mode="candidate", macro=1, status="rejected", launches=0, exit_code=1,
+                       cleanup_verified=False)
         for field, value in changes.items():
             with self.subTest(field=field):
                 with self.assertRaises(runner.GateError):

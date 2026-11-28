@@ -81,7 +81,10 @@
     {"id":"E44","path":"docs/experiments/dory-native/nr4-g1-fixtures-plan.md","kind":"conditional_G1_runner_contract","scope":"Float dispatch, artifact/ownership admission, full buffer bitwise checks; runner/device work pending"},
     {"id":"E45","path":"docs/experiments/dory-native/nr4-g1-runner-tests.json","kind":"CPU_runner_gates_and_failure_injection","scope":"Identity/dispatch/full-buffer finite/bitwise checks, optimized-mode gate controls; no device correctness proof"},
     {"id":"E46","path":"docs/experiments/dory-native/nr4-g1-runner.md","kind":"prepared_runner_scope_and_HOLD","scope":"Native float routine prepared; executable and Python device entry remain unconditional HOLD pending provider/process/linked-code integration"},
-    {"id":"E47","path":"docs/experiments/dory-native/nr4-g1-worker-compile.json","kind":"offline_worker_object_compile","scope":"Strict macro0/1 SM120 object builds against verified isolated header pass; no link/load/device execution or linked-kernel identity"}
+    {"id":"E47","path":"docs/experiments/dory-native/nr4-g1-worker-compile.json","kind":"offline_worker_object_compile","scope":"Strict macro0/1 SM120 object builds against verified isolated header pass; no link/load/device execution or linked-kernel identity"},
+    {"id":"E48","path":"docs/experiments/dory-native/nr4-g1-process-tests.json","kind":"CPU_process_and_linked_integrity_tests","scope":"37 tests/57 subtests; real private Job-contained stand-ins and synthetic PE/receipt tests, no actual worker attestation"},
+    {"id":"E49","path":"docs/experiments/dory-native/nr4-g1-offline-process-smoke.json","kind":"contained_read_only_existing_DLL_reextraction","scope":"Four offline tool processes match prior macro0/1 kernel encodings/resources; not linked executable or device execution"},
+    {"id":"E50","path":"docs/experiments/dory-native/nr4-g1-process-adapter.md","kind":"process_preparation_and_identity_frontier","scope":"CPU native-shaped protocol/cleanup and fresh-extraction boundary; native entry/linking and ownership/provider remain pending"}
   ],
   "recipient_maps": [
     {
@@ -322,12 +325,12 @@
        "status":"isolated_default_off_compile_G0_passed_GPU_G1_pending",
        "dependencies":["actual packed113/114 multirow dispatch","unchanged signed code values and exact FP32 casts","original FP grouping/contraction/scales/unit/reduction","same compiler/ISA and resource feasibility"],
        "interactions":["NR4 template can execute fewer live rows","register allocation versus dynamic shared-memory occupancy","no decode gain predicted for NR1","compiler may rematerialize cached casts"],
-       "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47"],
+       "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50"],
        "local_observation":"Compile candidate reduces NR4 payload casts128->32; raw registers78/80 but allocated80 unchanged, no spills/shared/CTA footprint loss. Default-off and enabledNR1 encoding controls pass. No GPU/parity/speedup proof.",
        "conditional_prior":{"direction":"unknown; less conversion work plausible but register/scheduling regression possible","range":"no numerical gain range assigned","interaction":"static96 duplicate conversions only at4live rows, not whole-model dynamic saving"},
        "reuse":"Inspect actual recipient allocated code before search; share only exact-code conversion recipe where geometry/formats/dispatch match.",
        "adaptation":"Do not apply to NR1, dense heads, other quantization equations or quantized activations by analogy. Keep recipient campaigns deferred.",
-       "minimal_matched_test_plan":"Compile discriminator, CPU fixtures and comparison/dispatch/admission test seams complete. Native float routine prepared, not executed. Integrate reviewed ownership/interval provider, process adapter and linked-kernel identity before focused bitwise device G1, then full-model parity before G2. E46 records remaining gaps.",
+       "minimal_matched_test_plan":"Compile discriminator, fixtures, CPU comparison and real-process cleanup/protocol preparation pass. Existing DLL code re-extracted through contained tools; no linked worker attested. Next CPU native entry/link + fresh final-code binding, then reviewed ownership/interval provider before device G1/full-model parity/G2. E50 records limits.",
        "negative_transfer_flags":["PTX_not_allocated_SASS","NR1_no_reuse","format_or_arithmetic_mismatch","live_float_cache_resource_cost","static_not_dynamic_count"],
        "prediction_error":null
      }

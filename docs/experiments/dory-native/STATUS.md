@@ -29,6 +29,12 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+NR4 process preparation:37 CPU tests/57 subtests pass, including real private
+Job-contained children, exit/cleanup/failure handling and linked-identity
+integrity checks. Four read-only tool processes re-extract both existing
+DLLs with matching encodings/resources. No linked worker qualified or device
+executed; GPU HOLD remains. See`nr4-g1-process-adapter.md`.
+
 NR4 runner preparation adds CPU-tested identity/dispatch/output gates and a
 prepared native float routine. Public GPU entry points remain unconditional
 HOLD; native main refuses execution. No CUDA execution or device G1 credit.
