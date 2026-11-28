@@ -133,6 +133,45 @@ The last API currently admits block formats only; an F32 arena would need
 explicit supported-format extension/ownership tests, not a format alias.
 Do not infer allocator granularity or physical residency from payload bytes.
 
+Final-default implementation/evidence is published and remotely verified at
+`ee430f1065be093281626063a2c8947d262e5978`.
+Audit: **14 new text blobs / 471,821 bytes / no findings**; `aadc967` preserved.
+
+### Resident state allocation baseline (measured; no pooling retained yet)
+
+New read-only `dory-state-profile` / `tools/dory_state_profile.c` compiles with
+strict host warnings-as-errors against the retained default CUDA DLL.
+It measures init/free without inference, keeps physical weights resident
+across repetitions, checks for leaked chain buffers and runs existing small
+allocator probes only **after** timing. No installed artifact/model changes.
+`resident-state-allocation-baseline.json`.
+
+Original checkpoint, four loops / `per_loop`, capacity 256 / batch 8,
+five warm repetitions after initial weight upload:
+**16.7386 ms median initialization / 11.5050 ms median cleanup**,
+**220 initialization waits / 5,029,888 parameter H2D bytes per state**.
+There are **217 separate immutable scale allocations** plus two RoPE tables.
+GPU weight tensor count stays constant across all six states; chain-buffer
+allocations are released exactly. This is neither inference throughput nor
+end-to-end TTFT; it identifies a measurable per-state orchestration cost.
+
+**32** tiny depth/cache/context/batch configurations pass exact logical
+GPU/KV/parameter-transfer budgets and repeated init/free leak controls.
+The prior original-model repetitions were not rerun for those controls.
+
+Negative memory finding: existing allocator probes estimate **4,505,600 bytes**
+for separate scales versus **6,291,456 bytes** for one pooled allocation.
+They run in a warm allocator and are estimates, not a complete physical
+residency/admission measurement. Pooling cannot yet be claimed to save VRAM;
+any candidate must justify its latency/ownership and measured memory costs.
+
+Before wider native-F32 batched production qualification, also close the strict
+precision gate: the existing F32 GEMM backend can select three-part TF32 above
+its small-row path unless `COLI_CUDA_F32T=0`. The test-only expanded reference
+already enforces that flag; native-F32 Dory configurations need an explicit
+supported-precision check rather than silent reliance on a global default.
+This does not affect the validated packed checkpoint's linear formats.
+
 ### Precision-matched GPU linear reference: numerical pass, memory limitation
 
 Initial implementation/evidence is published and remotely verified at

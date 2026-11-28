@@ -1,0 +1,486 @@
+{
+  "passed": true,
+  "strict_host_build_passed": true,
+  "cases": [
+    {
+      "name": "tiny",
+      "metadata": {
+        "kind": "metadata",
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 18,
+        "physical_layers": 6,
+        "virtual_layers": 12,
+        "scale_payload_bytes": 1088,
+        "separate_scale_allocations": 19,
+        "rope_allocations": 2
+      },
+      "states": [
+        {
+          "kind": "state",
+          "repeat": 0,
+          "first_weight_upload": true,
+          "init_seconds": 0.0033433,
+          "free_seconds": 7.53999993e-05,
+          "chain_live_bytes": 10704,
+          "kv_bytes": 4864,
+          "parameter_h2d_bytes": 2240,
+          "init_waits": 22,
+          "gpu_tensor_count": 26,
+          "gpu_tensor_bytes": 12800,
+          "free_before_bytes": 15712911360,
+          "free_live_bytes": 15710814208,
+          "free_after_bytes": 15710814208
+        },
+        {
+          "kind": "state",
+          "repeat": 1,
+          "first_weight_upload": false,
+          "init_seconds": 0.000510400001,
+          "free_seconds": 6.57000001e-05,
+          "chain_live_bytes": 10704,
+          "kv_bytes": 4864,
+          "parameter_h2d_bytes": 2240,
+          "init_waits": 22,
+          "gpu_tensor_count": 26,
+          "gpu_tensor_bytes": 12800,
+          "free_before_bytes": 15710814208,
+          "free_live_bytes": 15710814208,
+          "free_after_bytes": 15710814208
+        }
+      ],
+      "footprint": {
+        "kind": "scale_footprint",
+        "logical_bytes": 1088,
+        "separate_backend_estimate_bytes": 1088,
+        "pooled_backend_estimate_bytes": 1088,
+        "method": "existing allocator probes after timing; estimates, not full residency or TTFT"
+      },
+      "summary": {
+        "warm_init_median_ms": 0.510400001,
+        "warm_free_median_ms": 0.0657000001,
+        "warm_waits": [
+          22
+        ],
+        "parameter_h2d_bytes": 2240
+      }
+    },
+    {
+      "name": "original",
+      "metadata": {
+        "kind": "metadata",
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "physical_layers": 72,
+        "virtual_layers": 192,
+        "scale_payload_bytes": 4505600,
+        "separate_scale_allocations": 217,
+        "rope_allocations": 2
+      },
+      "states": [
+        {
+          "kind": "state",
+          "repeat": 0,
+          "first_weight_upload": true,
+          "init_seconds": 0.3321467,
+          "free_seconds": 0.0122852,
+          "chain_live_bytes": 207929344,
+          "kv_bytes": 201326592,
+          "parameter_h2d_bytes": 5029888,
+          "init_waits": 220,
+          "gpu_tensor_count": 290,
+          "gpu_tensor_bytes": 3663134720,
+          "free_before_bytes": 15712911360,
+          "free_live_bytes": 11447304192,
+          "free_after_bytes": 11650727936
+        },
+        {
+          "kind": "state",
+          "repeat": 1,
+          "first_weight_upload": false,
+          "init_seconds": 0.0205985,
+          "free_seconds": 0.011315,
+          "chain_live_bytes": 207929344,
+          "kv_bytes": 201326592,
+          "parameter_h2d_bytes": 5029888,
+          "init_waits": 220,
+          "gpu_tensor_count": 290,
+          "gpu_tensor_bytes": 3663134720,
+          "free_before_bytes": 11650727936,
+          "free_live_bytes": 11449401344,
+          "free_after_bytes": 11650727936
+        },
+        {
+          "kind": "state",
+          "repeat": 2,
+          "first_weight_upload": false,
+          "init_seconds": 0.0167386,
+          "free_seconds": 0.0124523,
+          "chain_live_bytes": 207929344,
+          "kv_bytes": 201326592,
+          "parameter_h2d_bytes": 5029888,
+          "init_waits": 220,
+          "gpu_tensor_count": 290,
+          "gpu_tensor_bytes": 3663134720,
+          "free_before_bytes": 11650727936,
+          "free_live_bytes": 11449401344,
+          "free_after_bytes": 11650727936
+        },
+        {
+          "kind": "state",
+          "repeat": 3,
+          "first_weight_upload": false,
+          "init_seconds": 0.0155151,
+          "free_seconds": 0.011505,
+          "chain_live_bytes": 207929344,
+          "kv_bytes": 201326592,
+          "parameter_h2d_bytes": 5029888,
+          "init_waits": 220,
+          "gpu_tensor_count": 290,
+          "gpu_tensor_bytes": 3663134720,
+          "free_before_bytes": 11650727936,
+          "free_live_bytes": 11449401344,
+          "free_after_bytes": 11650727936
+        },
+        {
+          "kind": "state",
+          "repeat": 4,
+          "first_weight_upload": false,
+          "init_seconds": 0.0175101,
+          "free_seconds": 0.0118801,
+          "chain_live_bytes": 207929344,
+          "kv_bytes": 201326592,
+          "parameter_h2d_bytes": 5029888,
+          "init_waits": 220,
+          "gpu_tensor_count": 290,
+          "gpu_tensor_bytes": 3663134720,
+          "free_before_bytes": 11650727936,
+          "free_live_bytes": 11449401344,
+          "free_after_bytes": 11650727936
+        },
+        {
+          "kind": "state",
+          "repeat": 5,
+          "first_weight_upload": false,
+          "init_seconds": 0.0157279,
+          "free_seconds": 0.0106054,
+          "chain_live_bytes": 207929344,
+          "kv_bytes": 201326592,
+          "parameter_h2d_bytes": 5029888,
+          "init_waits": 220,
+          "gpu_tensor_count": 290,
+          "gpu_tensor_bytes": 3663134720,
+          "free_before_bytes": 11650727936,
+          "free_live_bytes": 11449401344,
+          "free_after_bytes": 11650727936
+        }
+      ],
+      "footprint": {
+        "kind": "scale_footprint",
+        "logical_bytes": 4505600,
+        "separate_backend_estimate_bytes": 4505600,
+        "pooled_backend_estimate_bytes": 6291456,
+        "method": "existing allocator probes after timing; estimates, not full residency or TTFT"
+      },
+      "summary": {
+        "warm_init_median_ms": 16.738599999999998,
+        "warm_free_median_ms": 11.504999999999999,
+        "warm_waits": [
+          220
+        ],
+        "parameter_h2d_bytes": 5029888
+      }
+    }
+  ],
+  "backend_sha256": "7122c07e27ec2b1a20774cb72a029a2ff6ab4c27092adbe4c156b8b297ab1882",
+  "source_sha256": {
+    "c/tools/dory_state_profile.c": "693ec2fd41b8c0d40b43b05f2b236f4cd2ce8fff8e6ad5a3720cede8c2d7d6e4",
+    "c/dory.h": "99b3a04a22bc4a4b2d358b6e159deaff239f08095da785825084b28fd7502175",
+    "c/dory_cuda_resident.h": "af2317d7b20275620ee74aaf2effe3cb75a5cc85d1c32a846763181389e3db31"
+  },
+  "limits": "Read-only state initialization/free diagnostic, not inference throughput/TTFT or physical residency qualification. First iteration includes weight upload; warm iterations reuse the same physical GPU weight slots. Existing allocator probes run after timing and return estimates, not a whole-device admission bound.",
+  "tiny_parameterized_controls": [
+    {
+      "loops": 1,
+      "cache": "per_loop",
+      "context": 1,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 1896,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 1,
+      "cache": "per_loop",
+      "context": 1,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 1896,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 1,
+      "cache": "per_loop",
+      "context": 18,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 4336,
+      "expected_parameter_h2d_bytes": 2240
+    },
+    {
+      "loops": 1,
+      "cache": "per_loop",
+      "context": 18,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 7248,
+      "expected_parameter_h2d_bytes": 2240
+    },
+    {
+      "loops": 1,
+      "cache": "last_loop",
+      "context": 1,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 1896,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 1,
+      "cache": "last_loop",
+      "context": 1,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 1896,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 1,
+      "cache": "last_loop",
+      "context": 18,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 4336,
+      "expected_parameter_h2d_bytes": 2240
+    },
+    {
+      "loops": 1,
+      "cache": "last_loop",
+      "context": 18,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 7248,
+      "expected_parameter_h2d_bytes": 2240
+    },
+    {
+      "loops": 2,
+      "cache": "per_loop",
+      "context": 1,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 1960,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 2,
+      "cache": "per_loop",
+      "context": 1,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 1960,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 2,
+      "cache": "per_loop",
+      "context": 18,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 5488,
+      "expected_parameter_h2d_bytes": 2240
+    },
+    {
+      "loops": 2,
+      "cache": "per_loop",
+      "context": 18,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 8400,
+      "expected_parameter_h2d_bytes": 2240
+    },
+    {
+      "loops": 2,
+      "cache": "last_loop",
+      "context": 1,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 1896,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 2,
+      "cache": "last_loop",
+      "context": 1,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 1896,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 2,
+      "cache": "last_loop",
+      "context": 18,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 4336,
+      "expected_parameter_h2d_bytes": 2240
+    },
+    {
+      "loops": 2,
+      "cache": "last_loop",
+      "context": 18,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 7248,
+      "expected_parameter_h2d_bytes": 2240
+    },
+    {
+      "loops": 3,
+      "cache": "per_loop",
+      "context": 1,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 2024,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 3,
+      "cache": "per_loop",
+      "context": 1,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 2024,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 3,
+      "cache": "per_loop",
+      "context": 18,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 6640,
+      "expected_parameter_h2d_bytes": 2240
+    },
+    {
+      "loops": 3,
+      "cache": "per_loop",
+      "context": 18,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 9552,
+      "expected_parameter_h2d_bytes": 2240
+    },
+    {
+      "loops": 3,
+      "cache": "last_loop",
+      "context": 1,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 1896,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 3,
+      "cache": "last_loop",
+      "context": 1,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 1896,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 3,
+      "cache": "last_loop",
+      "context": 18,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 4336,
+      "expected_parameter_h2d_bytes": 2240
+    },
+    {
+      "loops": 3,
+      "cache": "last_loop",
+      "context": 18,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 7248,
+      "expected_parameter_h2d_bytes": 2240
+    },
+    {
+      "loops": 4,
+      "cache": "per_loop",
+      "context": 1,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 2088,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 4,
+      "cache": "per_loop",
+      "context": 1,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 2088,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 4,
+      "cache": "per_loop",
+      "context": 18,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 7792,
+      "expected_parameter_h2d_bytes": 2240
+    },
+    {
+      "loops": 4,
+      "cache": "last_loop",
+      "context": 1,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 1896,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 4,
+      "cache": "last_loop",
+      "context": 1,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 1896,
+      "expected_parameter_h2d_bytes": 1152
+    },
+    {
+      "loops": 4,
+      "cache": "last_loop",
+      "context": 18,
+      "batch": 1,
+      "passed": true,
+      "expected_chain_live_bytes": 4336,
+      "expected_parameter_h2d_bytes": 2240
+    },
+    {
+      "loops": 4,
+      "cache": "last_loop",
+      "context": 18,
+      "batch": 8,
+      "passed": true,
+      "expected_chain_live_bytes": 7248,
+      "expected_parameter_h2d_bytes": 2240
+    }
+  ],
+  "tiny_parameterized_controls_count": 32,
+  "tiny_parameterized_limits": "32 depth/cache/context/batch configurations including the original tiny control. Exact logical GPU allocation/KV/H2D budgets and leak-free repeated init/free; not inference numerical qualification."
+}
