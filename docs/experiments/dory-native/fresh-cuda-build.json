@@ -1,7 +1,7 @@
 {
   "passed": false,
   "compilation_passed": true,
-  "runtime_execution": "pending",
+  "runtime_execution": "executed GPU kernels; chain gate failed four checks, see fresh-cuda-chain-first-attempt.json",
   "cuda_compiler": "13.2.86",
   "host_compiler": "MSVC 19.44.35230",
   "target": "sm_120",

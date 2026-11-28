@@ -15,7 +15,7 @@ set "DORY_BACKEND=%~f2"
 if not defined DORY_ARCH set "DORY_ARCH=sm_120"
 if not exist "%DORY_BACKEND%\coli_cuda.lib" exit /b 2
 pushd "%~dp0.."
-"%DORY_CUDA%\bin\nvcc.exe" --use-local-env -O3 -std=c++17 -ftz=false -arch=%DORY_ARCH% -Werror all-warnings -Xcompiler=-W3,/WX tests/test_cuda_chain.cu "%DORY_BACKEND%\coli_cuda.lib" -o "%DORY_BACKEND%\cuda_chain_test.exe"
+"%DORY_CUDA%\bin\nvcc.exe" --use-local-env -O3 -std=c++17 -ftz=false -arch=%DORY_ARCH% -Werror all-warnings -Xcompiler=-W3,/WX,/MD tests/test_cuda_chain.cu "%DORY_BACKEND%\coli_cuda.lib" -o "%DORY_BACKEND%\cuda_chain_test.exe"
 set "DORY_RESULT=%ERRORLEVEL%"
 popd
 if not "%DORY_RESULT%"=="0" exit /b %DORY_RESULT%

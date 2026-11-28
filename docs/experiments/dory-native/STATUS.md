@@ -161,6 +161,14 @@ execution from the passing small tool task.
   `fresh-cuda-build.json`. The existing chain test is being compiled/executed
   against that DLL, followed serially by Dory state and NVIDIA/CPU numerical
   checks. No existing installed backend DLL is used in those new-DLL tests.
+- Fresh-kernel execution first attempt: **253 chain checks PASS, four FAIL**.
+  Actual newly compiled GPU kernels executed; aggregate gate FAIL retained in
+  `fresh-cuda-chain-first-attempt.json`. Both artifacts statically linked
+  separate CRTs; failed checks depend on executable `_putenv_s` changes being
+  visible to backend `getenv`. Shared `/MD` CRT is a testable hypothesis, not
+  a proven fix. Strict shared-CRT rebuild and unchanged chain tests now active;
+  only if they pass will the queued state and NVIDIA/CPU numerical gates run.
+  Do not bypass these failures or mark unexecuted downstream gates passing.
 
 Active after publication:
 

@@ -32,7 +32,7 @@ where cl.exe >nul 2>nul
 if errorlevel 1 exit /b 2
 if not exist "%DORY_OUT%" mkdir "%DORY_OUT%"
 pushd "%~dp0.."
-"%CUDA_PATH%\bin\nvcc.exe" --use-local-env -O3 -std=c++17 -ftz=false -arch=%DORY_ARCH% -Werror all-warnings -Xcompiler=-W3,/WX -shared -DCOLI_CUDA_BUILDING_DLL -L"%CUDA_PATH%\lib\x64" -lcudart backend_cuda.cu cuda_chain.cu cu_xb.cu backend_cuda_ink.cu -o "%DORY_OUT%\coli_cuda.dll"
+"%CUDA_PATH%\bin\nvcc.exe" --use-local-env -O3 -std=c++17 -ftz=false -arch=%DORY_ARCH% -Werror all-warnings -Xcompiler=-W3,/WX,/MD -shared -DCOLI_CUDA_BUILDING_DLL -L"%CUDA_PATH%\lib\x64" -lcudart backend_cuda.cu cuda_chain.cu cu_xb.cu backend_cuda_ink.cu -o "%DORY_OUT%\coli_cuda.dll"
 set "DORY_RESULT=%ERRORLEVEL%"
 popd
 if not "%DORY_RESULT%"=="0" exit /b %DORY_RESULT%

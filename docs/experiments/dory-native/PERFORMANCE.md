@@ -187,6 +187,22 @@ rejection without silently running a partially accelerated model.
 
 No full-GPU implementation is claimed in this design checkpoint.
 
+## Fresh-kernel execution gate: first attempt failed, retained
+
+The strict chain test **compiled and executed actual newly built GPU kernels**:
+253 checks passed, four failed. See `fresh-cuda-chain-first-attempt.json`.
+Failures concern the selected-attention test and the injected lost-device path;
+they must not be skipped or represented as passing.
+
+Both DLL and test executable imported only their own statically linked MSVC CRT
+(PE dependency evidence is recorded). The failing tests mutate `_putenv_s` in
+the executable and expect `getenv` in the backend to see those changes.
+Separate static CRT environment copies are the working hypothesis, **not yet
+a proven diagnosis**. A strict `/MD` shared-CRT build of both artifacts is now
+running, followed by the same unchanged chain assertions, eight Dory state
+cases and both-cache/depths-1–4 NVIDIA/CPU numerical checks. Installed backend
+and desktop configuration remain unchanged.
+
 ### Retained failed experiments
 
 - The first profiler compile used stricter warnings than the repository's

@@ -1,0 +1,24 @@
+{
+  "passed": false,
+  "compilation_passed": true,
+  "actual_gpu_execution": true,
+  "passed_checks": 253,
+  "failed_checks": [
+    "FAIL 40 rows with selection lists, a block per kv head, against the reference",
+    "FAIL each row the bits of that row alone (a block per query head, COLI_CUDA_ATTN_DEC_SEL=0)",
+    "FAIL a failed launch loses the device to the chain",
+    "FAIL every later call returns 0"
+  ],
+  "hypothesis": "EXE and DLL statically link separate MSVC CRTs; test _putenv_s changes do not reach DLL getenv. Failures match mid-run selection/fault environment controls. Not yet proven.",
+  "pe_dependencies": {
+    "backend": [
+      "KERNEL32.dll"
+    ],
+    "test": [
+      "coli_cuda.dll",
+      "KERNEL32.dll"
+    ]
+  },
+  "private_log_sha256": "c2fdce6353285264e7c976b988d23e97b7fae9aed553dea11f24f72f303055f9",
+  "next_experiment": "Use shared MSVC CRT /MD in both private backend and test; rerun all unchanged checks."
+}
