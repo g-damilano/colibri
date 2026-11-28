@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+E144 advances M18 writer/ordering proof:source map+disabled span/failure
+contract complete,53tests/83subtests combined,24paired queue scenarios/
+96rounds. Headless enqueue position is not retirement;copy descriptors are
+consumed by value/arguments but buffers remain pending users. Resolve exact
+launch-mode dependencies and bounded native correctness plan before G1
+selection;no candidate timing or repeat closed controls. NO_CHANGE.
+
 E143/M18 re-rank selects valid-prefix selective ring restore,not reclamation.
 CPU logical subset G0 passes7752interval cases/200byte witnesses;42tests/
 78subtests combined. Current conservative dirty bit restores untouched rows;

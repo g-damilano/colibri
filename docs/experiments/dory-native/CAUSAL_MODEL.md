@@ -6,6 +6,14 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+E144 clarifies E143 committed position as accepted enqueue extent on headless
+paths,not GPUretirement. Correct subset requires FIFO snapshot/write/restore/
+nextforward dependencies;reordered queue is adverse counterexample.
+Copy pitches use saved R versus live C,not spanlength;2spans need separate
+Hregion calls or proven capacity. Partial enqueue/submit/late errors latch
+failure,not rollback/retry. Source+CPUcontract passes,native PDL/order proof
+still HOLD;no gain or G1claim.
+
 E143/M18:dirty does not imply every saved ring row overwritten. For valid
 checkpoint n,committed P,ring C,the physical write set [n,P)modC intersect
 [0,min(n,C))matches fullrestore in7752oracle cases/200byte witnesses.

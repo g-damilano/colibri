@@ -5,6 +5,16 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-PREFIX-RESTORE-CONTRACT",
+      "path": "docs/experiments/dory-native/prefix-selective-restore-contract.md",
+      "sha256": "4cc36b97c9064cfd6cb01fd3cc8cfeeaea10e5b66e301db3497b9a2d76604da3",
+      "lf_normalized_sha256": "4cc36b97c9064cfd6cb01fd3cc8cfeeaea10e5b66e301db3497b9a2d76604da3",
+      "bytes": 12585,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PREFIX-RESTORE-CONTRACT-001",
+      "interpretation": "E144/M18 reachable ring writers/stream/layout/failure contract specified;headless position means accepted enqueue extent,not retirement.11input bindings,24paired FIFOscenarios/96rounds;53tests/83subtests combined. Reordering counterexample and partial/late failures preserve HOLD. Native actual-launch/PDL/CUDA correctness unqualified,G1unselected.0native/GPU/timing/serving,NO_CHANGE;prior G0/negative receipts/consumed claim unchanged."
+    },
+    {
       "id": "EVD-PREFIX-SELECTIVE-RESTORE-G0",
       "path": "docs/experiments/dory-native/prefix-selective-restore-g0.md",
       "sha256": "fddd76571490c9a3dc2dce00b8daa00599cb790e38980f86cfc9ea27e516ab3d",

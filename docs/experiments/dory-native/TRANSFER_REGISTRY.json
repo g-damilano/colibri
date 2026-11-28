@@ -35,6 +35,7 @@
     }
   },
   "evidence": [
+    {"id":"E144","path":"docs/experiments/dory-native/prefix-selective-restore-contract.md","kind":"source_writer_stream_and_disabled_selective_restore_contract","scope":"11bound files,24paired FIFOscenarios/96rounds;53tests/83subtests combined. Position is enqueue extent not retirement;zero/one/two-span layout+failure contract. Native launch/PDL ordering unresolved,G1unselected,0native/GPU/timing/serving"},
     {"id":"E143","path":"docs/experiments/dory-native/prefix-selective-restore-g0.md","kind":"valid_prefix_selective_restore_interval_and_byte_G0","scope":"7752interval cases,200whole-buffer witnesses/69120bytes;42tests/78subtests combined. Logical overwrite subset feasible;not reclamation/CUDA/latency proof. Native async and useful workload gates unresolved,G1unselected,0native/GPU/timing/serving"},
     {"id":"E142","path":"docs/experiments/dory-native/output-buffer-g0.md","kind":"untimed_output_decoder_buffer_bound_and_ownership_G0","scope":"131072IDs/891134bytes,151byte derived bound;native fresh/reuse+independent bytes;37tests/69subtests combined. Initial expected9/actual8 fixture corrected;useful allocation cost unknown,no production candidate/GPU/timing/serving"},
     {"id":"E141","path":"docs/experiments/dory-native/attention-scratch-g0.md","kind":"source_bound_attention_score_footprint_discriminator","scope":"5tests/15subtests,80geometry cases;single resident buffer,live probability scratch,full capacity admission and coupled KV pitch reject minimal static shrink;no GPU/timing/savings"},
@@ -517,18 +518,21 @@
           {"path":"c/dory_prefix.h","symbols":["dory_prefix_before_write","dory_prefix_ring_copy","dory_prefix_prepare","dory_prefix_save"]},
           {"path":"c/dory_cuda_resident.h","symbols":["dory_device_forward_rows"]},
           {"path":"c/dory.h","symbols":["dory_cache_slot","dory_prefill_logits"]},
-          {"path":"c/tools/dory_prefix_restore_g0.py","symbols":["spans","plan","source_contract","witness","slot_count","analyze","record"]}
+          {"path":"c/tools/dory_prefix_restore_g0.py","symbols":["spans","plan","source_contract","witness","slot_count","analyze","record"]},
+          {"path":"c/tools/dory_prefix_restore_contract.py","symbols":["source_map","regions","QueueModel","scenarios","record"]},
+          {"path":"c/cuda_chain.cu","symbols":["cc_begin","cc_submit","cc_finish","cc_read","cc_copy_regions"]},
+          {"path":"c/backend_gpu_compat.h","symbols":["coli_launch","COLI_PDL_WAIT"]}
         ],
         "commit_anchor":"998b5edd8e568c125f84832c6abfc8da46337a98",
-        "status":"CPU_logical_subset_G0_pass_native_async_and_useful_workload_unresolved_G1_unselected",
+        "status":"source_writer_layout_failure_contract_specified_native_launch_ordering_HOLD_G1_unselected",
         "dependencies":["valid identity-matched exclusively owned checkpoint","committed position covers every scheduled ring write","same physical modulo and snapshot head pitch","native stream ordering/error proof before candidate admission"],
         "interactions":["last_loop alias writers","multirow prefill position advancement","partial failure/cancel/repeated restore","hidden/logits must still restore","two-span region overhead","snapshot/reservation unchanged"],
-        "evidence":["E139","E140","E143"],
-        "local_observation":"7752interval oracle cases,200whole-K/V-buffer witnesses/69120bytes preserve fullrestore result and checkpoint.42tests/78subtests combined. Modeled short no-overlap skips ring copies only;fullturn restores all. No native candidate or measured traffic/latency.",
+        "evidence":["E139","E140","E143","E144"],
+        "local_observation":"E143 logical subset passes. E144 maps reachable ring writers and submit/read/publication boundaries;headless position is enqueue extent not retirement.24paired FIFOscenarios/96rounds,53tests/83subtests combined. Reordering is a counterexample;native launch/PDL correctness unresolved. No candidate/traffic/latency qualification.",
         "conditional_prior":{"direction":"possibly less valid-hit ring restore work,not reclamation or assumed latency gain","range":"workload frequency/latency effect unknown","interaction":"synchronization/region overhead and stream ownership remain;after fullturn no byte reduction"},
         "reuse":"Circular write-set/saved-row intersection and whole-buffer counterexamples,not an eviction or implemented copy optimization.",
         "adaptation":"Prove recipient saved physical layout,all writers,position publication,aliasing and stream/event lifetime;never transplant Dory byte totals.",
-        "minimal_matched_test_plan":"Before native G1selection map all writers and scheduled/committed intervals across save,prefill,exact/extension hits,repeated restore,cancel/failures;specify zero/one/two-span copy/error contract. Then isolated full K/V/hidden/logit G1 if selected. No performance without valid independent controls;closed timing designs/recipient campaigns remain closed.",
+        "minimal_matched_test_plan":"E144 source map and disabled layout/failure contract complete. Before G1selection pin exact launch/dependency variant incl PDL and bound native correctness-only plan for full K/V/hidden/logits across save,prefill,exact/extension hit,repeated restore,resave/resize,cancel/faults. CPU FIFO is not CUDA proof. No performance without valid independent controls;closed timing designs/recipient campaigns stay closed.",
         "negative_transfer_flags":["position_may_miss_pending_or_failed_writes","snapshot_layout_mismatch","async_restore_ordering","hidden_restore_not_optional","copy_counts_not_latency","not_reclamation","fullturn_no_reduction"],
         "prediction_error":null
       }

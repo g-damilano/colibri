@@ -2,6 +2,12 @@
 
 Updated: 2026-11-29. Development branch: `feature/dory-native`.
 
+E144/M18 selective-restore writer/stream/layout/failure contract mapped:
+headless position is accepted enqueue extent,not retirement.24paired FIFO
+scenarios/96rounds and adverse failure/ordering tests;53tests/83subtests
+combined. Native launch-mode/PDL+CUDA proof remains HOLD,G1unselected,
+NO_CHANGE;0native/GPU/timing/serving. `prefix-selective-restore-contract.md`.
+
 E143/M18 distinct valid-prefix selective restore G0:7752interval cases,
 200byte witnesses/69120bytes;logical subset equals fullrestore,checkpoint
 unchanged. Not reclamation.42tests/78subtests combined;0native/GPU/timing/

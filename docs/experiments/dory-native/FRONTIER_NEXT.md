@@ -120,6 +120,13 @@ allocations. Neither establishes a uniform bandwidth or occupancy bottleneck.
 
 ## Pareto ranking: gain potential versus information/lifecycle cost
 
+E144/M18 writer/stream/layout/failure mapping now complete,
+`prefix-selective-restore-contract.md`,53tests/83subtests combined.
+Next resolve exact launch/dependency variant and bound native correctness-only
+plan (all mapped writers,restores,resaves,resize/cancel/faults) before G1
+selection. FIFO CPU witnesses do not qualify PDL/CUDA. NO_CHANGE;no new
+candidate timing or retry of closed controls.
+
 E143/M18 latest distinct discriminator:valid-prefix selective ring restoration
 (not reclamation),`prefix-selective-restore-g0.md`. Logical G0 passes7752
 interval cases/200byte witnesses,42tests/78subtests combined. Before native
