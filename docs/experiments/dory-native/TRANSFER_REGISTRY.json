@@ -108,7 +108,9 @@
     {"id":"E71","path":"docs/experiments/dory-native/dxgkrnl-contract-audit.json","kind":"authoritative_scoped_driver_contract","scope":"Synchronous per-engine old-buffer write closure; all-producer ETW/rundown/budget bridge unproven"},
     {"id":"E72","path":"docs/experiments/dory-native/dxgkrnl-contract-and-authorized-identity.md","kind":"contract_scope_authority_and_reopen_plan","scope":"GPU permission acknowledged separately from exclusive qualification; actual partial mapping and scoped contract update"},
     {"id":"E73","path":"docs/experiments/dory-native/os-etw-bridge-audit.json","kind":"pinned_consumer_source_and_applicability_audit","scope":"Seven source files; heuristic completions and initial capturestate not physical fence; WDDM/HAGS availability distinct from enabled state"},
-    {"id":"E74","path":"docs/experiments/dory-native/os-etw-bridge-audit.md","kind":"bounded_negative_bridge_result_and_search_stop","scope":"No complete bridge established in inspected sources; defer branch pending new authoritative evidence, not universal impossibility or GPU permission denial"}
+    {"id":"E74","path":"docs/experiments/dory-native/os-etw-bridge-audit.md","kind":"bounded_negative_bridge_result_and_search_stop","scope":"No complete bridge established in inspected sources; defer branch pending new authoritative evidence, not universal impossibility or GPU permission denial"},
+    {"id":"E75","path":"docs/experiments/dory-native/isolated-gpu-protocol-feasibility.json","kind":"alternative_isolation_protocol_G0_assessment","scope":"Eight alternatives, existing gate/plan identities, conditional whole-device route; no environment supplied or qualification"},
+    {"id":"E76","path":"docs/experiments/dory-native/isolated-gpu-protocol-feasibility.md","kind":"isolation_obligations_authority_and_screen_plan","scope":"Enforced exclusion requires startup/continuous/final proof, reviewed wiring and explicit host/access authority; screen not executed"}
   ],
   "recipient_maps": [
     {
@@ -333,12 +335,12 @@
        "status":"CPU_latched_monitor_controller_passed_physical_provider_and_lease_HOLD",
        "dependencies":["same rendered UTF8 and native tokenizer identity","explicit effective settings and actual artifact hashes","monotonic per-process clocks","single-slot serialized prefix diagnostics","explicit coordinated exclusive grant","qualified complete interval provider and final cleanup coverage fence"],
        "interactions":["prefix eligibility changes TTFT","stop/thinking/tool buffering changes visible-output boundary","sampling and queueing are not GPU matrix costs"],
-        "evidence":["E22","E23","E24","E25","E26","E27","E28","E29","E30","E31","E32","E59","E60","E61","E62","E63","E64","E65","E66","E67","E68","E69","E70","E71","E72","E73","E74"],
+        "evidence":["E22","E23","E24","E25","E26","E27","E28","E29","E30","E31","E32","E59","E60","E61","E62","E63","E64","E65","E66","E67","E68","E69","E70","E71","E72","E73","E74","E75","E76"],
        "local_observation":"85 CPU tests/128 subtests: monitor latches, exact registered roots, cutoff fencing plus transport/controller regressions. Physical read-only source timed out; WDDM interval coverage incomplete. No GPU latency/prefix gain.",
        "conditional_prior":{"direction":"unknown; measure before optimizing","range":"unknown including negligible cost","interaction":"outside-kernel trace time is not a removable HTTP budget"},
        "reuse":"SSE/accounting, caps/lifecycle, immutable baselines, bounded cached sampler, permanent latches and final cutoff fence. Windows Job/device telemetry is OS-specific.",
        "adaptation":"Replace Dory ChatML/profile validator/prefix regex with recipient real handler and transport proof. No transfer campaign admitted.",
-        "minimal_matched_test_plan":"TDH714/714, real adapter identity and per-engine DDI closure established in scope. E74 bounded consumer/contract search leaves OS-to-432/rundown/cutoff/deadlines unproven; defer public-source branch without new authoritative evidence or separately reviewed alternate protocol/environment. No profiler heuristic substitution, collector or recipient execution.",
+        "minimal_matched_test_plan":"E74 bridge search deferred. E76 alternative isolation assessed: obtain named dedicated/headless environment, access/transfer/cost/exclusive authority, qualify actual enforced exclusion and bounded startup/final closure before reviewed wiring. No environment supplied, profiler substitution or recipient execution.",
        "negative_transfer_flags":["different_prompt_template","chunk_not_token_ITL","headers_not_TTFT","diagnostic_has_no_request_ID","mock_not_compute_proof","foreign_GPU_residency"],
        "prediction_error":null
      },
@@ -349,12 +351,12 @@
        "status":"isolated_default_off_linked_code_G0_passed_GPU_G1_pending",
        "dependencies":["actual packed113/114 multirow dispatch","unchanged signed code values and exact FP32 casts","original FP grouping/contraction/scales/unit/reduction","same compiler/ISA and resource feasibility"],
        "interactions":["NR4 template can execute fewer live rows","register allocation versus dynamic shared-memory occupancy","no decode gain predicted for NR1","compiler may rematerialize cached casts"],
-       "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50","E51","E52","E53","E54","E55","E56","E57","E58","E59","E60","E61","E62","E63","E64","E65","E66","E67","E68","E69","E70","E71","E72","E73","E74"],
+       "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50","E51","E52","E53","E54","E55","E56","E57","E58","E59","E60","E61","E62","E63","E64","E65","E66","E67","E68","E69","E70","E71","E72","E73","E74","E75","E76"],
        "local_observation":"Compile candidate reduces NR4 payload casts128->32; raw registers78/80 but allocated80 unchanged, no spills/shared/CTA footprint loss. Default-off and enabledNR1 encoding controls pass. No GPU/parity/speedup proof.",
        "conditional_prior":{"direction":"unknown; less conversion work plausible but register/scheduling regression possible","range":"no numerical gain range assigned","interaction":"static96 duplicate conversions only at4live rows, not whole-model dynamic saving"},
        "reuse":"Inspect actual recipient allocated code before search; share only exact-code conversion recipe where geometry/formats/dispatch match.",
        "adaptation":"Do not apply to NR1, dense heads, other quantization equations or quantized activations by analogy. Keep recipient campaigns deferred.",
-       "minimal_matched_test_plan":"Offline/CPU/TDH/adapter identity pass in scope; E74 rejects public profiler heuristics as missing bridge substitute. Stop source-search branch absent new authoritative evidence or separately reviewed alternate protocol/environment. Screen4pairs/8starts still provider/engine/exclusivity/wiring gated; full256starts deferred. No G1 credit.",
+       "minimal_matched_test_plan":"E76 conditional isolated-host plan preserves gates; blocked on named environment/access and owner authority. Qualify actual exclusion, then reviewed native wiring/rebuild/final-code identities before existing4pairs/8starts. No automatic restart/rebaseline, complete G1/performance credit or remote-to-local timing transfer.",
        "negative_transfer_flags":["PTX_not_allocated_SASS","NR1_no_reuse","format_or_arithmetic_mismatch","live_float_cache_resource_cost","static_not_dynamic_count"],
        "prediction_error":null
      }

@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-ISOLATED-GPU-PROTOCOL-G0-001: eight isolation alternatives assessed;
+dedicated headless whole-device enforcement preferred conditionally, not
+qualified. Named environment/access/authority missing. Gate-bound plan keeps
+startup closure, continuous exclusion, final fence, preservation, numerical
+comparison and reviewed native wiring. No launches, tests of live isolation,
+timings or gain; see`isolated-gpu-protocol-feasibility.md`.
+
 EXP-OS-ETW-BRIDGE-001: bounded implementation/source search rejects borrowing
 PresentMon capturestate/heuristic packet completion as complete interval proof.
 Seven pinned consumer/controller files checked; WDDM2.4 DDI availability and

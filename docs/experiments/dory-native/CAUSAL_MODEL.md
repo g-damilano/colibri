@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Exclusion-by-construction could replace missing ETW observations only after
+independent qualification of startup/continuous denial/final cutoff, identity,
+trust boundary, revocation and deadlines. Dedicated/headless is a topology
+description, not proof. VM host ownership does not eliminate guest contention;
+compute-only exclusivity does not establish all-engine absence. No suitable
+environment supplied; new host results cannot certify current Windows timings.
+
 Public consumer success does not imply exclusion coverage: inspected
 PresentMon code tolerates missing completions and heuristic retirement;
 NT_Process end-rundown is not DxgKrnl completion. WDDM2.4 DDI availability

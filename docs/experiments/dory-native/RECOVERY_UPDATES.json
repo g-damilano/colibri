@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-ISOLATED-GPU-FEASIBILITY",
+      "path": "docs/experiments/dory-native/isolated-gpu-protocol-feasibility.json",
+      "sha256": "62c3cf59d50b0a4cf836b6202f3e5757ac70507c62a11e1a2e0f3d9ac733fe30",
+      "lf_normalized_sha256": "62c3cf59d50b0a4cf836b6202f3e5757ac70507c62a11e1a2e0f3d9ac733fe30",
+      "bytes": 3595,
+      "procedural_passed": true,
+      "experiment_id": "EXP-ISOLATED-GPU-PROTOCOL-G0-001",
+      "interpretation": "Assessment completed, not protocol qualification. Six current gate/plan/authority identity hashes and unchanged4pair/8start plan verified. No configuration/remote/GPU/worker actions."
+    },
+    {
+      "id": "EVD-ISOLATED-GPU-PROTOCOL-PLAN",
+      "path": "docs/experiments/dory-native/isolated-gpu-protocol-feasibility.md",
+      "sha256": "2b216b1bb1009230c036a3a45e5d3e6569835d9aeb7a5d6abfbbf170113d389b",
+      "lf_normalized_sha256": "2b216b1bb1009230c036a3a45e5d3e6569835d9aeb7a5d6abfbbf170113d389b",
+      "bytes": 10176,
+      "procedural_passed": null,
+      "experiment_id": "EXP-ISOLATED-GPU-PROTOCOL-G0-001",
+      "interpretation": "Dedicated headless whole-device route conditional; ownership/startup/final/budget/preservation/correctness gates retained. Blocked on user environment choice/access and precise authority; no screen execution."
+    },
+    {
       "id": "EVD-OS-ETW-BRIDGE-SOURCES",
       "path": "docs/experiments/dory-native/os-etw-bridge-audit.json",
       "sha256": "cbe9dd6911b93dc4b95e688e428f94a96835eeb3ea3695494a7ae2d62bacbeee",

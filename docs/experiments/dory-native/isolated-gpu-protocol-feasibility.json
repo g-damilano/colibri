@@ -1,0 +1,69 @@
+{
+  "experiment_id": "EXP-ISOLATED-GPU-PROTOCOL-G0-001",
+  "scope": "Alternative protocol feasibility and authorization plan only",
+  "assessment_completed": true,
+  "protocol_qualified": false,
+  "execution_authorized": false,
+  "gpu_use_permission_already_acknowledged": true,
+  "preferred_conditional_route": "Dedicated headless whole-GPU host with independently qualified exclusion enforcement",
+  "alternatives_inspected": 8,
+  "existing_evidence_lf_sha256": {
+    "c/tools/dory_boundary_monitor.py": "296f477bf85cd441961d0c895dac9bd1054fd8bb36a890b5dd80633aa12f4870",
+    "c/tools/dory_nr4_g1_admission.py": "f78d6a1f14bdefd7fe19046025d0c89db856b419c7db69d59b90dedbe0cf2e44",
+    "c/tools/dory_nr4_g1_process.py": "b4590fd0aeb3c094bf8b6e8a2ec524b1d45a8c34e39b92b7def159d1b4aa2d3c",
+    "c/tests/dory_nr4_g1_worker.cu": "b7d1d14a8a00124a33a0c3eaf37614691a5c88a467736c353925a5559948bb74",
+    "docs/experiments/dory-native/nr4-g1-admission-plan.json": "f3ceb858e35eb263fc5c575c65f690a5603c81fe49229bd4fce862e9e25b8237",
+    "docs/experiments/dory-native/authorized-device-identity-check.json": "cca7aa585bff0e8f233d38df101bd65840cd4aa5890d8af83897ad6ebdf18438"
+  },
+  "sources": [
+    {
+      "url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html",
+      "scope": "Rolling compute-mode/driver-model contract, not installed capability proof"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda",
+      "snapshot_commit": "441b3ee58db52aee5b8a863a32d3afeb7125243a",
+      "scope": "Whole PCIe device assignment requires supported host/platform, disable/dismount and administrator rights"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/tutorials/gpu-compute",
+      "snapshot_commit": "7b28cc1ee9b8ff672ada5e1c6c326d3573d703e5",
+      "scope": "GPU/container access setup is not exclusive physical-device evidence"
+    }
+  ],
+  "required_unqualified_obligations": [
+    "Complete physical device/access-path inventory and exact worker mapping",
+    "Startup closure including preexisting handles/contexts/queued work",
+    "Enforced denial of every foreign attachment through cleanup cutoff",
+    "Defined trusted host/admin/hypervisor boundary and drift detection",
+    "Bounded revocation, owned-process cleanup and independent final exclusion fence",
+    "Current monitor deadline compatibility or separately reviewed justified protocol revision",
+    "Installed/user preservation scope and authorized recovery",
+    "Adverse qualification of actual mechanism, then reviewed native admission/process wiring"
+  ],
+  "required_user_input": [
+    "Named isolated host or specific alternative planning authorization",
+    "Owner-approved access method and hardware/OS",
+    "Exclusive window and allowed provisioning/recovery actions",
+    "Code/fixture transfer permission and explicit cost limit if applicable"
+  ],
+  "screen": {
+    "fixture_ids": ["NR4-G1-009", "NR4-G1-098", "NR4-G1-028", "NR4-G1-100"],
+    "pairs": 4,
+    "maximum_starts": 8,
+    "execute_now": false,
+    "complete_device_G1_credit": false,
+    "performance_credit": false,
+    "automatic_retry_or_rebaseline": false
+  },
+  "native_worker_main_unchanged": true,
+  "current_monitor_and_process_gates_unchanged": true,
+  "new_gpu_queries": 0,
+  "workers_launched": 0,
+  "trace_sessions_started": 0,
+  "configuration_changes": 0,
+  "remote_connections": 0,
+  "source_or_fixture_transfers": 0,
+  "money_spent": 0,
+  "decision": "CONDITIONAL_FEASIBILITY_BLOCKED_ON_ENVIRONMENT_CHOICE_AND_AUTHORITY"
+}

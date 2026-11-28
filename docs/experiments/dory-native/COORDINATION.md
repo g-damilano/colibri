@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+No alternate GPU environment provisioned or contacted. Await named host/access
+and owner authority for isolation qualification; current GPU-use permission
+does not authorize reboot/display/driver/DDA changes, cloud spending or uploads.
+Prepared NR4 screen remains unexecuted; no user application interrupted.
+
 OS/ETW bridge research used pinned remote sources and existing local metadata
 only; no additional GPU/capability query, trace or worker. Public-source branch
 deferred pending new authoritative evidence; no controller reuse or monitor

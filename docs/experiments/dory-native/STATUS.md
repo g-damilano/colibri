@@ -29,6 +29,12 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+Alternative isolated-GPU protocol evaluated: dedicated/headless whole-device
+host is conditional, not supplied/qualified. Process/container/WSL or compute
+mode alone cannot meet all-attachment gates. Need named environment/access/
+exclusive window and transfer/cost authority before qualification; no native
+screen or configuration change. See`isolated-gpu-protocol-feasibility.md`.
+
 Bounded OS→ETW bridge search complete (`os-etw-bridge-audit.md`): pinned
 PresentMon consumers tolerate missing/out-of-order completions, so cannot
 certify physical coverage. WDK availability/HAGS mode are distinct; actual

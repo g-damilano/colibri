@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+Alternative route E75/E76 evaluated against current gates: qualify enforced
+whole-device exclusion on a dedicated headless host, not sampled idle.
+Blocked on user environment choice/access and precise authority. Do not
+provision, reboot, change driver/display, transfer code or spend autonomously.
+Qualification and reviewed native wiring precede the existing4pair/8start
+screen; no ETW search repetition or admission relaxation.
+
 OS→ETW search branch now bounded/deferred: E73/E74 document pinned consumer
 heuristics and WDDM/HAGS applicability, not a complete publication contract.
 Do not queue another generic search/mock/collector. Reopen with authoritative
