@@ -1,0 +1,1970 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "prefill": false,
+      "repeat": 0,
+      "traced": false,
+      "qpc": {
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "tokens": 8,
+        "warmup_tokens": 1,
+        "load_seconds": 1.1716181,
+        "cold_forward_seconds": 0.0687514,
+        "forward_seconds": 0.2436048,
+        "tokens_per_second": 32.8400754,
+        "mean_inter_token_ms": 30.4506,
+        "min_inter_token_ms": 29.6144,
+        "max_inter_token_ms": 30.8229,
+        "matvec_seconds": 0,
+        "non_matvec_seconds": 0.2436048,
+        "matvec_calls": 6152,
+        "activation_h2d_bytes": 0,
+        "activation_d2h_bytes": 4194304,
+        "logical_matrix_bytes_per_token": 6835240960,
+        "gpu_tensor_count": 290,
+        "gpu_tensor_bytes": 3663134720,
+        "host_kv_bytes": 0,
+        "output_projection_calls": 8,
+        "logical_matrix_bytes_total": 54681927680,
+        "final_logits_fnv1a64": "e490d28e0647f5e3",
+        "final_logit0": -4.90359116,
+        "execution": "resident",
+        "device_kv_bytes": 201326592,
+        "matrix_api_timing_available": false,
+        "chain_waits": 8,
+        "chain_ops": 21648,
+        "latency_samples": "synchronous-logits",
+        "device_timing_enabled": false,
+        "device_stream_intervals_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_stream_interval_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_timing_bucket_order": [
+          "embedding",
+          "matrix",
+          "normalization",
+          "pointwise",
+          "rope",
+          "attention",
+          "residual",
+          "copy"
+        ],
+        "prefill_requested": false,
+        "prefill_span_seconds": 0,
+        "prefill_batch_capacity": 8
+      }
+    },
+    {
+      "prefill": false,
+      "repeat": 0,
+      "traced": true,
+      "qpc": {
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "tokens": 8,
+        "warmup_tokens": 1,
+        "load_seconds": 1.1844715,
+        "cold_forward_seconds": 0.0706817,
+        "forward_seconds": 0.2527353,
+        "tokens_per_second": 31.6536709,
+        "mean_inter_token_ms": 31.5919125,
+        "min_inter_token_ms": 30.0525,
+        "max_inter_token_ms": 33.9874,
+        "matvec_seconds": 0,
+        "non_matvec_seconds": 0.2527353,
+        "matvec_calls": 6152,
+        "activation_h2d_bytes": 0,
+        "activation_d2h_bytes": 4194304,
+        "logical_matrix_bytes_per_token": 6835240960,
+        "gpu_tensor_count": 290,
+        "gpu_tensor_bytes": 3663134720,
+        "host_kv_bytes": 0,
+        "output_projection_calls": 8,
+        "logical_matrix_bytes_total": 54681927680,
+        "final_logits_fnv1a64": "e490d28e0647f5e3",
+        "final_logit0": -4.90359116,
+        "execution": "resident",
+        "device_kv_bytes": 201326592,
+        "matrix_api_timing_available": false,
+        "chain_waits": 8,
+        "chain_ops": 21648,
+        "latency_samples": "synchronous-logits",
+        "device_timing_enabled": false,
+        "device_stream_intervals_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_stream_interval_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_timing_bucket_order": [
+          "embedding",
+          "matrix",
+          "normalization",
+          "pointwise",
+          "rope",
+          "attention",
+          "residual",
+          "copy"
+        ],
+        "prefill_requested": false,
+        "prefill_span_seconds": 0,
+        "prefill_batch_capacity": 8
+      },
+      "activity": {
+        "passed": true,
+        "roi_ms": 252.7447,
+        "kernel_count": 17024,
+        "kernel_active_union_ms": 194.106596,
+        "kernel_duration_sum_ms": 194.106596,
+        "kernel_active_fraction_of_roi": 0.7679947235293163,
+        "roi_without_traced_kernel_ms": 58.638104,
+        "runtime_api_count": 61936,
+        "runtime_api_union_ms": 239.7145,
+        "runtime_launch_count": 17024,
+        "runtime_launch_union_ms": 205.3699,
+        "runtime_launch_median_us": 3.8,
+        "driver_api_count": 4680,
+        "driver_api_union_ms": 0.3412,
+        "memcpy_bytes": 4194304,
+        "memcpy_active_union_ms": 0.079105,
+        "kernel_groups": {
+          "attention": {
+            "count": 2304,
+            "active_sum_ms": 4.291154,
+            "percent_kernel_duration_sum": 2.2107203404875535
+          },
+          "copy": {
+            "count": 8,
+            "active_sum_ms": 0.007711,
+            "percent_kernel_duration_sum": 0.0039725594899412894
+          },
+          "embedding": {
+            "count": 8,
+            "active_sum_ms": 0.019167,
+            "percent_kernel_duration_sum": 0.00987447124156461
+          },
+          "matrix": {
+            "count": 6152,
+            "active_sum_ms": 163.406403,
+            "percent_kernel_duration_sum": 84.1838486519026
+          },
+          "normalization": {
+            "count": 3136,
+            "active_sum_ms": 9.733189,
+            "percent_kernel_duration_sum": 5.014352526175875
+          },
+          "pointwise": {
+            "count": 2344,
+            "active_sum_ms": 2.812976,
+            "percent_kernel_duration_sum": 1.4491913505092842
+          },
+          "residual": {
+            "count": 1536,
+            "active_sum_ms": 12.284819,
+            "percent_kernel_duration_sum": 6.328903423766187
+          },
+          "rope": {
+            "count": 1536,
+            "active_sum_ms": 1.551177,
+            "percent_kernel_duration_sum": 0.7991366764270081
+          }
+        },
+        "top_kernels": [
+          {
+            "name": "_Z11bd_gemv_f_kILi1EEvPfPKfPKjS4_iiiiii",
+            "count": 6152,
+            "active_sum_ms": 163.406403,
+            "median_us": 24.8,
+            "max_registers_per_thread": 64,
+            "max_dynamic_shared_bytes": 32272,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z25dory_cuda_residual_kernelILi16EEvPKfS1_S1_Pfiif",
+            "count": 1536,
+            "active_sum_ms": 12.284819,
+            "median_us": 8.0,
+            "max_registers_per_thread": 48,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi32EEvPKfPfiiif",
+            "count": 768,
+            "active_sum_ms": 4.108826,
+            "median_us": 5.312,
+            "max_registers_per_thread": 64,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi16EEvPKfPfiiif",
+            "count": 832,
+            "active_sum_ms": 2.88261,
+            "median_us": 3.488,
+            "max_registers_per_thread": 48,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z17dory_point_kernelPfPKfS1_S1_S1_11CcDoryPoint",
+            "count": 2312,
+            "active_sum_ms": 2.779726,
+            "median_us": 1.152,
+            "max_registers_per_thread": 17,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi1EEvPKfPfiiif",
+            "count": 1536,
+            "active_sum_ms": 2.741753,
+            "median_us": 1.792,
+            "max_registers_per_thread": 27,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z18dory_scores_kernelPKfS0_S0_PfS1_S1_15CcDoryAttentionii",
+            "count": 768,
+            "active_sum_ms": 1.665621,
+            "median_us": 2.112,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 1024,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z9cc_rope_kPfPKf6CcRope",
+            "count": 1536,
+            "active_sum_ms": 1.551177,
+            "median_us": 0.961,
+            "max_registers_per_thread": 22,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z19dory_softmax_kernelPf15CcDoryAttentioni",
+            "count": 768,
+            "active_sum_ms": 1.422355,
+            "median_us": 1.792,
+            "max_registers_per_thread": 38,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z18dory_values_kernelPKfS0_Pf15CcDoryAttentionii",
+            "count": 768,
+            "active_sum_ms": 1.203178,
+            "median_us": 1.536,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z7cc_ew_kPfPKfS1_S1_S1_4CcEw",
+            "count": 32,
+            "active_sum_ms": 0.03325,
+            "median_us": 1.056,
+            "max_registers_per_thread": 30,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z16dory_embedding_kPKjS0_Pfii",
+            "count": 8,
+            "active_sum_ms": 0.019167,
+            "median_us": 2.336,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          }
+        ],
+        "dropped_records": 0,
+        "collector_errors": 0,
+        "limitations": "Traced-process kernel execution intervals, not device-wide utilization or DRAM bandwidth. Runtime API time includes nested driver work/backpressure and tracer overhead; driver/runtime and CPU/GPU intervals overlap and must not be added. Non-kernel ROI includes transfers, host scheduling/waits and trace effects, not exclusively launch cost. Trace-free runs are required for throughput claims."
+      },
+      "private_trace_sha256": "84ee40813e4b45bcc2609d3f320b94fbe75a657860ac64635f0e829f3f99894d"
+    },
+    {
+      "prefill": false,
+      "repeat": 1,
+      "traced": false,
+      "qpc": {
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "tokens": 8,
+        "warmup_tokens": 1,
+        "load_seconds": 1.1397084,
+        "cold_forward_seconds": 0.0699391,
+        "forward_seconds": 0.2425309,
+        "tokens_per_second": 32.9854876,
+        "mean_inter_token_ms": 30.3163625,
+        "min_inter_token_ms": 29.2805,
+        "max_inter_token_ms": 31.6915,
+        "matvec_seconds": 0,
+        "non_matvec_seconds": 0.2425309,
+        "matvec_calls": 6152,
+        "activation_h2d_bytes": 0,
+        "activation_d2h_bytes": 4194304,
+        "logical_matrix_bytes_per_token": 6835240960,
+        "gpu_tensor_count": 290,
+        "gpu_tensor_bytes": 3663134720,
+        "host_kv_bytes": 0,
+        "output_projection_calls": 8,
+        "logical_matrix_bytes_total": 54681927680,
+        "final_logits_fnv1a64": "e490d28e0647f5e3",
+        "final_logit0": -4.90359116,
+        "execution": "resident",
+        "device_kv_bytes": 201326592,
+        "matrix_api_timing_available": false,
+        "chain_waits": 8,
+        "chain_ops": 21648,
+        "latency_samples": "synchronous-logits",
+        "device_timing_enabled": false,
+        "device_stream_intervals_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_stream_interval_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_timing_bucket_order": [
+          "embedding",
+          "matrix",
+          "normalization",
+          "pointwise",
+          "rope",
+          "attention",
+          "residual",
+          "copy"
+        ],
+        "prefill_requested": false,
+        "prefill_span_seconds": 0,
+        "prefill_batch_capacity": 8
+      }
+    },
+    {
+      "prefill": false,
+      "repeat": 1,
+      "traced": true,
+      "qpc": {
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "tokens": 8,
+        "warmup_tokens": 1,
+        "load_seconds": 1.1891619,
+        "cold_forward_seconds": 0.0679758,
+        "forward_seconds": 0.2536859,
+        "tokens_per_second": 31.5350597,
+        "mean_inter_token_ms": 31.7107375,
+        "min_inter_token_ms": 29.6276,
+        "max_inter_token_ms": 34.4989,
+        "matvec_seconds": 0,
+        "non_matvec_seconds": 0.2536859,
+        "matvec_calls": 6152,
+        "activation_h2d_bytes": 0,
+        "activation_d2h_bytes": 4194304,
+        "logical_matrix_bytes_per_token": 6835240960,
+        "gpu_tensor_count": 290,
+        "gpu_tensor_bytes": 3663134720,
+        "host_kv_bytes": 0,
+        "output_projection_calls": 8,
+        "logical_matrix_bytes_total": 54681927680,
+        "final_logits_fnv1a64": "e490d28e0647f5e3",
+        "final_logit0": -4.90359116,
+        "execution": "resident",
+        "device_kv_bytes": 201326592,
+        "matrix_api_timing_available": false,
+        "chain_waits": 8,
+        "chain_ops": 21648,
+        "latency_samples": "synchronous-logits",
+        "device_timing_enabled": false,
+        "device_stream_intervals_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_stream_interval_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_timing_bucket_order": [
+          "embedding",
+          "matrix",
+          "normalization",
+          "pointwise",
+          "rope",
+          "attention",
+          "residual",
+          "copy"
+        ],
+        "prefill_requested": false,
+        "prefill_span_seconds": 0,
+        "prefill_batch_capacity": 8
+      },
+      "activity": {
+        "passed": true,
+        "roi_ms": 253.6948,
+        "kernel_count": 17024,
+        "kernel_active_union_ms": 194.180905,
+        "kernel_duration_sum_ms": 194.180905,
+        "kernel_active_fraction_of_roi": 0.7654114510821665,
+        "roi_without_traced_kernel_ms": 59.513895,
+        "runtime_api_count": 61936,
+        "runtime_api_union_ms": 240.497,
+        "runtime_launch_count": 17024,
+        "runtime_launch_union_ms": 205.5791,
+        "runtime_launch_median_us": 3.7,
+        "driver_api_count": 4680,
+        "driver_api_union_ms": 0.3409,
+        "memcpy_bytes": 4194304,
+        "memcpy_active_union_ms": 0.079488,
+        "kernel_groups": {
+          "attention": {
+            "count": 2304,
+            "active_sum_ms": 4.296739,
+            "percent_kernel_duration_sum": 2.2127505276587316
+          },
+          "copy": {
+            "count": 8,
+            "active_sum_ms": 0.007743,
+            "percent_kernel_duration_sum": 0.003987518752165667
+          },
+          "embedding": {
+            "count": 8,
+            "active_sum_ms": 0.019392,
+            "percent_kernel_duration_sum": 0.009986563817899603
+          },
+          "matrix": {
+            "count": 6152,
+            "active_sum_ms": 163.478264,
+            "percent_kernel_duration_sum": 84.18864048450078
+          },
+          "normalization": {
+            "count": 3136,
+            "active_sum_ms": 9.733037,
+            "percent_kernel_duration_sum": 5.012355360070034
+          },
+          "pointwise": {
+            "count": 2344,
+            "active_sum_ms": 2.810758,
+            "percent_kernel_duration_sum": 1.4474945412372036
+          },
+          "residual": {
+            "count": 1536,
+            "active_sum_ms": 12.284845,
+            "percent_kernel_duration_sum": 6.326494873427436
+          },
+          "rope": {
+            "count": 1536,
+            "active_sum_ms": 1.550127,
+            "percent_kernel_duration_sum": 0.7982901305357496
+          }
+        },
+        "top_kernels": [
+          {
+            "name": "_Z11bd_gemv_f_kILi1EEvPfPKfPKjS4_iiiiii",
+            "count": 6152,
+            "active_sum_ms": 163.478264,
+            "median_us": 24.8,
+            "max_registers_per_thread": 64,
+            "max_dynamic_shared_bytes": 32272,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z25dory_cuda_residual_kernelILi16EEvPKfS1_S1_Pfiif",
+            "count": 1536,
+            "active_sum_ms": 12.284845,
+            "median_us": 8.0,
+            "max_registers_per_thread": 48,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi32EEvPKfPfiiif",
+            "count": 768,
+            "active_sum_ms": 4.109367,
+            "median_us": 5.344,
+            "max_registers_per_thread": 64,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi16EEvPKfPfiiif",
+            "count": 832,
+            "active_sum_ms": 2.881693,
+            "median_us": 3.488,
+            "max_registers_per_thread": 48,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z17dory_point_kernelPfPKfS1_S1_S1_11CcDoryPoint",
+            "count": 2312,
+            "active_sum_ms": 2.77783,
+            "median_us": 1.152,
+            "max_registers_per_thread": 17,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi1EEvPKfPfiiif",
+            "count": 1536,
+            "active_sum_ms": 2.741977,
+            "median_us": 1.792,
+            "max_registers_per_thread": 27,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z18dory_scores_kernelPKfS0_S0_PfS1_S1_15CcDoryAttentionii",
+            "count": 768,
+            "active_sum_ms": 1.669865,
+            "median_us": 2.112,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 1024,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z9cc_rope_kPfPKf6CcRope",
+            "count": 1536,
+            "active_sum_ms": 1.550127,
+            "median_us": 0.961,
+            "max_registers_per_thread": 22,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z19dory_softmax_kernelPf15CcDoryAttentioni",
+            "count": 768,
+            "active_sum_ms": 1.422152,
+            "median_us": 1.7915,
+            "max_registers_per_thread": 38,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z18dory_values_kernelPKfS0_Pf15CcDoryAttentionii",
+            "count": 768,
+            "active_sum_ms": 1.204722,
+            "median_us": 1.536,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z7cc_ew_kPfPKfS1_S1_S1_4CcEw",
+            "count": 32,
+            "active_sum_ms": 0.032928,
+            "median_us": 1.056,
+            "max_registers_per_thread": 30,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z16dory_embedding_kPKjS0_Pfii",
+            "count": 8,
+            "active_sum_ms": 0.019392,
+            "median_us": 2.3355,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          }
+        ],
+        "dropped_records": 0,
+        "collector_errors": 0,
+        "limitations": "Traced-process kernel execution intervals, not device-wide utilization or DRAM bandwidth. Runtime API time includes nested driver work/backpressure and tracer overhead; driver/runtime and CPU/GPU intervals overlap and must not be added. Non-kernel ROI includes transfers, host scheduling/waits and trace effects, not exclusively launch cost. Trace-free runs are required for throughput claims."
+      },
+      "private_trace_sha256": "27fdf503b24e0c6cc53876698201495ce921f18ea61ae6c6bc236d09dbed86e1"
+    },
+    {
+      "prefill": false,
+      "repeat": 2,
+      "traced": false,
+      "qpc": {
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "tokens": 8,
+        "warmup_tokens": 1,
+        "load_seconds": 1.1748888,
+        "cold_forward_seconds": 0.0717578,
+        "forward_seconds": 0.2511693,
+        "tokens_per_second": 31.8510264,
+        "mean_inter_token_ms": 31.3961625,
+        "min_inter_token_ms": 30.4165,
+        "max_inter_token_ms": 32.0187,
+        "matvec_seconds": 0,
+        "non_matvec_seconds": 0.2511693,
+        "matvec_calls": 6152,
+        "activation_h2d_bytes": 0,
+        "activation_d2h_bytes": 4194304,
+        "logical_matrix_bytes_per_token": 6835240960,
+        "gpu_tensor_count": 290,
+        "gpu_tensor_bytes": 3663134720,
+        "host_kv_bytes": 0,
+        "output_projection_calls": 8,
+        "logical_matrix_bytes_total": 54681927680,
+        "final_logits_fnv1a64": "e490d28e0647f5e3",
+        "final_logit0": -4.90359116,
+        "execution": "resident",
+        "device_kv_bytes": 201326592,
+        "matrix_api_timing_available": false,
+        "chain_waits": 8,
+        "chain_ops": 21648,
+        "latency_samples": "synchronous-logits",
+        "device_timing_enabled": false,
+        "device_stream_intervals_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_stream_interval_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_timing_bucket_order": [
+          "embedding",
+          "matrix",
+          "normalization",
+          "pointwise",
+          "rope",
+          "attention",
+          "residual",
+          "copy"
+        ],
+        "prefill_requested": false,
+        "prefill_span_seconds": 0,
+        "prefill_batch_capacity": 8
+      }
+    },
+    {
+      "prefill": false,
+      "repeat": 2,
+      "traced": true,
+      "qpc": {
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "tokens": 8,
+        "warmup_tokens": 1,
+        "load_seconds": 1.1843686,
+        "cold_forward_seconds": 0.0701332,
+        "forward_seconds": 0.2418199,
+        "tokens_per_second": 33.0824717,
+        "mean_inter_token_ms": 30.2274875,
+        "min_inter_token_ms": 29.6622,
+        "max_inter_token_ms": 33.3422,
+        "matvec_seconds": 0,
+        "non_matvec_seconds": 0.2418199,
+        "matvec_calls": 6152,
+        "activation_h2d_bytes": 0,
+        "activation_d2h_bytes": 4194304,
+        "logical_matrix_bytes_per_token": 6835240960,
+        "gpu_tensor_count": 290,
+        "gpu_tensor_bytes": 3663134720,
+        "host_kv_bytes": 0,
+        "output_projection_calls": 8,
+        "logical_matrix_bytes_total": 54681927680,
+        "final_logits_fnv1a64": "e490d28e0647f5e3",
+        "final_logit0": -4.90359116,
+        "execution": "resident",
+        "device_kv_bytes": 201326592,
+        "matrix_api_timing_available": false,
+        "chain_waits": 8,
+        "chain_ops": 21648,
+        "latency_samples": "synchronous-logits",
+        "device_timing_enabled": false,
+        "device_stream_intervals_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_stream_interval_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_timing_bucket_order": [
+          "embedding",
+          "matrix",
+          "normalization",
+          "pointwise",
+          "rope",
+          "attention",
+          "residual",
+          "copy"
+        ],
+        "prefill_requested": false,
+        "prefill_span_seconds": 0,
+        "prefill_batch_capacity": 8
+      },
+      "activity": {
+        "passed": true,
+        "roi_ms": 241.8413,
+        "kernel_count": 17024,
+        "kernel_active_union_ms": 194.271794,
+        "kernel_duration_sum_ms": 194.271794,
+        "kernel_active_fraction_of_roi": 0.803302802292247,
+        "roi_without_traced_kernel_ms": 47.569506,
+        "runtime_api_count": 61936,
+        "runtime_api_union_ms": 229.2893,
+        "runtime_launch_count": 17024,
+        "runtime_launch_union_ms": 158.0033,
+        "runtime_launch_median_us": 3.7,
+        "driver_api_count": 4680,
+        "driver_api_union_ms": 0.3278,
+        "memcpy_bytes": 4194304,
+        "memcpy_active_union_ms": 0.078976,
+        "kernel_groups": {
+          "attention": {
+            "count": 2304,
+            "active_sum_ms": 4.300673,
+            "percent_kernel_duration_sum": 2.213740302413638
+          },
+          "copy": {
+            "count": 8,
+            "active_sum_ms": 0.007712,
+            "percent_kernel_duration_sum": 0.003969696187599936
+          },
+          "embedding": {
+            "count": 8,
+            "active_sum_ms": 0.019393,
+            "percent_kernel_duration_sum": 0.009982406401209225
+          },
+          "matrix": {
+            "count": 6152,
+            "active_sum_ms": 163.529719,
+            "percent_kernel_duration_sum": 84.17573937676202
+          },
+          "normalization": {
+            "count": 3136,
+            "active_sum_ms": 9.741145,
+            "percent_kernel_duration_sum": 5.01418389125495
+          },
+          "pointwise": {
+            "count": 2344,
+            "active_sum_ms": 2.820111,
+            "percent_kernel_duration_sum": 1.4516317278667845
+          },
+          "residual": {
+            "count": 1536,
+            "active_sum_ms": 12.298876,
+            "percent_kernel_duration_sum": 6.330757412988115
+          },
+          "rope": {
+            "count": 1536,
+            "active_sum_ms": 1.554165,
+            "percent_kernel_duration_sum": 0.7999951861256812
+          }
+        },
+        "top_kernels": [
+          {
+            "name": "_Z11bd_gemv_f_kILi1EEvPfPKfPKjS4_iiiiii",
+            "count": 6152,
+            "active_sum_ms": 163.529719,
+            "median_us": 24.801,
+            "max_registers_per_thread": 64,
+            "max_dynamic_shared_bytes": 32272,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z25dory_cuda_residual_kernelILi16EEvPKfS1_S1_Pfiif",
+            "count": 1536,
+            "active_sum_ms": 12.298876,
+            "median_us": 8.0,
+            "max_registers_per_thread": 48,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi32EEvPKfPfiiif",
+            "count": 768,
+            "active_sum_ms": 4.113238,
+            "median_us": 5.344,
+            "max_registers_per_thread": 64,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi16EEvPKfPfiiif",
+            "count": 832,
+            "active_sum_ms": 2.885659,
+            "median_us": 3.488,
+            "max_registers_per_thread": 48,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z17dory_point_kernelPfPKfS1_S1_S1_11CcDoryPoint",
+            "count": 2312,
+            "active_sum_ms": 2.786991,
+            "median_us": 1.152,
+            "max_registers_per_thread": 17,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi1EEvPKfPfiiif",
+            "count": 1536,
+            "active_sum_ms": 2.742248,
+            "median_us": 1.792,
+            "max_registers_per_thread": 27,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z18dory_scores_kernelPKfS0_S0_PfS1_S1_15CcDoryAttentionii",
+            "count": 768,
+            "active_sum_ms": 1.670286,
+            "median_us": 2.112,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 1024,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z9cc_rope_kPfPKf6CcRope",
+            "count": 1536,
+            "active_sum_ms": 1.554165,
+            "median_us": 0.961,
+            "max_registers_per_thread": 22,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z19dory_softmax_kernelPf15CcDoryAttentioni",
+            "count": 768,
+            "active_sum_ms": 1.423816,
+            "median_us": 1.792,
+            "max_registers_per_thread": 38,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z18dory_values_kernelPKfS0_Pf15CcDoryAttentionii",
+            "count": 768,
+            "active_sum_ms": 1.206571,
+            "median_us": 1.536,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z7cc_ew_kPfPKfS1_S1_S1_4CcEw",
+            "count": 32,
+            "active_sum_ms": 0.03312,
+            "median_us": 1.0875,
+            "max_registers_per_thread": 30,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z16dory_embedding_kPKjS0_Pfii",
+            "count": 8,
+            "active_sum_ms": 0.019393,
+            "median_us": 2.368,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          }
+        ],
+        "dropped_records": 0,
+        "collector_errors": 0,
+        "limitations": "Traced-process kernel execution intervals, not device-wide utilization or DRAM bandwidth. Runtime API time includes nested driver work/backpressure and tracer overhead; driver/runtime and CPU/GPU intervals overlap and must not be added. Non-kernel ROI includes transfers, host scheduling/waits and trace effects, not exclusively launch cost. Trace-free runs are required for throughput claims."
+      },
+      "private_trace_sha256": "ac44f78a907b3e10ee5f1486515b3aedbb18ab1a66c8f1a323e99ce433ed60ba"
+    },
+    {
+      "prefill": true,
+      "repeat": 0,
+      "traced": false,
+      "qpc": {
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "tokens": 64,
+        "warmup_tokens": 1,
+        "load_seconds": 1.1738313,
+        "cold_forward_seconds": 0.0708964,
+        "forward_seconds": 0.6734662,
+        "tokens_per_second": 95.0307528,
+        "mean_inter_token_ms": 10.5229094,
+        "min_inter_token_ms": 673.4662,
+        "max_inter_token_ms": 673.4662,
+        "matvec_seconds": 0,
+        "non_matvec_seconds": 0.6734662,
+        "matvec_calls": 6145,
+        "activation_h2d_bytes": 0,
+        "activation_d2h_bytes": 524288,
+        "logical_matrix_bytes_per_token": 6835240960,
+        "gpu_tensor_count": 290,
+        "gpu_tensor_bytes": 3663134720,
+        "host_kv_bytes": 0,
+        "output_projection_calls": 1,
+        "logical_matrix_bytes_total": 395176837120,
+        "final_logits_fnv1a64": "d8000ac07c436af6",
+        "final_logit0": -1.57235754,
+        "execution": "resident",
+        "device_kv_bytes": 201326592,
+        "matrix_api_timing_available": false,
+        "chain_waits": 1,
+        "chain_ops": 53955,
+        "latency_samples": "one-prefill-span-not-ITL",
+        "device_timing_enabled": false,
+        "device_stream_intervals_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_stream_interval_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_timing_bucket_order": [
+          "embedding",
+          "matrix",
+          "normalization",
+          "pointwise",
+          "rope",
+          "attention",
+          "residual",
+          "copy"
+        ],
+        "prefill_requested": true,
+        "prefill_span_seconds": 0.6734662,
+        "prefill_batch_capacity": 8
+      }
+    },
+    {
+      "prefill": true,
+      "repeat": 0,
+      "traced": true,
+      "qpc": {
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "tokens": 64,
+        "warmup_tokens": 1,
+        "load_seconds": 1.1832172,
+        "cold_forward_seconds": 0.0690361,
+        "forward_seconds": 0.6907386,
+        "tokens_per_second": 92.6544427,
+        "mean_inter_token_ms": 10.7927906,
+        "min_inter_token_ms": 690.7386,
+        "max_inter_token_ms": 690.7386,
+        "matvec_seconds": 0,
+        "non_matvec_seconds": 0.6907386,
+        "matvec_calls": 6145,
+        "activation_h2d_bytes": 0,
+        "activation_d2h_bytes": 524288,
+        "logical_matrix_bytes_per_token": 6835240960,
+        "gpu_tensor_count": 290,
+        "gpu_tensor_bytes": 3663134720,
+        "host_kv_bytes": 0,
+        "output_projection_calls": 1,
+        "logical_matrix_bytes_total": 395176837120,
+        "final_logits_fnv1a64": "d8000ac07c436af6",
+        "final_logit0": -1.57235754,
+        "execution": "resident",
+        "device_kv_bytes": 201326592,
+        "matrix_api_timing_available": false,
+        "chain_waits": 1,
+        "chain_ops": 53955,
+        "latency_samples": "one-prefill-span-not-ITL",
+        "device_timing_enabled": false,
+        "device_stream_intervals_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_stream_interval_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_timing_bucket_order": [
+          "embedding",
+          "matrix",
+          "normalization",
+          "pointwise",
+          "rope",
+          "attention",
+          "residual",
+          "copy"
+        ],
+        "prefill_requested": true,
+        "prefill_span_seconds": 0.6907386,
+        "prefill_batch_capacity": 8
+      },
+      "activity": {
+        "passed": true,
+        "roi_ms": 690.7493,
+        "kernel_count": 33202,
+        "kernel_active_union_ms": 548.413251,
+        "kernel_duration_sum_ms": 548.413251,
+        "kernel_active_fraction_of_roi": 0.7939396406192522,
+        "roi_without_traced_kernel_ms": 142.336049,
+        "runtime_api_count": 117350,
+        "runtime_api_union_ms": 669.7785,
+        "runtime_launch_count": 33202,
+        "runtime_launch_union_ms": 642.847,
+        "runtime_launch_median_us": 3.9,
+        "driver_api_count": 4738,
+        "driver_api_union_ms": 0.4025,
+        "memcpy_bytes": 524288,
+        "memcpy_active_union_ms": 0.010656,
+        "kernel_groups": {
+          "attention": {
+            "count": 18432,
+            "active_sum_ms": 52.528636,
+            "percent_kernel_duration_sum": 9.578294452990889
+          },
+          "copy": {
+            "count": 16,
+            "active_sum_ms": 0.015649,
+            "percent_kernel_duration_sum": 0.002853505084252605
+          },
+          "embedding": {
+            "count": 64,
+            "active_sum_ms": 0.139134,
+            "percent_kernel_duration_sum": 0.025370284132685918
+          },
+          "matrix": {
+            "count": 6145,
+            "active_sum_ms": 468.649831,
+            "percent_kernel_duration_sum": 85.45559943080222
+          },
+          "normalization": {
+            "count": 3136,
+            "active_sum_ms": 10.327116,
+            "percent_kernel_duration_sum": 1.883090166251289
+          },
+          "pointwise": {
+            "count": 2337,
+            "active_sum_ms": 2.762877,
+            "percent_kernel_duration_sum": 0.5037947195772627
+          },
+          "residual": {
+            "count": 1536,
+            "active_sum_ms": 12.36576,
+            "percent_kernel_duration_sum": 2.254825166505687
+          },
+          "rope": {
+            "count": 1536,
+            "active_sum_ms": 1.624248,
+            "percent_kernel_duration_sum": 0.29617227465570484
+          }
+        },
+        "top_kernels": [
+          {
+            "name": "_Z17bd_gemv_f_fixed_kILi4ELi113EEvPfPKfPKjS4_iiiiii",
+            "count": 5520,
+            "active_sum_ms": 407.242976,
+            "median_us": 70.128,
+            "max_registers_per_thread": 80,
+            "max_dynamic_shared_bytes": 96816,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z17bd_gemv_f_fixed_kILi4ELi114EEvPfPKfPKjS4_iiiiii",
+            "count": 624,
+            "active_sum_ms": 60.654402,
+            "median_us": 97.073,
+            "max_registers_per_thread": 80,
+            "max_dynamic_shared_bytes": 96816,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z18dory_scores_kernelPKfS0_S0_PfS1_S1_15CcDoryAttentionii",
+            "count": 6144,
+            "active_sum_ms": 25.33301,
+            "median_us": 4.192,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 1024,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z18dory_values_kernelPKfS0_Pf15CcDoryAttentionii",
+            "count": 6144,
+            "active_sum_ms": 16.257293,
+            "median_us": 2.5925,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z25dory_cuda_residual_kernelILi16EEvPKfS1_S1_Pfiif",
+            "count": 1536,
+            "active_sum_ms": 12.36576,
+            "median_us": 8.032,
+            "max_registers_per_thread": 48,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z19dory_softmax_kernelPf15CcDoryAttentioni",
+            "count": 6144,
+            "active_sum_ms": 10.938333,
+            "median_us": 1.76,
+            "max_registers_per_thread": 38,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi32EEvPKfPfiiif",
+            "count": 768,
+            "active_sum_ms": 4.323328,
+            "median_us": 5.632,
+            "max_registers_per_thread": 64,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi1EEvPKfPfiiif",
+            "count": 1536,
+            "active_sum_ms": 3.032113,
+            "median_us": 1.9685,
+            "max_registers_per_thread": 27,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi16EEvPKfPfiiif",
+            "count": 832,
+            "active_sum_ms": 2.971675,
+            "median_us": 3.584,
+            "max_registers_per_thread": 48,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z17dory_point_kernelPfPKfS1_S1_S1_11CcDoryPoint",
+            "count": 2305,
+            "active_sum_ms": 2.728638,
+            "median_us": 1.152,
+            "max_registers_per_thread": 17,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z9cc_rope_kPfPKf6CcRope",
+            "count": 1536,
+            "active_sum_ms": 1.624248,
+            "median_us": 0.992,
+            "max_registers_per_thread": 22,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z11bd_gemv_f_kILi1EEvPfPKfPKjS4_iiiiii",
+            "count": 1,
+            "active_sum_ms": 0.752453,
+            "median_us": 752.453,
+            "max_registers_per_thread": 64,
+            "max_dynamic_shared_bytes": 11536,
+            "max_local_bytes_per_thread": null
+          }
+        ],
+        "dropped_records": 0,
+        "collector_errors": 0,
+        "limitations": "Traced-process kernel execution intervals, not device-wide utilization or DRAM bandwidth. Runtime API time includes nested driver work/backpressure and tracer overhead; driver/runtime and CPU/GPU intervals overlap and must not be added. Non-kernel ROI includes transfers, host scheduling/waits and trace effects, not exclusively launch cost. Trace-free runs are required for throughput claims."
+      },
+      "private_trace_sha256": "7e1aad6d992b86914a07671065237e3ce1ba95197f608dc6f3067f22761fa62f"
+    },
+    {
+      "prefill": true,
+      "repeat": 1,
+      "traced": false,
+      "qpc": {
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "tokens": 64,
+        "warmup_tokens": 1,
+        "load_seconds": 1.1411847,
+        "cold_forward_seconds": 0.0692552,
+        "forward_seconds": 0.6725112,
+        "tokens_per_second": 95.1657013,
+        "mean_inter_token_ms": 10.5079875,
+        "min_inter_token_ms": 672.5112,
+        "max_inter_token_ms": 672.5112,
+        "matvec_seconds": 0,
+        "non_matvec_seconds": 0.6725112,
+        "matvec_calls": 6145,
+        "activation_h2d_bytes": 0,
+        "activation_d2h_bytes": 524288,
+        "logical_matrix_bytes_per_token": 6835240960,
+        "gpu_tensor_count": 290,
+        "gpu_tensor_bytes": 3663134720,
+        "host_kv_bytes": 0,
+        "output_projection_calls": 1,
+        "logical_matrix_bytes_total": 395176837120,
+        "final_logits_fnv1a64": "d8000ac07c436af6",
+        "final_logit0": -1.57235754,
+        "execution": "resident",
+        "device_kv_bytes": 201326592,
+        "matrix_api_timing_available": false,
+        "chain_waits": 1,
+        "chain_ops": 53955,
+        "latency_samples": "one-prefill-span-not-ITL",
+        "device_timing_enabled": false,
+        "device_stream_intervals_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_stream_interval_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_timing_bucket_order": [
+          "embedding",
+          "matrix",
+          "normalization",
+          "pointwise",
+          "rope",
+          "attention",
+          "residual",
+          "copy"
+        ],
+        "prefill_requested": true,
+        "prefill_span_seconds": 0.6725112,
+        "prefill_batch_capacity": 8
+      }
+    },
+    {
+      "prefill": true,
+      "repeat": 1,
+      "traced": true,
+      "qpc": {
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "tokens": 64,
+        "warmup_tokens": 1,
+        "load_seconds": 1.2048733,
+        "cold_forward_seconds": 0.0689239,
+        "forward_seconds": 0.6909167,
+        "tokens_per_second": 92.6305588,
+        "mean_inter_token_ms": 10.7955734,
+        "min_inter_token_ms": 690.9167,
+        "max_inter_token_ms": 690.9167,
+        "matvec_seconds": 0,
+        "non_matvec_seconds": 0.6909167,
+        "matvec_calls": 6145,
+        "activation_h2d_bytes": 0,
+        "activation_d2h_bytes": 524288,
+        "logical_matrix_bytes_per_token": 6835240960,
+        "gpu_tensor_count": 290,
+        "gpu_tensor_bytes": 3663134720,
+        "host_kv_bytes": 0,
+        "output_projection_calls": 1,
+        "logical_matrix_bytes_total": 395176837120,
+        "final_logits_fnv1a64": "d8000ac07c436af6",
+        "final_logit0": -1.57235754,
+        "execution": "resident",
+        "device_kv_bytes": 201326592,
+        "matrix_api_timing_available": false,
+        "chain_waits": 1,
+        "chain_ops": 53955,
+        "latency_samples": "one-prefill-span-not-ITL",
+        "device_timing_enabled": false,
+        "device_stream_intervals_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_stream_interval_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_timing_bucket_order": [
+          "embedding",
+          "matrix",
+          "normalization",
+          "pointwise",
+          "rope",
+          "attention",
+          "residual",
+          "copy"
+        ],
+        "prefill_requested": true,
+        "prefill_span_seconds": 0.6909167,
+        "prefill_batch_capacity": 8
+      },
+      "activity": {
+        "passed": true,
+        "roi_ms": 690.9256,
+        "kernel_count": 33202,
+        "kernel_active_union_ms": 548.657047,
+        "kernel_duration_sum_ms": 548.657047,
+        "kernel_active_fraction_of_roi": 0.794089909246379,
+        "roi_without_traced_kernel_ms": 142.268553,
+        "runtime_api_count": 117350,
+        "runtime_api_union_ms": 669.5133,
+        "runtime_launch_count": 33202,
+        "runtime_launch_union_ms": 635.1512,
+        "runtime_launch_median_us": 3.8,
+        "driver_api_count": 4738,
+        "driver_api_union_ms": 0.3984,
+        "memcpy_bytes": 524288,
+        "memcpy_active_union_ms": 0.010593,
+        "kernel_groups": {
+          "attention": {
+            "count": 18432,
+            "active_sum_ms": 52.569817,
+            "percent_kernel_duration_sum": 9.581544115298678
+          },
+          "copy": {
+            "count": 16,
+            "active_sum_ms": 0.015584,
+            "percent_kernel_duration_sum": 0.0028403900187214766
+          },
+          "embedding": {
+            "count": 64,
+            "active_sum_ms": 0.138948,
+            "percent_kernel_duration_sum": 0.025325109876880886
+          },
+          "matrix": {
+            "count": 6145,
+            "active_sum_ms": 468.835561,
+            "percent_kernel_duration_sum": 85.45147894546227
+          },
+          "normalization": {
+            "count": 3136,
+            "active_sum_ms": 10.334093,
+            "percent_kernel_duration_sum": 1.8835250647933444
+          },
+          "pointwise": {
+            "count": 2337,
+            "active_sum_ms": 2.766652,
+            "percent_kernel_duration_sum": 0.5042589018272465
+          },
+          "residual": {
+            "count": 1536,
+            "active_sum_ms": 12.371702,
+            "percent_kernel_duration_sum": 2.2549062420043975
+          },
+          "rope": {
+            "count": 1536,
+            "active_sum_ms": 1.62469,
+            "percent_kernel_duration_sum": 0.29612123071846735
+          }
+        },
+        "top_kernels": [
+          {
+            "name": "_Z17bd_gemv_f_fixed_kILi4ELi113EEvPfPKfPKjS4_iiiiii",
+            "count": 5520,
+            "active_sum_ms": 407.406412,
+            "median_us": 70.1605,
+            "max_registers_per_thread": 80,
+            "max_dynamic_shared_bytes": 96816,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z17bd_gemv_f_fixed_kILi4ELi114EEvPfPKfPKjS4_iiiiii",
+            "count": 624,
+            "active_sum_ms": 60.676952,
+            "median_us": 97.0885,
+            "max_registers_per_thread": 80,
+            "max_dynamic_shared_bytes": 96816,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z18dory_scores_kernelPKfS0_S0_PfS1_S1_15CcDoryAttentionii",
+            "count": 6144,
+            "active_sum_ms": 25.344606,
+            "median_us": 4.192,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 1024,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z18dory_values_kernelPKfS0_Pf15CcDoryAttentionii",
+            "count": 6144,
+            "active_sum_ms": 16.276986,
+            "median_us": 2.624,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z25dory_cuda_residual_kernelILi16EEvPKfS1_S1_Pfiif",
+            "count": 1536,
+            "active_sum_ms": 12.371702,
+            "median_us": 8.033,
+            "max_registers_per_thread": 48,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z19dory_softmax_kernelPf15CcDoryAttentioni",
+            "count": 6144,
+            "active_sum_ms": 10.948225,
+            "median_us": 1.76,
+            "max_registers_per_thread": 38,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi32EEvPKfPfiiif",
+            "count": 768,
+            "active_sum_ms": 4.325443,
+            "median_us": 5.632,
+            "max_registers_per_thread": 64,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi1EEvPKfPfiiif",
+            "count": 1536,
+            "active_sum_ms": 3.033623,
+            "median_us": 1.9685,
+            "max_registers_per_thread": 27,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi16EEvPKfPfiiif",
+            "count": 832,
+            "active_sum_ms": 2.975027,
+            "median_us": 3.584,
+            "max_registers_per_thread": 48,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z17dory_point_kernelPfPKfS1_S1_S1_11CcDoryPoint",
+            "count": 2305,
+            "active_sum_ms": 2.73238,
+            "median_us": 1.152,
+            "max_registers_per_thread": 17,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z9cc_rope_kPfPKf6CcRope",
+            "count": 1536,
+            "active_sum_ms": 1.62469,
+            "median_us": 0.992,
+            "max_registers_per_thread": 22,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z11bd_gemv_f_kILi1EEvPfPKfPKjS4_iiiiii",
+            "count": 1,
+            "active_sum_ms": 0.752197,
+            "median_us": 752.197,
+            "max_registers_per_thread": 64,
+            "max_dynamic_shared_bytes": 11536,
+            "max_local_bytes_per_thread": null
+          }
+        ],
+        "dropped_records": 0,
+        "collector_errors": 0,
+        "limitations": "Traced-process kernel execution intervals, not device-wide utilization or DRAM bandwidth. Runtime API time includes nested driver work/backpressure and tracer overhead; driver/runtime and CPU/GPU intervals overlap and must not be added. Non-kernel ROI includes transfers, host scheduling/waits and trace effects, not exclusively launch cost. Trace-free runs are required for throughput claims."
+      },
+      "private_trace_sha256": "f0f9fe23400053d91c4fdb61e9d6610ae592742b8540a890c6920df8433511b5"
+    },
+    {
+      "prefill": true,
+      "repeat": 2,
+      "traced": false,
+      "qpc": {
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "tokens": 64,
+        "warmup_tokens": 1,
+        "load_seconds": 1.1358374,
+        "cold_forward_seconds": 0.0700129,
+        "forward_seconds": 0.6748534,
+        "tokens_per_second": 94.8354117,
+        "mean_inter_token_ms": 10.5445844,
+        "min_inter_token_ms": 674.8534,
+        "max_inter_token_ms": 674.8534,
+        "matvec_seconds": 0,
+        "non_matvec_seconds": 0.6748534,
+        "matvec_calls": 6145,
+        "activation_h2d_bytes": 0,
+        "activation_d2h_bytes": 524288,
+        "logical_matrix_bytes_per_token": 6835240960,
+        "gpu_tensor_count": 290,
+        "gpu_tensor_bytes": 3663134720,
+        "host_kv_bytes": 0,
+        "output_projection_calls": 1,
+        "logical_matrix_bytes_total": 395176837120,
+        "final_logits_fnv1a64": "d8000ac07c436af6",
+        "final_logit0": -1.57235754,
+        "execution": "resident",
+        "device_kv_bytes": 201326592,
+        "matrix_api_timing_available": false,
+        "chain_waits": 1,
+        "chain_ops": 53955,
+        "latency_samples": "one-prefill-span-not-ITL",
+        "device_timing_enabled": false,
+        "device_stream_intervals_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_stream_interval_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_timing_bucket_order": [
+          "embedding",
+          "matrix",
+          "normalization",
+          "pointwise",
+          "rope",
+          "attention",
+          "residual",
+          "copy"
+        ],
+        "prefill_requested": true,
+        "prefill_span_seconds": 0.6748534,
+        "prefill_batch_capacity": 8
+      }
+    },
+    {
+      "prefill": true,
+      "repeat": 2,
+      "traced": true,
+      "qpc": {
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "tokens": 64,
+        "warmup_tokens": 1,
+        "load_seconds": 1.1937282,
+        "cold_forward_seconds": 0.0692823,
+        "forward_seconds": 0.6916588,
+        "tokens_per_second": 92.5311729,
+        "mean_inter_token_ms": 10.8071687,
+        "min_inter_token_ms": 691.6588,
+        "max_inter_token_ms": 691.6588,
+        "matvec_seconds": 0,
+        "non_matvec_seconds": 0.6916588,
+        "matvec_calls": 6145,
+        "activation_h2d_bytes": 0,
+        "activation_d2h_bytes": 524288,
+        "logical_matrix_bytes_per_token": 6835240960,
+        "gpu_tensor_count": 290,
+        "gpu_tensor_bytes": 3663134720,
+        "host_kv_bytes": 0,
+        "output_projection_calls": 1,
+        "logical_matrix_bytes_total": 395176837120,
+        "final_logits_fnv1a64": "d8000ac07c436af6",
+        "final_logit0": -1.57235754,
+        "execution": "resident",
+        "device_kv_bytes": 201326592,
+        "matrix_api_timing_available": false,
+        "chain_waits": 1,
+        "chain_ops": 53955,
+        "latency_samples": "one-prefill-span-not-ITL",
+        "device_timing_enabled": false,
+        "device_stream_intervals_ms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_stream_interval_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "device_timing_bucket_order": [
+          "embedding",
+          "matrix",
+          "normalization",
+          "pointwise",
+          "rope",
+          "attention",
+          "residual",
+          "copy"
+        ],
+        "prefill_requested": true,
+        "prefill_span_seconds": 0.6916588,
+        "prefill_batch_capacity": 8
+      },
+      "activity": {
+        "passed": true,
+        "roi_ms": 691.6685,
+        "kernel_count": 33202,
+        "kernel_active_union_ms": 548.690893,
+        "kernel_duration_sum_ms": 548.690893,
+        "kernel_active_fraction_of_roi": 0.7932859353866772,
+        "roi_without_traced_kernel_ms": 142.977607,
+        "runtime_api_count": 117350,
+        "runtime_api_union_ms": 670.5152,
+        "runtime_launch_count": 33202,
+        "runtime_launch_union_ms": 641.9679,
+        "runtime_launch_median_us": 3.9,
+        "driver_api_count": 4738,
+        "driver_api_union_ms": 0.4018,
+        "memcpy_bytes": 524288,
+        "memcpy_active_union_ms": 0.010528,
+        "kernel_groups": {
+          "attention": {
+            "count": 18432,
+            "active_sum_ms": 52.54724,
+            "percent_kernel_duration_sum": 9.576838374826098
+          },
+          "copy": {
+            "count": 16,
+            "active_sum_ms": 0.015582,
+            "percent_kernel_duration_sum": 0.0028398503052974857
+          },
+          "embedding": {
+            "count": 64,
+            "active_sum_ms": 0.138755,
+            "percent_kernel_duration_sum": 0.025288373065816494
+          },
+          "matrix": {
+            "count": 6145,
+            "active_sum_ms": 468.88879,
+            "percent_kernel_duration_sum": 85.45590896111338
+          },
+          "normalization": {
+            "count": 3136,
+            "active_sum_ms": 10.333587,
+            "percent_kernel_duration_sum": 1.8833166600415947
+          },
+          "pointwise": {
+            "count": 2337,
+            "active_sum_ms": 2.768489,
+            "percent_kernel_duration_sum": 0.5045625934965172
+          },
+          "residual": {
+            "count": 1536,
+            "active_sum_ms": 12.373187,
+            "percent_kernel_duration_sum": 2.2550377922893645
+          },
+          "rope": {
+            "count": 1536,
+            "active_sum_ms": 1.625263,
+            "percent_kernel_duration_sum": 0.2962073948619373
+          }
+        },
+        "top_kernels": [
+          {
+            "name": "_Z17bd_gemv_f_fixed_kILi4ELi113EEvPfPKfPKjS4_iiiiii",
+            "count": 5520,
+            "active_sum_ms": 407.445427,
+            "median_us": 70.1445,
+            "max_registers_per_thread": 80,
+            "max_dynamic_shared_bytes": 96816,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z17bd_gemv_f_fixed_kILi4ELi114EEvPfPKfPKjS4_iiiiii",
+            "count": 624,
+            "active_sum_ms": 60.689757,
+            "median_us": 97.0885,
+            "max_registers_per_thread": 80,
+            "max_dynamic_shared_bytes": 96816,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z18dory_scores_kernelPKfS0_S0_PfS1_S1_15CcDoryAttentionii",
+            "count": 6144,
+            "active_sum_ms": 25.343048,
+            "median_us": 4.192,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 1024,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z18dory_values_kernelPKfS0_Pf15CcDoryAttentionii",
+            "count": 6144,
+            "active_sum_ms": 16.257863,
+            "median_us": 2.624,
+            "max_registers_per_thread": 40,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z25dory_cuda_residual_kernelILi16EEvPKfS1_S1_Pfiif",
+            "count": 1536,
+            "active_sum_ms": 12.373187,
+            "median_us": 8.033,
+            "max_registers_per_thread": 48,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z19dory_softmax_kernelPf15CcDoryAttentioni",
+            "count": 6144,
+            "active_sum_ms": 10.946329,
+            "median_us": 1.76,
+            "max_registers_per_thread": 38,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi32EEvPKfPfiiif",
+            "count": 768,
+            "active_sum_ms": 4.323878,
+            "median_us": 5.632,
+            "max_registers_per_thread": 64,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi1EEvPKfPfiiif",
+            "count": 1536,
+            "active_sum_ms": 3.033748,
+            "median_us": 1.968,
+            "max_registers_per_thread": 27,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z21dory_cuda_norm_kernelILi16EEvPKfPfiiif",
+            "count": 832,
+            "active_sum_ms": 2.975961,
+            "median_us": 3.584,
+            "max_registers_per_thread": 48,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z17dory_point_kernelPfPKfS1_S1_S1_11CcDoryPoint",
+            "count": 2305,
+            "active_sum_ms": 2.733705,
+            "median_us": 1.153,
+            "max_registers_per_thread": 17,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z9cc_rope_kPfPKf6CcRope",
+            "count": 1536,
+            "active_sum_ms": 1.625263,
+            "median_us": 0.992,
+            "max_registers_per_thread": 22,
+            "max_dynamic_shared_bytes": 0,
+            "max_local_bytes_per_thread": null
+          },
+          {
+            "name": "_Z11bd_gemv_f_kILi1EEvPfPKfPKjS4_iiiiii",
+            "count": 1,
+            "active_sum_ms": 0.753606,
+            "median_us": 753.606,
+            "max_registers_per_thread": 64,
+            "max_dynamic_shared_bytes": 11536,
+            "max_local_bytes_per_thread": null
+          }
+        ],
+        "dropped_records": 0,
+        "collector_errors": 0,
+        "limitations": "Traced-process kernel execution intervals, not device-wide utilization or DRAM bandwidth. Runtime API time includes nested driver work/backpressure and tracer overhead; driver/runtime and CPU/GPU intervals overlap and must not be added. Non-kernel ROI includes transfers, host scheduling/waits and trace effects, not exclusively launch cost. Trace-free runs are required for throughput claims."
+      },
+      "private_trace_sha256": "5c9f344a2954d95d39905fe3efe39b5fe20c6148b728cf84cc40e0d44e4fd174"
+    }
+  ],
+  "summary": [
+    {
+      "prefill": false,
+      "trace_free_median_tok_s": 32.8400754,
+      "traced_median_tok_s": 31.6536709,
+      "kernel_active_roi_fraction_median": 0.7679947235293163,
+      "kernel_count": 17024,
+      "runtime_launch_count": 17024,
+      "kernel_groups_median_ms": {
+        "attention": 4.296739,
+        "copy": 0.007712,
+        "embedding": 0.019392,
+        "matrix": 163.478264,
+        "normalization": 9.733189,
+        "pointwise": 2.812976,
+        "residual": 12.284845,
+        "rope": 1.551177
+      },
+      "runtime_launch_api_union_median_ms": 205.3699,
+      "kernel_active_union_median_ms": 194.180905,
+      "roi_without_traced_kernel_median_ms": 58.638104
+    },
+    {
+      "prefill": true,
+      "trace_free_median_tok_s": 95.0307528,
+      "traced_median_tok_s": 92.6305588,
+      "kernel_active_roi_fraction_median": 0.7939396406192522,
+      "kernel_count": 33202,
+      "runtime_launch_count": 33202,
+      "kernel_groups_median_ms": {
+        "attention": 52.54724,
+        "copy": 0.015584,
+        "embedding": 0.138948,
+        "matrix": 468.835561,
+        "normalization": 10.333587,
+        "pointwise": 2.766652,
+        "residual": 12.371702,
+        "rope": 1.62469
+      },
+      "runtime_launch_api_union_median_ms": 641.9679,
+      "kernel_active_union_median_ms": 548.657047,
+      "roi_without_traced_kernel_median_ms": 142.336049
+    }
+  ],
+  "engine_sha256": "60e2edca2db4750ef6c405e78bd1cdf8dc554152fff3cd4082b21b13a383b06d",
+  "collector_sha256": "2c59e90eae100ac2a2d52b68360283958030f9e1c86a3cd0e44b4abbb2a502ed",
+  "backend_sha256": "982339955b3ffcb7c8fd90cd911d1835b62d028cbb0782cc2552bb189fff7a9e",
+  "model_sha256": "96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0",
+  "complete_logits_preserved_bitwise": true,
+  "method": "Concurrent-kernel CUPTI activity plus runtime/driver API and memcpy; ROI excludes load and one warmup; alternating trace-free/traced pairs.",
+  "limitations": "Traced-process activity, not hardware DRAM bandwidth. CPU launch API elapsed time overlaps GPU work and includes tracer/driver/backpressure costs; do not add these durations or call non-kernel time pure launch overhead.",
+  "source_sha256": {
+    "c\\tools\\dory_profile.c": "b5df5745c7e8ed00c5198f0822a39132a2aaf7bf8b8c583b28a0ab3929131a1f",
+    "c\\tools\\dory_activity.cpp": "be1a5f4dd0a7493f1aa97392c5b36f06615bda27ad33fa3fa328a31b4bf73f0e",
+    "c\\tools\\dory_activity_run.py": "7aac9f1715b4caaf4770bd759c0a407cdfd61d7abb1e6cea4af22fb7eea2f8f0",
+    "c\\tools\\dory_activity_analyze.py": "d0169d2703fd205fff96a9acaccd2fad30a2f6024ee3d272ff16877dc493f14d"
+  }
+}

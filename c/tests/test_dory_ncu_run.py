@@ -61,17 +61,22 @@ class CounterSummary(unittest.TestCase):
 
     def test_profile_selection_is_explicit_without_mutating_parent(self):
         with patch.dict(os.environ, {"COLI_CUDA_BD_FLOAT_STATIC": "inherited",
+                                     "COLI_CUDA_BD_FLOAT_SUMS": "inherited",
                                      "DORY_ACTIVITY_DLL": "subscriber",
                                      "DORY_ACTIVITY_OUT": "private",
                                      "DORY_CUDA_TIMING": "1"}):
             self.assertEqual(profiling_environment()["COLI_CUDA_BD_FLOAT_STATIC"], "0")
             self.assertEqual(profiling_environment(True)["COLI_CUDA_BD_FLOAT_STATIC"], "1")
+            self.assertEqual(profiling_environment()["COLI_CUDA_BD_FLOAT_SUMS"], "0")
+            self.assertEqual(profiling_environment(input_sums="1")["COLI_CUDA_BD_FLOAT_SUMS"], "1")
+            self.assertNotIn("COLI_CUDA_BD_FLOAT_SUMS", profiling_environment(input_sums="default"))
             env = profiling_environment(default_format=True)
             self.assertNotIn("COLI_CUDA_BD_FLOAT_STATIC", env)
             self.assertNotIn("DORY_ACTIVITY_DLL", env)
             self.assertNotIn("DORY_ACTIVITY_OUT", env)
             self.assertEqual(env["DORY_CUDA_TIMING"], "0")
             self.assertEqual(os.environ["COLI_CUDA_BD_FLOAT_STATIC"], "inherited")
+            self.assertEqual(os.environ["COLI_CUDA_BD_FLOAT_SUMS"], "inherited")
             self.assertEqual(os.environ["DORY_ACTIVITY_DLL"], "subscriber")
 
 

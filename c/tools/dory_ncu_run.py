@@ -87,12 +87,16 @@ def application_results(text):
             if line.startswith('{"loops":')]
 
 
-def profiling_environment(static_format=False, default_format=False):
+def profiling_environment(static_format=False, default_format=False, input_sums="0"):
     env = dict(os.environ, GQ_EXACT="1", DORY_CUDA_RESIDENT="1",
                DORY_PREFILL_BATCH="8", DORY_CUDA_TIMING="0",
                COLI_CUDA_BD_FLOAT_STATIC="1" if static_format else "0")
     if default_format:
         env.pop("COLI_CUDA_BD_FLOAT_STATIC", None)
+    if input_sums == "default":
+        env.pop("COLI_CUDA_BD_FLOAT_SUMS", None)
+    else:
+        env["COLI_CUDA_BD_FLOAT_SUMS"] = input_sums
     for name in ("DORY_ACTIVITY_DLL", "DORY_ACTIVITY_OUT",
                  "COLI_CUDA_BD_FLOAT_NR", "COLI_CUDA_BD_FLOAT_X"):
         env.pop(name, None)
@@ -116,6 +120,7 @@ def main():
                            help="Enable the candidate's constant-format float decoder")
     selection.add_argument("--default-format", action="store_true",
                            help="Leave the format selector unset to verify the engine default")
+    p.add_argument("--input-sums", choices=("0", "1", "decode", "prefill", "default"), default="0")
     p.add_argument("--kernel", required=True, help="Nsight kernel filter, e.g. regex:bd_gemv_f_k")
     p.add_argument("--skip", type=int, required=True, help="Matching launches before selected ROI")
     p.add_argument("--count", type=int, default=8)
@@ -128,7 +133,7 @@ def main():
         p.error("invalid token/context/launch bounds")
     if not args.summarize_existing:
         args.scratch.mkdir(parents=True, exist_ok=False)
-    env = profiling_environment(args.static_format, args.default_format)
+    env = profiling_environment(args.static_format, args.default_format, args.input_sums)
     app = [str(args.engine.resolve()), str(args.model.resolve()), str(args.loops),
            args.cache, str(args.context), str(args.tokens)]
     if args.prefill:
@@ -169,6 +174,7 @@ def main():
         "loops": args.loops, "cache": args.cache, "tokens": args.tokens,
         "context": args.context, "prefill": args.prefill, "prefill_batch": 8,
         "static_format_requested": None if args.default_format else args.static_format,
+        "input_sums_requested": None if args.input_sums == "default" else args.input_sums,
         "kernel_filter": args.kernel, "launch_skip": args.skip, "launch_count": args.count,
         "replay": "application/strict", "cache_control": "none",
         "clock_control": "none", "pipeline_boost_state": "dynamic",

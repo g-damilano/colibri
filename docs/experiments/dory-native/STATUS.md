@@ -44,6 +44,10 @@ ahead of the user's publication-first gate.
 
 ### Qualified exact multi-row decoder
 
+Implementation and final evidence are published and local/remote equality was
+verified at `1755be9a7f4907553a182eb2db08aa977dfb2a6a`. Publication audit:
+11 new text blobs, 344,018 bytes, no findings; `aadc967` remains an ancestor.
+
 The final default-on build passes all gates and is retained. Multi-row exact
 Q5_K/Q6_K decoding is format-specialized; serial decode retains the generic
 kernel, and `COLI_CUDA_BD_FLOAT_STATIC=0` selects the generic reference.
@@ -94,6 +98,43 @@ Next concrete priorities:
 3. Constrained-VRAM transfer scheduling, wider compatible configurations and
    quantizations, arithmetic/hardware bounds and real agent latency remain
    outstanding. Linux/CUDA/upstream gates and human review precede any PR.
+
+### Retained-default reprofile and input-sum reuse trial
+
+Three new alternating trace-free/CUPTI pairs per workload pass complete-logit
+identity, with zero dropped/error records. `resident-cupti-specialized.json`.
+The previously qualified collector's checksum was verified before reuse.
+
+- Decode (eight full-logit tokens): trace-free median **32.8401 tok/s**,
+  traced **31.6537**; **17,024** kernel/runtime launches (2,128/token).
+  Median kernel-active union **194.181 ms**, **76.8%** of ROI; matrices
+  **163.478 ms** (about **84%**).
+- Prefill (64 positions, batch 8): trace-free **95.0308 tok/s**, traced
+  **92.6306**; **33,202** launches. Kernel-active union **548.657 ms**,
+  **79.4%** of ROI; matrices **468.836 ms** (about **85%**), attention
+  **52.547 ms**.
+
+Counts are unchanged; runtime launch API unions (**205.370 / 641.968 ms**)
+overlap GPU execution and are not pure launch overhead. These are traced
+process intervals, not hardware bandwidth or device-wide utilization.
+
+The next diagnostic candidate computes each Q5_K 16-input sum once per
+block/activation row instead of once per output row. It preserves the exact
+addition order and stores two FP32 sums in existing per-32-input float4 padding,
+with scalar components rotated to avoid bank aliases. Shared-memory size,
+row reuse, weight storage, GPU launch count and activation precision do not
+increase/change; an additional block barrier and shared reads must pay off
+in trace-free measurements. `COLI_CUDA_BD_FLOAT_SUMS=1` enables both row modes;
+`decode` / `prefill` isolate them. **Default remains off**.
+
+The strict private candidate build passes. Layout/parser tests pass **10 tests,
+32 subtests**, proving padding bounds/non-aliasing and distinct sum-load banks
+for varied compatible dimensions; these are not GPU numerical evidence.
+The reused benchmark tool now supports an explicit `--selector`, avoiding
+duplicated measurement code. Six-repetition full-logit NVIDIA/throughput gates
+for this new candidate are running; no numerical or performance win is claimed.
+The source-only trial is retained in `exact-float-sums-v1.patch`; apply with
+`git apply --unidiff-zero` against `1755be9a` (applicability checked privately).
 
 ### Exact-decoder experiment chronology
 

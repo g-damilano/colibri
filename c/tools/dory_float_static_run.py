@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Qualify constant-format decoding against NVIDIA vectors, then benchmark.
+"""Qualify exact float-kernel selectors against NVIDIA vectors, then benchmark.
 
 Uses an unchanged baseline backend plus fresh generic/specialized candidate
 processes. No precision/layout/row-count change, activity tracer or event timing.
@@ -34,19 +34,26 @@ def main():
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--decode-tokens", type=int, default=8)
     p.add_argument("--candidate-default", action="store_true",
-                   help="Qualify the candidate with the format selector unset")
+                   help="Qualify the candidate with the selected control unset")
+    p.add_argument("--selector", choices=("COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS"),
+                   default="COLI_CUDA_BD_FLOAT_STATIC")
+    p.add_argument("--candidate-value", choices=("1", "decode", "prefill"), default="1")
     args = p.parse_args()
     if args.repeats < 3 or not 1 <= args.decode_tokens < 256:
         p.error("at least three repetitions and 1..255 decode tokens required")
-    if "COLI_CUDA_BD_FLOAT_STATIC" not in args.header.read_text(encoding="utf-8"):
+    if args.selector not in args.header.read_text(encoding="utf-8"):
         p.error("candidate source does not contain the trial control")
+    if args.selector == "COLI_CUDA_BD_FLOAT_STATIC" and args.candidate_value != "1":
+        p.error("decode/prefill selector values apply only to input-sum reuse")
     args.scratch.mkdir(parents=True, exist_ok=False)
     with GGUFReader(str(args.model)) as reader:
         vocab = len(reader.metadata["tokenizer.ggml.tokens"])
     configs = [
         ("baseline", args.baseline, args.baseline_harness, False),
-        ("candidate_generic", args.candidate, args.candidate_harness, False),
-        ("candidate_default" if args.candidate_default else "candidate_static",
+        ("candidate_generic" if args.selector == "COLI_CUDA_BD_FLOAT_STATIC" else "candidate_control",
+         args.candidate, args.candidate_harness, False),
+        ("candidate_default" if args.candidate_default else
+         "candidate_static" if args.selector == "COLI_CUDA_BD_FLOAT_STATIC" else "candidate_sums",
          args.candidate, args.candidate_harness, None if args.candidate_default else True),
     ]
     result = {"passed": False, "quality": [], "performance": [], "summary": [],
@@ -56,13 +63,13 @@ def main():
         args.out.write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
     def run(command, config, name):
         env = dict(os.environ, GQ_EXACT="1", DORY_CUDA_RESIDENT="1",
-                   DORY_CUDA_TIMING="0", DORY_PREFILL_BATCH="8",
-                   COLI_CUDA_BD_FLOAT_STATIC="1" if config[3] else "0")
-        if config[3] is None:
-            env.pop("COLI_CUDA_BD_FLOAT_STATIC", None)
+                   DORY_CUDA_TIMING="0", DORY_PREFILL_BATCH="8")
         for key in ("DORY_ACTIVITY_DLL", "DORY_ACTIVITY_OUT",
-                    "COLI_CUDA_BD_FLOAT_NR", "COLI_CUDA_BD_FLOAT_X"):
+                    "COLI_CUDA_BD_FLOAT_NR", "COLI_CUDA_BD_FLOAT_X",
+                    "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS"):
             env.pop(key, None)
+        if config[3] is not None:
+            env[args.selector] = args.candidate_value if config[3] else "0"
         r = subprocess.run(command, env=env, capture_output=True, timeout=600)
         (args.scratch/(name+".stdout")).write_bytes(r.stdout)
         (args.scratch/(name+".stderr")).write_bytes(r.stderr)
@@ -121,6 +128,7 @@ def main():
             print(json.dumps(row), flush=True)
         save()
     result.update(passed=True, repetitions=args.repeats, decode_tokens=args.decode_tokens,
+        selector=args.selector, candidate_value=args.candidate_value,
         candidate_default_selection=args.candidate_default,
         candidate_header_sha256=digest(args.header),
         binaries={name: {"engine": digest(engine),
