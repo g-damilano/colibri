@@ -5,6 +5,46 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-REMAINING-BOUNDARY-SCOPE",
+      "path": "docs/experiments/dory-native/nr4-remaining-boundaries-plan.json",
+      "sha256": "152dd7bc02f5e8dfa843a006aff2548309ab1e981a2a7adf3a08aa60393905dc",
+      "lf_normalized_sha256": "152dd7bc02f5e8dfa843a006aff2548309ab1e981a2a7adf3a08aa60393905dc",
+      "bytes": 3152,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-REMAINING-BOUNDARIES-001",
+      "interpretation": "Current explicit define-and-execute request scoped to24new boundary pairs,6eight-start generations/max48targets,desktop correctness only. Prior16cases reused;no timing/model/installed scope."
+    },
+    {
+      "id": "EVD-NR4-REMAINING-BOUNDARY-INTERPRETATION",
+      "path": "docs/experiments/dory-native/nr4-remaining-boundaries.md",
+      "sha256": "50ee942d4ebca24521f23b3320019f4736ab0b725713def1a4e9bdd4e057d0f5",
+      "lf_normalized_sha256": "50ee942d4ebca24521f23b3320019f4736ab0b725713def1a4e9bdd4e057d0f5",
+      "bytes": 5827,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-REMAINING-BOUNDARIES-001",
+      "interpretation": "Remaining listed threshold predictions observed,all32cap/width cases covered with prior evidence.88regular-profile pairs still untested;no fullG1/performance/ceilings/convergence credit."
+    },
+    {
+      "id": "EVD-NR4-REMAINING-BOUNDARY-CPU",
+      "path": "docs/experiments/dory-native/nr4-remaining-boundaries-tests.json",
+      "sha256": "404da0fe4e3192b21d599e9c6be0e68f37f3092da9713298157b26e2d91d64f5",
+      "lf_normalized_sha256": "404da0fe4e3192b21d599e9c6be0e68f37f3092da9713298157b26e2d91d64f5",
+      "bytes": 1560,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-REMAINING-BOUNDARIES-001",
+      "interpretation": "58CPUtests/95subtests;24actual-main guard stubs,disjoint6generation selection/fail-stop and unchanged transport/strict regressions. No GPU calls in tests."
+    },
+    {
+      "id": "EVD-NR4-REMAINING-BOUNDARY-ACTUAL",
+      "path": "docs/experiments/dory-native/nr4-remaining-boundaries-result.json",
+      "sha256": "82a1f3d749f0277d880b505531cf00c02de671f2b51e3c5baf8cbb3a123bc54f",
+      "lf_normalized_sha256": "82a1f3d749f0277d880b505531cf00c02de671f2b51e3c5baf8cbb3a123bc54f",
+      "bytes": 8304,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-REMAINING-BOUNDARIES-001",
+      "interpretation": "48native exits0,44launchreports/4expected no-output rejects;22numericalpairs bitwise equal1584FP32/6336bytes. Source/PE/kernels/raw outputs sealed;no retry/timing/installed change."
+    },
+    {
       "id": "EVD-NR4-BOUNDARY-CAMPAIGN",
       "path": "docs/experiments/dory-native/nr4-desktop-boundary.md",
       "sha256": "51a21f8b525ee6f64ef045d8df41af5e54e2440d218ab5f3887fd0e9413d1954",

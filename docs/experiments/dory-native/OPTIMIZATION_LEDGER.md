@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-NR4-REMAINING-BOUNDARIES-001:24newpairs/48targets complete in6bounded
+generations;22finite buffer pairs equal1584FP32/6336bytes,2expected reject
+pairs absent output. Predicted intermediate caps/width boundaries matched.
+CPU58tests/95subtests;all4kernel identities/mode retained. Combined40cases,
+all32listed boundaries observed;88regular-profile cases untested. No fullG1/
+speedup/default/recipient credit;see`nr4-remaining-boundaries.md`.
+
 EXP-NR4-DESKTOP-BOUNDARY-001:2generations/16targets pass,4expected no-output
 rejects+12launchreports;6finite full-buffer pairs bitwise equal432FP32/1728bytes.
 Both formats' one-byte policy-cap boundaries match prediction. CPU53tests/

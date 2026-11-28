@@ -1,0 +1,18 @@
+{
+  "experiment_id": "EXP-NR4-REMAINING-BOUNDARIES-001",
+  "passed": true,
+  "scope": "CPU-only remaining-boundary selection/guards/campaign plus earlier transport/strict regressions",
+  "command": "python -m pytest tests/test_dory_nr4_remaining_boundaries.py tests/test_dory_nr4_desktop_boundary.py tests/test_dory_nr4_desktop_stage_a.py tests/test_dory_nr4_desktop_screen.py tests/test_dory_nr4_g1_process.py tests/test_dory_nr4_g1_admission.py tests/test_dory_nr4_g1_runner.py tests/test_dory_nr4_request.py -q",
+  "summary": "58 passed, 95 subtests passed in 48.94s",
+  "source_lf_sha256": {
+    "c/tests/dory_nr4_desktop_remaining_boundaries_worker.cu": "f83f19c651e0940ab4f7c27325e211ee1ae48aa5b351dbeb8f844c9566cddad2",
+    "c/tools/dory_nr4_remaining_boundaries.py": "8be366a72435a560d6965456e64e0f11f93a922b1c17e9f7f151aaecf6f59063",
+    "c/tests/test_dory_nr4_remaining_boundaries.py": "f3203bec50a502da937d86ed7aa26b1bf872e40e4e2fff728a0794be1acb3954"
+  },
+  "native_guard_scope": "Actual main text with CPU-only CUDA stubs accepts24exact cases;rejects malformed/out-of-scope requests;I22528 path avoids explicit CUDA queries",
+  "campaign_simulation_scope": "Six generations/48simulated attempts;failure at attempts3/9/47 and expiry after first generation stop all later targets;disjointness from16completed cases",
+  "transport_scope": "Unchanged rejection-aware Job transport and its real CPU helper/child timeout/no-output failure regressions",
+  "gpu_runs_in_tests": 0,
+  "strict_admission_qualified": false,
+  "performance_qualified": false
+}

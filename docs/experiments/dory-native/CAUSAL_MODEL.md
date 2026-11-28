@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Remaining threshold predictions observed:both-format NR1→2/NR2→3 one-byte
+caps and all listed width4→3→2→1→reject transitions at99KiB. I22272 fits
+NR1shared100240;I22528 requires101392>101376 and rejects.22new numerical
+pairs bitwise equal, but cap cases repeat fixed bytes and width changes input
+geometry. Listed-boundary uncertainty reduced;88regular cases/full-model and
+performance remain open, no ranking/speedup/convergence credit.
+
 Predicted boundary behavior observed in both formats:2319reject/2320NR1,
 9279NR3template4/9280NR4. Six paired outputs equal across macros; within-format
 outputs also equal across tested caps for these fixed mixed bytes only.

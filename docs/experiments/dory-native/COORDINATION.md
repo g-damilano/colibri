@@ -47,6 +47,12 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Current request's bounded remaining-boundary execution completed:6generations/
+48attempts, no retry, later generations after prior pass/cleanup/identity.
+44launchreports/4rejects;Jobs/files cleaned, no owned native process found.
+No unowned stop/trace/device setting/installed mutation;desktop active.
+No timing or remaining regular-profile sweep performed.
+
 User's “Continues autonomously without asking” reply applied to the published
 two-generation boundary scope. Completed16target exits,4expectedrejects/
 12launchreports, no retries/other batches/timings/unowned stops. Jobs/files

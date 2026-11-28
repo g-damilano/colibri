@@ -29,6 +29,12 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+**Remaining listed boundaries pass:**6generations/48targets,44launchreports/
+4expected no-output rejects;22finite buffer pairs bitwise equal1584FP32.
+CPU58tests/95subtests;new kernel identities match. Combined40manifestpairs
+observed, all32listed boundary cases included;88regular-profile pairs remain.
+No timing/fullG1/promotion or installed change. See`nr4-remaining-boundaries.md`.
+
 **Boundary campaign passed:**2generations/16targets,4expected no-output
 rejections and12launch reports;6numericalpairs/432FP32/1728bytes bitwise equal.
 Both formats show predicted2319/2320 reject→NR1 and9279/9280 NR3→NR4 boundary.

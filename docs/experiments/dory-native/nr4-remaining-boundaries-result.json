@@ -1,0 +1,151 @@
+{
+  "experiment_id": "EXP-NR4-REMAINING-BOUNDARIES-001",
+  "passed": true,
+  "scope": "Desktop-tolerant remaining intermediate-cap and listed width-boundary correctness only",
+  "authorization": "Current user explicitly requested define and execute this bounded identity-verified scope autonomously",
+  "plan_sha256": "152dd7bc02f5e8dfa843a006aff2548309ab1e981a2a7adf3a08aa60393905dc",
+  "private_root": "Temp/opencode/dory-nr4-remaining-boundaries-v1",
+  "raw_result_sha256": "a31e4cd036ae33b3466d7700d3d69edf0561fbf8c04548203b0227b5ac97b196",
+  "private_identity_sha256": "d17dfbe7c5dc690ecc49fa890c47e0f6802a24b23cfb2a921aecc2c4d42bf700",
+  "build_script_sha256": "a44ddbd063ac07f1f9d6dcc8088ba2af6631bdd6e08ab2baa1e5e8deb754c9b6",
+  "nvcc_sha256": "af8e36313284de7861f056d0a1f88aaecef8f32ce5689d175e12ae2c2389e72b",
+  "compile_options": "Prior linked-worker script with only entrypoint replaced:O3,c++17,ftz=false,sm_120,all-warnings/WX,explicit macro0/1,isolated backend,cudart",
+  "linked_workers": [
+    {
+      "macro": 0,
+      "build_exit_code": 0,
+      "executable_sha256": "bc4aaf26918fc22d5c773eaa42035646c49bb6941160abd5f4c05b1c8bd7149c",
+      "receipt_sha256": "7d0b1a8074df97d271cbc9d8e25ea002d21c308338da025cd34c731e7f5506c8",
+      "sass_sha256": "28fbced7691d49a7fd1d7ba0f08c17db4e218487df53a1ba892b0dd1a6798bfc",
+      "resources_sha256": "92c3c28602fcd4ae1b26b9c1575f88675b01677d911ce25c5b29dee28630fd71",
+      "four_kernel_encodings_resources_match_original_macro_baseline": true
+    },
+    {
+      "macro": 1,
+      "build_exit_code": 0,
+      "executable_sha256": "9078a9cfe4e0aaae6042b8d8cdbcb4be121a822516422a69c54bcf6d8d100a72",
+      "receipt_sha256": "3b2d93fab322c06f7afc240681d88f129a6b879dfd38c7d2c9a6cd454917c091",
+      "sass_sha256": "5c92be63832bb6a6ac07776c05955b48f5ea7f1dc779aac7f334b9aa043550e9",
+      "resources_sha256": "8995158018d48ab8123b77bb1a45f22114a779d3df7452b473f98bc2e35612aa",
+      "four_kernel_encodings_resources_match_original_macro_baseline": true
+    }
+  ],
+  "source_lf_sha256": {
+    "c/tests/dory_nr4_desktop_remaining_boundaries_worker.cu": "f83f19c651e0940ab4f7c27325e211ee1ae48aa5b351dbeb8f844c9566cddad2",
+    "c/tools/dory_nr4_remaining_boundaries.py": "8be366a72435a560d6965456e64e0f11f93a922b1c17e9f7f151aaecf6f59063"
+  },
+  "device": {
+    "cuda_ordinal": 0,
+    "uuid_hex_checked_each_launchable_target": "e3bed67bbc9d6ec037abb5378f81681a",
+    "compute_capability_checked": "12.0",
+    "queried_shared_cap_bytes": 101376,
+    "rejection_scope": "I22528 rejects before explicit CUDA APIs in the source path;not a runtime-internal-effects trace claim",
+    "identity_context": "Previously observed RTX5080/driver621.40;no fresh driver-version query",
+    "exclusive_interval_verified": false,
+    "scheduler_engine_mapping_verified": false
+  },
+  "common_case_geometry": {"outputs": 9, "rows": 8, "pattern": "mixed", "formats_in_case_order": [113, 114, 113, 114]},
+  "generations": [
+    {
+      "id": 1, "passed": true, "starts": 8,
+      "case_ids": ["NR4-G1-058", "NR4-G1-122", "NR4-G1-059", "NR4-G1-123"],
+      "widths": [512, 512, 512, 512], "caps": [4639, 4639, 4640, 4640],
+      "runtime_nr": [1, 1, 2, 2], "shared_bytes": [2320, 2320, 4640, 4640],
+      "output_sha256_both_modes": [
+        "43d831674bcc9969868d3679890d41ade2f92b0bf4eb4f89b2f6def0ddc02dae",
+        "569a270ebf0acef78b4b32f64d018e77cfc4eb4c593308f491aa8cb46b74873e",
+        "43d831674bcc9969868d3679890d41ade2f92b0bf4eb4f89b2f6def0ddc02dae",
+        "569a270ebf0acef78b4b32f64d018e77cfc4eb4c593308f491aa8cb46b74873e"]
+    },
+    {
+      "id": 2, "passed": true, "starts": 8,
+      "case_ids": ["NR4-G1-060", "NR4-G1-124", "NR4-G1-061", "NR4-G1-125"],
+      "widths": [512, 512, 512, 512], "caps": [6959, 6959, 6960, 6960],
+      "runtime_nr": [2, 2, 3, 3], "shared_bytes": [4640, 4640, 6960, 6960],
+      "output_sha256_both_modes": [
+        "43d831674bcc9969868d3679890d41ade2f92b0bf4eb4f89b2f6def0ddc02dae",
+        "569a270ebf0acef78b4b32f64d018e77cfc4eb4c593308f491aa8cb46b74873e",
+        "43d831674bcc9969868d3679890d41ade2f92b0bf4eb4f89b2f6def0ddc02dae",
+        "569a270ebf0acef78b4b32f64d018e77cfc4eb4c593308f491aa8cb46b74873e"]
+    },
+    {
+      "id": 3, "passed": true, "starts": 8,
+      "case_ids": ["NR4-G1-048", "NR4-G1-112", "NR4-G1-049", "NR4-G1-113"],
+      "widths": [5376, 5376, 5632, 5632], "caps": [101376, 101376, 101376, 101376],
+      "runtime_nr": [4, 4, 3, 3], "shared_bytes": [96832, 96832, 76080, 76080],
+      "output_sha256_both_modes": [
+        "775ce9096022a3f6da0d6a53c99787767734353f2ea5e2d7254bb2c57f02e169",
+        "6a44e54131169e19e369eee3a2695bcdf2be74cd45651a7bfb0f46be21986b52",
+        "7166d7e316f91ea66cb18674c97529dccaf8736d72fe888220c8792846910d7f",
+        "39cf639a5a8636599491e0ea9137e206355be9ebaf2ce3ddb8b939f7047ab651"]
+    },
+    {
+      "id": 4, "passed": true, "starts": 8,
+      "case_ids": ["NR4-G1-050", "NR4-G1-114", "NR4-G1-051", "NR4-G1-115"],
+      "widths": [7424, 7424, 7680, 7680], "caps": [101376, 101376, 101376, 101376],
+      "runtime_nr": [3, 3, 2, 2], "shared_bytes": [100272, 100272, 69152, 69152],
+      "output_sha256_both_modes": [
+        "2639f752dac6418a960ba3a4733a20278d7a230a03a3c22d7c1f619bd167ea0b",
+        "992ddfc6b91dd5c442a627711075700a312455496ab3a745ac2e172be25f0720",
+        "d743cda42d94acf570ef530cb571e1a2d3ee866ea26f7d3a8986a5b1e3842c9c",
+        "a84252c1b1effb43c813e69b54d4032c85d97d170d2f338036247d71894896e2"]
+    },
+    {
+      "id": 5, "passed": true, "starts": 8,
+      "case_ids": ["NR4-G1-052", "NR4-G1-116", "NR4-G1-053", "NR4-G1-117"],
+      "widths": [11008, 11008, 11264, 11264], "caps": [101376, 101376, 101376, 101376],
+      "runtime_nr": [2, 2, 1, 1], "shared_bytes": [99104, 99104, 50704, 50704],
+      "output_sha256_both_modes": [
+        "67a8e34eb435e72a34bb12bae5f8a0fc7738e35163f8959d953cd764ac068dc5",
+        "9faddc36baedb90e8548951fe41c8fee9b28aefc1bfb03011cb4e2173c53231d",
+        "1680372c9b710e61bf180189cf4fb61537d981a3a8533ad078e56cf441adc8f4",
+        "aa9c581996bb3078d341a719095b034df99f05df3a9573838615c31b0734170a"]
+    },
+    {
+      "id": 6, "passed": true, "starts": 8,
+      "case_ids": ["NR4-G1-054", "NR4-G1-118", "NR4-G1-055", "NR4-G1-119"],
+      "widths": [22272, 22272, 22528, 22528], "caps": [101376, 101376, 101376, 101376],
+      "runtime_nr": [1, 1, null, null], "shared_bytes": [100240, 100240, null, null],
+      "output_sha256_both_modes": [
+        "802b29ad4b57527128ac71a90390082173d66a5d0156db129fd91b3176ff65f9",
+        "e0b6c2893dd71fff350cfbc570f200c82b95db7dd41cfd8e3397fb99c61112e5", null, null]
+    }
+  ],
+  "macro_order_each_generation": [0, 1, 1, 0, 0, 1, 1, 0],
+  "starts": 48,
+  "successful_native_target_exits": 48,
+  "host_reported_launches": 44,
+  "expected_rejected_targets": 4,
+  "independently_traced_dispatch": false,
+  "numerical_pairs_passed": 22,
+  "status_rejection_pairs_passed": 2,
+  "complete_finite_buffers_bitwise_equal": true,
+  "compared_values": 1584,
+  "compared_bytes": 6336,
+  "classes_across_compared_reference_buffers": {"positive_zero": 116, "negative_zero": 0, "subnormal": 0, "normal": 1468},
+  "absolute_error_each_numerical_pair": 0.0,
+  "rmse_each_numerical_pair": 0.0,
+  "cosine_each_numerical_pair": 1.0,
+  "exact_top1_each_numerical_buffer": true,
+  "sampling_scope": "Caps reuse fixed format blocks;changing widths changes geometry/input bytes;not independent random samples",
+  "cleanup": "All exits0/stderr empty;Job/file checks each generation;raw outputs/classifications/rejection absence replayed;no owned native process found afterwards",
+  "retries": 0,
+  "unowned_processes_stopped": 0,
+  "installed_mutations": 0,
+  "model_weights_loaded": false,
+  "trace_sessions_started": 0,
+  "strict_admission_qualified": false,
+  "complete_device_G1": false,
+  "performance_measurements": 0,
+  "promotion": false,
+  "combined_manifest_pairs_observed": 40,
+  "combined_numerical_pairs": 36,
+  "combined_status_rejection_pairs": 4,
+  "combined_compared_values": 2317,
+  "combined_compared_bytes": 9268,
+  "all32_listed_cap_width_manifest_cases_observed": true,
+  "remaining_manifest_pairs": 88,
+  "remaining_launchable_pairs": 88,
+  "remaining_expected_rejection_pairs": 0,
+  "decision": "LISTED_BOUNDARY_FAMILY_PASSED_NOT_COMPLETE_NUMERICAL_G1"
+}

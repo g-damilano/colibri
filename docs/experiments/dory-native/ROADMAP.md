@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+Remaining cap/width family completed in bounded6generation campaign:
+24newpairs pass, reuse16priorcases, all32listed boundaries now observed.
+Next numerical frontier is exactly88untested regular-profile launchable pairs,
+not another boundary/ETW screen. Preserve per-generation bounds, identities/
+fail-stop and desktop-tolerant scope. Full-model/G2/installation separate;
+no hardware throughput ceiling or convergence inferred.
+
 E87–E89 boundary subset completed:16targets/2generations, both formats'
 reject/NR1 and NR3/NR4 thresholds match, six numerical pairs bitwise equal.
 Reuse16completed manifest cases (14numerical/2reject);112remain, including
