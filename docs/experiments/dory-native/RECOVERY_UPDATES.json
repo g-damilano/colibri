@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-STAGE-A-SCOPE",
+      "path": "docs/experiments/dory-native/nr4-desktop-stage-a.md",
+      "sha256": "119017017cdeecbfb8c930d347b61ecc47aaa2cd4a51bb1d4e556c718f73ed35",
+      "lf_normalized_sha256": "119017017cdeecbfb8c930d347b61ecc47aaa2cd4a51bb1d4e556c718f73ed35",
+      "bytes": 5265,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-DESKTOP-STAGE-A-001",
+      "interpretation": "Explicit StageA-only user grant consumed;4newpairs pass. Q6 nonzero subnormal output evidence distinguished from zero-only and Q5 normal-output cases. No strict/fullG1/G2/promotion credit."
+    },
+    {
+      "id": "EVD-NR4-STAGE-A-CPU-TESTS",
+      "path": "docs/experiments/dory-native/nr4-desktop-stage-a-tests.json",
+      "sha256": "9b49e468f5b428214315465955299782050ac34f3b42e3273f49aee98cba3724",
+      "lf_normalized_sha256": "9b49e468f5b428214315465955299782050ac34f3b42e3273f49aee98cba3724",
+      "bytes": 1275,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-DESKTOP-STAGE-A-001",
+      "interpretation": "49CPUtests/55subtests:stage guards/plan/output classes/zero-norm/mismatch-stop plus unchanged transport and strict-admission regressions. No GPU calls in tests."
+    },
+    {
+      "id": "EVD-NR4-STAGE-A-GPU-RESULT",
+      "path": "docs/experiments/dory-native/nr4-desktop-stage-a-result.json",
+      "sha256": "69de0e8724eab77e259718f261b3c373f2532bd5a3bfb902b9a5556ed7ebeca0",
+      "lf_normalized_sha256": "69de0e8724eab77e259718f261b3c373f2532bd5a3bfb902b9a5556ed7ebeca0",
+      "bytes": 6116,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-DESKTOP-STAGE-A-001",
+      "interpretation": "8actualGPUtargets/4pairs,190finiteFP32/760bytes equal;binary/source/kernel/raw-output identities and classifications verified. No retries/timing/installed mutation;120original pairs still untested."
+    },
+    {
       "id": "EVD-NR4-EXPANSION-SELECTION",
       "path": "docs/experiments/dory-native/nr4-desktop-expansion-plan.json",
       "sha256": "c3b852ebb7c887d0674baad1a3ceb3cca753d649aa666367961912bfb64db78b",

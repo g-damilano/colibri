@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+StageA prediction observed:4adverse paired buffers bitwise equal. Q6 case083
+has14subnormal+14normal outputs, ruling out an all-zero explanation for that
+test. Q5 case031 has72normal outputs despite subnormal inputs; do not infer
+Q5 subnormal-output evidence. Signedzero004/068 both yield45positivezeros,
+so negative-zero output preservation remains unobserved. Numerical confidence
+increases only in scope; no performance ranking change or convergence claim.
+
 Dedicated signed-zero/subnormal coverage is missing from the first NR4 screen.
 StageA004/083/031/068 isolates that numerical risk in both formats with
 NR4 tail/partial-output and Q6 padded/halfword layouts; predicted equality is

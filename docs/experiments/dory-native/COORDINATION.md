@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+User selected Authorize StageA. Completed only its8targets/4newpairs, no
+retries, unowned process stop, trace or installed mutation. Jobs/files cleaned;
+no owned native process remains. StageA grant consumed; additional corpus/
+performance authority not inferred. Desktop rendering left active.
+
 Expansion StageA is CPU-planned only; no fresh grant, GPU query or worker.
 Previous8start grant consumed. Ask approval for next8targets/4new adverse
 pairs with desktop allowed; no bundled full-corpus/timing authority. No

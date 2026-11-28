@@ -94,6 +94,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+StageA explicitly authorized and completed:004/083/031/068 pass bitwise,
+including nonzero Q6 subnormal outputs. Reuse8total completed pairs;120original
+pairs remain (116launchable/4rejects). Next numerical discriminator is missing
+cap/width/row-tail/expected-reject coverage, separately scoped and authorized.
+No automatic StageB30generation campaign, G2 or installed promotion.
+
 StageA numerical expansion plan ready for user approval:004/083/031/068,
 8targets only, desktop-tolerant/no timings. It targets missing dedicated zero/
 subnormal patterns instead of repeating completed fixtures. StageB120pairs

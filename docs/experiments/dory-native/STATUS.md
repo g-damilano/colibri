@@ -29,6 +29,13 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+**Actual GPU StageA adverse screen passed:**8targets/4newpairs,190finiteFP32/
+760bytes bitwise equal. Q6 subnormal-input case includes14subnormal+14normal
+outputs; signedzero cases yield45positivezeros each (cosine undefined).
+CPU49tests/55subtests pass; original code identities retained. Combined8pairs
+tested;120pairs remain. No timings/fullG1/promotion or installed mutation.
+See`nr4-desktop-stage-a.md`; grant consumed, no automatic next batch.
+
 Next adverse numerical batch defined, **not authorized/executed**:4new pairs/
 8targets, signed-zero/subnormal in Q5/Q6, Q6 halfword/padding and NR4 tails.
 Prior4pairs reused. Full remaining scope124pairs/248targets is not requested

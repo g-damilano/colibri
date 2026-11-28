@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-NR4-DESKTOP-STAGE-A-001: explicitly approved8target adverse diagnostic
+passes4complete-buffer comparisons/190FP32/760bytes;Q6 includes14subnormal/
+14normal outputs. Zero cases onlypositivezero, cosine null. CPU49tests/
+55subtests;separate worker/parent retains original screen and strict gates.
+Combined8distinctpairs,120untested;prediction matched in scope. No G2/
+fullG1/speedup/promotion or recipient claim. See`nr4-desktop-stage-a.md`.
+
 EXP-NR4-DESKTOP-EXPANSION-PLAN-001: file-only next4pairs/8starts selected from
 existing manifest, disjoint from completed screen. Targets signedzero/
 subnormal Q5/Q6, tails and Q6 alignment/padding. Plan760bytes/190values,

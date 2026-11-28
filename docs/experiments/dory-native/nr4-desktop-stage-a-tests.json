@@ -1,0 +1,17 @@
+{
+  "experiment_id": "EXP-NR4-DESKTOP-STAGE-A-001",
+  "passed": true,
+  "scope": "CPU-only Stage A policy/plan/native-guard stubs plus unchanged transport and strict-admission regressions",
+  "command": "python -m pytest tests/test_dory_nr4_desktop_stage_a.py tests/test_dory_nr4_desktop_screen.py tests/test_dory_nr4_g1_process.py tests/test_dory_nr4_g1_admission.py tests/test_dory_nr4_g1_runner.py tests/test_dory_nr4_request.py -q",
+  "summary": "49 passed, 55 subtests passed in 30.17s",
+  "source_lf_sha256": {
+    "c/tests/dory_nr4_desktop_stage_a_worker.cu": "a82fb044c90ef3b4686d2ed598cbdde6e4b7ab299d4890db42038a897db750ff",
+    "c/tools/dory_nr4_desktop_stage_a.py": "faeb6f344d81ba38b16efeba75c7d08de8e879a7cc065dddb014d6d73061d4fb",
+    "c/tests/test_dory_nr4_desktop_stage_a.py": "8fd77e606a65a414d099ef3ed051930990db1c84f18ec75ef97e844af79faea3"
+  },
+  "native_guard_scope": "Actual Stage A main text compiled against CPU-only CUDA stubs, including valid/mismatched UUID and old-screen rejection; no CUDA calls",
+  "failure_simulation": "Injected first-pair mismatch stops after2 simulated attempts and retains failed receipt; no native process launched",
+  "new_gpu_runs_in_tests": 0,
+  "strict_admission_qualified": false,
+  "performance_qualified": false
+}
