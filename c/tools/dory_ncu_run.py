@@ -99,10 +99,11 @@ def application_results(text):
             if line.startswith('{"loops":')]
 
 
-def profiling_environment(static_format=False, default_format=False, input_sums="0"):
+def profiling_environment(static_format=False, default_format=False, input_sums="0",
+                          weight_arena="default", attention_fused="default"):
     env = dict(os.environ, GQ_EXACT="1", DORY_CUDA_RESIDENT="1",
                DORY_PREFILL_BATCH="8", DORY_CUDA_TIMING="0",
-               COLI_CUDA_BD_FLOAT_STATIC="1" if static_format else "0")
+               COLI_CUDA_BD_FLOAT_STATIC="1" if static_format else "0", COLI_CUDA_F32T="0")
     if default_format:
         env.pop("COLI_CUDA_BD_FLOAT_STATIC", None)
     if input_sums == "default":
@@ -110,8 +111,15 @@ def profiling_environment(static_format=False, default_format=False, input_sums=
     else:
         env["COLI_CUDA_BD_FLOAT_SUMS"] = input_sums
     for name in ("DORY_ACTIVITY_DLL", "DORY_ACTIVITY_OUT",
-                 "COLI_CUDA_BD_FLOAT_NR", "COLI_CUDA_BD_FLOAT_X"):
+                  "COLI_CUDA_BD_FLOAT_NR", "COLI_CUDA_BD_FLOAT_X"):
         env.pop(name, None)
+    for name, value in (("DORY_CUDA_WEIGHT_ARENA", weight_arena),
+                        ("COLI_CUDA_DORY_ATTN_FUSED", attention_fused)):
+        if value not in ("default", "0", "1"):
+            raise ValueError("invalid profiling selector")
+        env.pop(name, None)
+        if value != "default":
+            env[name] = value
     return env
 
 
@@ -133,6 +141,8 @@ def main():
     selection.add_argument("--default-format", action="store_true",
                            help="Leave the format selector unset to verify the engine default")
     p.add_argument("--input-sums", choices=("0", "1", "decode", "prefill", "default"), default="0")
+    p.add_argument("--weight-arena", choices=("default", "0", "1"), default="default")
+    p.add_argument("--attention-fused", choices=("default", "0", "1"), default="default")
     p.add_argument("--extra-metric", action="append", default=[],
                    help="Additional explicit Nsight counter; repeat as needed")
     p.add_argument("--kernel", required=True, help="Nsight kernel filter, e.g. regex:bd_gemv_f_k")
@@ -148,7 +158,8 @@ def main():
         p.error("invalid token/context/launch bounds")
     if not args.summarize_existing:
         args.scratch.mkdir(parents=True, exist_ok=False)
-    env = profiling_environment(args.static_format, args.default_format, args.input_sums)
+    env = profiling_environment(args.static_format, args.default_format, args.input_sums,
+                                args.weight_arena, args.attention_fused)
     app = [str(args.engine.resolve()), str(args.model.resolve()), str(args.loops),
            args.cache, str(args.context), str(args.tokens)]
     if args.prefill:
@@ -158,6 +169,8 @@ def main():
         (args.scratch / "baseline.stdout").write_bytes(baseline.stdout)
         (args.scratch / "baseline.stderr").write_bytes(baseline.stderr)
     reference = application_results((args.scratch / "baseline.stdout").read_text())[-1]
+    if args.weight_arena != "default" and reference.get("gpu_weight_arena", False) != (args.weight_arena == "1"):
+        raise AssertionError("requested weight arena mode not active")
     counters = args.scratch.resolve() / "counters.csv"
     options = [
         "--replay-mode", "application", "--app-replay-mode", "strict",
@@ -190,6 +203,9 @@ def main():
         "context": args.context, "prefill": args.prefill, "prefill_batch": 8,
         "static_format_requested": None if args.default_format else args.static_format,
         "input_sums_requested": None if args.input_sums == "default" else args.input_sums,
+        "weight_arena_requested": args.weight_arena,
+        "attention_fused_requested": args.attention_fused,
+        "runner_sha256": digest(Path(__file__)),
         "kernel_filter": args.kernel, "launch_skip": args.skip, "launch_count": args.count,
         "replay": "application/strict", "cache_control": "none",
         "clock_control": "none", "pipeline_boost_state": "dynamic",

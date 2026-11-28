@@ -27,7 +27,9 @@ def main():
     env = dict(os.environ, PYTHONUTF8="1", CC=str(args.cc.resolve()),
                PATH=str(args.cc.resolve().parent) + os.pathsep + os.environ.get("PATH", ""))
     cleared = ("GQ_EXACT", "DORY_CUDA_RESIDENT", "DORY_ACTIVITY_DLL",
-               "DORY_ACTIVITY_OUT", "COLI_CUDA_DORY_ATTN_FUSED")
+                "DORY_ACTIVITY_OUT", "COLI_CUDA_DORY_ATTN_FUSED",
+                "DORY_CUDA_WEIGHT_ARENA", "COLI_CUDA_F32T",
+                "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS")
     for key in cleared:
         env.pop(key, None)
     start = time.perf_counter()

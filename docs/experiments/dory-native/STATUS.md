@@ -309,6 +309,45 @@ Remaining dominant matrix/bandwidth and launch costs, unconstrained F32
 reference residency, constrained-VRAM scheduling and real agent latency
 remain open; this result does not establish diminishing returns.
 
+### Current-default matrix counter refresh
+
+Packed arena and all detailed child API/serve/kernel evidence are remotely
+verified through `0683de455f0caa95b9692253f48239b66164782b`. Cumulative
+publication audit since `a6297184`: **32 text blobs / 826,108 bytes / no
+findings**. User fixture directories remain untouched.
+
+`current-default-matrix-counters-{decode,prefill}.json` records eight selected
+matrix launches per workload on the retained default backend, fresh arena-capable
+host, individual storage, default exact format specialization and bounded
+attention fusion. Strict application replay preserves trace-free final logits.
+No clock locks, cache flushes, security changes or concurrent GPU jobs.
+
+Selected decode launches observe **175.5–334.7 GB/s** total DRAM traffic/time,
+**18.63–35.38%** DRAM throughput, **34.80–67.56%** SM throughput and
+**24.23–58.22%** active-warps percentage. They use 64 registers/thread;
+the widest selected shared-memory allocation limits blocks/SM to three
+versus four by registers. Selected prefill Q5_K/Q6_K launches observe
+**85.2–133.3 GB/s**, **9.03–14.10%** DRAM throughput,
+**39.86–65.93%** SM throughput, **16.33–31.79%** active-warps percentage,
+and **83.88–87.37%** L2 sector hit rate. They use 80 registers/thread;
+shared memory limits the wider selections to **one block/SM**, narrower
+ones to two, versus three by registers.
+
+These counters are selected-launch diagnostics, not whole-model bandwidth
+or a saturated-bandwidth ceiling. Matrix work still accounts for about
+84.4% of traced decode kernel time in the arena acceptance collection.
+The evidence motivates a width/resource-aware prefill row-sharing trial
+instead of assuming all matrices benefit equally from the same row count.
+The historical globally reduced row-count result is not repeated as a new
+optimization; any conditional trial must qualify exact outputs and rotating
+end-to-end timing independently.
+
+Counter tooling now explicitly clears inherited arena/attention controls,
+sets the strict native-F32 guard, records selected modes, and checks requested
+arena activation. Regression tooling also clears inherited storage/float
+selectors. **13 focused tests / four subtests** pass after these tooling
+changes; the earlier 3,071-test regression is not claimed rerun for them.
+
 ### Precision-matched GPU linear reference: numerical pass, memory limitation
 
 Initial implementation/evidence is published and remotely verified at

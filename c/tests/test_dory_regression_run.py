@@ -26,10 +26,16 @@ class RegressionEvidence(unittest.TestCase):
                 self.assertEqual(kwargs["env"]["PYTHONUTF8"], "1")
                 self.assertNotIn("GQ_EXACT", kwargs["env"])
                 self.assertNotIn("COLI_CUDA_DORY_ATTN_FUSED", kwargs["env"])
+                for key in ("DORY_CUDA_WEIGHT_ARENA", "COLI_CUDA_F32T",
+                            "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS"):
+                    self.assertNotIn(key, kwargs["env"])
                 self.assertTrue(kwargs["env"]["PATH"].startswith(str(tmp)))
                 return subprocess.CompletedProcess(command, code, output.encode(), b"")
 
-            with patch.object(sys, "argv", args), patch.dict(os.environ, {"GQ_EXACT": "1"}), \
+            with patch.object(sys, "argv", args), patch.dict(os.environ, {
+                    "GQ_EXACT": "1", "DORY_CUDA_WEIGHT_ARENA": "1",
+                    "COLI_CUDA_F32T": "1", "COLI_CUDA_BD_FLOAT_STATIC": "0",
+                    "COLI_CUDA_BD_FLOAT_SUMS": "1"}), \
                     patch.object(runner.subprocess, "run", side_effect=run):
                 rc = runner.main()
             raw = (tmp / "result.json").read_text()
