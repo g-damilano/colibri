@@ -1,5 +1,6 @@
 """Acceptance orchestration must stop on failures, never skip failed gates."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -12,7 +13,7 @@ import dory_backend_accept as runner
 
 
 class BackendAcceptance(unittest.TestCase):
-    def execute(self, fail=False, missing_prefix=False):
+    def execute(self, fail=False, missing_prefix=False, selection="1"):
         with tempfile.TemporaryDirectory(prefix="dory-backend-mock-") as tmp:
             tmp = Path(tmp)
             for name in ("coli_cuda.dll", "dory_final.exe", "prefix_cuda_final.exe",
@@ -22,11 +23,14 @@ class BackendAcceptance(unittest.TestCase):
             args = ["accept", "--engine-dir", str(tmp), "--model", str(tmp / "model"),
                     "--snapshot", str(tmp / "snapshot"), "--collector", str(tmp / "collector"),
                     "--scratch", str(tmp / "private"), "--out", str(tmp / "result.json"),
-                    "--attention-fused", "1"]
+                    "--attention-fused", selection]
 
             def run(command, **kwargs):
                 calls.append(command)
-                self.assertEqual(kwargs["env"]["COLI_CUDA_DORY_ATTN_FUSED"], "1")
+                if selection == "default":
+                    self.assertNotIn("COLI_CUDA_DORY_ATTN_FUSED", kwargs["env"])
+                else:
+                    self.assertEqual(kwargs["env"]["COLI_CUDA_DORY_ATTN_FUSED"], selection)
                 self.assertNotIn("DORY_ACTIVITY_DLL", kwargs["env"])
                 text = ""
                 if "--out" in command:
@@ -66,3 +70,11 @@ class BackendAcceptance(unittest.TestCase):
         result, calls = self.execute(missing_prefix=True)
         self.assertFalse(result["passed"])
         self.assertEqual(len(calls), 5)
+
+    def test_default_gate_unsets_inherited_override(self):
+        with patch.dict(os.environ, {"COLI_CUDA_DORY_ATTN_FUSED": "1"}):
+            result, calls = self.execute(selection="default")
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["attention_fused_selection"], "default")
+        command = calls[-1]
+        self.assertEqual(command[command.index("--attention-fused") + 1], "default")

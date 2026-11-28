@@ -42,29 +42,44 @@ ahead of the user's publication-first gate.
 
 ## Current state
 
-### Qualified short-span exact attention fusion (opt-in)
+### Qualified short-span exact attention fusion (default)
 
-The bounded revision passes all gates and is retained as
-`COLI_CUDA_DORY_ATTN_FUSED=1`; the default remains off pending final default-on
-build qualification. It fuses only **at most 64 visible positions** and at most
+The bounded revision passes all actual-default gates and is retained.
+`COLI_CUDA_DORY_ATTN_FUSED=0` selects the original GPU reference.
+It fuses only **at most 64 visible positions** and at most
 32 KiB dynamic shared memory, retaining the original GPU path otherwise.
 No depth, cache capacity, precision, API output or model file changes.
 Probability scratch and current-token cache commits are preserved.
 
-`exact-attention-fused-short-validation.json` pins the exact successful build:
+`exact-attention-fused-short-default-validation.json` pins the final build,
+qualified with the selector **unset**, not a hidden opt-in:
 strict CUDA compilation, general CUDA suite, **1,586 Dory checks**,
-**28 focused tests / 40 subtests**, **16 independent NVIDIA comparisons**
+**16 independent NVIDIA comparisons**
 at all four depths/both cache modes, complete benchmark vector bitwise
 identity, both-cache HTTP/SSE/tools/replay/cancellation, eight short and two
 wrapped-window prefix cases, and actual GPU-kernel execution.
+The full configured Python regression passes **3,064 tests / 4,040 subtests**,
+with **806 skips / 470 warnings**, in **369.99 s**.
+`exact-attention-fused-short-default-python-regression.json`.
+This Windows regression does not close Linux/upstream or skipped gates.
 
-Six rotating-order short-workload repetitions:
+Final six rotating-order short-workload repetitions:
+**29.9084 → 31.9119 tok/s** decode (**+6.70%**) and
+**85.8848 → 95.3783 tok/s** batch-8 prefill (**+11.05%**).
+The newly compiled selector-0 control is **29.9534 / 85.9835 tok/s**.
+`exact-attention-fused-short-default-v1.json`.
+Absolute rates differ from earlier runs in both control/candidate;
+only contemporaneous rotating pairs establish the gain.
+
+Earlier qualified opt-in repetitions measured:
 **31.8987 → 34.5419 tok/s** decode (**+8.29%**) and
 **94.2382 → 103.5770 tok/s** batch-8 prefill (**+9.91%**).
 These are short-visible-span measurements, not a claim of faster long-context
 decode. Four paired repetitions at 64 / 256 / 1,025 positions yield
 **+10.49% / +2.37% / +0.62%**, with complete vectors bitwise identical.
 The unrestricted variant's long-context regression is eliminated.
+That context-tuning evidence is reused, not presented as a fresh default
+measurement: device-kernel source and span/shared-capacity limits are identical.
 
 Three trace-free/CUPTI pairs verify **15,488 launches / eight decode tokens**
 (**1,936/token**, down from 2,128) and **21,106 / 64-position prefill**
@@ -76,12 +91,47 @@ or measured DRAM bandwidth. Launch API time overlaps device work and is not
 pure host-launch overhead. Dynamic clocks/tracing change absolute rates;
 the rotating trace-free pairs are the optimization comparison.
 
-Matrices remain approximately **84.5% / 82.8%** of the traced decode/prefill
+In the opt-in traces, matrices remain approximately **84.5% / 82.8%** of the traced decode/prefill
 kernel-active interval, respectively. This is a useful increment, not
 diminishing returns or completion of the production goal. Next: publish
-this qualified opt-in checkpoint, qualify the default-on build without
-the selector set, then return to dominant matrix/agent-path overheads.
+the final default checkpoint, then return to allocation/residency,
+dominant matrix and agent-path overheads.
 Installed Colibri remains untouched.
+
+The qualified opt-in implementation/evidence is published and local/remote
+equality verified at `1eb5273f0e1d74d59674a0cc39ecb4d59b552509`.
+Audit: **18 new text blobs / 565,464 bytes / no findings**; `aadc967` remains
+an ancestor. The nominal arithmetic scenario is separately published at
+`fdaf46aa0528c56aa68248ca3b93919b8100e672`.
+
+The final default promotion changes only host selection/comments; its
+device-kernel source is checksum-identical to the qualified opt-in variant.
+Acceptance mocks explicitly prove that default-mode gates remove inherited
+selector overrides (focused subset: **12 tests / 8 subtests**). Previously
+completed opt-in tuning/context benchmarks were not repeated as new
+opt-in work; the changed artifact's actual-default selection was tested.
+
+The strict default-on build and its general CUDA / **1,586 Dory checks**
+now pass with the selector **unset**. Focused regression passes **29 tests /
+40 subtests**; regression-summary integrity mocks add **3** passing cases.
+The final changed-artifact NVIDIA/rotating benchmark, API/prefix/kernel gates
+and full configured Python regression all pass. Python compilation tests ran
+only after GPU timings, avoiding benchmark interference. The default-mode
+traces independently verify the same fused kernel/cutoff and launch counts,
+with zero dropped/error records.
+
+Next allocation investigation, identified by source inspection (not yet a
+measured optimization): resident initialization separately allocates/uploads
+three immutable scale arrays per physical layer plus output scale and two
+RoPE tables, with a completion wait after each. Immutable scale pooling/sharing
+could remove repeated allocations, copies, CPU transformations and waits
+across states without changing any matrix arithmetic. Measure cold TTFT,
+actual allocation footprint and VRAM before retaining such a change.
+Reuse existing `coli_cuda_alloc_footprint`, `coli_cuda_pipe_alloc` and
+`coli_cuda_tensor_upload_at` rather than inventing another allocator.
+The last API currently admits block formats only; an F32 arena would need
+explicit supported-format extension/ownership tests, not a format alias.
+Do not infer allocator granularity or physical residency from payload bytes.
 
 ### Precision-matched GPU linear reference: numerical pass, memory limitation
 

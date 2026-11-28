@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "command": "python -m pytest tests -q",
+  "working_directory": "c",
+  "python_version": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+  "elapsed_seconds": 369.9938617000007,
+  "environment": {
+    "PYTHONUTF8": "1",
+    "CC": "supplied existing compiler; bin prepended to process-local PATH",
+    "cleared_in_child": [
+      "GQ_EXACT",
+      "DORY_CUDA_RESIDENT",
+      "DORY_ACTIVITY_DLL",
+      "DORY_ACTIVITY_OUT",
+      "COLI_CUDA_DORY_ATTN_FUSED"
+    ]
+  },
+  "private_stdout_sha256": "125c6c74063d2f38e0b1bbcaaa9a05806f46975f602cc140408622fb7146be6b",
+  "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runner_sha256": "2a095d078c958401bd1f5a49322a51e1468853e94bb911729b6971b10ad69632",
+  "limitations": "Configured Windows Python regression; skips/warnings remain explicit. Native CUDA, independent logits, HTTP/cache and upstream/Linux gates are separate.",
+  "tests_passed": 3064,
+  "tests_skipped": 806,
+  "warnings": 470,
+  "subtests_passed": 4040
+}

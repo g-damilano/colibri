@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "strict_cuda_build_passed": true,
+  "general_cuda_chain_passed": true,
+  "dory_cuda_chain_checks": 1586,
+  "dory_cuda_chain_failures": 0,
+  "attention_selection": "unset/default; selector 0 preserves original GPU reference",
+  "source_sha256": {
+    "c/dory_cuda_attention.cuh": "d82b5a9354891b4884324b6de1fdc42a489e53d3b44793786a856807bc3d0560",
+    "c/cuda_chain.cu": "dc2b8ed2a56776f18e9c559897cba58b67e12139411b739f5d87fe27a892745f",
+    "c/cuda_bd.cuh": "b708c7d1a660d16045fad6d763b8503b137e5ac3b6dec212a6535ffc9100849a",
+    "c/backend_cuda.cu": "1491427803103b8c0efa1b73da53f672f8f7b8962e14db25687fed570d12e59d",
+    "c/backend_cuda_ink.cu": "ca9549435e1433873a73fab6f715a8ecdb32c5e8030f51e2cf35bf69f85ea810",
+    "c/cu_xb.cu": "d71e09fe63604ccd4d1298b2c35654bd366f07bb75a1e89619cce5eb2ebbc2cf"
+  },
+  "backend_sha256": "7122c07e27ec2b1a20774cb72a029a2ff6ab4c27092adbe4c156b8b297ab1882",
+  "tasks": [
+    {
+      "name": "actual-default-NVIDIA-and-performance",
+      "exit_code": 0,
+      "evidence": "exact-attention-fused-short-default-v1.json"
+    },
+    {
+      "name": "actual-default-API-prefix-and-kernels",
+      "exit_code": 0,
+      "evidence": "exact-attention-fused-short-default-acceptance.json"
+    },
+    {
+      "name": "configured-full-Python-regression",
+      "exit_code": 0,
+      "evidence": "exact-attention-fused-short-default-python-regression.json"
+    }
+  ],
+  "long_context_tuning_evidence": "exact-attention-fused-short-context-v1.json",
+  "device_kernel_source_unchanged_from_qualified_optin": true,
+  "retained_default": true,
+  "selector_reference": "COLI_CUDA_DORY_ATTN_FUSED=0",
+  "nvidia_comparisons": 16,
+  "max_absolute_error": 5.137920379638672e-05,
+  "max_rmse": 9.691877912603679e-06,
+  "min_cosine": 0.9999999999928508,
+  "exact_top1": true,
+  "benchmark_complete_logits_bitwise_invariant": true,
+  "tests_passed": 3064,
+  "subtests_passed": 4040,
+  "tests_skipped": 806,
+  "warnings": 470,
+  "artifact_sha256": {
+    "coli_cuda.dll": "7122c07e27ec2b1a20774cb72a029a2ff6ab4c27092adbe4c156b8b297ab1882",
+    "cuda_chain_test.exe": "0638567c1bfd8a1823ef930f2f5a2c11bdb794b94150a0b704adeb6eed65271c",
+    "dory_cuda_chain_test.exe": "e3238c3e9582cb838e3caab220fb39da96f507b6d6ca53f3fb15c09288d2b7f6",
+    "dory_activity_profile.exe": "60e2edca2db4750ef6c405e78bd1cdf8dc554152fff3cd4082b21b13a383b06d",
+    "dory_prefill_harness_final.exe": "9e8d5a815bb5ce54d98a8db96468f3d86d811a72e5bbd66a272fc4f292dfa64e"
+  },
+  "limits": "Qualified default with selector unset, short spans <=64 and dynamic shared <=32KiB only. Longer spans retain original GPU path. Device kernel source identical to qualified opt-in tuning revision; long-context timing tuning is reused, not presented as a fresh default measurement. No universal hardware, physical-bandwidth, unconstrained-F32-reference or diminishing-returns claim. Absolute rates vary with uncontrolled clocks/system conditions; compare contemporaneous rotating trace-free modes."
+}
