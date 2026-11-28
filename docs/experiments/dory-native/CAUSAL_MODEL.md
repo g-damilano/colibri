@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+H-WALL-CYCLE-DISSOCIATION instrumentation now exists: native recorder/
+frame/gate logic and synthetic Job failures CPUqualified46tests/154subtests.
+This tests counter-channel handling,not actual cycle behavior or cause.
+Real image unexecuted,55-file seal;no oldnoise reassignment or live controls.
+Live activation remains disabled,G2deferred. E128/E129.
+
 H-WALL-CYCLE-DISSOCIATION now has a falsifiable disabled diagnostic:
 wall excursion with stable raw owned-thread cycles vs co-moving/opposed
 cycles. API explicitly prohibits cycles->elapsed time;no scheduling cause

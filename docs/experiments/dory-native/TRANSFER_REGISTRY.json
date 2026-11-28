@@ -35,6 +35,8 @@
     }
   },
   "evidence": [
+    {"id":"E128","path":"docs/experiments/dory-native/tokenizer-dual-counter-qualification.md","kind":"native_reference_dual_counter_protocol_CPU_qualification","scope":"Synthetic counters/encoder+actual Job failures,real image built/unrun;no tokenizer timings or actual clock qualification"},
+    {"id":"E129","path":"docs/experiments/dory-native/tokenizer-dual-counter-qualification-result.json","kind":"dual_counter_native_build_seal_test_receipt","scope":"46tests/154subtests;55-file seal,release disabled,oldnegative unchanged;0candidate/GPU/performance credit"},
     {"id":"E126","path":"docs/experiments/dory-native/tokenizer-cycle-diagnostic-proposal.md","kind":"disabled_distinct_reference_wall_cycle_diagnostic_design","scope":"New counter-channel falsification,not G2 or scheduling proof;2080encode/75s ceilings,unchanged2%/1%/5%gates;native recorder pending"},
     {"id":"E127","path":"docs/experiments/dory-native/tokenizer-cycle-diagnostic-result.json","kind":"offline_diagnostic_controller_qualification_receipt","scope":"39tests/122subtests;first-failure/deadline/cleanup/counter/signature models;0newmeasurements and oldnoise cause UNKNOWN"},
     {"id":"E123","path":"docs/experiments/dory-native/tokenizer-selector-g1-contract.json","kind":"predeclared_isolated_native_selector_G1_contract","scope":"Immutable owned index/borrowed tokenizer lifetime,stable priority,checked init/failurecleanup;no timing/production integration"},
@@ -430,18 +432,20 @@
           {"path":"c/tests/dory_added_selector.h","symbols":["DoryAddedSelector","dory_selector_init","dory_selector_encode","dory_selector_dispose"]},
           {"path":"c/tests/dory_tokenizer_selector_g1.c","symbols":["self_test","run_case","main"]},
           {"path":"c/tools/dory_tokenizer_selector_g1.py","symbols":["fixtures","oracle","suite_bytes","validate","run"]},
-          {"path":"c/tools/dory_tokenizer_cycle_proposal.py","symbols":["proposal","validate_plan","release","replay_worker","replay_campaign","historical_limit"]}
+          {"path":"c/tools/dory_tokenizer_cycle_proposal.py","symbols":["proposal","validate_plan","release","replay_worker","replay_campaign","historical_limit"]},
+          {"path":"c/tests/dory_tokenizer_dual_counter.c","symbols":["tick","cycle","snapshot","initialize","main"]},
+          {"path":"c/tools/dory_tokenizer_dual_counter.py","symbols":["run","build","prepare_identity","normalize","qualify_invoke","bootstrap"]}
         ],
         "commit_anchor":"c3b91d4994297d7cd15e05359b108da9ae0b1acb",
-        "status":"isolated_G1_retained_distinct_wall_cycle_diagnostic_design_offline_qualified_native_recorder_pending_G2_deferred",
+        "status":"dual_counter_native_protocol_CPU_qualified_real_image_unrun_live_activation_disabled_G2_deferred",
         "dependencies":["exact rendered UTF8/tokenizer/build macro identity","complete native token IDs and capacity semantics","independently qualified CPU reference controls before candidate timing","actual repeat eligibility unknown"],
         "interactions":["prefix reuse is checked after encoding","NFC/special tokens/BPE boundary semantics","state initialization before READY is not warm preparation","no GPU inference required for tokenizer baseline"],
-        "evidence":["E111","E112","E113","E114","E115","E116","E117","E118","E119","E120","E121","E122","E123","E124","E125","E126","E127"],
+        "evidence":["E111","E112","E113","E114","E115","E116","E117","E118","E119","E120","E121","E122","E123","E124","E125","E126","E127","E128","E129"],
         "local_observation":"Isolated native stable-bucket selector focused G1passes32tests/97subtests;82cases/314complete-ID capacitypairs incl22frozen,exact hits/spans/guards/index immutability.5028extra host index bytes,0encode index allocations;init-failure/owner/idempotentcleanup pass. No native timing/speedup or production change;prior7.497643%control failure remains deferred.",
         "conditional_prior":{"direction":"unknown including negligible preparation cost","range":"no gain estimate or repeat-rate assumption","interaction":"component latency cannot be projected into decode throughput or HTTP TTFT without matched fractions"},
         "reuse":"Lifecycle/metric separation and exact token-ID observer;not a memoization implementation.",
         "adaptation":"Recipient render/template/tokenizer/NFC/mutable state/capacity must be mapped;no copied Dory timing thresholds as measured effects.",
-        "minimal_matched_test_plan":"E126-E127distinct disabled reference QPC/raw-owned-thread-cycle diagnostic design/offline model qualified. Next native recorder/Job failure CPUqualification without tokenizer timing,then reassess single diagnostic release. Pair design cannot substitute G2RRcontrols;no cycles->time,cause proof,old-design retry or threshold relaxation. G1candidate retained,production NO_CHANGE;no recipient run.",
+        "minimal_matched_test_plan":"E128-E129native dual-counter/protocol CPUqualification passes;realimage built/unrun,55-file seal. Next reassess distinct single reference-only diagnostic and separately fence/CPUqualify live activation if selected,current run() denies. No old-design retry,cycles->time,schedulingproof or candidate timing;diagnostic never substitutes G2RRcontrols. NO_CHANGE/recipient deferral.",
         "negative_transfer_flags":["unknown_repeat_eligibility","UTF8_not_token_prefix","BPE_boundary_changes","tokenizer_or_NFC_mismatch","cold_init_not_warm_TTFT","CPU_mock_not_CUDA_proof"],
         "prediction_error":null
       }

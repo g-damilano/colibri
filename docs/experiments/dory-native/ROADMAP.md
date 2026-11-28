@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+EXP-CPU-TOKENIZE-DUAL-CPU-001: sealed reference-only native recorder/
+synthetic Job protocol CPUqualification passes46tests/154subtests.
+Real QPC/thread-cycle image built/offline inspected,unexecuted;55-file seal.
+Next reassess and separately fence/CPUqualify live diagnostic activation,
+if selected;current helper always denies. No old-design retry,candidate
+timing or G2acceptance follows. E128/E129.
+
 EXP-CPU-TOKENIZE-CYCLES-DESIGN-001: sealed distinct reference-only QPC+
 owned-thread raw-cycle diagnostic;offline model/controller39tests/122subtests
 pass. Tests dissociation vs co-movement,not scheduling proof. New paired

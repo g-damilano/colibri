@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Dual-counter recorder CPUqualification complete with synthetic APIs/
+encoder+actual Job handling,46tests/154subtests. Realimage neverlaunched;
+55-file seal complete. No live campaign activation or tokenizer timing/
+GPU work;priornoise and isolatedG1 unchanged. E128/E129.
+
 New reference wall/cycle diagnostic proposal is sealed/disabled;offline
 controller tests39/122subtests pass. No native image/counter/tokenizer/GPU
 execution added. Next native dual-counter/Job CPUqualification only,

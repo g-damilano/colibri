@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-TOKENIZER-DUAL-COUNTER-CPU",
+      "path": "docs/experiments/dory-native/tokenizer-dual-counter-qualification.md",
+      "sha256": "15a00731c5902a45c711ef5a99b7c8151ede9ae23ad71067ff006a5c3b36b569",
+      "lf_normalized_sha256": "15a00731c5902a45c711ef5a99b7c8151ede9ae23ad71067ff006a5c3b36b569",
+      "bytes": 7307,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-DUAL-CPU-001",
+      "interpretation": "Sealed reference-only native dual-counter recorder/protocol CPUqualification with synthetic APIs/encoder and actual Job failures. Real image built/offline import-checked,NOTexecuted;no actual clock/tokenizer timing/GPU or G2credit."
+    },
+    {
+      "id": "EVD-TOKENIZER-DUAL-COUNTER-CPU-RECEIPT",
+      "path": "docs/experiments/dory-native/tokenizer-dual-counter-qualification-result.json",
+      "sha256": "23f7e3db58a895974a9f613a15e40986e8309e9684f19c1aa1a1987b31d36a26",
+      "lf_normalized_sha256": "23f7e3db58a895974a9f613a15e40986e8309e9684f19c1aa1a1987b31d36a26",
+      "bytes": 2365,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-DUAL-CPU-001",
+      "interpretation": "46tests/154subtests,55-file seal/import/build/source identities verified. Counter/ID/guard/timer/noise/deadline and Job assignment/drift/timeout/descendant/log/cleanup negatives pass. Live activation disabled,oldnoise unchanged,NO_CHANGE."
+    },
+    {
       "id": "EVD-TOKENIZER-CYCLE-DIAGNOSTIC-PROPOSAL",
       "path": "docs/experiments/dory-native/tokenizer-cycle-diagnostic-proposal.md",
       "sha256": "49291ca0d4ee2b34b32a0e4098a44e7028bc8e27c963220c229c160b1fca971b",

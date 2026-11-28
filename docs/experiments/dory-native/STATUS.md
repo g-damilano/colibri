@@ -2,6 +2,12 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
+Latest: dual-counter native/protocol CPUqualification passes46tests/
+154subtests with synthetic clocks+encoder and actual Job failures. Real
+image built/import-checked,NOTexecuted;55-file seal retained. Live release
+still denied,no tokenizer timings/controlretry/GPU. E128/E129,
+`tokenizer-dual-counter-qualification.md`;G2unqualified/NO_CHANGE.
+
 Latest: distinct wall/thread-cycle reference diagnostic proposal+offline
 controller passes39tests/122subtests. Fixed2080encodes/4workers/75s,
 2%/1%/5%limits unchanged;cycles never converted to time. Native dual-counter

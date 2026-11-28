@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-CPU-TOKENIZE-DUAL-CPU-001: native reference-only recorder and synthetic
+Job path CPUqualification pass46tests/154subtests;counter/ID/guard/timer/
+noise/deadline/assignment/drift/descendant/log/cleanup failures covered.
+Realimage compiled/import-checked,unrun;55-file identity verified.0actual
+tokenizer timings/countercalls/GPU/controlretry;release denied. E128/E129.
+
 EXP-CPU-TOKENIZE-CYCLES-DESIGN-001: distinct independent reference diagnostic
 proposal/offline CPUcontroller pass39tests/122subtests. QPC+rawthreadcycles,
 4workers/2080encodes/75s ceilings,2%/1%/5%gates unchanged;first failure

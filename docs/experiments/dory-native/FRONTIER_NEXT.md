@@ -1,5 +1,12 @@
 # Residual frontier: next minimum discriminators
 
+Current: dual-counter native/protocol CPUqualification passes46tests/
+154subtests;realimage unrun,55-file seal. Reassess single reference-only
+diagnostic value and separately activate/CPUqualify its live controller
+fence if selected;current run() always denies. No old RRretry,selector
+timing or G2control acceptance. E128/E129,
+`tokenizer-dual-counter-qualification.md`.
+
 Current: distinct wall/thread-cycle diagnostic proposal/offline CPUcontroller
 qualified,39tests/122subtests. Next implement/CPUqualify reference-only native
 dual-counter recorder and fail-stop Job path without tokenizer timings.
