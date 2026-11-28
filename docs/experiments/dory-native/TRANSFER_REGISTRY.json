@@ -35,6 +35,7 @@
     }
   },
   "evidence": [
+    {"id":"E141","path":"docs/experiments/dory-native/attention-scratch-g0.md","kind":"source_bound_attention_score_footprint_discriminator","scope":"5tests/15subtests,80geometry cases;single resident buffer,live probability scratch,full capacity admission and coupled KV pitch reject minimal static shrink;no GPU/timing/savings"},
     {"id":"E139","path":"docs/experiments/dory-native/prefix-lifecycle-eligibility.md","kind":"retained_serving_lifecycle_eligibility_mapping","scope":"32files/81diagnostics,16private stderr hashes;resave/reuse/unjoined misses,no persistent invalid ownership window proof"},
     {"id":"E140","path":"docs/experiments/dory-native/prefix-lifecycle-eligibility-result.json","kind":"lifecycle_parser_scope_identity_and_CPU_test_receipt","scope":"26tests/43subtests;actualeligibility UNKNOWN,defer backend/G1,no newserving/native/GPU/timing or savings"},
     {"id":"E136","path":"docs/experiments/dory-native/prefix-retirement-contract.json","kind":"bounded_invalid_prefix_ring_retirement_eligibility_contract","scope":"Owner/generation/stream proof,checked release ACKs,valid checkpoint preservation and failure quarantine;no production implementation"},
@@ -328,7 +329,7 @@
       "commit_anchor":"ab96adbff95aadfbdae20989ae599dfa5038c948","status":"bounded_retained_unbounded_rejected",
       "dependencies":["visible<=64","shared bytes<=32768","same dot/softmax/value tree","FP64 softmax sum"],
       "interactions":["context and ring saturation","M10 fused-to-three-stage transition","long context traffic/resource pressure"],
-      "evidence":["E11","E14","E18"],"local_observation":"Historical bounded+6.70% decode/+11.05% prefill; unbounded-10.90%/-45.57% prefill",
+      "evidence":["E11","E14","E18","E141"],"local_observation":"Historical bounded+6.70% decode/+11.05% prefill; unbounded-10.90%/-45.57% prefill. E141 rejects static resident score deletion/visible-only shrink:caller-visible fused writes,fallback reads,fullcap admission,coupled score/KV pitch. One buffer/state,128KiB at context2048;no measured savings.",
       "conditional_prior":{"direction":"conditional benefit only with matched math/resource/live-range; not generic FlashAttention speed","range":"unknown signed range","interaction":"online/split softmax or FP16/BF16 attention changes regime"},
       "reuse":"Bounded dispatch and arithmetic-preserving fusion discipline, not a copy over generic recipient attention.",
       "adaptation":"Recipient norm, softmax/value order, window/sinks/QSA semantics need separate proof.",

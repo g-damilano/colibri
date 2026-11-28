@@ -2,6 +2,12 @@
 
 Updated: 2026-11-29. Development branch: `feature/dory-native`.
 
+Latest frontier discriminator E141: resident attention score static shrink
+rejected at G0,5tests/15subtests;80source/geometry cases. One buffer/state,
+128KiB at context2048,caller-visible score writes and coupled KV pitch prevent
+simple deletion/visible-only shrink. NO_CHANGE;0native/serving/GPU/timing.
+See `attention-scratch-g0.md`.
+
 Latest: retained lifecycle evidence mapped32files/81diagnostics,
 26tests/43subtests pass.24completed miss/resave paths,48reuse-protected
 records,9unjoined API misses;no persistent invalid window demonstrated.

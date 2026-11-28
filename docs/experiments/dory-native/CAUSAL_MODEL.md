@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+E141: resident score storage is live even on fused dispatch;parallel fallback
+reads it,range guard requires fullcapacity and cap couples score/KV pitch.
+Single allocation/state,not perlayer;context2048/16heads=>131072requested
+bytes. Static deletion/visible-only shrink rejected at G0;no VRAM/speed claim.
+5tests/15subtests;NO_CHANGE.
+
 M16eligibility evidence now scoped:81retained diagnostics,24completed
 miss/resave paths,48reportedreuse protections,9unjoined APImisses.
 Large APIreservation persists aftershortprompt but validity/idle/stream

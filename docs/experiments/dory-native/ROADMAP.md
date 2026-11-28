@@ -94,6 +94,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+E141 re-ranks remaining frontier against NO_CHANGE and rejects minimal
+resident attention score deletion/shrink at G0: explicit scratch preservation,
+full-capacity admission and coupled cache pitch,128KiB/state at context2048.
+5tests/15subtests,80modeled cases;no candidate/GPU/timing selected.
+`attention-scratch-g0.md`;do not reopen closed timing or prefix reclamation.
+
 EXP-PREFIX-LIFECYCLE-EVIDENCE-001: bounded retained serving map32files/
 81diagnostics,26tests/43subtests. Both prefill cancels preserve/reuse old
 prefix;normal misses re-save in request order;API highwater not invalid

@@ -120,6 +120,13 @@ allocations. Neither establishes a uniform bandwidth or occupancy bottleneck.
 
 ## Pareto ranking: gain potential versus information/lifecycle cost
 
+Latest ranking: `attention-scratch-g0.md` (E141) supersedes the historical
+priority table below. The bounded CPU score-footprint discriminator rejects
+static deletion/visible-only shrinking under current contracts,5tests/
+15subtests. Only128KiB/state at context2048; no measured savings. NO_CHANGE
+wins. Prefix reclamation excluded; failed timing designs remain closed.
+No new GPU/serving/timing or backend implementation is selected.
+
 Ranks are decisions, not fitted probabilities. Costs below are relative
 engineering estimates, not measured development hours or transfer savings.
 No numerical success likelihood is warranted by current evidence.
