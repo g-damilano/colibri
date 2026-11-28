@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+No new grant or GPU use in boundary planning. Request covers only2specified
+generations/max16attempts;second contingent on first pass/cleanup/identity.
+No reset/retry or implicit continuation after failure; desktop rendering and
+unowned processes preserved. Waiting for scope decision.
+
 User selected Authorize StageA. Completed only its8targets/4newpairs, no
 retries, unowned process stop, trace or installed mutation. Jobs/files cleaned;
 no owned native process remains. StageA grant consumed; additional corpus/

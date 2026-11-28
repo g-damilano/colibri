@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-NR4-DISPATCH-BOUNDARY-PLAN-001:CPU-only plan8newpairs/max16starts,
+2generations, reject→NR1 and NR3→NR4 one-byte cap thresholds in both formats.
+Plan4rejectedtargets/12launchreports,6numericalpairs/432FP32/1728bytes,
+not results. Need grant plus narrow guard/rejection-aware transport tests/
+rebuild identities; no GPU query, worker, timing or promotion.
+
 EXP-NR4-DESKTOP-STAGE-A-001: explicitly approved8target adverse diagnostic
 passes4complete-buffer comparisons/190FP32/760bytes;Q6 includes14subnormal/
 14normal outputs. Zero cases onlypositivezero, cosine null. CPU49tests/

@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-BOUNDARY-SELECTION",
+      "path": "docs/experiments/dory-native/nr4-dispatch-boundary-plan.json",
+      "sha256": "21634d7737f6790016b38ef94b9c3dcac65037bdbf096e4c9cb3c15415f61999",
+      "lf_normalized_sha256": "21634d7737f6790016b38ef94b9c3dcac65037bdbf096e4c9cb3c15415f61999",
+      "bytes": 4597,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-DISPATCH-BOUNDARY-PLAN-001",
+      "interpretation": "CPU-only sealed8newcase/input/dispatch plan, disjoint from8completedpairs.2generations/max16starts planned;6numericalpairs/2rejectionpairs. No GPU query/target or scope authority."
+    },
+    {
+      "id": "EVD-NR4-BOUNDARY-AUTHORITY-PLAN",
+      "path": "docs/experiments/dory-native/nr4-dispatch-boundary-plan.md",
+      "sha256": "7597e97d6f13a1db5332c207c6d28b53f5592b2c411964ce92e99e9880e72f29",
+      "lf_normalized_sha256": "7597e97d6f13a1db5332c207c6d28b53f5592b2c411964ce92e99e9880e72f29",
+      "bytes": 5837,
+      "procedural_passed": null,
+      "experiment_id": "EXP-NR4-DISPATCH-BOUNDARY-PLAN-001",
+      "interpretation": "Requests only both-format reject/NR1 and NR3/NR4 boundary subset;needs narrow rejection-aware guard/transport CPU tests and rebuilt identities after approval. No rest-of-corpus/timing/installation grant."
+    },
+    {
       "id": "EVD-NR4-STAGE-A-SCOPE",
       "path": "docs/experiments/dory-native/nr4-desktop-stage-a.md",
       "sha256": "119017017cdeecbfb8c930d347b61ecc47aaa2cd4a51bb1d4e556c718f73ed35",

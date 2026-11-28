@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+Boundary subset of remaining StageB planned in E85/E86:8newpairs/16starts
+across2eight-start generations. Both formats, expected reject/NR1 exact fit
+and NR3 fallback/NR4 exact fit; same inputs within format isolate cap factor.
+Await explicit scope approval. Then narrow guard/rejection-aware transport
+tests, rebuild/code identities before launch. No automatic rest-of-corpus/
+timing/installation authority.
+
 StageA explicitly authorized and completed:004/083/031/068 pass bitwise,
 including nonzero Q6 subnormal outputs. Reuse8total completed pairs;120original
 pairs remain (116launchable/4rejects). Next numerical discriminator is missing

@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Next falsifiable dispatch prediction:fixed I512/O9/S8/mixed bytes, cap2319
+rejects versus2320 choosesNR1;9279 choosesNR3/template4 versus9280 choosesNR4.
+Both formats blocked symmetrically, identical bytes within format. NR1 is an
+unchanged-code negative control; no gain predicted. These are synthetic policy
+budgets, not hardware limits; all outcomes unobserved pending approval.
+
 StageA prediction observed:4adverse paired buffers bitwise equal. Q6 case083
 has14subnormal+14normal outputs, ruling out an all-zero explanation for that
 test. Q5 case031 has72normal outputs despite subnormal inputs; do not infer

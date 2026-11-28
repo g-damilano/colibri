@@ -118,7 +118,9 @@
     {"id":"E81","path":"docs/experiments/dory-native/nr4-desktop-expansion-plan.md","kind":"stage_specific_numerical_scope_and_authority_request","scope":"StageA only needs new scope approval/guard/bound/rebuild checks; full remainder124pairs/248targets and timings not authorized"},
     {"id":"E82","path":"docs/experiments/dory-native/nr4-desktop-stage-a.md","kind":"authorized_adverse_batch_result_and_limits","scope":"User approved StageA;4newpairs passed, Q6 nonzero subnormal outputs, zero-case/negative-zero evidence limits;grant consumed"},
     {"id":"E83","path":"docs/experiments/dory-native/nr4-desktop-stage-a-tests.json","kind":"CPU_stage_specific_guards_and_regressions","scope":"49tests/55subtests, CPU-stub native guards, sealed plan/order/output bounds, fail-stop/classification, unchanged strict denial"},
-    {"id":"E84","path":"docs/experiments/dory-native/nr4-desktop-stage-a-result.json","kind":"actual_GPU_adverse_bitwise_evidence","scope":"8targets/4pairs,190finiteFP32/760bytes equal;new PE/kernel/input/raw-output hashes;no timing/fullG1/promotion"}
+    {"id":"E84","path":"docs/experiments/dory-native/nr4-desktop-stage-a-result.json","kind":"actual_GPU_adverse_bitwise_evidence","scope":"8targets/4pairs,190finiteFP32/760bytes equal;new PE/kernel/input/raw-output hashes;no timing/fullG1/promotion"},
+    {"id":"E85","path":"docs/experiments/dory-native/nr4-dispatch-boundary-plan.json","kind":"sealed_file_only_dispatch_rejection_selection","scope":"8newpairs/16starts in2generations, both formats at2319/2320 and9279/9280;not authorized/executed"},
+    {"id":"E86","path":"docs/experiments/dory-native/nr4-dispatch-boundary-plan.md","kind":"boundary_scope_and_rejection_transport_authority_plan","scope":"Need explicit2generation scope grant, rejection-aware transport/guard tests and rebuilt identities before launch;no timing/rest-of-corpus"}
   ],
   "recipient_maps": [
     {
@@ -359,12 +361,12 @@
         "status":"isolated_default_off_desktop_tolerant_eight_pair_GPU_correctness_passed_full_G1_G2_pending",
        "dependencies":["actual packed113/114 multirow dispatch","unchanged signed code values and exact FP32 casts","original FP grouping/contraction/scales/unit/reduction","same compiler/ISA and resource feasibility"],
        "interactions":["NR4 template can execute fewer live rows","register allocation versus dynamic shared-memory occupancy","no decode gain predicted for NR1","compiler may rematerialize cached casts"],
-        "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50","E51","E52","E53","E54","E55","E56","E57","E58","E59","E60","E61","E62","E63","E64","E65","E66","E67","E68","E69","E70","E71","E72","E73","E74","E75","E76","E77","E78","E79","E80","E81","E82","E83","E84"],
+        "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50","E51","E52","E53","E54","E55","E56","E57","E58","E59","E60","E61","E62","E63","E64","E65","E66","E67","E68","E69","E70","E71","E72","E73","E74","E75","E76","E77","E78","E79","E80","E81","E82","E83","E84","E85","E86"],
         "local_observation":"Payload casts128->32; allocated80 unchanged/no spills. Rebuilt diagnostic kernels match audited encodings. Combined actual desktop-tolerant RTX5080 evidence:8distinctpairs/16targets,301finiteFP32/1204bytes bitwise equal. StageA adds zero/subnormal inputs;Q6 has14subnormal+14normal outputs, Q5 subnormal-input case72normal outputs. No negative-zero outputs observed;no speedup/fullG1/full-model proof.",
        "conditional_prior":{"direction":"unknown; less conversion work plausible but register/scheduling regression possible","range":"no numerical gain range assigned","interaction":"static96 duplicate conversions only at4live rows, not whole-model dynamic saving"},
        "reuse":"Inspect actual recipient allocated code before search; share only exact-code conversion recipe where geometry/formats/dispatch match.",
        "adaptation":"Do not apply to NR1, dense heads, other quantization equations or quantized activations by analogy. Keep recipient campaigns deferred.",
-        "minimal_matched_test_plan":"Reuse E79/E84 completed8pairs with matched input/device/kernel identities.120originalpairs remain(116launchable/4rejects);next cap/width/row-tail/rejection coverage requires separately scoped StageB authority and guard/rebuild review. No repeated screens, automatic generations/full-model/G2 or recipient execution.",
+        "minimal_matched_test_plan":"Reuse E79/E84 completed8pairs. E85/E86 bound next8pairs/16starts in2generations at reject/NR1 and NR3/NR4 thresholds;await scope approval, then rejection-aware guard/transport tests and rebuilt identities.120pairs remain until observed;no repeat, rest-of-corpus/full-model/G2/recipient authority.",
         "negative_transfer_flags":["PTX_not_allocated_SASS","NR1_no_reuse","format_or_arithmetic_mismatch","live_float_cache_resource_cost","static_not_dynamic_count","subnormal_input_not_necessarily_subnormal_output","zero_only_output_scope"],
        "prediction_error":null
      }

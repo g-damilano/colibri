@@ -29,6 +29,11 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+Next boundary/rejection scope defined, **awaiting authorization**:2declared
+generations/at most16starts, both formats at2319/2320byte rejection→NR1 and
+9279/9280byte NR3→NR4 thresholds. No GPU query/target. Existing workers/
+transport cannot run rejection cases unchanged. See`nr4-dispatch-boundary-plan.md`.
+
 **Actual GPU StageA adverse screen passed:**8targets/4newpairs,190finiteFP32/
 760bytes bitwise equal. Q6 subnormal-input case includes14subnormal+14normal
 outputs; signedzero cases yield45positivezeros each (cosine undefined).
