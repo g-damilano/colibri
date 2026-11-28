@@ -1,0 +1,392 @@
+{
+  "passed": true,
+  "scope": "Local header/script/metadata and public documentation audit only; no actual GPU mapping or tracing",
+  "os_version_cpu": "10.0.26300",
+  "files": [
+    {
+      "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\dory-cuda\\cuda\\include\\cuda.h",
+      "bytes": 1203940,
+      "sha256": "673873a292718591d75ea3c2e65330b1f8f8278eac3c96b32245418fb0817851",
+      "anchors": [
+        {
+          "symbol_or_text": "#define CUDA_VERSION 13020",
+          "lines": [
+            270
+          ]
+        },
+        {
+          "symbol_or_text": "cuDeviceGetUuid_v2",
+          "lines": [
+            155
+          ]
+        },
+        {
+          "symbol_or_text": "cuDeviceGetLuid",
+          "lines": [
+            5464,
+            5491,
+            5522,
+            5554,
+            5588
+          ]
+        },
+        {
+          "symbol_or_text": "cuDeviceGetPCIBusId",
+          "lines": [
+            9394,
+            9429
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\dory-cuda\\cuda\\include\\driver_types.h",
+      "bytes": 219814,
+      "sha256": "8d3b5f3b5c5809fa15c6ad36ed598fd21d43a102ca3a5caf1173ef5332f1738c",
+      "anchors": [
+        {
+          "symbol_or_text": "luid[8]",
+          "lines": [
+            2556
+          ]
+        },
+        {
+          "symbol_or_text": "luidDeviceNodeMask",
+          "lines": [
+            2557
+          ]
+        },
+        {
+          "symbol_or_text": "pciDeviceID",
+          "lines": [
+            2597
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\dory-cuda\\cuda\\include\\cuda_runtime_api.h",
+      "bytes": 677148,
+      "sha256": "93dca3e740a8d6c49f2498eafc87dc1867c0a344203b788e58a18a1750297a96",
+      "anchors": [
+        {
+          "symbol_or_text": "CUDART_VERSION",
+          "lines": [
+            139,
+            144,
+            13437
+          ]
+        },
+        {
+          "symbol_or_text": "cudaGetDeviceProperties",
+          "lines": [
+            1281,
+            1308,
+            1329,
+            1590,
+            1618,
+            1663,
+            1686,
+            1717
+          ]
+        },
+        {
+          "symbol_or_text": "cudaDeviceGetPCIBusId",
+          "lines": [
+            644,
+            677
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.28000.0\\shared\\dxgi.h",
+      "bytes": 104210,
+      "sha256": "994a7f52ed9b9b33992a787f8021eb4deea7296b8710843a9b89b990de62d552",
+      "anchors": [
+        {
+          "symbol_or_text": "AdapterLuid",
+          "lines": [
+            215,
+            2527
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.28000.0\\shared\\dxgi1_4.h",
+      "bytes": 60277,
+      "sha256": "69f8a3028afe3560fbb026dbdc3dfa923e17d4a8bfe93173a1737a522fd95e11",
+      "anchors": [
+        {
+          "symbol_or_text": "EnumAdapterByLuid",
+          "lines": [
+            935,
+            1161,
+            1162,
+            1276,
+            1277
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.28000.0\\um\\winnt.h",
+      "bytes": 931569,
+      "sha256": "1f6d263ccc8556c62f7531b74c1d49b534f4b170d711b5aeca59e92bf5a3a3d6",
+      "anchors": [
+        {
+          "symbol_or_text": "_LUID",
+          "lines": [
+            1014,
+            10665,
+            11371,
+            11372,
+            11373,
+            11374,
+            11375,
+            11376
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.28000.0\\shared\\d3dkmthk.h",
+      "bytes": 327239,
+      "sha256": "a70d59d278e71fd8c3eb29e03539a7aa684259f7e22fa03585afb8e78fa30f3e",
+      "anchors": [
+        {
+          "symbol_or_text": "D3DKMT_OPENADAPTERFROMLUID",
+          "lines": [
+            2725,
+            2729,
+            5999,
+            6296
+          ]
+        },
+        {
+          "symbol_or_text": "D3DKMT_ADAPTERADDRESS",
+          "lines": [
+            2088,
+            2093
+          ]
+        },
+        {
+          "symbol_or_text": "D3DKMT_NODE_PERFDATA",
+          "lines": [
+            2423,
+            2438,
+            3800
+          ]
+        },
+        {
+          "symbol_or_text": "PhysicalAdapterIndex",
+          "lines": [
+            2055,
+            2331,
+            2343,
+            2379,
+            2426,
+            2442,
+            2456,
+            2467
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.28000.0\\shared\\d3dkmdt.h",
+      "bytes": 104444,
+      "sha256": "6da0c822952bbfba7ef35480a4bcac4ccd073e36616a91676dc620d1a02241bf",
+      "anchors": [
+        {
+          "symbol_or_text": "NodeOrdinalAndAdapterIndex",
+          "lines": [
+            2287
+          ]
+        },
+        {
+          "symbol_or_text": "D3DKMT_NODEMETADATA",
+          "lines": [
+            2285,
+            2289
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.28000.0\\um\\d3d12.h",
+      "bytes": 1590021,
+      "sha256": "bf8bb47b4318175b0a4f647f98071cfb6ebda198b8c693b435199b5385cce211",
+      "anchors": [
+        {
+          "symbol_or_text": "GetNodeCount",
+          "lines": [
+            9203,
+            9473,
+            9474,
+            9814,
+            9815,
+            10433,
+            10434,
+            10798
+          ]
+        },
+        {
+          "symbol_or_text": "GetAdapterLuid",
+          "lines": [
+            9419,
+            9421,
+            9766,
+            9768,
+            9772,
+            9933,
+            9934,
+            9936
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.28000.0\\shared\\evntrace.h",
+      "bytes": 105803,
+      "sha256": "55e215811178ae9de6232fc655720b696ec1b2ab49c1b1c7a3afa43867f2593c",
+      "anchors": [
+        {
+          "symbol_or_text": "EventsLost",
+          "lines": [
+            1096,
+            1139,
+            1182,
+            1257,
+            1285,
+            1631,
+            1666
+          ]
+        },
+        {
+          "symbol_or_text": "LogBuffersLost",
+          "lines": [
+            1259,
+            1287
+          ]
+        },
+        {
+          "symbol_or_text": "RealTimeBuffersLost",
+          "lines": [
+            1260,
+            1288
+          ]
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\gpuview\\log.cmd",
+      "bytes": 21125,
+      "sha256": "1d31a34c446e92c4a8f2687a8d3b15331b529d395d7dab764728e0ee2926bfb4",
+      "anchors": [
+        {
+          "symbol_or_text": "TRACE_DXC=802ec45a",
+          "lines": [
+            55
+          ]
+        },
+        {
+          "symbol_or_text": "SCHEDULER_LOG_STATE",
+          "lines": [
+            120,
+            293,
+            295,
+            297,
+            299,
+            390
+          ]
+        },
+        {
+          "symbol_or_text": "-stop",
+          "lines": [
+            375,
+            376,
+            392,
+            393,
+            395,
+            396,
+            397,
+            398
+          ]
+        }
+      ]
+    }
+  ],
+  "publisher_metadata": {
+    "scope": "Read-only installed publisher metadata, NOT events/session/GPU inventory",
+    "command": [
+      "wevtutil.exe",
+      "gp",
+      "Microsoft-Windows-DxgKrnl",
+      "/ge:true",
+      "/gm:false",
+      "/f:xml"
+    ],
+    "trace_sessions_started": 0,
+    "gpu_queries": 0,
+    "gpu_runs": 0,
+    "exit_code": 0,
+    "stdout_bytes": 164790,
+    "stdout_sha256": "15d4151b3cac546e8a68f77baade76271f24302854666c506d0f1b7d68838cd6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "metadata_event_count": 714,
+    "metadata_parse_passed": true
+  },
+  "web_sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing",
+      "snapshot_commit": "c18f3fd2cba4fb89cc3d892b807d00212fd3104c"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/ns-evntrace-event_trace_properties",
+      "snapshot_commit": "9267262487657894a8af112d7165006fed5035a7"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/using-gpuview",
+      "snapshot_commit": "fadce67b1722b36d089bdfd6b5a6cbbad9ef0919"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-flushtracew",
+      "snapshot_commit": "987d80352e9a94f4dfbc2170599b1307bcc8a11c"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-starttracew",
+      "snapshot_commit": "2d357572ac8c44db7c750edaf43bab4e1ca1a3ab"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/evntrace/nf-evntrace-processtrace",
+      "snapshot_commit": "540c1f2da94f9934d5d7e4321d4270e02fe917ec"
+    },
+    {
+      "url": "https://developer.nvidia.com/cupti-ctk13_2",
+      "scope": "version-specific13.2 feature list, not installed binary qualification"
+    },
+    {
+      "url": "https://docs.nvidia.com/cupti/main/main.html",
+      "scope": "rolling2026.4 docs; newer features not assumed available locally"
+    },
+    {
+      "url": "https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html",
+      "scope": "online API direction; local NVML header/version unverified"
+    }
+  ],
+  "unavailable": [
+    "No NVML header in scoped toolkit/temp/repository search",
+    "No CUPTI header in private dory-cuda tree",
+    "winevt/Manifests absent at attempted path; gp metadata succeeded",
+    "Unversioned NVML query-doc URL404; corrected search URL used",
+    "Attempted D3D12 hardware-scheduling doc URL404; no HAGS inference",
+    "Initial evntrace.h lookup in um failed; actual shared header verified"
+  ],
+  "gpu_queries": 0,
+  "trace_sessions_started": 0,
+  "gpu_runs": 0,
+  "actual_device_mapping": null,
+  "physical_provider_qualified": false
+}

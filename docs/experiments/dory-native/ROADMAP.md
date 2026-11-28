@@ -94,6 +94,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+Provider feasibility now source-audited (`provider-feasibility.md`): ETW is
+conditional, not qualified; actual CUDA/Windows/NVML mapping unknown. Next
+minimum CPU discriminator is TDH payload/version and rundown/fence research,
+not another polling run or full collector implementation. No GPU queries/
+captures authorized. Stock GPUView controller rejected; native HOLD retained.
+
 NR4 CPU admission lifecycle prepared/verified49tests57subtests; exact linked
 identity command planning reveals full256starts/minimum32eight-start
 generations. Ranked a four-pair falsification screen ahead of full corpus.

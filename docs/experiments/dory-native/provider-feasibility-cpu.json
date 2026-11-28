@@ -1,0 +1,227 @@
+{
+  "passed": true,
+  "scope": "CPU metadata/source feasibility inventory only; NOT event/coverage/device observation",
+  "publisher": {
+    "name": "Microsoft-Windows-DxgKrnl",
+    "guid": "802ec45a-1e99-4b83-9920-87c98277ba9d",
+    "events": 714,
+    "selected_task_events": [
+      {
+        "task": "Adapter",
+        "value": "24",
+        "version": "0",
+        "opcode": "1",
+        "keywords": "0x4000000000000840"
+      },
+      {
+        "task": "Adapter",
+        "value": "25",
+        "version": "0",
+        "opcode": "2",
+        "keywords": "0x4000000000000840"
+      },
+      {
+        "task": "Adapter",
+        "value": "26",
+        "version": "0",
+        "opcode": "3",
+        "keywords": "0x4000000000000840"
+      },
+      {
+        "task": "Device",
+        "value": "27",
+        "version": "2",
+        "opcode": "1",
+        "keywords": "0x4000000000000840"
+      },
+      {
+        "task": "Device",
+        "value": "28",
+        "version": "2",
+        "opcode": "2",
+        "keywords": "0x4000000000000840"
+      },
+      {
+        "task": "Device",
+        "value": "29",
+        "version": "2",
+        "opcode": "3",
+        "keywords": "0x4000000000000840"
+      },
+      {
+        "task": "Context",
+        "value": "30",
+        "version": "0",
+        "opcode": "1",
+        "keywords": "0x4000000000000840"
+      },
+      {
+        "task": "Context",
+        "value": "31",
+        "version": "0",
+        "opcode": "2",
+        "keywords": "0x4000000000000840"
+      },
+      {
+        "task": "Context",
+        "value": "32",
+        "version": "0",
+        "opcode": "3",
+        "keywords": "0x4000000000000840"
+      },
+      {
+        "task": "DmaPacket",
+        "value": "175",
+        "version": "1",
+        "opcode": "1",
+        "keywords": "0x4000000000000001"
+      },
+      {
+        "task": "DmaPacket",
+        "value": "176",
+        "version": "0",
+        "opcode": "2",
+        "keywords": "0x4000000000000001"
+      },
+      {
+        "task": "DmaPacket",
+        "value": "177",
+        "version": "1",
+        "opcode": "0",
+        "keywords": "0x4000000000000001"
+      },
+      {
+        "task": "QueuePacket",
+        "value": "178",
+        "version": "1",
+        "opcode": "1",
+        "keywords": "0x4000000000000001"
+      },
+      {
+        "task": "QueuePacket",
+        "value": "179",
+        "version": "0",
+        "opcode": "0",
+        "keywords": "0x4000000000000001"
+      },
+      {
+        "task": "QueuePacket",
+        "value": "180",
+        "version": "1",
+        "opcode": "2",
+        "keywords": "0x4000000000000001"
+      },
+      {
+        "task": "QueuePacket",
+        "value": "244",
+        "version": "1",
+        "opcode": "1",
+        "keywords": "0x4000000000000001"
+      },
+      {
+        "task": "QueuePacket",
+        "value": "244",
+        "version": "2",
+        "opcode": "1",
+        "keywords": "0x4000000000000001"
+      },
+      {
+        "task": "QueuePacket",
+        "value": "245",
+        "version": "2",
+        "opcode": "1",
+        "keywords": "0x4000000000000001"
+      },
+      {
+        "task": "QueuePacket",
+        "value": "245",
+        "version": "3",
+        "opcode": "1",
+        "keywords": "0x4000000000000001"
+      },
+      {
+        "task": "HwQueue",
+        "value": "422",
+        "version": "0",
+        "opcode": "1",
+        "keywords": "0x4000000000000840"
+      },
+      {
+        "task": "HwQueue",
+        "value": "423",
+        "version": "0",
+        "opcode": "2",
+        "keywords": "0x4000000000000840"
+      },
+      {
+        "task": "HwQueue",
+        "value": "424",
+        "version": "0",
+        "opcode": "3",
+        "keywords": "0x4000000000000840"
+      },
+      {
+        "task": "SchedulingLog",
+        "value": "432",
+        "version": "0",
+        "opcode": "0",
+        "keywords": "0x4000000004000000"
+      },
+      {
+        "task": "DmaPacket",
+        "value": "450",
+        "version": "0",
+        "opcode": "0",
+        "keywords": "0x4000000000000001"
+      },
+      {
+        "task": "DmaPacket",
+        "value": "451",
+        "version": "0",
+        "opcode": "0",
+        "keywords": "0x4000000000000001"
+      },
+      {
+        "task": "SchedulingLogContextStateChange",
+        "value": "452",
+        "version": "0",
+        "opcode": "0",
+        "keywords": "0x4000000004000000"
+      }
+    ],
+    "payload_templates_exposed": false
+  },
+  "gpuview_script": {
+    "fixed_logger_names": [
+      "CaptureState",
+      "DxcLogger",
+      "NoCaptureState",
+      "SchedulingLog"
+    ],
+    "unqualified_stop_path": true,
+    "scheduler_state_expression": "%TRACE_DXC%:0x04000000:5",
+    "executable_wrapper_approved": false
+  },
+  "input_sha256": {
+    "publisher": "15d4151b3cac546e8a68f77baade76271f24302854666c506d0f1b7d68838cd6",
+    "gpuview_script": "1d31a34c446e92c4a8f2687a8d3b15331b529d395d7dab764728e0ee2926bfb4"
+  },
+  "physical_interval_coverage_verified": false,
+  "device_mapping_verified": false,
+  "live_admission_qualified": false,
+  "gpu_execution": "HOLD",
+  "trace_sessions_started": 0,
+  "gpu_queries": 0,
+  "gpu_runs": 0,
+  "unresolved": [
+    "payload schema/version decoding",
+    "existing-context rundown closure",
+    "cross-process all-engine scope",
+    "loss/overrun detection",
+    "producer-through-cleanup watermark and clock correlation",
+    "CUDA UUID/LUID/node to NVML/DXGI mapping",
+    "OS/driver/HAGS/partition scope",
+    "owner authorization and preservation"
+  ],
+  "source_lf_sha256": "016cdc941d627133830e06e2537f7e7aba03d961585823ded4a80cea48dcff6a"
+}

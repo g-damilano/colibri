@@ -29,6 +29,13 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+Physical-provider CPU feasibility audit:11 local source files verified;
+metadata-only gp query finds714 DxgKrnl definitions/26 relevant task entries,
+no payload templates.4 tests/2 subtests pass. ETW is conditional, not qualified;
+stock GPUView wrapper rejected as controller. CUDA graphics node mask is not
+WDDM scheduler-engine ordinal. Actual device map/coverage remain unknown;
+zero GPU queries/traces/inference. See`provider-feasibility.md`; HOLD unchanged.
+
 NR4 CPU admission integration passes49tests/57subtests: exact root registration
 before gate, pre-spawn cap reservation, revocation/cleanup latching and final
 coverage ordering. Actual linked identities yield file-only screen8starts/

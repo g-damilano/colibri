@@ -6,6 +6,14 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Provider audit separates event availability from physical completeness:
+714 installed DxgKrnl metadata definitions do not prove payload/rundown/
+watermark coverage. Zero loss counters or FlushTrace cannot alone certify
+all producers through cleanup. CUDA device-node mask and WDDM engine ordinal
+are different namespaces; ordinal0/product-name joins are invalid priors.
+Stock GPUView fixed-session/global-stop script is not an owned controller.
+No actual device mapping/activity or new speedup evidence obtained.
+
 NR4 admission economics: full fixture pairs imply256 bootstrap invocations,
 incompatible with the existing eight-start generation contract as one batch.
 Prepared an eight-start falsification screen, not fullG1 or an automatic

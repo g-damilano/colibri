@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-PHYSICAL-PROVIDER-FEASIBILITY-001: CPU source/metadata audit passes4 tests/
+2 subtests and11 exact source hashes. Installed publisher714 definitions/
+26 selected; no payload templates exposed by gp. ETW conditional; scope/
+rundown/loss/fence/budget/mapping unqualified. Reject stock GPUView wrapper
+as controller; distinguish CUDA device-node mask from scheduler-engine node.
+Zero GPU queries/sessions/inference; NO_CHANGE/HOLD. See`provider-feasibility.md`.
+
 EXP-NR4-FLOAT-CODES-ADMISSION-PREP-001:49 CPU tests/57 subtests pass using
 existing MonitorState with synthetic evidence and real contained CPU children.
 Pre-spawn reservation enforces cap8; cleanup notification survives wait errors;

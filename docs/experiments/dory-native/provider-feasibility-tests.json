@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "scope": "CPU metadata parser tests plus actual static source/hash validation, not physical provider qualification",
+  "command": "python -m pytest tests/test_dory_provider_feasibility_audit.py -q",
+  "summary": "4 passed, 2 subtests passed in 0.23s",
+  "source_lf_sha256": {
+    "c/tools/dory_provider_feasibility_audit.py": "016cdc941d627133830e06e2537f7e7aba03d961585823ded4a80cea48dcff6a",
+    "c/tests/test_dory_provider_feasibility_audit.py": "a64bc4ecf63c621a3393d77989c3e627eab1dd9bed1b57c54eb42ae860a5d614"
+  },
+  "source_files_validated": 11,
+  "publisher_metadata_entries": 714,
+  "selected_task_entries": 26,
+  "gpu_queries": 0,
+  "trace_sessions_started": 0,
+  "gpu_runs": 0
+}

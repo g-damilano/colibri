@@ -47,6 +47,12 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+No trace session or GPU identity query was started by feasibility audit.
+Installed GPUView Log.cmd contains fixed names/unqualified stop: do not run it
+or stop other sessions. Next CPU-only discriminator is TDH payload/schema/
+rundown closure research. Live diagnostic collection needs a separately
+reviewed explicit authorization; it is not automatically admitted G1/timing.
+
 NR4 admission hook integration is CPU-simulation only; live native source
 main/parent gate still HOLD. Eight-start generation cap now checked before
 bootstrap spawn. Full256-call fixture plan needs at least32 qualified

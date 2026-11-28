@@ -92,7 +92,11 @@
     {"id":"E55","path":"docs/experiments/dory-native/nr4-g1-native-entry-linked.md","kind":"offline_identity_result_scope","scope":"Final linked-code gate passes offline; provider/admission/device G1 still pending"},
     {"id":"E56","path":"docs/experiments/dory-native/nr4-g1-admission-tests.json","kind":"CPU_admission_protocol_integration","scope":"49 tests/57 subtests; actual MonitorState plus synthetic evidence/fence and real CPU process cleanup; not live coverage"},
     {"id":"E57","path":"docs/experiments/dory-native/nr4-g1-admission-plan.json","kind":"identity_bound_native_command_plan","scope":"Screen8/full256 starts, minimum1/32 generations; file-only and HOLD, no automatic reset/grant"},
-    {"id":"E58","path":"docs/experiments/dory-native/nr4-g1-admission-integration.md","kind":"admission_scope_and_cost_frontier","scope":"CPU hook lifecycle and cap/cleanup review fixes; physical interval/device/owner/live wiring still missing"}
+    {"id":"E58","path":"docs/experiments/dory-native/nr4-g1-admission-integration.md","kind":"admission_scope_and_cost_frontier","scope":"CPU hook lifecycle and cap/cleanup review fixes; physical interval/device/owner/live wiring still missing"},
+    {"id":"E59","path":"docs/experiments/dory-native/provider-feasibility-cpu.json","kind":"installed_ETW_metadata_inventory","scope":"714 definitions/26 task entries; no payload templates, coverage or device mapping; no GPU query/trace"},
+    {"id":"E60","path":"docs/experiments/dory-native/provider-feasibility-sources.json","kind":"provider_mapping_source_audit","scope":"11 exact local header/script hashes and primary docs; device-mask vs scheduler-engine namespace gap"},
+    {"id":"E61","path":"docs/experiments/dory-native/provider-feasibility-tests.json","kind":"CPU_metadata_parser_tests","scope":"4 tests/2 subtests, version/task joins and immutable HOLD semantics; not provider qualification"},
+    {"id":"E62","path":"docs/experiments/dory-native/provider-feasibility.md","kind":"conditional_provider_feasibility_and_reopen_plan","scope":"ETW conditional; stock GPUView controller rejected; TDH schema/rundown/fence next; actual map/coverage unknown"}
   ],
   "recipient_maps": [
     {
@@ -317,12 +321,12 @@
        "status":"CPU_latched_monitor_controller_passed_physical_provider_and_lease_HOLD",
        "dependencies":["same rendered UTF8 and native tokenizer identity","explicit effective settings and actual artifact hashes","monotonic per-process clocks","single-slot serialized prefix diagnostics","explicit coordinated exclusive grant","qualified complete interval provider and final cleanup coverage fence"],
        "interactions":["prefix eligibility changes TTFT","stop/thinking/tool buffering changes visible-output boundary","sampling and queueing are not GPU matrix costs"],
-       "evidence":["E22","E23","E24","E25","E26","E27","E28","E29","E30","E31","E32"],
+        "evidence":["E22","E23","E24","E25","E26","E27","E28","E29","E30","E31","E32","E59","E60","E61","E62"],
        "local_observation":"85 CPU tests/128 subtests: monitor latches, exact registered roots, cutoff fencing plus transport/controller regressions. Physical read-only source timed out; WDDM interval coverage incomplete. No GPU latency/prefix gain.",
        "conditional_prior":{"direction":"unknown; measure before optimizing","range":"unknown including negligible cost","interaction":"outside-kernel trace time is not a removable HTTP budget"},
        "reuse":"SSE/accounting, caps/lifecycle, immutable baselines, bounded cached sampler, permanent latches and final cutoff fence. Windows Job/device telemetry is OS-specific.",
        "adaptation":"Replace Dory ChatML/profile validator/prefix regex with recipient real handler and transport proof. No transfer campaign admitted.",
-       "minimal_matched_test_plan":"CPU matching/controller/monitor-state preparation complete. Stock WDDM snapshots cannot admit. Reopen only with qualified bounded complete interval source and explicit exclusive grant; otherwise prioritize matrix/compiler CPU G0. No recipient execution.",
+        "minimal_matched_test_plan":"CPU protocols complete. Provider audit E62:installed ETW metadata exists but payload/rundown/fence/mapping unknown; stockGPUView wrapper unsafe as controller. CPU TDH schema/closure research next. Reopen only with qualified bounded complete interval source/exact mapping and explicit exclusive grant. No recipient execution.",
        "negative_transfer_flags":["different_prompt_template","chunk_not_token_ITL","headers_not_TTFT","diagnostic_has_no_request_ID","mock_not_compute_proof","foreign_GPU_residency"],
        "prediction_error":null
      },
@@ -333,12 +337,12 @@
        "status":"isolated_default_off_linked_code_G0_passed_GPU_G1_pending",
        "dependencies":["actual packed113/114 multirow dispatch","unchanged signed code values and exact FP32 casts","original FP grouping/contraction/scales/unit/reduction","same compiler/ISA and resource feasibility"],
        "interactions":["NR4 template can execute fewer live rows","register allocation versus dynamic shared-memory occupancy","no decode gain predicted for NR1","compiler may rematerialize cached casts"],
-       "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50","E51","E52","E53","E54","E55","E56","E57","E58"],
+       "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50","E51","E52","E53","E54","E55","E56","E57","E58","E59","E60","E61","E62"],
        "local_observation":"Compile candidate reduces NR4 payload casts128->32; raw registers78/80 but allocated80 unchanged, no spills/shared/CTA footprint loss. Default-off and enabledNR1 encoding controls pass. No GPU/parity/speedup proof.",
        "conditional_prior":{"direction":"unknown; less conversion work plausible but register/scheduling regression possible","range":"no numerical gain range assigned","interaction":"static96 duplicate conversions only at4live rows, not whole-model dynamic saving"},
        "reuse":"Inspect actual recipient allocated code before search; share only exact-code conversion recipe where geometry/formats/dispatch match.",
        "adaptation":"Do not apply to NR1, dense heads, other quantization equations or quantized activations by analogy. Keep recipient campaigns deferred.",
-       "minimal_matched_test_plan":"Offline linked identity and CPU admission hooks pass. File-only screen4pairs/8starts first; not completeG1. Full128case pairs need256starts/minimum32generations under existing cap8, no automatic reset/grants. Physical provider/device mapping/owner and live wiring still gate any device launch. Then completeG1/full-model parity before G2; see E58.",
+       "minimal_matched_test_plan":"Offline identities/CPU admission hooks pass; screen4pairs/8starts only after provider/mapping/owner/wiring gates. Provider source audit E62 leaves ETW conditional; next CPU discriminator TDH payload/rundown/fence research, not polling/stockGPUView. Full corpus256starts/min32generations remains deferred; no automatic reset/grants or device G1 credit.",
        "negative_transfer_flags":["PTX_not_allocated_SASS","NR1_no_reuse","format_or_arithmetic_mismatch","live_float_cache_resource_cost","static_not_dynamic_count"],
        "prediction_error":null
      }

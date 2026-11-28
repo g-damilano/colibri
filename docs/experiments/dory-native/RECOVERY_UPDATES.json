@@ -5,6 +5,46 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-PROVIDER-FEASIBILITY-CPU",
+      "path": "docs/experiments/dory-native/provider-feasibility-cpu.json",
+      "sha256": "6c1191b844520e39ce86b6de983442e6e112cb33c3271cea9c91229a1b3c63d6",
+      "lf_normalized_sha256": "f0b9bc14b4c40b527d07edccd9ad06fa99fc38bd56fdde552eefeb138f314994",
+      "bytes": 5824,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PHYSICAL-PROVIDER-FEASIBILITY-001",
+      "interpretation": "Installed ETW metadata only:714 definitions/26 relevant task entries, no payload templates. No physical coverage/device mapping qualification."
+    },
+    {
+      "id": "EVD-PROVIDER-FEASIBILITY-SOURCES",
+      "path": "docs/experiments/dory-native/provider-feasibility-sources.json",
+      "sha256": "1fe7d0cb229eab8de87b5f362c47b5778750558abc8d7de33c065cd8d9c4cb27",
+      "lf_normalized_sha256": "30e032baedfa8d0119bebcc9e60082ab90dbf05f2fb06353646e6f091125c119",
+      "bytes": 10678,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PHYSICAL-PROVIDER-FEASIBILITY-001",
+      "interpretation": "11 local source hashes/anchors and public documentation. Read-only gp metadata query, not events, trace start or GPU query."
+    },
+    {
+      "id": "EVD-PROVIDER-FEASIBILITY-TESTS",
+      "path": "docs/experiments/dory-native/provider-feasibility-tests.json",
+      "sha256": "a628e77ce1cf955a180144dc3ef066e8eb6c648376bce5a5d1626787ff3262ab",
+      "lf_normalized_sha256": "cd2b7852d04b29fb390376995c0bd006783e90181f06137bfebfa6e18fd80c3e",
+      "bytes": 728,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PHYSICAL-PROVIDER-FEASIBILITY-001",
+      "interpretation": "4 CPU tests/2 subtests; metadata task/version joins, duplicate/provider rejection and immutable HOLD. No live admission credit."
+    },
+    {
+      "id": "EVD-PROVIDER-FEASIBILITY-SCOPE",
+      "path": "docs/experiments/dory-native/provider-feasibility.md",
+      "sha256": "315375766974cc9ab1e8e7b3797661d49376fcfb9bed161f87f3442a2acdec53",
+      "lf_normalized_sha256": "315375766974cc9ab1e8e7b3797661d49376fcfb9bed161f87f3442a2acdec53",
+      "bytes": 11125,
+      "procedural_passed": null,
+      "experiment_id": "EXP-PHYSICAL-PROVIDER-FEASIBILITY-001",
+      "interpretation": "ETW conditional; reject stock GPUView controller. CUDA device-node versus scheduler-engine mapping gap; CPU TDH closure research next, all live gates retained."
+    },
+    {
       "id": "EVD-NR4-G1-ADMISSION-TESTS",
       "path": "docs/experiments/dory-native/nr4-g1-admission-tests.json",
       "sha256": "7c880337de27f2297801da935e6bd5d7933b523acdf3b78194bbb1ddc51eb7d8",
