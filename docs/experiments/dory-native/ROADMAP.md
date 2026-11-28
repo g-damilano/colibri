@@ -94,11 +94,17 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+EXP-CPU-TOKENIZE-DUAL-LIVE-001: sole sealed diagnostic released once,
+longworker1pair4 maxwall11.264468% fails2%;rawcycles11.062746% co-move.
+3laterworkers cancelled,claim consumed,0candidate/GPU. Close negative,
+defer CPUtiming;next non-timing/frontier rerank,no automatic warmup/control
+search. G1selector correctness retained,not G2–G5. E132/E133.
+
 EXP-CPU-TOKENIZE-LIVE-CONTROLLER-001: default-deny live controller passes
 54tests/159subtests against pinned55files and qualified5source overlay.
-Single-use claims/fail-stop/retention/budgets qualified with synthetic images,
-no real release. Next separately authorize sole sealed reference diagnostic;
-first failure stops,no retries/candidate block/G2credit. E130/E131.
+Single-use claims/fail-stop/retention/budgets qualified with synthetic images.
+Its then-next sole diagnostic release is now closed negative above;
+no retries/candidate block/G2credit. E130/E131.
 
 EXP-CPU-TOKENIZE-DUAL-CPU-001: sealed reference-only native recorder/
 synthetic Job protocol CPUqualification passes46tests/154subtests.

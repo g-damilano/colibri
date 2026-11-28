@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-TOKENIZER-DUAL-DIAGNOSTIC-LIVE",
+      "path": "docs/experiments/dory-native/tokenizer-dual-diagnostic-live.md",
+      "sha256": "89ced69affeca354f94af145a8e55a31276b00f62d117ee8d8a209ddb9558e4f",
+      "lf_normalized_sha256": "89ced69affeca354f94af145a8e55a31276b00f62d117ee8d8a209ddb9558e4f",
+      "bytes": 6428,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-DUAL-LIVE-001",
+      "interpretation": "Sole actual reference diagnostic stopped on longworker1pair4:wall11.264468%>2%,rawcycles11.062746%co-moving.3laterworkers cancelled,claims consumed,no retry/candidate/GPU;not scheduling proof or G2."
+    },
+    {
+      "id": "EVD-TOKENIZER-DUAL-DIAGNOSTIC-LIVE-RECEIPT",
+      "path": "docs/experiments/dory-native/tokenizer-dual-diagnostic-live-result.json",
+      "sha256": "30bac2524893f1b4c7c7405c95efe9b5588cc7b890ef8a3e16589e5a7f7ffceb",
+      "lf_normalized_sha256": "30bac2524893f1b4c7c7405c95efe9b5588cc7b890ef8a3e16589e5a7f7ffceb",
+      "bytes": 2982,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-DUAL-LIVE-001",
+      "interpretation": "55files+5sources/5campaignfiles+claim hashes/rawstdout/footer/signature/cleanup replay pass.1worker/520reference encodes/3.4429729s measuredQPCspans;0candidate/GPU/retry. CPUtiming deferred,NO_CHANGE;negative not performance gain."
+    },
+    {
       "id": "EVD-TOKENIZER-LIVE-CONTROLLER",
       "path": "docs/experiments/dory-native/tokenizer-live-controller.md",
       "sha256": "026ba15b5f5d41dd8a25ce1e90a21e9c57366373922c71ae8c821e9eec464fb9",

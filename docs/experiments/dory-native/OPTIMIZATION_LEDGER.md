@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-CPU-TOKENIZE-DUAL-LIVE-001: single actual reference diagnostic,
+1worker/8batches/520encodes,3.4429729s measuredQPCspans;pair4wall11.264468%
+fails2%,rawcycles11.062746% co-moving.55files+5sources/rawstdout/footer/
+signature/cleanup replay pass,3laterworkers cancelled,claim consumed.
+No retry/candidate/GPU/performance/integration;NO_CHANGE. E132/E133.
+
 EXP-CPU-TOKENIZE-LIVE-CONTROLLER-001: CPU pass54tests/159subtests,
 default-deny/single-use55file release controller+5source overlay;simulated
 campaigns and synthetic-image actual Job faults qualified. Canonical claim

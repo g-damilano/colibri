@@ -6,10 +6,16 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+H-WALL-CYCLE-DISSOCIATION live result: offendinglongpair co-moves
+wall11.264468%/rawcycles11.062746%,not dissociated on thatpair.
+Scheduling/allocator/frequency/cache cause remains unproven;no cycles->time.
+Singleworker/520encodes,3cancelled,claims consumed;noise fails2%,CPUtiming
+deferred,no G2 or usefulness estimate. E132/E133.
+
 H-WALL-CYCLE-DISSOCIATION now has CPUqualified live control fencing,
 not live observations:54tests/159subtests,canonical build-derived single
 claim and per-worker native-start guards,55-file pin/5source overlay.
-Old7.498%noise cause still unknown,realimage unrun. A future completed
+At that pre-release checkpoint realimage was unrun;old7.498%cause remains unknown. A completed
 diagnostic cannot qualify G2 or infer scheduler cause. E130/E131.
 
 H-WALL-CYCLE-DISSOCIATION instrumentation now exists: native recorder/

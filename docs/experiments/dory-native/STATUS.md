@@ -2,11 +2,17 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
-Latest: default-deny live diagnostic controller CPUqualification passes
+Latest: sole dual-counter diagnostic stopped on longworker1,pair4:
+11.264468%wall/11.062746%rawcycle co-moving excursion,wall>2%.
+520reference encodes/3.4429729s measuredspans;3workers cancelled,claims
+consumed,no retry/candidate/GPU. Cause unknown,CPUtiming deferred.
+E132/E133, `tokenizer-dual-diagnostic-live.md`;NO_CHANGE/G2unqualified.
+
+Pre-release checkpoint: default-deny live diagnostic controller CPUqualification passes
 54tests/159subtests. Pinned55-file seal+5source overlay,atomic single-use
 campaign/worker claims,first-failure cancellation and fixed budgets tested.
-Canonical real claim absent;no diagnostic/timing released. Next separate
-single reference diagnostic only,not G2. E130/E131, `tokenizer-live-controller.md`.
+At that checkpoint the real claim was absent;the single release is now
+closed negative above,not G2. E130/E131, `tokenizer-live-controller.md`.
 
 Latest: dual-counter native/protocol CPUqualification passes46tests/
 154subtests with synthetic clocks+encoder and actual Job failures. Real

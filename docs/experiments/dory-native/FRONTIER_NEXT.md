@@ -1,10 +1,16 @@
 # Residual frontier: next minimum discriminators
 
-Current: default-deny live controller CPUqualified54tests/159subtests,
+Current: single dual-counter diagnostic closed negative (E132/E133),
+longworker1wall11.264468%>2%,rawcycles11.062746% co-moving,not cause proof.
+Claims consumed,3workers cancelled;do not repeat or time selector.
+Next re-rank non-timing/frontier evidence against engineering cost;
+CPUtiming remains deferred and NO_CHANGE installed.
+See `tokenizer-dual-diagnostic-live.md`.
+
+Pre-release checkpoint: default-deny live controller CPUqualified54tests/159subtests,
 pinned55files+5source overlay,atomic one-use campaign/worker guards.
-Next separately release only the sole sealed reference wall/cycle diagnostic
-if still decision-relevant;canonical claim absent. Stop/retain first failure,
-no retry/candidate block;even completed diagnostic remains NOT_G2.
+Its then-next sole reference wall/cycle diagnostic is now closed negative
+above;canonical claim consumed,no retry/candidate block or G2credit.
 E130/E131, `tokenizer-live-controller.md`.
 
 Current: dual-counter native/protocol CPUqualification passes46tests/

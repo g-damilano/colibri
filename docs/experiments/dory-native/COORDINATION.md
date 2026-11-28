@@ -47,9 +47,14 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Sole dual-counter reference diagnostic closed negative: longworker1pair4
+wall11.264468%>2%,cycles co-moving.3workers cancelled,ownedprocess query
+empty,logs released,claims remain consumed.0candidate/GPU/default changes,
+CPUtiming deferred,no queued retry. E132/E133.
+
 Live controller CPUqualification complete54tests/159subtests,synthetic
-counters/encoder only. No canonical real claim,realimage unexecuted;
-single reference diagnostic awaits separate explicit release.55-file seal+
+counters/encoder only. That pre-release checkpoint is superseded by the
+negative live result above.55-file seal+
 5source overlay verified,0GPU/candidate/default changes. E130/E131.
 
 Dual-counter recorder CPUqualification complete with synthetic APIs/

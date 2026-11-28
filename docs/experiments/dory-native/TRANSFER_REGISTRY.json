@@ -35,6 +35,8 @@
     }
   },
   "evidence": [
+    {"id":"E132","path":"docs/experiments/dory-native/tokenizer-dual-diagnostic-live.md","kind":"negative_actual_reference_wall_cycle_diagnostic","scope":"Sole release,longworker1pair4wall11.264468%>2%,rawcycles11.062746%co-moving;3cancelled,claims consumed,no cause/gain"},
+    {"id":"E133","path":"docs/experiments/dory-native/tokenizer-dual-diagnostic-live-result.json","kind":"actual_dual_counter_failure_artifact_replay_receipt","scope":"55files+5sources/rawstdout/footer/signature/cleanup verified;520reference encodes/3.4429729s spans,0retry/candidate/GPU"},
     {"id":"E130","path":"docs/experiments/dory-native/tokenizer-live-controller.md","kind":"default_deny_live_diagnostic_controller_CPU_qualification","scope":"Pinned55files/5source overlay,atomic single-use claims,fixed-budget fail-stop;synthetic/mocked only,no real release"},
     {"id":"E131","path":"docs/experiments/dory-native/tokenizer-live-controller-result.json","kind":"live_controller_identity_claim_budget_retention_test_receipt","scope":"54tests/159subtests;canonical real claim absent,real image unexecuted;single future reference diagnostic never substitutes G2"},
     {"id":"E128","path":"docs/experiments/dory-native/tokenizer-dual-counter-qualification.md","kind":"native_reference_dual_counter_protocol_CPU_qualification","scope":"Synthetic counters/encoder+actual Job failures,real image built/unrun;no tokenizer timings or actual clock qualification"},
@@ -440,15 +442,15 @@
           {"path":"c/tools/dory_tokenizer_live_controller.py","symbols":["verify","qualified_sources","claim_path","validate_packet","invoke","run","bootstrap"]}
         ],
         "commit_anchor":"c3b91d4994297d7cd15e05359b108da9ae0b1acb",
-        "status":"default_deny_live_controller_CPU_qualified_single_reference_diagnostic_unreleased_G2_deferred",
+        "status":"single_dual_counter_diagnostic_wall_noise_failed_cycles_comoving_claim_consumed_CPUtiming_deferred_NO_CHANGE",
         "dependencies":["exact rendered UTF8/tokenizer/build macro identity","complete native token IDs and capacity semantics","independently qualified CPU reference controls before candidate timing","actual repeat eligibility unknown"],
         "interactions":["prefix reuse is checked after encoding","NFC/special tokens/BPE boundary semantics","state initialization before READY is not warm preparation","no GPU inference required for tokenizer baseline"],
-        "evidence":["E111","E112","E113","E114","E115","E116","E117","E118","E119","E120","E121","E122","E123","E124","E125","E126","E127","E128","E129","E130","E131"],
-        "local_observation":"Isolated native stable-bucket selector focused G1passes32tests/97subtests;82cases/314complete-ID capacitypairs incl22frozen,exact hits/spans/guards/index immutability.5028extra host index bytes,0encode index allocations;init-failure/owner/idempotentcleanup pass. No native timing/speedup or production change;prior7.497643%control failure remains deferred.",
+        "evidence":["E111","E112","E113","E114","E115","E116","E117","E118","E119","E120","E121","E122","E123","E124","E125","E126","E127","E128","E129","E130","E131","E132","E133"],
+        "local_observation":"Sole reference wall/cycle diagnostic longworker1pair4 fails2%wall gate at11.264468%;rawcycles11.062746%co-moving,not scheduling/cost cause proof.520encodes/3.4429729s measured spans,3cancelled,claims consumed;55files+5sources/rawstdout/cleanup replay pass. Isolated selector G1retained82cases/314pairs,not timed;CPUtiming deferred.",
         "conditional_prior":{"direction":"unknown including negligible preparation cost","range":"no gain estimate or repeat-rate assumption","interaction":"component latency cannot be projected into decode throughput or HTTP TTFT without matched fractions"},
         "reuse":"Lifecycle/metric separation and exact token-ID observer;not a memoization implementation.",
         "adaptation":"Recipient render/template/tokenizer/NFC/mutable state/capacity must be mapped;no copied Dory timing thresholds as measured effects.",
-        "minimal_matched_test_plan":"E130-E131default-deny live controller CPUqualified:55file pin+5source overlay,atomic one-use campaign/worker claims. Next separate explicit release of sole sealed reference diagnostic if decision-relevant;first failure stops/retains,never retry olddesign or follow with candidate timing. Completed diagnostic not G2RRqualification;no cycles->time or scheduler proof,NO_CHANGE/recipient deferral.",
+        "minimal_matched_test_plan":"E132-E133single diagnostic closed negative and claim consumed;no retry or candidate timing. Next non-timing/frontier rerank;measurement reopening needs distinct decision-specific evidence and independent matched controls,not warmup/threshold search. Raw cycles not elapsed time/cause proof. NO_CHANGE/G2deferred/recipient deferral.",
         "negative_transfer_flags":["unknown_repeat_eligibility","UTF8_not_token_prefix","BPE_boundary_changes","tokenizer_or_NFC_mismatch","cold_init_not_warm_TTFT","CPU_mock_not_CUDA_proof"],
         "prediction_error":null
       }
