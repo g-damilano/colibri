@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-PREFIX-RETENTION-G0-001:new non-timing frontier probe,1CPU native
+descriptor worker/8profiles/48stages,11tests/10subtests. Actualprefix
+source+verbatim mapping/reset confirms highwater retained onshortsave/miss.
+Initial pattern-guard typo rejected before build/worker,retained/repaired
+without model/source changes. No actualCUDA,copyparity,reclamation safety,
+physicalVRAM or performance qualification. E134/E135/M16.
+
 EXP-CPU-TOKENIZE-DUAL-LIVE-001: single actual reference diagnostic,
 1worker/8batches/520encodes,3.4429729s measuredQPCspans;pair4wall11.264468%
 fails2%,rawcycles11.062746% co-moving.55files+5sources/rawstdout/footer/

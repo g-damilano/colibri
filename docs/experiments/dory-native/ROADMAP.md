@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+EXP-PREFIX-RETENTION-G0-001: selected new memory-lifecycle uncertainty
+after CPUtiming deferral. Actualprefix control flow on CPUdescriptors passes
+8profiles/48stages,11tests/10subtests;short-save/miss retain long grown
+ring reservations until explicitfree. No candidate/savings/GPUclaim.
+Next bounded async-retirement/error/eligibility contract before any G1;
+NO_CHANGE remains deployed,old diagnostics not repeated. E134/E135.
+
 EXP-CPU-TOKENIZE-DUAL-LIVE-001: sole sealed diagnostic released once,
 longworker1pair4 maxwall11.264468% fails2%;rawcycles11.062746% co-move.
 3laterworkers cancelled,claim consumed,0candidate/GPU. Close negative,

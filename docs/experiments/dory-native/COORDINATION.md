@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+New prefix-retention G0 uses CPU descriptors only (test COLI_CUDA branch,
+not CUDA backend).1native probe/48stages,11tests/10subtests;0GPU/timing/
+candidate/production changes. Priornoise receipts+consumedclaim unchanged.
+Next retirement/eligibility contract only,no new GPUqueue entry. E134/E135.
+
 Sole dual-counter reference diagnostic closed negative: longworker1pair4
 wall11.264468%>2%,cycles co-moving.3workers cancelled,ownedprocess query
 empty,logs released,claims remain consumed.0candidate/GPU/default changes,

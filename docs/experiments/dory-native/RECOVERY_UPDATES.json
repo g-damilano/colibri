@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-FRONTIER-PREFIX-RETENTION-G0",
+      "path": "docs/experiments/dory-native/frontier-prefix-retention-g0.md",
+      "sha256": "423b140430401610f2a682feb29ce2f0b82cc7a6a502b66e0c31358c5aa6a3b4",
+      "lf_normalized_sha256": "423b140430401610f2a682feb29ce2f0b82cc7a6a502b66e0c31358c5aa6a3b4",
+      "bytes": 9900,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PREFIX-RETENTION-G0-001",
+      "interpretation": "New non-timing memory-lifecycle G0 selected over timing retries. Actualprefix code+CPUdescriptors confirms long high-water retained after shortsave/reset/miss. Not CUDA/byteparity/reclamation safety/physicalVRAM or performance evidence."
+    },
+    {
+      "id": "EVD-FRONTIER-PREFIX-RETENTION-G0-RECEIPT",
+      "path": "docs/experiments/dory-native/frontier-prefix-retention-g0-result.json",
+      "sha256": "0a4e743c9eb420cb2e794b52efee77a6d9d07eda3250a9e0846610a7ef48317a",
+      "lf_normalized_sha256": "0a4e743c9eb420cb2e794b52efee77a6d9d07eda3250a9e0846610a7ef48317a",
+      "bytes": 2896,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PREFIX-RETENTION-G0-001",
+      "interpretation": "11tests/10subtests,1CPU descriptor probe/8profiles/48stages;conditional603990016/226502656retained bytes. Source/artifact/mapping/ID/config hashes replay;initial pattern guard failure before build retained.0GPU/timing/candidate,oldnegative receipts/claim unchanged,NO_CHANGE."
+    },
+    {
       "id": "EVD-TOKENIZER-DUAL-DIAGNOSTIC-LIVE",
       "path": "docs/experiments/dory-native/tokenizer-dual-diagnostic-live.md",
       "sha256": "89ced69affeca354f94af145a8e55a31276b00f62d117ee8d8a209ddb9558e4f",

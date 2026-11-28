@@ -1,5 +1,17 @@
 # Residual frontier: next minimum discriminators
 
+## Current queue
+
+NO_CHANGE remains deployment incumbent. New selected non-timing G0:
+prefix reservation lifecycle,`frontier-prefix-retention-g0.md` (E134/E135).
+Actual prefix code/CPUdescriptors confirm long->short->miss high-water
+retention,8profiles/48stages,11tests/10subtests. Next bounded async-retirement/
+error/eligibility contract before any reclamation candidate. No physical
+VRAM/gain claim,valid checkpoint eviction or GPU/timing run.
+Both CPU negative diagnostics and consumedclaim remain untouched.
+
+## Historical decision sequence (superseded by current queue)
+
 Current: single dual-counter diagnostic closed negative (E132/E133),
 longworker1wall11.264468%>2%,rawcycles11.062746% co-moving,not cause proof.
 Claims consumed,3workers cancelled;do not repeat or time selector.

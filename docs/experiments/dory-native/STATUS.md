@@ -2,6 +2,14 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
+Latest: frontier re-ranked against NO_CHANGE;new prefix high-water G0
+passes11tests/10subtests,actual prefix header+CPUdescriptor backend,
+8profiles/48stages. After long->short->miss,modeled retained payload
+603990016bytes per_loop/226502656last_loop when capacity>window.
+Not physical VRAM/safety/performance proof;next retirement/eligibility
+contract only. Timing failures retained,no retry. E134/E135,
+`frontier-prefix-retention-g0.md`.
+
 Latest: sole dual-counter diagnostic stopped on longworker1,pair4:
 11.264468%wall/11.062746%rawcycle co-moving excursion,wall>2%.
 520reference encodes/3.4429729s measuredspans;3workers cancelled,claims

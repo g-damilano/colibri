@@ -35,6 +35,8 @@
     }
   },
   "evidence": [
+    {"id":"E134","path":"docs/experiments/dory-native/frontier-prefix-retention-g0.md","kind":"frontier_rerank_and_actual_prefix_lifecycle_CPU_G0","scope":"New high-water retention uncertainty,8profiles/48stages on descriptor backend;not CUDA/copy parity/reclamation or measured VRAM"},
+    {"id":"E135","path":"docs/experiments/dory-native/frontier-prefix-retention-g0-result.json","kind":"prefix_retention_source_artifact_and_CPU_test_receipt","scope":"11tests/10subtests;conditional603990016/226502656bytes retained after miss;preflight failure preserved,0timing/GPU/candidate"},
     {"id":"E132","path":"docs/experiments/dory-native/tokenizer-dual-diagnostic-live.md","kind":"negative_actual_reference_wall_cycle_diagnostic","scope":"Sole release,longworker1pair4wall11.264468%>2%,rawcycles11.062746%co-moving;3cancelled,claims consumed,no cause/gain"},
     {"id":"E133","path":"docs/experiments/dory-native/tokenizer-dual-diagnostic-live-result.json","kind":"actual_dual_counter_failure_artifact_replay_receipt","scope":"55files+5sources/rawstdout/footer/signature/cleanup verified;520reference encodes/3.4429729s spans,0retry/candidate/GPU"},
     {"id":"E130","path":"docs/experiments/dory-native/tokenizer-live-controller.md","kind":"default_deny_live_diagnostic_controller_CPU_qualification","scope":"Pinned55files/5source overlay,atomic single-use claims,fixed-budget fail-stop;synthetic/mocked only,no real release"},
@@ -452,6 +454,29 @@
         "adaptation":"Recipient render/template/tokenizer/NFC/mutable state/capacity must be mapped;no copied Dory timing thresholds as measured effects.",
         "minimal_matched_test_plan":"E132-E133single diagnostic closed negative and claim consumed;no retry or candidate timing. Next non-timing/frontier rerank;measurement reopening needs distinct decision-specific evidence and independent matched controls,not warmup/threshold search. Raw cycles not elapsed time/cause proof. NO_CHANGE/G2deferred/recipient deferral.",
         "negative_transfer_flags":["unknown_repeat_eligibility","UTF8_not_token_prefix","BPE_boundary_changes","tokenizer_or_NFC_mismatch","cold_init_not_warm_TTFT","CPU_mock_not_CUDA_proof"],
+        "prediction_error":null
+      },
+      {
+        "id":"M16","name":"Prefix checkpoint high-water reservation lifecycle","layer":"Dory_checkpoint_owner_with_shared_backend_retirement_obligations","owner":"parent CPU-only G0",
+        "sources":[
+          {"path":"c/dory_prefix.h","symbols":["dory_prefix_save","dory_prefix_allocate","dory_prefix_prepare","dory_prefix_invalidate","dory_prefix_free","dory_prefix_device_bytes"]},
+          {"path":"c/dory.h","symbols":["dory_physical","dory_cache_slot","dory_state_reset"]},
+          {"path":"c/dory_cuda_resident.h","symbols":["dory_device_init"]},
+          {"path":"c/cuda_chain.cu","symbols":["cc_buf","cc_free"]},
+          {"path":"c/tools/dory_prefix_retention_g0.py","symbols":["bindings","validate","run"]},
+          {"path":"c/tests/dory_prefix_retention_g0.c","symbols":["main","emit","cc_buf","cc_copy_regions"]}
+        ],
+        "commit_anchor":"98c2efed67eb7e7efc20c336c3ac0240cc2f6cd1",
+        "status":"actual_source_CPU_descriptor_G0_retention_confirmed_no_reclamation_candidate",
+        "dependencies":["prefix feature enabled/resident snapshot ownership","capacity greater than window for ring shadows","successful async retirement before reclaim","valid checkpoint data/capabilities preserved","actual lifecycle eligibility unknown"],
+        "interactions":["per_loop/last_loop unique-slot aliasing","grow/shrink allocation overhead","reset invalidation not release","compute/copy stream users and lost-device cleanup","copy counters versus requested reservation versus physical VRAM"],
+        "evidence":["E134","E135"],
+        "local_observation":"8profiles/48stages,11tests/10subtests. Actualprefix source on CPUdescriptors retains603990016bytes per_loop/226502656last_loop after long->short->miss when capacity>window1024;<=window only10240hidden bytes. Explicitfree zeroes modeled prefix payload. Not CUDA/byteparity/physicalVRAM/safety proof.",
+        "conditional_prior":{"direction":"possible lower retained checkpoint payload only under eligible lifecycle;latency can worsen","range":"no measured savings/gain or eligibility rate","interaction":"synchronizing free/reallocation may erase usefulness;valid cache cannot be dropped"},
+        "reuse":"Source-bound lifecycle observer and memory-unit separation,not an eviction/reclamation implementation.",
+        "adaptation":"Map recipient checkpoint ownership/window/aliasing/allocator/stream failure semantics;do not transplant Dory byte totals.",
+        "minimal_matched_test_plan":"Next bounded non-timing retirement/error/eligibility contract versus NO_CHANGE before G1. Challenge pending users,failed retirement,repeated grow/shrink and valid-prefix preservation. No automatic GPU/timing or recipient run.",
+        "negative_transfer_flags":["descriptor_not_CUDA","requested_payload_not_physical_VRAM","invalid_interval_may_be_brief","valid_prefix_eviction_forbidden","async_users_can_outlive_invalidation","void_free_error_reporting","reallocation_and_stream_sync_cost"],
         "prediction_error":null
       }
   ],

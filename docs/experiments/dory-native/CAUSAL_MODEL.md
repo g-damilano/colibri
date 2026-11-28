@@ -6,6 +6,14 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+H-PREFIX-HIGHWATER G0supported in actual-source/CPUdescriptor scope:
+grown reservations survive shortresave/reset/miss,even with valid=0;
+only explicitprefixfree clears modeled payload.603990016/226502656bytes
+per_loop/last_loop when capacity>1024;<=window only10240hidden bytes.
+Copy counters are not reserve counters. Real invalid-residence/usefulness,
+physicalVRAM and async-safe reclamation unknown;backendfree synchronizes.
+No G1policy selected,no timing retry or gain inferred. E134/E135/M16.
+
 H-WALL-CYCLE-DISSOCIATION live result: offendinglongpair co-moves
 wall11.264468%/rawcycles11.062746%,not dissociated on thatpair.
 Scheduling/allocator/frequency/cache cause remains unproven;no cycles->time.
