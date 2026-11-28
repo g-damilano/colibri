@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+H-ADDED-BYTE-FILTER focused native G1supported: original-index buckets
+preserve82cases'exact hits/spans/314complete-ID capacitypairs;5028byte
+immutable index for Dory,borrowed owner lifecycle/failure tests pass.
+No selector allocation during encode. This is added hoststorage,not a
+memory saving or speedup;native timing/cost fraction/CPUnoise cause unknown.
+G2 remains deferred,production NO_CHANGE. E123–E125.
+
 H-ADDED-BYTE-FILTER G0supported: necessary first-byte predicate with
 preserved native table order yields exact hits/spans and22native/projected/
 frozen IDcapacity pairs;adverse oracle tests pass. Long logical eligible

@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+EXP-CPU-TOKENIZE-SELECTOR-G1-001: contract declared,isolated native stable
+bucket selector implemented;focused G1passes82cases/314IDcapacitypairs and
+32tests/97subtests. Not production-dispatched;NO_CHANGE retained. Next
+design-only distinct independent measurement controls before any G2release;
+do not retry failed CPUdesign or relaxgates. Integration/G3–G5 undone.
+E123–E125; `tokenizer-selector-g1.md`.
+
 EXP-CPU-TOKENIZE-FIRSTBYTE-G0-001: ordered model applicability passes,
 27tests/86subtests incl381exhaustive+128seeded modelcases and native frozen
 order/6traces/22capacity pairs. Next separately scoped isolated native

@@ -2,6 +2,12 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
+Latest: isolated native selector focused G1 passes32tests/97subtests,
+82native cases/314complete-ID capacity pairs incl22frozen pairs. Declared
+immutable borrowed-owner contract,5028byte Dory index,allocation-failure/
+cleanup checks pass. Test-only candidate,production unchanged;G2 deferred,
+no timing retry/gain. E123–E125, `tokenizer-selector-g1.md`.
+
 Latest: ordered first-byte G0model passes27tests/86subtests. Actual native
 1000entry order/6hit-span traces/22complete IDcapacity pairs agree. Long
 5042949->5924eligible comparisons in model only,NOT speedup. No native

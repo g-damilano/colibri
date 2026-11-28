@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-CPU-TOKENIZE-SELECTOR-G1-001: predeclared immutable storage/borrowed
+ownership/order/failure contract;test-only native selector focused G1pass.
+82cases/314pairs,32tests/97subtests,5028Dory index bytes,0index allocations
+during encode. Injected init failure/owner rejection/idempotent cleanup
+passed. No performance/timingretry/GPU/production/default credit. E123–E125.
+
 EXP-CPU-TOKENIZE-FIRSTBYTE-G0-001: untimed Python ordered model+native
 baseline observer/span bridge passes27tests/86subtests.2native processes,
 22reference encodes/22scheduled span replays,6trace matches,1000actual

@@ -1,0 +1,22 @@
+{
+  "experiment_id": "EXP-CPU-TOKENIZE-SELECTOR-G1-001",
+  "baseline_revision": "102728b49b6e537d61ccfb19398d0fb2cd1c9c04",
+  "scope": "Isolated standalone native correctness-only selector,not production integration",
+  "selector": "Stable first-byte buckets over authoritative existing Special indices; no sort/dedup/normalization/cache",
+  "storage": "One checked malloc of (257+nsp)*sizeof(int),257 prefix offsets plus original indices;5028 requested bytes for actual1000entry Dory table",
+  "initialization": "Zero-initialized caller object;validate nonnegative bounded counts/effective lengths/valid IDs/pointers before allocation. Allocation failure leaves empty object,borrowed tokenizer unchanged;live object reinitialization rejected without mutation.",
+  "ownership": "Caller owns index;borrows immutable Tok,Special array and strings. Index immutable after successful init;encode allocates no selector storage. No stored request pointers. Caller must finish encodes then dispose selector before tok_free or mutation;no runtime locking or concurrent mutation support.",
+  "ordering": "Preserve existing index order within each byte bucket,including equal-length and duplicate-content priorities. Empty entries ignored as strict reference does;full byte comparison still required;earliest raw position selected before table priority.",
+  "encoding": "Replace only added-token search in isolated encode copy;dispatch unchanged actual pretokenization/BPE for ordinary spans;same added IDs/capacity emission. Build excludes TOK_NFC,actual serving tokenizer normalizer null. No API or production header edits.",
+  "failures": "Invalid selector/input/owner/capacity returns error before output write. New allocation failure has no live index;dispose is idempotent and releases only owned index,not Tok. Existing downstream BPE allocation failure behavior unchanged,not newly qualified.",
+  "verification": "Strict unchanged tok_encode hit trace and complete output comparisons on frozen inputs and synthetic adverse tables;zero/truncated/exact/slack capacities,head/all-unused-tail guards,index bytes unchanged,ownership failure injection and cleanup;independent Python span oracle",
+  "limits": {"native_cases":100,"input_bytes_per_case":8192,"synthetic_entries_per_case":4096,"build_seconds":60,"self_test_seconds":10,"suite_seconds":30},
+  "timing_runs": 0,
+  "candidate_timing_allowed": false,
+  "failed_reference_controls_retried": false,
+  "GPU_runs": 0,
+  "model_inference": false,
+  "production_mutations": 0,
+  "promotion": false,
+  "following_gate": "G1 correctness only. G2 remains deferred until a distinct justified measurement design independently qualifies controls;no warmup/threshold retry."
+}

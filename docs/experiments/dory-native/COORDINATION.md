@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Isolated native selector G1 complete:1CPU suite+1ownership-selftest process,
+82cases/314reference-selector IDpairs;32tests/97subtests pass. No QPC/GPU/
+model release or production changes. Next independent control design only,
+no automatic campaign/retry;48frozen files remain intact. E123–E125.
+
 First-byte G0model complete:2CPU native processes(export+baseline trace/
 scheduled-span bridge),22reference encodes+22span replays,27tests/86subtests.
 No GPU/timing/candidate or production change;48frozen files intact.

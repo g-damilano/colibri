@@ -1,5 +1,12 @@
 # Residual frontier: next minimum discriminators
 
+Current: isolated native selector focused G1passes82cases/314IDcapacitypairs,
+32tests/97subtests after immutable ownership/failure contract declaration.
+Next distinct independent measurement-control design/CPUqualification
+proposal before any G2release;failedCPUdesign not retried. No production
+integration or timing authorization follows from parity. E123–E125,
+`tokenizer-selector-g1.md`;NO_CHANGE remains installed.
+
 Current: ordered first-byte G0model passes actual native order/hits/spans/
 22complete IDcapacity pairs and adverse oracle cases,27tests/86subtests.
 Next separately declare isolated native G1selector ownership/build/storage/

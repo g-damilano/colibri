@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-TOKENIZER-SELECTOR-G1-CONTRACT",
+      "path": "docs/experiments/dory-native/tokenizer-selector-g1-contract.json",
+      "sha256": "14c2ab4de198c9d58a06913ce0a432c1522e855a648e48d7f1cd616b8d4a9d78",
+      "lf_normalized_sha256": "14c2ab4de198c9d58a06913ce0a432c1522e855a648e48d7f1cd616b8d4a9d78",
+      "bytes": 2715,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-SELECTOR-G1-001",
+      "interpretation": "Declared before implementation/execution:isolated native correctness-only selector,one owned immutable index/borrowed tokenizer lifecycle,stable order,checked failure cleanup,no timing/production integration."
+    },
+    {
+      "id": "EVD-TOKENIZER-SELECTOR-G1",
+      "path": "docs/experiments/dory-native/tokenizer-selector-g1.md",
+      "sha256": "d21462ff0364eaf06748f855ccf2df24ac70082d13bdb44501ec8c149b9f7ec7",
+      "lf_normalized_sha256": "d21462ff0364eaf06748f855ccf2df24ac70082d13bdb44501ec8c149b9f7ec7",
+      "bytes": 9195,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-SELECTOR-G1-001",
+      "interpretation": "Isolated native selector focused G1passes82cases/314complete-ID capacitypairs/exact hits/spans/indeximmutability/failurecleanup.5028extra host indexbytes for Dory,no allocation during encode. No G2/performance/controlretry/GPU/production/default credit."
+    },
+    {
+      "id": "EVD-TOKENIZER-SELECTOR-G1-RECEIPT",
+      "path": "docs/experiments/dory-native/tokenizer-selector-g1-result.json",
+      "sha256": "ba48afc31d1507bdf4fc3b8bb032ca11f8923712ab831e5d3ea09acf021f28c6",
+      "lf_normalized_sha256": "ba48afc31d1507bdf4fc3b8bb032ca11f8923712ab831e5d3ea09acf021f28c6",
+      "bytes": 2914,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-SELECTOR-G1-001",
+      "interpretation": "32tests/97subtests;6frozen+12explicit adverse+64seeded native cases/314pairs,22frozen pairs. Contract/source/image/suite/log identities verified;old48file seal/failed CPUcontrols unchanged. Test-only native candidate,G2 deferred,NO_CHANGE."
+    },
+    {
       "id": "EVD-TOKENIZER-FIRST-BYTE-MODEL",
       "path": "docs/experiments/dory-native/tokenizer-first-byte-model.md",
       "sha256": "d0cf4f146e1b485b0167dbfd32ddf98b22e5311129c66dfeff0c72fbdc065f31",
