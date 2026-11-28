@@ -34,6 +34,12 @@ class CounterSummary(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_metrics(report(METRICS[:-1]))
 
+    def test_extra_metric_is_required_not_silently_dropped(self):
+        metrics = (*METRICS, "smsp__warp_issue_stalled_barrier_per_warp_active.pct")
+        self.assertIn(metrics[-1], parse_metrics(report(metrics), metrics=metrics)[0]["metrics"])
+        with self.assertRaises(ValueError):
+            parse_metrics(report(), metrics=metrics)
+
     def test_non_numeric_counter_rejected(self):
         for value in ("n/a", "nan", "inf", "-1"):
             with self.subTest(value=value), self.assertRaises(ValueError):
@@ -53,6 +59,16 @@ class CounterSummary(unittest.TestCase):
         self.assertEqual(kernel["metrics"][METRICS[0]], {"value": 26432, "unit": "ns"})
         out = out.getvalue().replace("26.432", "29,19")
         self.assertEqual(parse_metrics(out, "eu")[0]["metrics"][METRICS[0]]["value"], 29.19)
+
+    def test_wide_report_retains_launch_resources(self):
+        out = io.StringIO()
+        writer = csv.writer(out, quoting=csv.QUOTE_ALL)
+        writer.writerow(("ID", "Kernel Name", *METRICS, "launch__registers_per_thread"))
+        writer.writerow(("", "", *("ns" for _ in METRICS), "register/thread"))
+        writer.writerow(("0", "matrix<1>", *("1" for _ in METRICS), "40"))
+        kernel = parse_metrics(out.getvalue())[0]
+        self.assertEqual(kernel["resources"]["launch__registers_per_thread"],
+                         {"value": 40, "unit": "register/thread"})
 
     def test_application_json_ignores_profiler_messages(self):
         self.assertEqual(application_results(

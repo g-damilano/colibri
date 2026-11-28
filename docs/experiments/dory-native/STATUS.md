@@ -88,18 +88,20 @@ configuration qualification still remain.
 
 Next concrete priorities:
 
-1. Reprofile the retained default, then test removal of repeated Q5_K input
-   group sums while preserving their exact addition order. Prefer reusing
-   existing shared-layout padding over increasing shared memory or lowering
-   row reuse; reject if synchronization/storage costs erase the gain.
+1. The shared-padding sum strategy below is rejected. Keep the fastest
+   validated kernel; further decoder work must avoid increasing cache
+   requests, not merely reduce instruction count or increase occupancy.
 2. Establish a precision-controlled GPU reference without a complete second
    packed GPU copy; measure actual VRAM admission and reject insufficient
-   capacity rather than reducing depth/precision/context.
+   capacity rather than reducing depth/precision/context. Reusing the resident
+   schedule with pre-expanded F32 linear tensors and original, exactly
+   decoded embedding storage is a candidate; disable any three-part TF32
+   path explicitly and validate the different reduction tree before timing.
 3. Constrained-VRAM transfer scheduling, wider compatible configurations and
    quantizations, arithmetic/hardware bounds and real agent latency remain
    outstanding. Linux/CUDA/upstream gates and human review precede any PR.
 
-### Retained-default reprofile and input-sum reuse trial
+### Retained-default reprofile and rejected input-sum reuse
 
 Three new alternating trace-free/CUPTI pairs per workload pass complete-logit
 identity, with zero dropped/error records. `resident-cupti-specialized.json`.
@@ -127,12 +129,38 @@ increase/change; an additional block barrier and shared reads must pay off
 in trace-free measurements. `COLI_CUDA_BD_FLOAT_SUMS=1` enables both row modes;
 `decode` / `prefill` isolate them. **Default remains off**.
 
-The strict private candidate build passes. Layout/parser tests pass **10 tests,
-32 subtests**, proving padding bounds/non-aliasing and distinct sum-load banks
-for varied compatible dimensions; these are not GPU numerical evidence.
-The reused benchmark tool now supports an explicit `--selector`, avoiding
-duplicated measurement code. Six-repetition full-logit NVIDIA/throughput gates
-for this new candidate are running; no numerical or performance win is claimed.
+The strict private candidate build passes, as do **16 NVIDIA comparisons** and
+bitwise-complete benchmark logits. Six rotating-order repetitions decisively
+reject the performance hypothesis: decode baseline/control/cache
+**32.0552 / 32.1492 / 27.2434 tok/s** (**15.0% regression** against retained
+baseline); prefill **94.4480 / 94.1532 / 88.8739** (**5.9% regression**).
+`exact-float-sums-v1.json`. The slower cache was removed from production source;
+normalized source matches both `1755be9a` and its validated build. An initial
+raw-byte check caught only mixed Git/Windows line-ending differences, not a
+code difference; the normalized equality check passes.
+
+Two eight-kernel traces and same-backend one-kernel control/cache diagnostics
+all pass complete-logit identity. `exact-matrix-counters-sums-{decode,prefill}-v1.json`,
+`exact-sums-stalls-{0,1}-v1.json`, `exact-sums-local-{0,1}-v1.json`.
+For the selected Q5_K decode matrix, instructions fall 12,830,720 → 12,077,056
+and active-warps fraction rises **54.17% → 92.42%**, but time grows
+**27.072 → 40.896 us**. Dynamic shared allocation is unchanged at 11,536 bytes;
+registers fall 64 → 40. Shared read wavefronts rise 330,367 → 393,282,
+while shared load bank conflicts fall 2,687 → 66.
+
+Crucially, **L2 sector requests rise 475,136 → 3,637,678**, despite similar
+DRAM bytes; this candidate introduces substantial internal cache traffic.
+Local-memory load/store sectors are zero in both cases, ruling out a simple
+spilling explanation. Barrier-stall fraction actually falls 2.52% → 1.24%;
+do not attribute the slowdown solely to the extra barrier or occupancy.
+MIO-throttle / short-scoreboard fractions rise 0.32% → 1.21% /
+2.68% → 3.96%. These are selected-kernel diagnostics with uncontrolled clocks,
+not whole-model traffic or a proof of one exclusive cause.
+
+Layout/expanded-counter-parser tests now pass **12 tests, 32 subtests**,
+including requested-extra-counter completeness and launch-resource parsing.
+Layout proofs are not GPU numerical evidence. The reused benchmark tool
+supports an explicit `--selector`, avoiding duplicated measurement code.
 The source-only trial is retained in `exact-float-sums-v1.patch`; apply with
 `git apply --unidiff-zero` against `1755be9a` (applicability checked privately).
 

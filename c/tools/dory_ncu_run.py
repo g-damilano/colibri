@@ -23,6 +23,12 @@ METRICS = (
     "dram__throughput.avg.pct_of_peak_sustained_elapsed",
     "sm__warps_active.avg.pct_of_peak_sustained_active",
 )
+RESOURCES = (
+    "launch__registers_per_thread", "launch__registers_per_thread_allocated",
+    "launch__shared_mem_per_block", "launch__shared_mem_per_block_dynamic",
+    "launch__shared_mem_per_block_allocated", "launch__occupancy_limit_registers",
+    "launch__occupancy_limit_shared_mem", "launch__occupancy_limit_warps",
+)
 
 
 def digest(path):
@@ -41,7 +47,7 @@ def counter_number(text, number_format):
     return value
 
 
-def parse_metrics(text, number_format="en"):
+def parse_metrics(text, number_format="en", metrics=METRICS):
     lines = text.splitlines()
     start = next((i for i, line in enumerate(lines) if line.startswith('"ID",')), None)
     if start is None:
@@ -59,7 +65,7 @@ def parse_metrics(text, number_format="en"):
         kernel = kernels.setdefault(key, {
             "id": key, "name": row["Kernel Name"],
             "grid": row.get("Grid Size"), "block": row.get("Block Size"),
-            "metrics": {},
+            "metrics": {}, "resources": {},
         })
         if "Metric Name" in row:
             if row["Metric Name"]:
@@ -68,16 +74,22 @@ def parse_metrics(text, number_format="en"):
                     "unit": row["Metric Unit"],
                 }
         else:
-            for metric in METRICS:
+            for metric in metrics:
                 if metric in row:
                     kernel["metrics"][metric] = {
+                        "value": counter_number(row[metric], number_format),
+                        "unit": units.get(metric),
+                    }
+            for metric in RESOURCES:
+                if row.get(metric):
+                    kernel["resources"][metric] = {
                         "value": counter_number(row[metric], number_format),
                         "unit": units.get(metric),
                     }
     if not kernels:
         raise ValueError("no kernel counter records")
     for kernel in kernels.values():
-        if any(m not in kernel["metrics"] for m in METRICS):
+        if any(m not in kernel["metrics"] for m in metrics):
             raise ValueError("missing requested kernel counters")
     return list(kernels.values())
 
@@ -121,6 +133,8 @@ def main():
     selection.add_argument("--default-format", action="store_true",
                            help="Leave the format selector unset to verify the engine default")
     p.add_argument("--input-sums", choices=("0", "1", "decode", "prefill", "default"), default="0")
+    p.add_argument("--extra-metric", action="append", default=[],
+                   help="Additional explicit Nsight counter; repeat as needed")
     p.add_argument("--kernel", required=True, help="Nsight kernel filter, e.g. regex:bd_gemv_f_k")
     p.add_argument("--skip", type=int, required=True, help="Matching launches before selected ROI")
     p.add_argument("--count", type=int, default=8)
@@ -129,6 +143,7 @@ def main():
     p.add_argument("--summarize-existing", action="store_true",
                    help="Parse completed captures without repeating GPU work")
     args = p.parse_args()
+    metrics = tuple(dict.fromkeys((*METRICS, *args.extra_metric)))
     if args.tokens < 1 or args.context <= args.tokens or args.skip < 0 or args.count < 1:
         p.error("invalid token/context/launch bounds")
     if not args.summarize_existing:
@@ -150,7 +165,7 @@ def main():
         "--pipeline-boost-state", "dynamic",
         "--kernel-name-base", "demangled", "--kernel-name", args.kernel,
         "--launch-skip", str(args.skip), "--launch-count", str(args.count),
-        "--metrics", ",".join(METRICS), "--csv", "--page", "raw",
+        "--metrics", ",".join(metrics), "--csv", "--page", "raw",
         "--print-units", "base", "--log-file", str(counters),
     ]
     if not args.summarize_existing:
@@ -164,7 +179,7 @@ def main():
     if not results or any(r["final_logits_fnv1a64"] != reference["final_logits_fnv1a64"]
                           for r in results):
         raise AssertionError("profiled application final-logit checksum mismatch/missing")
-    kernels = parse_metrics(counters.read_text(encoding="utf-8-sig"), args.number_format)
+    kernels = parse_metrics(counters.read_text(encoding="utf-8-sig"), args.number_format, metrics)
     if len(kernels) != args.count:
         raise AssertionError(f"expected {args.count} selected launches, got {len(kernels)}")
     result = {
@@ -179,6 +194,7 @@ def main():
         "replay": "application/strict", "cache_control": "none",
         "clock_control": "none", "pipeline_boost_state": "dynamic",
         "number_format": args.number_format,
+        "requested_metrics": list(metrics),
         "profiled_application_results": len(results), "baseline": reference,
         "profiled_final_logits_match": True, "kernels": kernels,
         "interpretation": "Selected kernel counters under strict application replay; caches are not flushed and clocks are not locked. Not whole-model traffic, agent latency, or production throughput. Baseline is trace-free; profiler runtime is not a throughput measurement.",

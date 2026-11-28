@@ -1,0 +1,447 @@
+{
+  "passed": true,
+  "engine_sha256": "60e2edca2db4750ef6c405e78bd1cdf8dc554152fff3cd4082b21b13a383b06d",
+  "backend_sha256": "54cf49a920bf28aa8c0775977e65fec471902db0ec2e56cdbee3564593b47171",
+  "ncu_sha256": "3bc23637b929990c22fb23edb0163ed7dcc24f635e84e4a798e7f6dc87e32ed9",
+  "checkpoint": "NVIDIA-Nemotron-Labs-Dory1.0-4B-Q5_K_M.gguf",
+  "loops": 4,
+  "cache": "per_loop",
+  "tokens": 2,
+  "context": 256,
+  "prefill": false,
+  "prefill_batch": 8,
+  "static_format_requested": null,
+  "input_sums_requested": "1",
+  "kernel_filter": "regex:bd_gemv_f_(k|fixed_k|sums_k)",
+  "launch_skip": 769,
+  "launch_count": 8,
+  "replay": "application/strict",
+  "cache_control": "none",
+  "clock_control": "none",
+  "pipeline_boost_state": "dynamic",
+  "number_format": "eu",
+  "profiled_application_results": 8,
+  "baseline": {
+    "loops": 4,
+    "cache": "per_loop",
+    "context": 256,
+    "tokens": 2,
+    "warmup_tokens": 1,
+    "load_seconds": 1.1761602,
+    "cold_forward_seconds": 0.0776699,
+    "forward_seconds": 0.0734811,
+    "tokens_per_second": 27.2178832,
+    "mean_inter_token_ms": 36.74055,
+    "min_inter_token_ms": 36.0579,
+    "max_inter_token_ms": 37.4232,
+    "matvec_seconds": 0,
+    "non_matvec_seconds": 0.0734811,
+    "matvec_calls": 1538,
+    "activation_h2d_bytes": 0,
+    "activation_d2h_bytes": 1048576,
+    "logical_matrix_bytes_per_token": 6835240960,
+    "gpu_tensor_count": 290,
+    "gpu_tensor_bytes": 3663134720,
+    "host_kv_bytes": 0,
+    "output_projection_calls": 2,
+    "logical_matrix_bytes_total": 13670481920,
+    "final_logits_fnv1a64": "cfc2e702b1518cc9",
+    "final_logit0": -1.68469083,
+    "execution": "resident",
+    "device_kv_bytes": 201326592,
+    "matrix_api_timing_available": false,
+    "chain_waits": 2,
+    "chain_ops": 5412,
+    "latency_samples": "synchronous-logits",
+    "device_timing_enabled": false,
+    "device_stream_intervals_ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "device_stream_interval_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "device_timing_bucket_order": [
+      "embedding",
+      "matrix",
+      "normalization",
+      "pointwise",
+      "rope",
+      "attention",
+      "residual",
+      "copy"
+    ],
+    "prefill_requested": false,
+    "prefill_span_seconds": 0,
+    "prefill_batch_capacity": 8
+  },
+  "profiled_final_logits_match": true,
+  "kernels": [
+    {
+      "id": "0",
+      "name": "void bd_gemv_f_sums_k<1, 113>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(512, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 39648.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 7232000.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 0.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 3641009.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 93.61,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 12077056.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 36.19,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 19.29,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 92.9,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "id": "1",
+      "name": "void bd_gemv_f_sums_k<1, 113>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(128, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 10272.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 1803008.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 0.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 90074.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 36.68,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 3019264.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 35.11,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 18.57,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 25.05,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "id": "2",
+      "name": "void bd_gemv_f_k<1>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(128, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 11552.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 2220288.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 0.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 115188.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 40.47,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 3201536.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 34.98,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 20.41,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 24.19,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "id": "3",
+      "name": "void bd_gemv_f_sums_k<1, 113>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(512, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 40096.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 7209472.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 0.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 3630825.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 93.88,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 12077056.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 37.51,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 19.0,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 92.89,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "id": "4",
+      "name": "void bd_gemv_f_sums_k<1, 113>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(320, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 23872.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 7209216.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 0.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 1399291.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 83.91,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 9994240.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 50.77,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 31.94,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 59.75,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "id": "5",
+      "name": "void bd_gemv_f_sums_k<1, 113>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(896, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 57952.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 12615936.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 0.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 5439456.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 93.2,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 21134848.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 45.3,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 23.02,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 86.13,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "id": "6",
+      "name": "void bd_gemv_f_sums_k<1, 113>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(896, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 56768.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 12615936.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 0.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 5378216.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 93.16,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 21134848.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 44.55,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 23.51,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 88.02,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "id": "7",
+      "name": "void bd_gemv_f_k<1>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(320, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 45152.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 15053312.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 246784.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 829162.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 43.55,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 18327040.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 46.71,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 35.83,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 39.24,
+          "unit": "%"
+        }
+      }
+    }
+  ],
+  "interpretation": "Selected kernel counters under strict application replay; caches are not flushed and clocks are not locked. Not whole-model traffic, agent latency, or production throughput. Baseline is trace-free; profiler runtime is not a throughput measurement."
+}

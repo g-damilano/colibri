@@ -49,6 +49,26 @@ patches and structured summaries; v2's zero-context patch requires
 default integer-activation bit comparisons and Dory's exact-mode checks are
 run with their appropriate settings, without suppressing the failed attempt.
 
+## Rejected shared-padding input sums
+
+The later Q5_K shared-padding input-sum trial is **rejected**, not a retained
+optimization. It passes 16 NVIDIA comparisons and bitwise benchmark logits,
+but six rotating-order repetitions measure decode **32.0552 → 27.2434 tok/s**
+(-15.0%), prefill **94.4480 → 88.8739** (-5.9%). The validated format-specialized
+production source was restored; trial source/results remain archived.
+`exact-float-sums-v1.json` / `.patch`.
+
+One same-backend Q5_K decode matrix executes fewer instructions
+(12.831M → 12.077M), with more active warps (54.17% → 92.42%) and fewer
+registers (64 → 40), yet grows 27.072 → 40.896 us. Shared-memory bytes are
+unchanged. Shared read wavefronts increase 330,367 → 393,282, and L2 requests
+475,136 → 3,637,678 sectors, despite similar DRAM bytes. Local load/store
+sectors stay zero; barrier-stall percentage decreases. Thus neither "more
+occupancy is faster" nor a simple spilling/barrier explanation fits the data.
+The whole candidate worsens internal cache traffic; exclusive causality is
+not established. `exact-sums-stalls-{0,1}-v1.json`,
+`exact-sums-local-{0,1}-v1.json`. Raw traces stay private.
+
 ## Historical hardware-counter gate (now resolved)
 
 The user subsequently enabled access; successful authorization and actual
