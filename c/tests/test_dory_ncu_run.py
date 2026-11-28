@@ -1,12 +1,14 @@
 """Counter summaries must reject missing or invalid evidence."""
 import csv
 import io
+import os
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from dory_ncu_run import METRICS, application_results, parse_metrics
+from dory_ncu_run import METRICS, application_results, parse_metrics, profiling_environment
 
 
 def report(metrics=METRICS, value="1,024"):
@@ -56,6 +58,21 @@ class CounterSummary(unittest.TestCase):
         self.assertEqual(application_results(
             '==PROF== pass 1\n{"loops":4,"final_logits_fnv1a64":"abc"}\n'),
             [{"loops": 4, "final_logits_fnv1a64": "abc"}])
+
+    def test_profile_selection_is_explicit_without_mutating_parent(self):
+        with patch.dict(os.environ, {"COLI_CUDA_BD_FLOAT_STATIC": "inherited",
+                                     "DORY_ACTIVITY_DLL": "subscriber",
+                                     "DORY_ACTIVITY_OUT": "private",
+                                     "DORY_CUDA_TIMING": "1"}):
+            self.assertEqual(profiling_environment()["COLI_CUDA_BD_FLOAT_STATIC"], "0")
+            self.assertEqual(profiling_environment(True)["COLI_CUDA_BD_FLOAT_STATIC"], "1")
+            env = profiling_environment(default_format=True)
+            self.assertNotIn("COLI_CUDA_BD_FLOAT_STATIC", env)
+            self.assertNotIn("DORY_ACTIVITY_DLL", env)
+            self.assertNotIn("DORY_ACTIVITY_OUT", env)
+            self.assertEqual(env["DORY_CUDA_TIMING"], "0")
+            self.assertEqual(os.environ["COLI_CUDA_BD_FLOAT_STATIC"], "inherited")
+            self.assertEqual(os.environ["DORY_ACTIVITY_DLL"], "subscriber")
 
 
 if __name__ == "__main__":

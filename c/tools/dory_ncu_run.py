@@ -87,6 +87,18 @@ def application_results(text):
             if line.startswith('{"loops":')]
 
 
+def profiling_environment(static_format=False, default_format=False):
+    env = dict(os.environ, GQ_EXACT="1", DORY_CUDA_RESIDENT="1",
+               DORY_PREFILL_BATCH="8", DORY_CUDA_TIMING="0",
+               COLI_CUDA_BD_FLOAT_STATIC="1" if static_format else "0")
+    if default_format:
+        env.pop("COLI_CUDA_BD_FLOAT_STATIC", None)
+    for name in ("DORY_ACTIVITY_DLL", "DORY_ACTIVITY_OUT",
+                 "COLI_CUDA_BD_FLOAT_NR", "COLI_CUDA_BD_FLOAT_X"):
+        env.pop(name, None)
+    return env
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--ncu", type=Path, required=True)
@@ -99,8 +111,11 @@ def main():
     p.add_argument("--tokens", type=int, default=8)
     p.add_argument("--context", type=int, default=256)
     p.add_argument("--prefill", action="store_true")
-    p.add_argument("--static-format", action="store_true",
-                   help="Enable the candidate's constant-format float decoder")
+    selection = p.add_mutually_exclusive_group()
+    selection.add_argument("--static-format", action="store_true",
+                           help="Enable the candidate's constant-format float decoder")
+    selection.add_argument("--default-format", action="store_true",
+                           help="Leave the format selector unset to verify the engine default")
     p.add_argument("--kernel", required=True, help="Nsight kernel filter, e.g. regex:bd_gemv_f_k")
     p.add_argument("--skip", type=int, required=True, help="Matching launches before selected ROI")
     p.add_argument("--count", type=int, default=8)
@@ -113,12 +128,7 @@ def main():
         p.error("invalid token/context/launch bounds")
     if not args.summarize_existing:
         args.scratch.mkdir(parents=True, exist_ok=False)
-    env = dict(os.environ, GQ_EXACT="1", DORY_CUDA_RESIDENT="1",
-               DORY_PREFILL_BATCH="8", DORY_CUDA_TIMING="0",
-               COLI_CUDA_BD_FLOAT_STATIC="1" if args.static_format else "0")
-    for name in ("DORY_ACTIVITY_DLL", "DORY_ACTIVITY_OUT",
-                 "COLI_CUDA_BD_FLOAT_NR", "COLI_CUDA_BD_FLOAT_X"):
-        env.pop(name, None)
+    env = profiling_environment(args.static_format, args.default_format)
     app = [str(args.engine.resolve()), str(args.model.resolve()), str(args.loops),
            args.cache, str(args.context), str(args.tokens)]
     if args.prefill:
@@ -158,7 +168,7 @@ def main():
         "ncu_sha256": digest(args.ncu), "checkpoint": args.model.name,
         "loops": args.loops, "cache": args.cache, "tokens": args.tokens,
         "context": args.context, "prefill": args.prefill, "prefill_batch": 8,
-        "static_format_requested": args.static_format,
+        "static_format_requested": None if args.default_format else args.static_format,
         "kernel_filter": args.kernel, "launch_skip": args.skip, "launch_count": args.count,
         "replay": "application/strict", "cache_control": "none",
         "clock_control": "none", "pipeline_boost_state": "dynamic",

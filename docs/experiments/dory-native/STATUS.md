@@ -87,10 +87,46 @@ preclude treating separate replay timing as a trace-free speedup claim.
 
 The revised candidate restricts specialization to multi-row Q5_K/Q6_K,
 shares the arithmetic body and restores original generic kernel names for
-serial execution. Its strict private build is running. It must pass new
-numerical gates and longer six-repetition decode/prefill comparisons before
-promotion; production default remains generic. No final candidate performance
-qualification is claimed.
+serial execution. Its strict build and **16 NVIDIA comparisons** pass. Six
+rotating-order repetitions with **32 decode tokens** measure baseline /
+fresh generic / specialized decode **32.1895 / 32.0981 / 32.1977 tok/s**;
+64-position batch-8 prefill **86.0411 / 85.9575 / 94.2951 tok/s**.
+Thus prefill gains **9.59%**, while longer decode is unchanged, with bitwise
+invariant complete final logits. `exact-float-static-v2.json` and its exact
+source-only patch retain the tested default-off revision. Apply this
+zero-context patch with `git apply --unidiff-zero` against `561bb87f`;
+applicability was checked in a private source-only directory.
+
+The final build changes only the host selector default: multi-row exact
+Q5_K/Q6_K specialization on, `COLI_CUDA_BD_FLOAT_STATIC=0` retaining the generic
+reference. Serial decode and unsupported format fallbacks are unchanged.
+This final build must still pass default-selection primitive/numerical/API/
+wrapped-context gates before committing the production kernel change. Its
+strict private compilation passes. The final, selector-unset gate sequence is
+running serially, including fresh 16-case NVIDIA/longer throughput comparisons,
+both-cache HTTP/gateway checks, wrapped prefix state and actual default-kernel
+counters. CPU tool/launcher regression after the profiling selector changes:
+**40 passed, 11 subtests passed**. The published production branch still
+contains the original CUDA header at this checkpoint.
+
+Independent metadata-only reference budgeting now records **3,975,229,440
+parameter elements**, **15,900,917,760 bytes** for all weights materialized as
+FP32 versus **3,665,387,520 packed tensor bytes**.
+`reference-storage-budget.json`. Keeping both complete representations on the
+GPU would require **19,566,305,280 bytes**, exceeding this device's
+17,066,360,832 bytes before KV/runtime/display allocations. An FP32 GPU
+reference must avoid that duplication and admit actual remaining reservations.
+No weights were read/materialized/copied by this header/index analysis.
+
+The existing NVIDIA runner remains explicitly CPU-only. Read-only review of
+reference revision `8481bd0fde646c3f0423cd09320fe9b85b5fb0a5` also finds that
+the CUDA backend creates cuBLAS handles with TF32 math enabled
+(`ggml/src/ggml-cuda/common.cuh`), and rejects explicit F32-src1 matmul
+requirements on Ampere-and-newer (`ggml-cuda.cu` supports-op precision check).
+Simply enabling GPU layers or requesting F32 accumulation is therefore not
+proof of arithmetic-equivalent GPU execution; actual activation/math policy,
+normalization/softmax precision, numerical gates and absence of CPU fallback
+must be verified. No vendor source or read-only reference checkout was changed.
 `c/tools/dory_float_static_run.py` compares unchanged baseline, fresh generic
 and specialized candidate modes against existing independent NVIDIA vectors,
 then rotates trace-free benchmark order. Reject or retain only after gates.

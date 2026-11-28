@@ -1,0 +1,44 @@
+--- a/c/cuda_bd.cuh
++++ b/c/cuda_bd.cuh
+@@ -1588,3 +1588,4 @@
+-template <int NR>
+-__global__ static void __launch_bounds__(256) bd_gemv_f_k(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
+-        const bd_u32 *__restrict__ tab, int fmt, int I, int O, int rowWords, int S, int nr) {
++template <int NR, int FMT>
++__device__ __forceinline__ void bd_gemv_f_body(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
++        const bd_u32 *__restrict__ tab, int format, int I, int O, int rowWords, int S, int nr) {
++    const int fmt = FMT ? FMT : format;
+@@ -1654,0 +1656,11 @@
++template <int NR>
++__global__ static void __launch_bounds__(256) bd_gemv_f_k(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
++        const bd_u32 *__restrict__ tab, int fmt, int I, int O, int rowWords, int S, int nr) {
++    bd_gemv_f_body<NR, 0>(y, x, W, tab, fmt, I, O, rowWords, S, nr);
++}
++template <int NR, int FMT>
++__global__ static void __launch_bounds__(256) bd_gemv_f_fixed_k(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
++        const bd_u32 *__restrict__ tab, int fmt, int I, int O, int rowWords, int S, int nr) {
++    bd_gemv_f_body<NR, FMT>(y, x, W, tab, fmt, I, O, rowWords, S, nr);
++}
++
+@@ -1875,0 +1888,8 @@
++template <int NR, int FMT>
++static int bd_gemv_f_fixed_launch(float *y, const float *x, const bd_u32 *W, const bd_u32 *tab, int I, int O, int rowWords, int S,
++                                int nr, dim3 g, size_t sm, size_t smem_max, cudaStream_t st) {
++    static unsigned raised;
++    bd_smem_raise((const void *)bd_gemv_f_fixed_k<NR, FMT>, sm, smem_max, &raised);
++    coli_launch(bd_gemv_f_fixed_k<NR, FMT>, g, 256, sm, st, y, x, W, tab, FMT, I, O, rowWords, S, nr);
++    return 1;
++}
+@@ -1884,0 +1905,12 @@
++    /* Diagnostic candidate: constant-fold format decoding without changing the
++     * float accumulation tree, packed weights, activation precision or layout.
++     * Only multi-row execution showed a benefit; serial decode retains the
++     * original generic kernel name/path. Default remains unchanged. */
++    static const bool fixed = []() {
++        const char *v = getenv("COLI_CUDA_BD_FLOAT_STATIC");
++        return v && !strcmp(v, "1");
++    }();
++    if (fixed && nr > 1 && fmt == 113)
++        return bd_gemv_f_fixed_launch<BD_GEMV_NR, 113>(y, x, W, tab, I, O, rowWords, S, nr, g, sm, smem_max, st);
++    if (fixed && nr > 1 && fmt == 114)
++        return bd_gemv_f_fixed_launch<BD_GEMV_NR, 114>(y, x, W, tab, I, O, rowWords, S, nr, g, sm, smem_max, st);

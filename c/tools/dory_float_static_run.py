@@ -33,6 +33,8 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--decode-tokens", type=int, default=8)
+    p.add_argument("--candidate-default", action="store_true",
+                   help="Qualify the candidate with the format selector unset")
     args = p.parse_args()
     if args.repeats < 3 or not 1 <= args.decode_tokens < 256:
         p.error("at least three repetitions and 1..255 decode tokens required")
@@ -44,7 +46,8 @@ def main():
     configs = [
         ("baseline", args.baseline, args.baseline_harness, False),
         ("candidate_generic", args.candidate, args.candidate_harness, False),
-        ("candidate_static", args.candidate, args.candidate_harness, True),
+        ("candidate_default" if args.candidate_default else "candidate_static",
+         args.candidate, args.candidate_harness, None if args.candidate_default else True),
     ]
     result = {"passed": False, "quality": [], "performance": [], "summary": [],
               "limits": {"max_error": .001, "max_rmse": .0001,
@@ -55,6 +58,8 @@ def main():
         env = dict(os.environ, GQ_EXACT="1", DORY_CUDA_RESIDENT="1",
                    DORY_CUDA_TIMING="0", DORY_PREFILL_BATCH="8",
                    COLI_CUDA_BD_FLOAT_STATIC="1" if config[3] else "0")
+        if config[3] is None:
+            env.pop("COLI_CUDA_BD_FLOAT_STATIC", None)
         for key in ("DORY_ACTIVITY_DLL", "DORY_ACTIVITY_OUT",
                     "COLI_CUDA_BD_FLOAT_NR", "COLI_CUDA_BD_FLOAT_X"):
             env.pop(key, None)
@@ -116,6 +121,7 @@ def main():
             print(json.dumps(row), flush=True)
         save()
     result.update(passed=True, repetitions=args.repeats, decode_tokens=args.decode_tokens,
+        candidate_default_selection=args.candidate_default,
         candidate_header_sha256=digest(args.header),
         binaries={name: {"engine": digest(engine),
                          "backend": digest(engine.parent/"coli_cuda.dll"),

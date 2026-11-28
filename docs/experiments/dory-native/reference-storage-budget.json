@@ -1,0 +1,32 @@
+{
+  "checkpoint": "NVIDIA-Nemotron-Labs-Dory1.0-4B-Q5_K_M.gguf",
+  "header_only_analysis": true,
+  "tensor_count": 507,
+  "parameter_elements": 3975229440,
+  "all_weights_fp32_bytes": 15900917760,
+  "matrix_fp32_bytes": 15896412160,
+  "packed_tensor_bytes": 3665387520,
+  "ggml_type_groups": {
+    "30": {
+      "tensors": 219,
+      "elements": 672215040,
+      "packed_bytes": 1344430080
+    },
+    "13": {
+      "tensors": 252,
+      "elements": 2925527040,
+      "packed_bytes": 2011299840
+    },
+    "14": {
+      "tensors": 36,
+      "elements": 377487360,
+      "packed_bytes": 309657600
+    }
+  },
+  "interpretation": "Metadata-derived storage budget only, not a GPU performance bound or an arithmetic-equivalent GPU reference result. FP32 materialization changes storage, not activation precision; no weight data read/copied/materialized by this analysis.",
+  "source": "Original GGUF metadata/tensor index; original checkpoint unchanged",
+  "simultaneous_packed_plus_fp32_bytes": 19566305280,
+  "hardware_total_bytes_from_prior_ncu": 17066360832,
+  "fp32_weights_headroom_before_kv_runtime_display_bytes": 1165443072,
+  "reference_status": "Not implemented or benchmarked. An all-FP32 reference must avoid simultaneously retaining a complete packed GPU copy, and must admit actual KV/runtime/display reservations; no model file materialization is authorized or needed."
+}
