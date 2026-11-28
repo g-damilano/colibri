@@ -1,0 +1,67 @@
+{
+  "schema": "dory-frontier-scenarios/v1",
+  "passed": true,
+  "source_receipt": "fast-combined-g4-acceptance-cupti.json",
+  "source_lf_sha256": "bf223390e346339300d71bd6112842f47da1e9ccbebec543ebdcdb8acce831e0",
+  "extractor_sha256": "def585df43eac4f670668051bf43de5db5624d29a83b7f3375f3237f8cdbc75b",
+  "model_sha256": "96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0",
+  "engine_sha256": "0ba2960d721f93a654a8f9e010abeb62ff7c8820e047f8c1ebc0cca24fb14257",
+  "backend_sha256": "1233173adb8c987526e8358b19b8b29b30f29c50bd54548b86ddabc40252f33c",
+  "blocks": [
+    {
+      "block": "decode",
+      "scope": {
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "tokens": 8,
+        "logits_hash": "e490d28e0647f5e3"
+      },
+      "traced_runs": 3,
+      "untraced_runs": 3,
+      "matrix_fraction_of_kernel_sum": 0.7499134130949724,
+      "matrix_fraction_of_traced_roi": 0.5343814027491373,
+      "packed_q5_fraction_of_traced_roi": 0.44645932590166726,
+      "kernel_union_fraction_of_traced_roi": 0.712590805041996,
+      "uncovered_roi_fraction_not_removable_host_budget": 0.287409194958004,
+      "traced_to_untraced_forward_ratio": 1.1003417066863688,
+      "conditional_throughput_change_percent": {
+        "all_matrix_10_percent_faster": 5.106066094263273,
+        "all_matrix_20_percent_faster": 9.777144036686437,
+        "packed_q5_10_percent_faster": 4.230422184257243,
+        "packed_q5_20_percent_faster": 8.039183506550152
+      }
+    },
+    {
+      "block": "prefill",
+      "scope": {
+        "loops": 4,
+        "cache": "per_loop",
+        "context": 256,
+        "tokens": 64,
+        "logits_hash": "d8000ac07c436af6"
+      },
+      "traced_runs": 3,
+      "untraced_runs": 3,
+      "matrix_fraction_of_kernel_sum": 0.7631186720201771,
+      "matrix_fraction_of_traced_roi": 0.6755441663666051,
+      "packed_q5_fraction_of_traced_roi": 0.5890720434381203,
+      "kernel_union_fraction_of_traced_roi": 0.8852413014325293,
+      "uncovered_roi_fraction_not_removable_host_budget": 0.11475869856747067,
+      "traced_to_untraced_forward_ratio": 1.0239864046632754,
+      "conditional_throughput_change_percent": {
+        "all_matrix_10_percent_faster": 6.543145491173719,
+        "all_matrix_20_percent_faster": 12.687571978705204,
+        "packed_q5_10_percent_faster": 5.65820881573611,
+        "packed_q5_20_percent_faster": 10.886710157058133
+      }
+    }
+  ],
+  "limits": [
+    "Historical short-context trace, not current installed HTTP workload.",
+    "Amdahl scenarios assume serial contribution unchanged except target.",
+    "Traced overhead and concurrency prevent treating these as predictions or ceilings.",
+    "Group budgets overlap subsets; never add matrix and packed-Q5 scenarios.",
+    "No hardware roofline, recipient gain or transfer search saving measured."
+  ]
+}

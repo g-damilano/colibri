@@ -89,11 +89,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
-1. **Q norm/scale epilogue:** standalone 280 bitwise cases/24 invalid cases
-   passed. Optional-ABI integration is isolated; actual-chain/full-model parity
-   and parent-controlled short/long G2 remain pending at this snapshot.
-   Main `q-norm-scale-integration-g1.md` is an integration report, not a completed
-   device/inference run. Accept or stop based on new identity-pinned evidence.
+Current ranking and bounded experiment: **[FRONTIER_NEXT.md](FRONTIER_NEXT.md)**.
+Historical snapshot chronology remains in`RECOVERY_INDEX.json`.
+
+1. **Q norm/scale epilogue:** integrated actual-chain/full-model G1 now passes;
+   initial small G2 remains exploratory. NO_CHANGE retained, G3–G5 deferred.
+   See`q-norm-scale-integrated-decision.md`; do not repeat this correctness gate.
 2. **Packed actual-default selector:** independent isolated candidate build is
    in progress per parent task context; **not promoted**. Accepted packed/serial/
    radix paths in main remain default off. Reused E/G evidence must establish
@@ -102,12 +103,17 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
    boundaries and measured host/kernel gaps stay open. Full graph replay is
    not a cheap one-call claim; only the source-reviewed attention-island
    discriminator is a possible future admission. Grouped rejection stays closed.
+   Existing trace extraction puts matrix time at53.44% of decode ROI, not75%
+   of elapsed time. CPU packed-code liveness and Q6 aligned-word audits precede
+   implementation; compiler elimination remains an adverse explanation.
 4. **Representation/residency:** no unconstrained full-checkpoint F32 throughput
    reference; allocation estimates, empty arenas and zero-free pressure runs
    do not fill that gap. No precision/context/depth fallback.
 5. **End-to-end and transfer:** cold/HTTP/full-agent latency, broader hardware,
    Linux/upstream/skipped configurations and compatible cross-model transfer
-   remain explicit gaps. No cross-model runs are authorized.
+   remain explicit gaps. Next measurement is matched native/HTTP boundary
+   decomposition at fixed qualified settings, not another sampler sweep.
+   No cross-model runs are authorized.
 
 Parent owns formal PDL, CALR_ROUTE/RVR, streak/reset/independence definitions,
 LANDSCAPE, TRANSFER_REGISTRY and the governing ledger/frontier. Until supplied,

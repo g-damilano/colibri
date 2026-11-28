@@ -6,6 +6,15 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+The new CPU-only extraction in`frontier-profile-scenarios.json` resolves timing
+denominators: matrix occupies53.44% decode /67.55% prefill **traced ROI**, while
+74.99%/76.31% refers to kernel sums. Trace/untraced ratios1.1003/1.0240 prohibit
+relabeling these as unperturbed serving ceilings. Matrix1.1× rate scenarios give
++5.11%/+6.54% throughput, conditional not predicted. `FRONTIER_NEXT.md` ranks
+native/HTTP boundary measurement first for information, packed-code liveness
+first for implementation research, Q6 rolling loads as a cheaper small-budget
+alternative. NO_CHANGE remains incumbent; no new GPU work admitted here.
+
 Latest QNS update: integrated G1 is bitwise at all eight tested short/wrapped
 depth/cache pairs. Initial balanced G2 observes+0.37%/+1.83%, not an accepted
 effect: weak replication plus monitor stop/coverage caveat. Removing96

@@ -2,6 +2,14 @@
 
 ## Policy and evidence
 
+EXP-FRONTIER-001: existing-profile extraction only, zero new GPU runs.
+Eight focused tests/seven subtests pass for Amdahl arithmetic and receipt controls.
+Current rank/cost/stop rules are in`FRONTIER_NEXT.md`; evidence in
+`frontier-profile-scenarios.json`. Next proposed measurement
+EXP-SERVE-BOUNDARY-001 separates native callback from HTTP-visible latency
+with fixed engine settings, matched prompt bytes, balanced path order and
+ordered miss/hit state blocks. Not a serving speedup or hardware ceiling.
+
 Latest EXP-QNS-001 increment: actual-chain and integrated full-model G1 pass
 with bitwise off/on vectors; initial balanced G2 is exploratory only
 (short+0.37%, long+1.83%; monitor stop/coverage limitation). Decision:

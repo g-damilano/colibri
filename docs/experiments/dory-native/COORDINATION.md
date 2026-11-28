@@ -47,6 +47,12 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Next residual plan: `FRONTIER_NEXT.md`. CPU-only profile extraction and its
+eight tests/seven subtests are complete; source/serving reviewers ran no GPU/API
+work. EXP-SERVE-BOUNDARY-001 is proposed, **not dispatched**. Packed-code liveness
+and Q6 address/compiler audits are CPU G0 alternatives. Installed runtime
+ownership remains unchanged; no background benchmark is left running.
+
 **Current ownership:** the user-authorized installed experimental desktop is
 active with four-loop Dory on CUDA after successful installed verification.
 Do not overlap private GPU benchmarks with that user-facing runtime.

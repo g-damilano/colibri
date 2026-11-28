@@ -1,0 +1,156 @@
+# Residual frontier: next minimum discriminators
+
+Baseline for this decision: `64b62417d25d2ce6baa951cc91bbf3a657087b84`.
+Requirement links: ROADMAP R1 preservation, R2 performance, R3 sequential DoE,
+R4 identity, R6 deferred transfer, R9 incomplete convergence.
+This is an admission plan, not a new speedup, GPU reservation or promotion.
+
+## What changed in the model
+
+`frontier-profile-scenarios.json` is a reproducible extraction of existing
+`fast-combined-g4-acceptance-cupti.json`, not another benchmark.
+Three traced and three untraced repetitions per block agree on output hashes.
+The extractor rejects mismatched workloads, missing controls, overlapping
+kernel sums and incomplete classification.
+
+| Historical scope: loops4/per_loop/context256 | Decode8 tokens | Prefill64 tokens |
+|---|---:|---:|
+| Matrix / kernel duration | 74.99% | 76.31% |
+| Matrix / traced elapsed ROI | 53.44% | 67.55% |
+| Packed Q5 / traced elapsed ROI | 44.65% | 58.91% |
+| Traced / untraced elapsed ratio | 1.1003 | 1.0240 |
+| Conditional throughput change if matrix kernels become1.1× faster | +5.11% | +6.54% |
+| Conditional throughput change if matrix kernels become1.2× faster | +9.78% | +12.69% |
+
+These Amdahl scenarios keep every other serial contribution fixed. They are
+neither forecasts nor hardware ceilings, and cannot be exported to HTTP or
+long histories. “10% faster” here means1.1× rate, not10% less duration.
+Trace perturbation is substantial, especially in decode. The28.74% uncovered
+decode interval is **not** an exclusive/removable Python, host or HTTP budget.
+Matrix and its Q5 subset overlap; never add their scenario gains.
+
+Existing serial counter refresh already reduced instructions to31.1–37.0%
+of the old implementation. Selected residual launches achieve34.38–70.70%
+DRAM throughput. Prefill counters show high L2 hit rates and large shared
+allocations. Neither establishes a uniform bandwidth or occupancy bottleneck.
+
+## Pareto ranking: gain potential versus information/lifecycle cost
+
+Ranks are decisions, not fitted probabilities. Costs below are relative
+engineering estimates, not measured development hours or transfer savings.
+No numerical success likelihood is warranted by current evidence.
+
+| Priority / hypothesis | Achievable benefit evidence | Uncertainty / lifecycle cost | Next decision |
+|---|---|---|---|
+| **1 information: H-SERVE-BOUNDARY**, native callback versus HTTP visible latency | Removable HTTP cost unknown; exclusive measured H could at most save H from latency L, ideal throughput ratio L/(L−H). No positive gain assumed | Low–medium instrumentation cost, no kernel change; prevents optimizing nonexistent transport overhead | Matched measurement below; no optimization yet |
+| **1 implementation research: H-PACKED-LIVE**, stream codes near dot consumption | Q5 alone is44.65% of traced decode ROI; making only that subset1.1× faster gives conditional+4.23% decode/+5.66% prefill | Medium–high qualification cost on shared backend. Compiler may already optimize32-element `wv`; no local-memory spills observed | CPU liveness/generated-code availability audit first |
+| **2 bounded alternative: H-Q6-ROLL**, reuse aligned neighbors in unaligned streams | Q6 approximately5.24% of first decode trace ROI;20% less Q6 duration gives only~1.06% conditional throughput gain | Low–medium coding cost but weak maximum useful budget; duplicate executed loads unproven | CPU word-address audit; reject if compiler already shares loads |
+| **3 workload mechanism: H-PREFIX-ELIGIBILITY**, avoid repeated prefill | Existing repeated-prompt total~359.6→101.3ms per_loop, but only eligible full-prefix repeats; already installed-enabled | Actual agent hit frequency unknown; changing cache semantics is high risk | Record miss/hit status in the boundary experiment, not another flag sweep |
+| **NO_CHANGE incumbent** | Qualified packed/radix/prefix/arena paths already retained | Zero implementation risk/cost | Keep until a new mechanism clears gates |
+| QNS / broad point fusion / full-token graphs | QNS only exploratory small gain; other fusions risk serialization; graphs need289–481 mutable updates/token | High relative qualification or binding cost | Deferred, not the next GPU run |
+| BF16 head arithmetic / grouping / occupancy-only row sharing | Head~94.18% DRAM; grouping and row sharing regress | Evidence against useful adjacent tuning | Closed absent a distinct hypothesis; do not repeat |
+
+H-PACKED-LIVE source: `c/cuda_bd.cuh::bdf_decode_packed` materializes
+`wv[32]`; `bd_gemv_f_body` subsequently consumes it across rows. Preserve each
+row's `a/b/xa/xb` update order, scale/min expression, unit order and XOR tree.
+No activation requantization, reassociation, row-sharing increase or new format.
+
+H-Q6-ROLL source: `bd_ldu` combines two aligned words for a halfword-offset
+four-byte read; Q6 blocks are210 bytes, alternating alignment. Each unaligned
+eight-word stream has16 source-level references but9 distinct aligned words.
+This is **not** proof of16 executed loads or excess DRAM traffic. Check all
+eight unit positions, both alignments, final-row bounds and saved PTX/SASS
+availability. If generated code is unavailable, leave the compiler question
+unknown rather than claim a saving. These matrix hypotheses overlap.
+
+## EXP-SERVE-BOUNDARY-001: smallest next GPU measurement, conditional
+
+**Question:** is there a decision-relevant gap between native generation and
+real HTTP-visible TTFT/total latency, and does eligible prefix reuse change it?
+Not an off/on optimization grid and not complete-agent qualification.
+The preparatory G0 is CPU-only: map both prompt/template paths, timer semantics
+and existing prefix diagnostics; implement a bounded observer only.
+
+### Matched design
+
+1. Freeze one qualified binary/DLL pair, snapshot/tokenizer, original GGUF,
+   loops4,per_loop,context2048, effective threads and all qualified flags
+   including arena. QNS/grouped/tracing off. Record artifact hashes and actual
+   loaded DLL/environment; flags alone do not establish dispatch.
+2. Compare direct native `Engine.generate` and localhost
+   `/v1/chat/completions` SSE, each in an isolated private process family.
+   Require equal **rendered prompt bytes/token IDs**, not just equal user text.
+   Use the same template/tool/thinking/stop policy and greedy sampler,
+   output cap32, no hidden retry. Match RNG call history despite greedy control.
+3. Blocks: short/long prompts near34/1314 actual rendered tokens; retain exact
+   counts and hashes, do not pretend they are profiler histories32/1025.
+   One untimed neutral warmup per process; verify target-prefix **miss**, then
+   exact target repeat **hit**. Miss/hit is an ordered state transition,
+   not a randomized causal cache contrast.
+4. Two balanced adjacent path pairs per history: native→HTTP, then HTTP→native.
+   Eight private process starts total;16 timed requests, at most512 generated
+   tokens. Balance history-block order too. This is an initial screen only.
+   Separate readiness/startup, warm-process prefix-cold, and eligible-hit results.
+5. Capture request send, headers, first nonempty visible content, subsequent
+   content events, finish and DONE. Native: ACCEPT, first nonempty callback,
+   completion. Capture scheduler queue wait and existing engine-call/first-output
+   timers. Correlate request IDs and process-local monotonic timestamps; do not
+   subtract timestamps from unrelated clocks.
+6. Store output/token-count/finish hashes and prefix result per request.
+   An output-count mismatch invalidates the path contrast. Respect natural EOS;
+   no model alteration to force32 tokens. Never treat headers or the initial
+   empty role event as TTFT.
+
+### Explicit stopping/admission rules
+
+- **Safety:** current idle/ownership check, active=queued=0 and no competing GPU
+  compute; normal installed handoff/restoration only if separately admitted.
+  Do not benchmark the user-facing endpoint. Preserve auth privately. Observe
+  GPU activity before warmup through completion with valid status/coverage.
+  Stop on user activity; never kill/reconfigure unrelated LM Studio processes.
+- **Hard gates:** abort on wrong identity, prompt/token/output/count/stop mismatch,
+  unexpected cache result, queueing, missing timing events or competing work.
+  Keep invalid data; do not call invalid runs regressions.
+- **Budget:** initial eight starts/16 requests only; hard upper bound five GPU
+  wall-minutes, no automatic retry. This is an execution cap, not a runtime
+  forecast. Stop before expanding if preparation cannot guarantee matching.
+- **Decision threshold, predeclared engineering policy:** if both paired path
+  gaps for a given metric are below `max(2ms, 3% of native latency)` in both
+  histories, close that *tested path/metric* provisionally and prioritize matrix
+  research. Threshold is usefulness policy, not statistical significance.
+  If the two contrasts disagree in sign or differ by more than the effect,
+  label unresolved; do not select a favorable pair.
+- If a gap exceeds that threshold consistently, first isolate its stage:
+  formatting/tokenization, prefix, engine callback, filtering, serialization or
+  client. A path difference is not automatically removable overhead. Permit
+  at most one reversed confirmation block per affected history **only when**
+  the result would change the next implementation decision. Confirmation needs
+  a separate admission and budget; it cannot extend the initial cap automatically.
+- Report medians/ranges, not p95/p99 or confidence intervals from two pairs.
+  DATA/SSE chunks are not tokenizer tokens: label chunk intervals, not token
+  ITL, unless explicit token-boundary evidence exists.
+- Nucleus/full-sort or tools are later adverse blocks only if a visible gap
+  warrants them. Do not repeat the qualified sampler factorial. Tool actionable
+  latency requires first parsed tool event; raw DATA is insufficient.
+
+### Timer exclusions verified by source review
+
+`dory_serve.h` DONE throughput starts after prefill, not request entry.
+`openai_server.py` first-output timer excludes queue wait and precedes
+downstream filtering/client receipt. Initial SSE role event can precede
+prefill. The event queue's50ms timeout is a wakeup bound, **not** an established
+50ms/token delay. These are instrumentation traps, not optimization findings.
+
+## Transfer, preservation and closure
+
+Reuse the extractor and matching/timer rules as shared infrastructure.
+Do not transfer Dory's percentages, K-format layout or head-normalization
+equation. M01/M02/M12 recipient G0 must establish dispatch, original format,
+geometry, strict arithmetic and compiler behavior before any candidate.
+Serving/prefix recipes require recipient-specific cache eligibility and event
+semantics. Campaigns remain deferred; measured search-cost savings and
+prediction errors remain null.
+
+Matched hardware ceilings, long-context traces, full-agent tools/TTFT and
+recipient savings remain open. This increment ranks uncertainty and provides
+the next bounded test; it does not claim convergence or authorize promotion.

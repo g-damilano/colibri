@@ -55,7 +55,9 @@
     {"id":"E18","path":"docs/experiments/dory-native/OPTIMIZATION_LEDGER.md","kind":"decision_index","scope":"Rejected sum-cache/global-row/unbounded-attention/half-shared trials and progressive evidence"},
     {"id":"E19","path":"docs/experiments/dory-native/SEQUENTIAL_DOE.md","kind":"existing_plan","scope":"Parent-owned DoE process reference, not authority to run recipients"},
     {"id":"E20","path":"docs/experiments/dory-native/q-norm-scale-integrated-g1-g2.json","kind":"integrated_G1_and_exploratory_G2","scope":"Actual-DLL and full-model G1 pass; timing_environment_valid=false remains unmodified; not performance acceptance"},
-    {"id":"E21","path":"docs/experiments/dory-native/q-norm-scale-integrated-decision.md","kind":"decision_and_monitor_adjudication","scope":"NO_CHANGE; stop control explains exit-code flag but incomplete coverage remains; installed runtime restored"}
+    {"id":"E21","path":"docs/experiments/dory-native/q-norm-scale-integrated-decision.md","kind":"decision_and_monitor_adjudication","scope":"NO_CHANGE; stop control explains exit-code flag but incomplete coverage remains; installed runtime restored"},
+    {"id":"E22","path":"docs/experiments/dory-native/frontier-profile-scenarios.json","kind":"existing_profile_extraction","scope":"Identity-matched traced/untraced blocks; conditional Amdahl scenarios, not gains or hardware ceilings"},
+    {"id":"E23","path":"docs/experiments/dory-native/FRONTIER_NEXT.md","kind":"ranked_conditional_test_plan","scope":"Packed-code liveness/Q6 address G0 and matched native/HTTP latency plan; no recipient execution"}
   ],
   "recipient_maps": [
     {
@@ -265,11 +267,11 @@
       "commit_anchor":"ab96adbff95aadfbdae20989ae599dfa5038c948","status":"conditional_research_not_promoted",
       "dependencies":["original checkpoint bytes and scales","strict FP32 products/FP64 required trees","hardware/rounding/subnormal proof","no activation requantization"],
       "interactions":["M01/M02 existing packed work","full F32 expansion memory pressure","tile shape and register/shared-memory resources"],
-      "evidence":["E14","E17","E18"],
+       "evidence":["E14","E17","E18","E22","E23"],
       "conditional_prior":{"direction":"unknown; exact work elimination may help, reduced-precision headline gains inadmissible","range":"full-F32 ceiling and exact-emulation cost unknown","interaction":"CUTLASS3xTF32 omits small product; BF16x9 is SM100a not SM120; NVFP4 changes weights"},
       "reuse":"Packed original-format decoder, static shape checks and feasibility exclusions.",
       "adaptation":"No hardware/format threshold copied from5090/GB10/B300/GH200 to5080 or recipients without qualification.",
-      "minimal_matched_test_plan":"Source representation/rounding/cost proof before code; existing primitive complete-bit or numerical oracle only after parent admits distinct design.",
+       "minimal_matched_test_plan":"CPU audit packed-code liveness and Q6 aligned-word references/compiler elimination first, preserving per-row FP operation order; see FRONTIER_NEXT.md. Existing primitive oracle only after distinct design admission. Do not transfer Dory ROI fractions.",
       "negative_transfer_flags":["precision_contract_violation","architecture_mismatch","unknown_full_F32_ceiling","requantization_changes_checkpoint"],
       "prediction_error":null
     }
@@ -299,7 +301,7 @@
     "other GPUs and per-device resource thresholds",
     "806 remaining frozen combined-suite skips",
     "actual HTTP/OpenCode complete-agent TTFT ITL latency",
-    "integrated Q norm scale build full-model correctness throughput",
+    "Q norm scale useful performance benefit (integrated build/full-model G1 now passed)",
     "separate-worktree default-packed candidate build outcome",
     "recipient actual tensor format shape offload capability inventories",
     "recipient exact eligible-time fractions and workload distributions",

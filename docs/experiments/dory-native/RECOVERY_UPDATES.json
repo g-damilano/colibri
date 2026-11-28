@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-FRONTIER-SCENARIOS",
+      "path": "docs/experiments/dory-native/frontier-profile-scenarios.json",
+      "sha256": "6725cbde38a4daabf1243df0037097890b879381779aa1cd210fd90816724d26",
+      "lf_normalized_sha256": "8668d3cfa7f7fb7db14d28ffae513f858b6573cbfa785c6bd1b17833b28c9fbb",
+      "bytes": 2924,
+      "procedural_passed": true,
+      "experiment_id": "EXP-FRONTIER-001",
+      "interpretation": "Existing evidence extraction only; conditional Amdahl arithmetic, not GPU execution, speedup proof or a hardware ceiling."
+    },
+    {
+      "id": "EVD-FRONTIER-PLAN",
+      "path": "docs/experiments/dory-native/FRONTIER_NEXT.md",
+      "sha256": "86ded702898e4389b90afe55e3fc2b09e3005045f187486f57c9871336325bef",
+      "lf_normalized_sha256": "86ded702898e4389b90afe55e3fc2b09e3005045f187486f57c9871336325bef",
+      "bytes": 11106,
+      "procedural_passed": null,
+      "experiment_id": "EXP-FRONTIER-001",
+      "interpretation": "Ranked frontier and bounded EXP-SERVE-BOUNDARY-001 plan; no run/promotion/recipient authorization inferred."
+    },
+    {
       "id": "EVD-QNS-INTEGRATED-G1-G2",
       "path": "docs/experiments/dory-native/q-norm-scale-integrated-g1-g2.json",
       "sha256": "5737e1ab4b1fdd86bede1889726013aecdbd61bcab4e42ee93fe78b870844268",

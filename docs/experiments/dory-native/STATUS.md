@@ -29,6 +29,14 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+CPU-only residual frontier extraction passes eight tests/seven subtests; no new
+GPU measurement or installed-runtime change. `FRONTIER_NEXT.md` ranks packed
+code liveness/Q6 load reuse against native/HTTP boundary measurement and
+NO_CHANGE. `frontier-profile-scenarios.json` corrects kernel-versus-elapsed
+denominators and quantifies conditional Amdahl scenarios, not verified gains.
+The next proposed eight-start/16-request measurement has matched controls,
+resource admission, hard gates, useful-resolution threshold and explicit caps.
+
 QNS actual-DLL/full-model G1 now passes:280 cases/24 invalid/
 1,878,978 checks; eight short/wrapped off/on full-model pairs and all eight
 prefill vectors are bitwise equal, with16 independent numerical checks.
