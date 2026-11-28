@@ -1,5 +1,12 @@
 # Residual frontier: next minimum discriminators
 
+Current: distinct wall/thread-cycle diagnostic proposal/offline CPUcontroller
+qualified,39tests/122subtests. Next implement/CPUqualify reference-only native
+dual-counter recorder and fail-stop Job path without tokenizer timings.
+2080maxencodes/75s ceilings apply only to future separately assessed release;
+proposal execution disabled,old design not retried,G2unqualified. E126/E127,
+`tokenizer-cycle-diagnostic-proposal.md`.
+
 Current: isolated native selector focused G1passes82cases/314IDcapacitypairs,
 32tests/97subtests after immutable ownership/failure contract declaration.
 Next distinct independent measurement-control design/CPUqualification

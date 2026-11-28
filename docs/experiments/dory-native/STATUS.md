@@ -2,6 +2,13 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
+Latest: distinct wall/thread-cycle reference diagnostic proposal+offline
+controller passes39tests/122subtests. Fixed2080encodes/4workers/75s,
+2%/1%/5%limits unchanged;cycles never converted to time. Native dual-counter
+recorder unimplemented,execution permanently denied in proposal helper.
+Old noise cause unknown,G2/candidate timing blocked. E126/E127,
+`tokenizer-cycle-diagnostic-proposal.md`.
+
 Latest: isolated native selector focused G1 passes32tests/97subtests,
 82native cases/314complete-ID capacity pairs incl22frozen pairs. Declared
 immutable borrowed-owner contract,5028byte Dory index,allocation-failure/

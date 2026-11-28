@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-CPU-TOKENIZE-CYCLES-DESIGN-001: distinct independent reference diagnostic
+proposal/offline CPUcontroller pass39tests/122subtests. QPC+rawthreadcycles,
+4workers/2080encodes/75s ceilings,2%/1%/5%gates unchanged;first failure
+cancels laterworkers. No native recorder/live run/control acceptance.
+Priornegative+G1hashes unchanged;NO_CHANGE/G2deferred. E126/E127.
+
 EXP-CPU-TOKENIZE-SELECTOR-G1-001: predeclared immutable storage/borrowed
 ownership/order/failure contract;test-only native selector focused G1pass.
 82cases/314pairs,32tests/97subtests,5028Dory index bytes,0index allocations

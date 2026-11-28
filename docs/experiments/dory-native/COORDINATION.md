@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+New reference wall/cycle diagnostic proposal is sealed/disabled;offline
+controller tests39/122subtests pass. No native image/counter/tokenizer/GPU
+execution added. Next native dual-counter/Job CPUqualification only,
+before considering any separate reference diagnostic release. E126/E127.
+
 Isolated native selector G1 complete:1CPU suite+1ownership-selftest process,
 82cases/314reference-selector IDpairs;32tests/97subtests pass. No QPC/GPU/
 model release or production changes. Next independent control design only,

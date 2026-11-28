@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-TOKENIZER-CYCLE-DIAGNOSTIC-PROPOSAL",
+      "path": "docs/experiments/dory-native/tokenizer-cycle-diagnostic-proposal.md",
+      "sha256": "49291ca0d4ee2b34b32a0e4098a44e7028bc8e27c963220c229c160b1fca971b",
+      "lf_normalized_sha256": "49291ca0d4ee2b34b32a0e4098a44e7028bc8e27c963220c229c160b1fca971b",
+      "bytes": 9090,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-CYCLES-DESIGN-001",
+      "interpretation": "Distinct disabled reference QPC/raw-owned-thread-cycle diagnostic,not failed RRdesign retry or G2acceptance.2080encodes/75s ceilings,2%/1%/5%gates unchanged. Cycles never converted to time or scheduling proof;native recorder pending."
+    },
+    {
+      "id": "EVD-TOKENIZER-CYCLE-DIAGNOSTIC-RECEIPT",
+      "path": "docs/experiments/dory-native/tokenizer-cycle-diagnostic-result.json",
+      "sha256": "954fa447d2189f95cf94dc709451d56269658d82d598beda508796cb0158f617",
+      "lf_normalized_sha256": "954fa447d2189f95cf94dc709451d56269658d82d598beda508796cb0158f617",
+      "bytes": 2275,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-CYCLES-DESIGN-001",
+      "interpretation": "39tests/122subtests,offline proposal/controller model only;release always denied,native instrumentation/Job qualification undone.48frozen files/oldnegative/G1receipt unchanged. Historical noise cause UNKNOWN,0live measurements/candidate/GPU/performance credit."
+    },
+    {
       "id": "EVD-TOKENIZER-SELECTOR-G1-CONTRACT",
       "path": "docs/experiments/dory-native/tokenizer-selector-g1-contract.json",
       "sha256": "14c2ab4de198c9d58a06913ce0a432c1522e855a648e48d7f1cd616b8d4a9d78",

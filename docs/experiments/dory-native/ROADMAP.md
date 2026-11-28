@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+EXP-CPU-TOKENIZE-CYCLES-DESIGN-001: sealed distinct reference-only QPC+
+owned-thread raw-cycle diagnostic;offline model/controller39tests/122subtests
+pass. Tests dissociation vs co-movement,not scheduling proof. New paired
+unit does not qualify G2 even on success;2080maxencodes/75s,unchanged noise
+limits. Next native dual-counter recorder/Job CPUqualification without
+tokenizer timing. Execution disabled,no retry of old design. E126/E127.
+
 EXP-CPU-TOKENIZE-SELECTOR-G1-001: contract declared,isolated native stable
 bucket selector implemented;focused G1passes82cases/314IDcapacitypairs and
 32tests/97subtests. Not production-dispatched;NO_CHANGE retained. Next

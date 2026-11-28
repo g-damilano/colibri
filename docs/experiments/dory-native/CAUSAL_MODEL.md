@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+H-WALL-CYCLE-DISSOCIATION now has a falsifiable disabled diagnostic:
+wall excursion with stable raw owned-thread cycles vs co-moving/opposed
+cycles. API explicitly prohibits cycles->elapsed time;no scheduling cause
+inferred. Old7.497643%event lacks cycles and remains UNKNOWN. Offline
+controller qualification passes39tests/122subtests;no new measurements.
+Native instrumentation/Job path still unqualified,G2blocked. E126/E127.
+
 H-ADDED-BYTE-FILTER focused native G1supported: original-index buckets
 preserve82cases'exact hits/spans/314complete-ID capacitypairs;5028byte
 immutable index for Dory,borrowed owner lifecycle/failure tests pass.
