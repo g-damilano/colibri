@@ -142,6 +142,25 @@ execution from the passing small tool task.
   Also audit four-loop hard limits, full-context sliding KV allocations,
   redundant prefill output heads and batched-prefill recurrence semantics.
   Do not substitute one-loop speed or reduced precision for four-loop parity.
+- First optimisation while the new backend compiles: defer unused prompt
+  output heads, retaining `dory_forward` as the full-logit correctness API.
+  CPU and CUDA each PASS eight depth/cache cases with bitwise hidden/KV/final
+  logits and exact reduced call counts. Four real-checkpoint paired probes
+  preserve full-vector hashes while reducing 32 output heads to one; HTTP
+  text/SSE/replay/stops/completions PASS. This is **not batched prefill**.
+  Short four-loop timings show no robust speedup; preliminary probes may
+  overlap development HTTP/build work. Dominant round trips remain.
+- The functional MSVC environment adapters advance NVCC through compilation.
+  Linking then exposed missing `OLDNAMES.lib`, supplied by one additional
+  official CRT package. Two device infinity warning sites and a Windows grid
+  signedness warning were corrected without changing their numerical value.
+  A warnings-as-errors fresh backend build is active; actual execution still
+  must be verified. No installed engine is replaced by these experiments.
+- Update: **fresh CUDA 13.2.86 backend compilation PASS, zero warnings**
+  under `-Werror all-warnings` and MSVC `/W3 /WX`. Artifact/source hashes in
+  `fresh-cuda-build.json`. The existing chain test is being compiled/executed
+  against that DLL, followed serially by Dory state and NVIDIA/CPU numerical
+  checks. No existing installed backend DLL is used in those new-DLL tests.
 
 Active after publication:
 

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "backend": "CPU",
+  "cases": 8,
+  "output": "depth=1 cache=per_loop kv_bytes=1152 isolation/reset/thread-exact/capacity/deferred-output=PASS\ndepth=2 cache=per_loop kv_bytes=1536 isolation/reset/thread-exact/capacity/deferred-output=PASS\ndepth=3 cache=per_loop kv_bytes=1920 isolation/reset/thread-exact/capacity/deferred-output=PASS\ndepth=4 cache=per_loop kv_bytes=2304 isolation/reset/thread-exact/capacity/deferred-output=PASS\ndepth=1 cache=last_loop kv_bytes=1152 isolation/reset/thread-exact/capacity/deferred-output=PASS\ndepth=2 cache=last_loop kv_bytes=1152 isolation/reset/thread-exact/capacity/deferred-output=PASS\ndepth=3 cache=last_loop kv_bytes=1152 isolation/reset/thread-exact/capacity/deferred-output=PASS\ndepth=4 cache=last_loop kv_bytes=1152 isolation/reset/thread-exact/capacity/deferred-output=PASS\n",
+  "fixture_sha256": "3f0e166cc69ea1b44800e3e7f97f69f325edf58f6dcd14c830cddc2c4f164f6f",
+  "harness_sha256": "a65a8900e84454f97d96ac0a1f87b7da32b8722077d083721d8eca1ef0efcc1c"
+}

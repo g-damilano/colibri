@@ -2323,7 +2323,7 @@ __global__ static void vis_attn_k(const float *__restrict__ qkv, float *__restri
     const int h = blockIdx.y, i = blockIdx.x * blockDim.x + threadIdx.x, H = heads * D;
     const size_t row = (size_t)3 * H;
     const bool live = i < n;
-    float q[D], acc[D], m = -INFINITY, l = 0.f;
+    float q[D], acc[D], m = -__int_as_float(0x7f800000), l = 0.f;
     for (int d = 0; d < D; d++) { q[d] = live ? qkv[(size_t)i * row + (size_t)h * D + d] * scale : 0.f; acc[d] = 0.f; }
     for (int j0 = 0; j0 < n; j0 += VA_KT) {
         const int tn = n - j0 < VA_KT ? n - j0 : VA_KT;
@@ -5165,7 +5165,7 @@ static int f32t_gemm(DeviceContext *ctx, float *y, const float *x, const float *
 static int f32_gemm_launch(DeviceContext *ctx, float *y, const float *x, const float *w, int S, int I, int O, cudaStream_t st) {
     if (f32t_gemm(ctx, y, x, w, S, I, O, st)) return 1;
     unsigned gx = (unsigned)((O + F32G_N - 1) / F32G_N), big = (unsigned)((S + 63) / 64);
-    if ((long)gx * big >= 2L * (ctx->sms > 0 ? ctx->sms : 1)) coli_launch(f32_gemm_k<64>, dim3(gx, big), 256, 0, st, y, x, w, S, I, O);
+    if ((uint64_t)gx * big >= 2ULL * (unsigned)(ctx->sms > 0 ? ctx->sms : 1)) coli_launch(f32_gemm_k<64>, dim3(gx, big), 256, 0, st, y, x, w, S, I, O);
     else coli_launch(f32_gemm_k<16>, dim3(gx, (unsigned)((S + 15) / 16)), 256, 0, st, y, x, w, S, I, O);
     return cuda_ok(cudaGetLastError(), "chain f32 gemm launch");
 }

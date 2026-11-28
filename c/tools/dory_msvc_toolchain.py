@@ -48,7 +48,8 @@ def main():
     tool = sorted(candidates)[-1]
     family = tool.removesuffix(suffix)
     ids = [tool, family + ".tools.hostx64.targetx64.res.base",
-           family + ".crt.headers.base", family + ".crt.x64.desktop.base"]
+           family + ".crt.headers.base", family + ".crt.x64.desktop.base",
+           family + ".crt.x64.store.base"]
     product = next(x for x in channel["channelItems"] if x["id"] == "Microsoft.VisualStudio.Product.BuildTools")
     resource = next(x for x in product["localizedResources"] if x["language"] == "en-us")
     sdks = [x.name for x in (args.sdk / "Include").iterdir()

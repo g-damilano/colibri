@@ -30,7 +30,14 @@
       "url": "https://download.visualstudio.microsoft.com/download/pr/67cf767c-5e71-47c2-a54a-cd5631e28942/f01f701a7bcd9587a340898c851424f6a52bb913a70c185ff0d5bf0288c5831a/Microsoft.VC.14.44.17.14.CRT.x64.Desktop.base.vsix",
       "sha256": "f01f701a7bcd9587a340898c851424f6a52bb913a70c185ff0d5bf0288c5831a",
       "filename": "Microsoft.VC.14.44.17.14.CRT.x64.Desktop.base.vsix"
+    },
+    {
+      "package": "Microsoft.VC.14.44.17.14.CRT.x64.Store.base",
+      "url": "https://download.visualstudio.microsoft.com/download/pr/67cf767c-5e71-47c2-a54a-cd5631e28942/9135b03c0df53c7a0aa9bef7230a1c2ff4263a0ee7baa7e419d034f484f6bb56/Microsoft.VC.14.44.17.14.CRT.x64.Store.base.vsix",
+      "sha256": "9135b03c0df53c7a0aa9bef7230a1c2ff4263a0ee7baa7e419d034f484f6bb56",
+      "filename": "Microsoft.VC.14.44.17.14.CRT.x64.Store.base.vsix"
     }
   ],
-  "compiler_version": "14.44.35207"
+  "compiler_version": "14.44.35207",
+  "nvcc_layout_adapter": "functional vcvars*.bat forwarding to private x64 setup"
 }

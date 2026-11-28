@@ -380,7 +380,7 @@ static void dory_rope(float *x, int heads, int hd, int pos, float theta) {
     }
 }
 
-static int dory_forward(DoryState *s, int token) {
+static int dory_forward_logits(DoryState *s, int token, int need_logits) {
     DoryModel *m = s->model;
     if (token < 0 || token >= m->vocab || s->position >= s->capacity)
         return dory_fail(m, "invalid token or context capacity exhausted");
@@ -455,13 +455,20 @@ static int dory_forward(DoryState *s, int token) {
             dory_norm(s->h, d);
         if (s->trace) s->trace(s->h, d, vlayer, s->trace_arg);
     }
-    if (dory_matvec(s, &m->output, s->logits, s->h)) return -1;
-    for (int j = 0; j < m->vocab; j++) {
-        s->logits[j] *= m->output_scale[j] * (1.f / m->init_std);
-        if (!isfinite(s->logits[j])) return dory_fail(m, "non-finite logits at position %d", pos);
+    if (need_logits) {
+        if (dory_matvec(s, &m->output, s->logits, s->h)) return -1;
+        for (int j = 0; j < m->vocab; j++) {
+            s->logits[j] *= m->output_scale[j] * (1.f / m->init_std);
+            if (!isfinite(s->logits[j])) return dory_fail(m, "non-finite logits at position %d", pos);
+        }
     }
     s->position++;
     return 0;
+}
+
+/* Correctness/oracle interface: every position still returns its full logits. */
+static int dory_forward(DoryState *s, int token) {
+    return dory_forward_logits(s, token, 1);
 }
 
 #endif

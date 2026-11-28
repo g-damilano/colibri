@@ -60,7 +60,7 @@ __device__ static void ccf_topk_block(const float *v, int vs, const int *ci, int
     __shared__ int win;
     int head = 0;
     for (int k = 0; k < K; k++) {
-        sv[tid] = head < m ? lv[head] : -INFINITY; si[tid] = head < m ? li[head] : 0x7fffffff; st[tid] = tid;
+        sv[tid] = head < m ? lv[head] : -__int_as_float(0x7f800000); si[tid] = head < m ? li[head] : 0x7fffffff; st[tid] = tid;
         __syncthreads();
         for (int off = NT / 2; off > 0; off >>= 1) {
             if (tid < off && ccf_better(sv[tid + off], si[tid + off], sv[tid], si[tid])) {

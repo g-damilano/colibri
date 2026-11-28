@@ -56,11 +56,12 @@ static uint64_t forward_matrix_bytes(const DoryModel *m) {
 }
 
 int main(int argc, char **argv) {
-    if (argc != 6) {
-        fprintf(stderr, "usage: dory_profile MODEL.gguf LOOPS CACHE CONTEXT TOKENS\n");
+    if (argc != 6 && (argc != 7 || strcmp(argv[6], "--final-logits"))) {
+        fprintf(stderr, "usage: dory_profile MODEL.gguf LOOPS CACHE CONTEXT TOKENS [--final-logits]\n");
         return 2;
     }
     int loops = atoi(argv[2]), context = atoi(argv[4]), tokens = atoi(argv[5]);
+    int final_only = argc == 7;
     if (loops < 1 || loops > 4 || tokens < 1 || context < tokens + 1) return 2;
     DoryModel *m = (DoryModel *)calloc(1, sizeof *m);
     DoryState state = {0};
@@ -82,12 +83,20 @@ int main(int argc, char **argv) {
          * for every implementation: one warmup token then 42,59,76,... */
         int token = (42 + 17 * i) % m->vocab;
         start = profile_now();
-        if (dory_forward(&state, token)) goto done;
+        if (dory_forward_logits(&state, token, !final_only || i == tokens - 1)) goto done;
         double elapsed = profile_now() - start;
         total_s += elapsed;
         if (elapsed < min_s) min_s = elapsed;
         if (elapsed > max_s) max_s = elapsed;
     }
+    uint64_t checksum = UINT64_C(14695981039346656037);
+    const unsigned char *logit_bytes = (const unsigned char *)state.logits;
+    for (size_t i = 0; i < (size_t)m->vocab * sizeof(float); i++) {
+        checksum ^= logit_bytes[i];
+        checksum *= UINT64_C(1099511628211);
+    }
+    uint64_t logical_bytes = forward_matrix_bytes(m) * (uint64_t)tokens;
+    if (final_only) logical_bytes -= m->output.t->nbytes * (uint64_t)(tokens - 1);
     printf("{\"loops\":%d,\"cache\":\"%s\",\"context\":%d,\"tokens\":%d,"
            "\"warmup_tokens\":1,\"load_seconds\":%.9g,\"cold_forward_seconds\":%.9g,"
            "\"forward_seconds\":%.9g,\"tokens_per_second\":%.9g,"
@@ -96,13 +105,15 @@ int main(int argc, char **argv) {
            "\"activation_h2d_bytes\":%llu,\"activation_d2h_bytes\":%llu,"
            "\"logical_matrix_bytes_per_token\":%llu,\"gpu_tensor_count\":%zu,"
            "\"gpu_tensor_bytes\":%zu,\"host_kv_bytes\":%zu,\"output_projection_calls\":%d,"
+           "\"logical_matrix_bytes_total\":%llu,\"final_logits_fnv1a64\":\"%016llx\","
            "\"final_logit0\":%.9g}\n",
            m->loops, argv[3], context, tokens, load_seconds, cold_forward_seconds,
            total_s, tokens / total_s, total_s * 1000 / tokens, min_s * 1000, max_s * 1000,
            profile.seconds, total_s - profile.seconds, (unsigned long long)profile.calls,
            (unsigned long long)profile.upload_bytes, (unsigned long long)profile.download_bytes,
            (unsigned long long)forward_matrix_bytes(m), tensor_count, tensor_bytes,
-           dory_state_kv_bytes(&state), tokens, state.logits[0]);
+           dory_state_kv_bytes(&state), final_only ? 1 : tokens,
+           (unsigned long long)logical_bytes, (unsigned long long)checksum, state.logits[0]);
     rc = 0;
 done:
     if (rc) fprintf(stderr, "dory_profile: %s\n", m->err);

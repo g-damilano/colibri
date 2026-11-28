@@ -124,7 +124,7 @@ static int dory_serve(const char *dir, const char *context_text) {
         if (!coli_serve_write_accept(stdout, cmd.id, n)) { free(ids); coli_serve_command_dispose(&cmd); goto done; }
         for (int i = 0; i < n; i++) {
             if (dory_control(&wire, cmd.id, &eof)) { stopped = 1; break; }
-            if (dory_forward(&state, ids[i])) { failed = 1; break; }
+            if (dory_forward_logits(&state, ids[i], i == n - 1)) { failed = 1; break; }
         }
         free(ids);
         double decode_start = dory_wall_seconds();

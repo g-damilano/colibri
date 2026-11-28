@@ -1,0 +1,26 @@
+{
+  "passed": false,
+  "compilation_passed": true,
+  "runtime_execution": "pending",
+  "cuda_compiler": "13.2.86",
+  "host_compiler": "MSVC 19.44.35230",
+  "target": "sm_120",
+  "warning_policy": "CUDA -Werror all-warnings; MSVC /W3 /WX",
+  "warnings": 0,
+  "installed_runtime_modified": false,
+  "artifacts": {
+    "coli_cuda.dll": "4279245404114bb05da52053688326ebfc1af37fd7ea59862b57c20aef303311",
+    "cudart64_13.dll": "47c6fc219d98fb4bd4e569ce56fb08795e28d89ec0ce1b44753ca0c072a6345c",
+    "dory.exe": "9c62ebed3bb1b50ed0f762fe3f6b89e5960c436efb285137bc89f6dd836a3064",
+    "dory_state_cuda.exe": "51338120306b4a3c84f075090cf29a3614a58dc03784f7993f73a5db726ae4e4"
+  },
+  "source_sha256": {
+    "c/backend_cuda.cu": "e87c47f620896cb57aa37694be728b8f90970b3d3900f2d70f2b7e9a2d18321a",
+    "c/cuda_chain.cu": "a099ab69226e46af4fc618cdcbb1fcd1de5c69d2c4bf7148c5aed838a8b89322",
+    "c/cuda_dflash.cuh": "c22f487c69a7023ec73f56e269dc84d181c58e61da1d993c1dbb26eaf8e7d9e6",
+    "c/cu_xb.cu": "d71e09fe63604ccd4d1298b2c35654bd366f07bb75a1e89619cce5eb2ebbc2cf",
+    "c/backend_cuda_ink.cu": "ca9549435e1433873a73fab6f715a8ecdb32c5e8030f51e2cf35bf69f85ea810",
+    "c/tools/build_dory_cuda.cmd": "74a2692052fc05327beaf9cdfeed3f8a00fe5bd5bc3e4bdc0da762a61d8cd84a"
+  },
+  "private_compile_log_sha256": "73c3c722b7e346c79072f4baf8e91e150e9417a707a3a841fb78783446b40024"
+}

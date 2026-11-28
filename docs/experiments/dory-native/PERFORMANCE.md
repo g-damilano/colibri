@@ -56,7 +56,8 @@ kernel utilisation or isolated model VRAM measurements.
 4. Sliding layers currently allocate full context KV, rather than a bounded
    window. Implement and validate ring layouts before long-context GPU planning.
 
-These are priorities, not implemented optimisations. Reprofile after each.
+The device-resident chain, batched prefill and ring KV remain priorities, not
+implemented optimisations. Output-head deferral is implemented below.
 Do not infer diminishing returns or a bandwidth roof from these initial runs.
 
 ## Architecture audit
@@ -97,8 +98,94 @@ the host compiler but failed `Host compiler targets unsupported OS`. Evidence
 and NVIDIA forum reports identify a legacy `VC/Auxiliary/Build/vcvars*.bat`
 layout probe, even with `--use-local-env`. Functional adapters now forward to
 the actual private compiler/SDK environment. No compiler-version bypass flag
-is used. A fresh full backend build is active; compilation and actual kernel
-execution are **not yet passing gates**.
+is used. The fresh full backend now **compiles with zero warnings**, with
+CUDA and MSVC warnings treated as errors. Structured artifact/source hashes:
+`fresh-cuda-build.json`. Runtime execution/numerical tests are separate gates
+and are still active.
+
+The layout fix advanced the full build through device compilation to linking.
+It then failed on missing `OLDNAMES.lib`: that CRT library is carried by the
+additional official x64 Store CRT package, now included in the private compiler
+assembly (no Store runtime is selected for inference). NVCC/MSVC warnings also
+identified two GPU `INFINITY` initialisers and a Windows signed/unsigned grid
+comparison. Infinity is now constructed from its exact IEEE bits in those
+device expressions; the comparison uses explicit unsigned 64-bit arithmetic.
+The rebuild treats both CUDA frontend and MSVC host warnings as errors.
+The chain test itself exposed the same host infinity macro warning and three
+previously implicit double-to-float reference-error conversions under `/WX`.
+The infinity is now `numeric_limits<float>::infinity()` and the already
+existing conversions are explicit; thresholds and arithmetic are unchanged.
+
+## First retained optimisation: omit unused prompt output heads
+
+`dory_forward` remains the full-logit correctness interface. The new internal
+`dory_forward_logits(..., need_logits)` executes exactly the same layer and KV
+updates, optionally omitting only the output projection and logit scaling.
+The server requests logits at the final prompt token and on every decode
+step, never at unused intermediate prompt positions. This is **not batched
+prefill** and does not address the dominant host/device round trips.
+
+CPU and CUDA fixture gates each pass all eight depth/cache combinations:
+bitwise final logits, hidden state and complete KV arrays; unchanged output
+buffers on omitted-head steps; reset/thread/isolation/capacity gates; and
+exactly three fewer matrix calls for a four-token prompt. Evidence:
+`deferred-head-{cpu,cuda}-state.json`.
+
+Paired 32-token real-checkpoint probes (`deferred-head-control.json` and
+`deferred-head-final.json`) reduce measured output heads from **32 to 1** and
+preserve the FNV-1a hash of the entire final logit vector in all four cases.
+Logical matrix accesses fall by 20,803,747,840 bytes per case, and activation
+downloads by 16,252,928 bytes. Hash agreement is supporting evidence, not a
+replacement for the fixture's direct bitwise comparisons.
+
+Observed one-loop throughput rose from 33.35 to 35.12 tok/s; four-loop per-loop
+was 13.01 versus 13.10, while four-loop last-loop was 13.03 versus 12.96.
+These short, single-pair timings do **not** establish a robust four-loop speed
+gain. A temporary HTTP acceptance run was launched in the same development
+interval, and CPU compilation was active, so these are preliminary work-count/
+parity probes, not isolated performance claims. Further comparisons must
+serialize GPU benchmarks and report run-to-run variation.
+
+The real HTTP CUDA gate also passes nonstreaming, SSE equality, exact replay,
+stop strings and text completion: `deferred-head-api.json`. Installed desktop
+binaries remain unchanged. New-backend numerical/non-Dory regression gates
+are still required before promotion.
+
+## Device-resident implementation constraints
+
+Reusing `cuda_chain.h` is the preferred architecture, not a new parallel
+inference backend. Its versioned optional operation table supports old DLL
+rejection without silently running a partially accelerated model.
+
+- Reuse resident `ColiCudaTensor` objects and chain `matmul`, buffers, streams,
+  attention/window/ring operations, copy/zero and existing three-part TF32
+  FP32 GEMMs where numerically applicable. No duplicated recurrent matrices.
+- Dory's normalisation needs float32 products with a double sum, the existing
+  epsilon placement and two float32 output multiplies. Generic chain float32
+  RMSNorm is **not** assumed equivalent. Introduce a dedicated operation or
+  precision-preserving mode and test it; do not silently lower accumulation
+  precision to reuse an incompatible primitive.
+- Preserve RoPE rotation ordering, Q/K normalisation placement, per-channel
+  squared QK/gate scales, recurrent input reinjection and alpha residual
+  interpolation. Do not fold expressions across rounding boundaries without
+  numerical evidence.
+- Plan cache allocations per **virtual** layer with physical-weight sharing:
+  `per_loop` gets distinct recurrent slots; `last_loop` aliases the physical
+  recurrent slot. Local attention gets a bounded ring and global attention
+  gets the requested capacity. Check all products and limits before allocation.
+- A naive layer-major prefill in `last_loop` overwrites cache entries that
+  token-major reference execution would still read. Initially retain serial
+  execution for that mode, explicitly, until a validated batching algorithm
+  preserves its defined semantics. `per_loop` batching also needs independent
+  oracle tests, not just equivalence to the current serial implementation.
+- The packed-block backend intentionally avoids reduced-activation-precision
+  tensor-core GEMMs under `GQ_EXACT`. Preserve that policy; use a validated
+  precision-preserving path rather than clearing exact mode to obtain speed.
+- Preallocate reusable state/scratch and device-owned scales; upload at model/
+  state creation, not each token. Validate cancellation/reset/replay and error
+  teardown before enabling prefix reuse or CUDA Graph replay.
+
+No full-GPU implementation is claimed in this design checkpoint.
 
 ### Retained failed experiments
 

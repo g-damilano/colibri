@@ -30,6 +30,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--tokens", type=int, default=32)
     parser.add_argument("--context", type=int, default=256)
+    parser.add_argument("--final-logits", action="store_true",
+                        help="Omit intermediate output heads; still serial prefill, not batched")
     args = parser.parse_args()
     args.scratch.mkdir(parents=True, exist_ok=False)
     smi = os.environ.get("DORY_NVIDIA_SMI", "nvidia-smi")
@@ -39,7 +41,8 @@ def main():
         ["git", "rev-parse", "HEAD"], text=True).strip(),
         "engine_sha256": digest(args.engine), "cuda_backend_sha256": digest(args.engine.parent / "coli_cuda.dll"),
         "model_sha256": digest(args.model), "hardware": hardware,
-        "workload": "one warmup token 1, then teacher-forced IDs (42+17*i)%vocab; full logits every token",
+        "workload": "one warmup token 1, then teacher-forced IDs (42+17*i)%vocab",
+        "output_heads": "final position only" if args.final_logits else "every position",
         "interpretation": "matvec_seconds includes host copy, launch and blocking result wait; non_matvec is host residual",
         "instrumentation_limits": "GPU telemetry samples include load/warmup. Transfer bytes derive from API shapes; not measured bus traffic.",
         "cases": []}
@@ -53,8 +56,11 @@ def main():
                 "--format=csv,noheader,nounits", "-lms", "250"], stdout=output, stderr=subprocess.DEVNULL)
             try:
                 start = time.monotonic()
-                result = subprocess.run([str(args.engine.resolve()), str(args.model.resolve()), str(loops),
-                    cache, str(args.context), str(args.tokens)], env=env,
+                command = [str(args.engine.resolve()), str(args.model.resolve()), str(loops),
+                           cache, str(args.context), str(args.tokens)]
+                if args.final_logits:
+                    command.append("--final-logits")
+                result = subprocess.run(command, env=env,
                     capture_output=True, timeout=1800)
                 elapsed = time.monotonic() - start
             finally:
@@ -83,7 +89,8 @@ def main():
             case["sampled_vram_peak_mib"] = max(x[2] for x in samples)
         case["matvec_time_fraction"] = case["matvec_seconds"] / case["forward_seconds"]
         case["logical_matrix_gb_per_second"] = (
-            case["logical_matrix_bytes_per_token"] * case["tokens_per_second"] / 1e9)
+            case.get("logical_matrix_bytes_total", case["logical_matrix_bytes_per_token"] * case["tokens"])
+            / case["forward_seconds"] / 1e9)
         record["cases"].append(case)
         args.out.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(case), flush=True)

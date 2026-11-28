@@ -30,6 +30,21 @@ int main(int argc, char **argv) {
             assert(memcmp(a.logits, b.logits, logits_bytes) == 0);
             memcpy(saved + (size_t)t * m->vocab, a.logits, logits_bytes);
         }
+        uint64_t full_calls = m->cuda_matvecs;
+        dory_state_reset(&b);
+        for (int t = 0; t < 4; t++) {
+            assert(dory_forward_logits(&b, t + 1, t == 3) == 0);
+            /* Omitted output heads must not touch the caller's logits. */
+            assert(memcmp(b.logits, saved + (size_t)3 * m->vocab, logits_bytes) == 0);
+        }
+        assert(a.position == b.position);
+        assert(memcmp(a.h, b.h, (size_t)m->d * sizeof(float)) == 0);
+        if (m->cuda_enabled) assert(m->cuda_matvecs - full_calls == full_calls / 2 - 3);
+        for (int slot = 0; slot < m->virtual_layers; slot++) if (a.keys[slot]) {
+            size_t bytes = (size_t)6 * m->nk * m->hd * sizeof(float);
+            assert(memcmp(a.keys[slot], b.keys[slot], bytes) == 0);
+            assert(memcmp(a.values[slot], b.values[slot], bytes) == 0);
+        }
         dory_state_reset(&a);
         assert(a.position == 0 && b.position == 4);
         for (int t = 0; t < 3; t++) {
@@ -44,7 +59,7 @@ int main(int argc, char **argv) {
         assert(dory_forward(&a, 1) != 0 && a.position == 6);
         dory_state_reset(&a);
         assert(dory_forward(&a, m->vocab) != 0 && a.position == 0);
-        printf("depth=%d cache=%s kv_bytes=%zu isolation/reset/thread-exact/capacity=PASS\n",
+        printf("depth=%d cache=%s kv_bytes=%zu isolation/reset/thread-exact/capacity/deferred-output=PASS\n",
                loops, mode, expected_bytes);
         free(saved);
         dory_state_free(&a); dory_state_free(&b); dory_state_free(&fresh);

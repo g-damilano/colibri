@@ -27,6 +27,7 @@
 #include <thread>
 #include <atomic>
 #include <chrono>
+#include <limits>
 
 #ifdef _WIN32
 /* MSVC has no POSIX setenv/unsetenv */
@@ -1192,7 +1193,7 @@ int main(void) {
             char what[128];
             snprintf(what, sizeof what, "prompt rows: H %d KV %d hd %d, %d rows after %d%s", k.H, k.KV, k.hd, k.S, k.pos_base, k.gate ? ", the gate" : "");
             float d = 1e30f;
-            if (T->begin() && T->attn(qb, kb, vb, ob, qb, NULL, &p) && T->submit(1)) d = maxdiff(down(ob, o.size()).data(), ref.data(), o.size());
+            if (T->begin() && T->attn(qb, kb, vb, ob, qb, NULL, &p) && T->submit(1)) d = (float)maxdiff(down(ob, o.size()).data(), ref.data(), o.size());
             ck(d < 4e-3f, what);
             printf("  %s: max |diff| %.2e\n", what, d);
             T->free(qb); T->free(kb); T->free(vb); T->free(ob);
@@ -1219,7 +1220,7 @@ int main(void) {
             float d = 1e30f;
             int ok = T->begin() && (k.ring ? T->size >= offsetof(ColiCudaChainOps, attn_wr) + sizeof T->attn_wr && T->attn_wr(qb, kb, vb, ob, NULL, sb, &w, k.ring)
                                            : T->attn_w(qb, kb, vb, ob, NULL, sb, &w)) && T->submit(1);
-            if (ok) d = maxdiff(down(ob, o.size()).data(), ref.data(), o.size());
+            if (ok) d = (float)maxdiff(down(ob, o.size()).data(), ref.data(), o.size());
             ck(d < 4e-3f, what);
             printf("  %s: max |diff| %.2e\n", what, d);
             T->free(qb); T->free(kb); T->free(vb); T->free(sb); T->free(ob);
@@ -1249,7 +1250,7 @@ int main(void) {
             snprintf(what, sizeof what, "decode rows, window %d and sinks: H %d KV %d hd %d, %d rows after %d%s", k.win, k.H, k.KV, k.hd,
                      k.S, k.pos_base, k.ring ? ", a ring" : "");
             float d = 1e30f;
-            if (run(ob, &w)) d = maxdiff(down(ob, o.size()).data(), ref.data(), o.size());
+            if (run(ob, &w)) d = (float)maxdiff(down(ob, o.size()).data(), ref.data(), o.size());
             ck(d < 1e-4f, what);
             printf("  %s: max |diff| %.2e\n", what, d);
             if (k.S > 1) {
@@ -1949,7 +1950,7 @@ int main(void) {
         std::vector<float> got = down(yb, (size_t)n), full = down(fb, (size_t)O);
         int same = ok;
         for (int j = 0; j < n && same; j++) {
-            const float wnt = ids[j] < O ? full[ids[j]] : -INFINITY;
+            const float wnt = ids[j] < O ? full[ids[j]] : -std::numeric_limits<float>::infinity();
             same = !memcmp(&got[j], &wnt, 4);
         }
         ck(same, "matmul_rows fmt 108 (Q8_0 blocks): each listed row the whole GEMV's bits, an id past the matrix -inf");

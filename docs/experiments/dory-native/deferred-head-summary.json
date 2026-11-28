@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "scope": "work-count and supporting final-vector-hash parity; not isolated performance acceptance",
+  "cases": [
+    {
+      "loops": 1,
+      "cache": "per_loop",
+      "full_vector_hash_matches": true,
+      "removed_output_heads": 31,
+      "logical_matrix_bytes_avoided": 20803747840,
+      "control_tokens_per_second": 33.3468075,
+      "deferred_tokens_per_second": 35.121227
+    },
+    {
+      "loops": 4,
+      "cache": "per_loop",
+      "full_vector_hash_matches": true,
+      "removed_output_heads": 31,
+      "logical_matrix_bytes_avoided": 20803747840,
+      "control_tokens_per_second": 13.0083998,
+      "deferred_tokens_per_second": 13.0994101
+    },
+    {
+      "loops": 1,
+      "cache": "last_loop",
+      "full_vector_hash_matches": true,
+      "removed_output_heads": 31,
+      "logical_matrix_bytes_avoided": 20803747840,
+      "control_tokens_per_second": 33.804544,
+      "deferred_tokens_per_second": 35.1558646
+    },
+    {
+      "loops": 4,
+      "cache": "last_loop",
+      "full_vector_hash_matches": true,
+      "removed_output_heads": 31,
+      "logical_matrix_bytes_avoided": 20803747840,
+      "control_tokens_per_second": 13.0302832,
+      "deferred_tokens_per_second": 12.9574837
+    }
+  ]
+}
