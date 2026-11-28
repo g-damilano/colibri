@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Approved desktop G2attempt CLOSED_INVALID_NOISE after1N1worker/4RRquartets.
+0candidate timed launches;all7later shapes canceled. Job exited/cleaned,
+raw outputs/identities replay pass,no owned worker found,no retry queued.
+57CPUtests/69subtests pass. No installed/driver/display change or unowned stop.
+
 No timing queued:CPU-only G2proposal11tests/13subtests passes. Measurement
 policy approval still required;do not interpret schedule as GPU admission.
 

@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-NR4-G2-DESKTOP-001:approval resolved;new paired cubin-driver path passes
+57CPUtests/69subtests. N1large-O G1parity passes2560FP32/10240bytes. G2halts at
+fourth RRquartet4.025%apparent slowdown>2%fixedgate:INVALID_NOISE,not regression.
+1worker/4162reportedlaunches,0candidate timed launches,no retry/promotion.
+Next distinct control-only noise design,not candidate screening under same
+invalid baseline. See`nr4-g2-desktop.md`/result/tests.
+
 EXP-NR4-G2-PROTOCOL-CPU-001:11tests/13subtests pass deterministic balanced
 G2schedule/allocation/statistics with synthetic records;no GPU runs. Proposed
 desktop policy unresolved. CPU preparation reduces procedural uncertainty,

@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Actual RRbaseline-stability prediction failed in approved desktop G2screen:
+fourth reference-only quartet apparent slowdown4.025%>2%limit,all later work
+canceled. No RCcontrast;NR4 effect unidentified. Desktop interference,
+thermal/cache/driver/host effects remain competing explanations,not causes.
+One large-O NR1pair is finite bitwise equal2560FP32. Preserve NO_CHANGE and
+full128case corpus;next CPU design should discriminate baseline noise only.
+
 CPU G2 decision rules validated,not measured speedup:RR/unchangedNR1 must
 stay within noise;NR2–4 effects must exceed3% and2×RRmaximum,with fixed
 randomization tests/held-outs. Register count unchanged leaves NO_CHANGE

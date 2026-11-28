@@ -2,6 +2,13 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
+**Latest:**user approved desktop-coexistence G2policy. Implemented/CPU-tested
+paired driver worker57tests/69subtests;one live N1control passed large-O parity
+but stopped on fourth RRquartet(-4.025% apparent effect,2%limit). INVALID_NOISE,
+not candidate regression;0candidate timed launches/no retry. Strict admission/
+installed runtime unchanged. See`nr4-g2-desktop.md`;older approval blockers below
+are historical,now superseded by the observed measurement-noise frontier.
+
 Latest CPU preparation:`nr4-performance-protocol.md`;11tests/13subtests pass.
 No GPU timing or performance qualification. Desktop-coexistence policy approval
 still required;strict admission unchanged. Native safety/recorder not implemented.

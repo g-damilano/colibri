@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-G2-DESKTOP-INTERPRETATION",
+      "path": "docs/experiments/dory-native/nr4-g2-desktop.md",
+      "sha256": "37657c4116ebdb4946017f23c2f47d6147746c66b21127b4dacafa7865a63b59",
+      "lf_normalized_sha256": "37657c4116ebdb4946017f23c2f47d6147746c66b21127b4dacafa7865a63b59",
+      "bytes": 6520,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-G2-DESKTOP-001",
+      "interpretation": "User approves scoped desktop timing;firstRRbaseline fails4.025%>2%,not candidate regression. Retain CPU preparation failures and sole live failure;no retry/threshold change."
+    },
+    {
+      "id": "EVD-NR4-G2-DESKTOP-CPU",
+      "path": "docs/experiments/dory-native/nr4-g2-desktop-tests.json",
+      "sha256": "6698a5595d7f120de4fe829219ecd63d29092316aed28ba001121094d3281c58",
+      "lf_normalized_sha256": "6698a5595d7f120de4fe829219ecd63d29092316aed28ba001121094d3281c58",
+      "bytes": 2000,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-G2-DESKTOP-001",
+      "interpretation": "57CPUtests/69subtests;actual native worker with CUDAstubs and actual nonce/Jobsuccess+timeout;identity/schedule/fail-stop/statistical rules. Not timing qualification."
+    },
+    {
+      "id": "EVD-NR4-G2-DESKTOP-ACTUAL-INVALID",
+      "path": "docs/experiments/dory-native/nr4-g2-desktop-result.json",
+      "sha256": "b7e2e3296df65ec9913ed4456645d6b3a95cbd1de0a7e5c94cfc90423a62afd2",
+      "lf_normalized_sha256": "b7e2e3296df65ec9913ed4456645d6b3a95cbd1de0a7e5c94cfc90423a62afd2",
+      "bytes": 4498,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-G2-DESKTOP-001",
+      "interpretation": "OneN1worker large-O finitebitwise2560FP32;4reference-only quartets then INVALID_NOISE.4162launchreports/0candidate timed,7later shapes canceled;no performance credit,raw/PE/cubin/input/source hashes retained."
+    },
+    {
       "id": "EVD-NR4-G2-PROTOCOL-CPU",
       "path": "docs/experiments/dory-native/nr4-performance-protocol.md",
       "sha256": "bfe250ca013b0a1169e2cd8053225ab1590fa2f5c42b711535554f0493d7a182",

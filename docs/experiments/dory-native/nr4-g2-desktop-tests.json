@@ -1,0 +1,23 @@
+{
+  "experiment_id": "EXP-NR4-G2-DESKTOP-001",
+  "passed": true,
+  "scope": "CPU preparation/containment/statistical regressions;not GPU timing qualification",
+  "command": "python -m pytest tests/test_dory_nr4_g2_assets.py tests/test_dory_nr4_g2_contract.py tests/test_dory_nr4_g2_worker.py tests/test_dory_nr4_g2_runner.py tests/test_dory_nr4_performance_protocol.py tests/test_dory_nr4_g1_process.py tests/test_dory_nr4_g1_admission.py tests/test_dory_nr4_g1_runner.py -q",
+  "summary": "57 passed, 69 subtests passed in 34.53s",
+  "gpu_runs_in_tests": 0,
+  "actual_native_source_compiled_against_CPU_stubs": true,
+  "actual_nonce_Job_transport_success_and_timeout_tested": true,
+  "checks": "Complete24quartet native schedule/24642launch cap;guard-before-CUDA counters;UUID/resource/parity/unwritten/timer/cleanup failures;RR early stop;all8shape simulated campaign and first/middle/held-out failures;malformed record/stop provenance;strict admission unchanged",
+  "source_lf_sha256": {
+    "c/tools/dory_nr4_g2_assets.py": "744989867b7d8c9ac1808ffad1d4489e887e080b457439a5897175b371d04fea",
+    "c/tools/dory_nr4_g2_runner.py": "3c69337b144ae047014b5634ebde0520e68197fe8f66d49f32e9cced4c565051",
+    "c/tests/dory_nr4_g2_contract.h": "39d3ea8a492a8d6aa36bf292011789aa4ff66ab9216dd45758321b8868b7d3a0",
+    "c/tests/dory_nr4_g2_worker.cpp": "13303c67a9f674c77379e437c302326127b8374ef14cbee7cf3d99b50d65d0f3",
+    "c/tests/nr4_g2_cpu_cuda_stub.h": "ba4df319894fa5bff7b41bbcecad7b8f36f6c641de2478e6ed623ab788e37d70",
+    "c/tests/test_dory_nr4_g2_assets.py": "e226c1b4961d9d0e07c7c6122867ea48e9ab71e9a85cb9548da67abeeb38fa89",
+    "c/tests/test_dory_nr4_g2_contract.py": "2bf70fcbae52ce1af8e5c2822f3138117211d10e7b62c774bac44480f3937780",
+    "c/tests/test_dory_nr4_g2_worker.py": "9603b052d663aeaa7d1f0244bca6b5ad213d0da036085f434ef503125a2efdf3",
+    "c/tests/test_dory_nr4_g2_runner.py": "03963470112e7bdde4bbb815182de1a2a16949f617e0810d4df9792cb3b563eb"
+  },
+  "performance_qualified": false
+}

@@ -94,6 +94,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+G2desktop policy approved;first live RRcontrol invalidated by4.025% variation
+against2%limit. No candidate timing or gain. Reuse code/assets/57CPUtests and
+large-O N1parity;design a new predeclared control-only noise discriminator
+before any more timing,not retry/relaxation of this closed campaign.
+See`nr4-g2-desktop.md`. Authority resolved;measurement validity unresolved.
+
 G2 protocol CPU preparation now passes11tests/13subtests;see
 `nr4-performance-protocol.md`. Inventory shapes,NR1/RRcontrols,balanced order,
 fixed noise/stopping rules and work caps specified. No live timing implementation
