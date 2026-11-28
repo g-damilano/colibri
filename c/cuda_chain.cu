@@ -77,6 +77,8 @@ struct CcCtx {
     /* the scratch a resize retired: freed once a later frame has been waited for (a stream
      * sync here could wait on a cc_wait_host kernel whose host side comes after this frame) */
     float *adec_old[4]; int adec_n_old;
+    cudaEvent_t *dory_marks; int *dory_tags;
+    int dory_mark_cap, dory_mark_count;
 };
 CcCtx g_cc[COLI_CUDA_MAX_DEVICES];
 /* the retired attention scratches, after the stream was seen to pass the frames that read them */
@@ -2053,7 +2055,10 @@ static void cc_shutdown(void) {
             c->up_made = 0; c->up_seq = 0;
             if (c->adec) cudaFree(c->adec);
             cc_adec_reap(c);
+            for(int j=0;j<c->dory_mark_cap;j++)cudaEventDestroy(c->dory_marks[j]);
         }
+        std::free(c->dory_marks);std::free(c->dory_tags);
+        c->dory_marks=nullptr;c->dory_tags=nullptr;c->dory_mark_cap=c->dory_mark_count=0;
         c->adec = nullptr; c->adec_bytes = 0;
         (void)cudaGetLastError();
         c->up = 0; c->ev_ok = 0; c->cs_ok = 0;
@@ -2426,6 +2431,53 @@ static int cc_dory_embedding_(ColiCudaTensor *t, CcBuf *out, size_t off, int tok
         !cc_dory_range(out, c->device, off, 1, in, in)) return 0;
     g_st.ops++;
     return coli_cuda_dory_embedding_async(t, fpw(out) + off, token, (void *)c->stream);
+}
+static int cc_dory_timing_config_(int capacity) {
+    CcCtx *c=live();
+    if (!c || c->in_frame || capacity<0 || capacity>1048576 || c->dory_mark_count) return 0;
+    if (capacity==c->dory_mark_cap) return 1;
+    if (capacity) {
+        cudaEvent_t *events=(cudaEvent_t *)std::calloc((size_t)capacity,sizeof *events);
+        int *tags=(int *)std::calloc((size_t)capacity,sizeof *tags);
+        if (!events || !tags) {std::free(events);std::free(tags);return 0;}
+        int made=0;
+        for (;made<capacity;made++) if(cudaEventCreate(&events[made])!=cudaSuccess) break;
+        if(made!=capacity) {
+            for(int i=0;i<made;i++)cudaEventDestroy(events[i]);
+            std::free(events);std::free(tags);return 0;
+        }
+        for(int i=0;i<c->dory_mark_cap;i++)cudaEventDestroy(c->dory_marks[i]);
+        std::free(c->dory_marks);std::free(c->dory_tags);
+        c->dory_marks=events;c->dory_tags=tags;c->dory_mark_cap=capacity;
+    } else {
+        for(int i=0;i<c->dory_mark_cap;i++)cudaEventDestroy(c->dory_marks[i]);
+        std::free(c->dory_marks);std::free(c->dory_tags);
+        c->dory_marks=nullptr;c->dory_tags=nullptr;c->dory_mark_cap=0;
+    }
+    return 1;
+}
+static int cc_dory_timing_mark_(int bucket) {
+    CcCtx *c=live();
+    if(!c || !c->in_frame || bucket< -1 || bucket>=CC_DORY_TIMING_BUCKETS ||
+       c->dory_mark_count>=c->dory_mark_cap ||
+       (!c->dory_mark_count && bucket== -1) ||
+       (c->dory_mark_count && c->dory_tags[c->dory_mark_count-1]== -1))return 0;
+    int i=c->dory_mark_count;
+    if(!cc_ok(c,cudaEventRecord(c->dory_marks[i],c->stream),"dory timing marker"))return 0;
+    c->dory_tags[i]=bucket;c->dory_mark_count++;return 1;
+}
+static int cc_dory_timing_collect_(CcDoryTiming *out) {
+    CcCtx *c=live();
+    if(!c || !out || c->in_frame || c->dory_mark_count<2 ||
+       c->dory_tags[c->dory_mark_count-1]!= -1)return 0;
+    if(cudaEventQuery(c->dory_marks[c->dory_mark_count-1])!=cudaSuccess)return 0;
+    CcDoryTiming result={};
+    for(int i=0;i<c->dory_mark_count-1;i++) {
+        float ms=0;int bucket=c->dory_tags[i];
+        if(!cc_ok(c,cudaEventElapsedTime(&ms,c->dory_marks[i],c->dory_marks[i+1]),"dory timing elapsed"))return 0;
+        result.ms[bucket]+=ms;result.intervals[bucket]++;
+    }
+    *out=result;c->dory_mark_count=0;return 1;
 }
 static int cc_dory_point_(CcBuf *y, CcBuf *a, CcBuf *b, CcBuf *sc, CcBuf *tc, const CcDoryPoint *p) {
     CcCtx *c = live();
@@ -3856,8 +3908,9 @@ static const ColiCudaChainOps g_cc_ops = {
     cc_ink2_caps_,
 #if !defined(__HIP__) && !defined(__HIP_PLATFORM_AMD__)
     cc_dory_norm_, cc_dory_residual_, cc_dory_point_, cc_dory_attention_, cc_dory_embedding_,
+    cc_dory_timing_config_, cc_dory_timing_mark_, cc_dory_timing_collect_,
 #else
-    nullptr, nullptr, nullptr, nullptr, nullptr,
+    nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
 #endif
 };
 extern "C" const ColiCudaChainOps *coli_cuda_chain_ops(void) { return &g_cc_ops; }

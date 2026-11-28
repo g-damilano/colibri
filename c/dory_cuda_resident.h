@@ -11,6 +11,8 @@ typedef struct DoryDeviceState {
     CcBuf *cs[2], *os;
     int cap[DORY_MAX_LAYERS*4], failed;
     size_t kv_bytes;
+    int timing, batch_rows;
+    CcDoryTiming timed;
 } DoryDeviceState;
 
 static void dory_device_free(DoryState *s) {
@@ -42,15 +44,33 @@ static int dory_device_init(DoryState *s) {
     s->device=(DoryDeviceState *)calloc(1,sizeof *s->device);
     DoryDeviceState *g=s->device;
     if (!g || !cc_init(m->cuda_device)) return dory_fail(m,"resident CUDA state initialization failed");
+    const char *timing=getenv("DORY_CUDA_TIMING");
+    if(timing && strcmp(timing,"0")) {
+        if(strcmp(timing,"1"))
+            return dory_fail(m,"resident CUDA timing configuration unavailable/invalid");
+        g->timing=1;
+    }
+    g->batch_rows=1;
+    const char *batch=getenv("DORY_PREFILL_BATCH");
+    if(batch) {
+        char *end=NULL;long n=strtol(batch,&end,10);
+        if(!*batch || *end || n<1 || n>128)return dory_fail(m,"DORY_PREFILL_BATCH must be 1..128");
+        g->batch_rows=(int)n;
+        if(g->batch_rows>s->capacity)g->batch_rows=s->capacity;
+    }
+    int rows=g->batch_rows;
+    if(g->timing && !cc_dory_timing_config(m->virtual_layers*(rows+24)+32))
+        return dory_fail(m,"resident CUDA timing event pool unavailable");
     int q=m->nh*m->hd,k=m->nk*m->hd,wide=m->f>q?m->f:q;
     s->h=(float *)calloc((size_t)m->d,4); /* debug trace scratch only */
     s->logits=(float *)calloc((size_t)m->vocab,4);
     if (!s->h || !s->logits) return dory_fail(m,"resident CUDA host output allocation failed");
     #define DY_DEV(field,n) do { if ((size_t)(n)>SIZE_MAX/4 || !(g->field=cc_buf((size_t)(n)*4,CC_DEV))) \
         return dory_fail(m,"resident CUDA allocation failed: " #field); } while(0)
-    DY_DEV(h,m->d); DY_DEV(input,m->d); DY_DEV(branch,m->d);
-    DY_DEV(q,q); DY_DEV(k,k); DY_DEV(v,k); DY_DEV(gate,wide); DY_DEV(up,wide);
-    DY_DEV(attn,q); DY_DEV(scores,(size_t)s->capacity*m->nh); DY_DEV(logits,m->vocab);
+    DY_DEV(h,(size_t)rows*m->d); DY_DEV(input,(size_t)rows*m->d); DY_DEV(branch,(size_t)rows*m->d);
+    DY_DEV(q,(size_t)rows*q); DY_DEV(k,(size_t)rows*k); DY_DEV(v,(size_t)rows*k);
+    DY_DEV(gate,(size_t)rows*wide); DY_DEV(up,(size_t)rows*wide);
+    DY_DEV(attn,(size_t)rows*q); DY_DEV(scores,(size_t)s->capacity*m->nh); DY_DEV(logits,m->vocab);
     for(int i=0;i<m->virtual_layers;i++) {
         int p=dory_physical(m,i),slot=dory_cache_slot(m,i);
         if(m->pattern[p]=='-' || g->keys[slot]) continue;
@@ -118,66 +138,86 @@ static int dory_device_norm(CcBuf *x,int rows,int width) {
     CcDoryNorm p={rows,width,width,width,0,0,1e-6f};
     return cc_dory_norm(x,x,&p);
 }
-static int dory_device_mm(DoryState *s,DoryWeight *w,CcBuf *out,CcBuf *in) {
-    if(!cc_matmul(w->gpu,in,0,out,0,1))return 0;
+static int dory_device_mm(DoryState *s,DoryWeight *w,CcBuf *out,CcBuf *in,int rows,size_t off) {
+    if(!cc_matmul(w->gpu,in,off,out,0,rows))return 0;
     s->model->cuda_matvecs++;return 1;
 }
-static int dory_device_forward(DoryState *s,int token,int need_logits) {
+static int dory_device_forward_rows(DoryState *s,const int *tokens,int rows,int need_logits) {
     DoryModel *m=s->model; DoryDeviceState *g=s->device;
-    int d=m->d,q=m->nh*m->hd,pos=s->position,end=m->ni+m->nr*m->loops;
+    int d=m->d,q=m->nh*m->hd,k=m->nk*m->hd,pos=s->position,end=m->ni+m->nr*m->loops;
+    if(rows<1 || rows>g->batch_rows || rows>s->capacity-pos ||
+       (rows>1 && (m->last_loop || s->trace)))return dory_fail(m,"invalid resident row schedule");
     if(g->failed) return dory_fail(m,"resident CUDA state failed; recreate state");
     cc_device(m->cuda_device);
     #define DY_RUN(op) do {if(!(op))goto failed;}while(0)
-    DY_RUN(cc_begin()); DY_RUN(cc_dory_embedding(m->embedding.gpu,g->h,0,token));
+    #define DY_STAGE(bucket,op) do {if(g->timing) DY_RUN(cc_dory_timing_mark(bucket)); DY_RUN(op);}while(0)
+    DY_RUN(cc_begin());
+    for(int r=0;r<rows;r++)DY_STAGE(CC_DT_EMBED,cc_dory_embedding(m->embedding.gpu,g->h,(size_t)r*d,tokens[r]));
     for(int i=0;i<m->virtual_layers;i++) {
         int p=dory_physical(m,i);DoryLayer *l=&m->layer[p];
-        if(i==m->ni) DY_RUN(cc_copy(g->input,0,g->h,0,d));
+        if(i==m->ni) DY_STAGE(CC_DT_COPY,cc_copy(g->input,0,g->h,0,(size_t)rows*d));
         if(i>=m->ni && i<end && (i-m->ni)%m->nr==0) {
-            CcEw add={0};add.op=CC_EW_ADD;add.n=d;
-            DY_RUN(cc_ew(g->h,g->h,g->input,NULL,NULL,&add));DY_RUN(dory_device_norm(g->h,1,d));
+            CcEw add={0};add.op=CC_EW_ADD;add.n=rows*d;
+            DY_STAGE(CC_DT_POINT,cc_ew(g->h,g->h,g->input,NULL,NULL,&add));DY_STAGE(CC_DT_NORM,dory_device_norm(g->h,rows,d));
         }
         if(m->pattern[p]=='-') {
-            DY_RUN(dory_device_mm(s,&l->gate,g->gate,g->h));DY_RUN(dory_device_mm(s,&l->up,g->up,g->h));
-            CcDoryPoint pp={1,m->f,m->f,0,0,0,0,0};
-            DY_RUN(cc_dory_point(g->gate,g->gate,g->up,g->gs[p],g->us[p],&pp));
-            DY_RUN(dory_device_norm(g->gate,1,m->f));DY_RUN(dory_device_mm(s,&l->down,g->branch,g->gate));
+            DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->gate,g->gate,g->h,rows,0));DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->up,g->up,g->h,rows,0));
+            CcDoryPoint pp={1,rows*m->f,m->f,0,0,0,0,0};
+            DY_STAGE(CC_DT_POINT,cc_dory_point(g->gate,g->gate,g->up,g->gs[p],g->us[p],&pp));
+            DY_STAGE(CC_DT_NORM,dory_device_norm(g->gate,rows,m->f));DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->down,g->branch,g->gate,rows,0));
         } else {
-            DY_RUN(dory_device_mm(s,&l->q,g->q,g->h));DY_RUN(dory_device_mm(s,&l->k,g->k,g->h));
-            DY_RUN(dory_device_mm(s,&l->v,g->v,g->h));DY_RUN(dory_device_mm(s,&l->gate,g->gate,g->h));
-            CcRope rp={0};rp.nseg=rp.per_row=m->nh;rp.x_seg=m->hd;rp.half_=m->hd/2;rp.cs_off=pos*m->hd;
-            DY_RUN(cc_rope(g->q,g->cs[m->profile[p]-1],&rp));rp.nseg=rp.per_row=m->nk;
-            DY_RUN(cc_rope(g->k,g->cs[m->profile[p]-1],&rp));
-            DY_RUN(dory_device_norm(g->q,m->nh,m->hd));DY_RUN(dory_device_norm(g->k,m->nk,m->hd));
-            CcDoryPoint pp={0,q,q,0,0,0,0,0};
-            DY_RUN(cc_dory_point(g->q,g->q,NULL,g->qs[p],NULL,&pp));
+            DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->q,g->q,g->h,rows,0));DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->k,g->k,g->h,rows,0));
+            DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->v,g->v,g->h,rows,0));DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->gate,g->gate,g->h,rows,0));
+            CcRope rp={0};rp.nseg=rows*m->nh;rp.per_row=m->nh;rp.x_row=q;rp.x_seg=m->hd;rp.half_=m->hd/2;rp.cs_off=pos*m->hd;rp.cs_row=m->hd;
+            DY_STAGE(CC_DT_ROPE,cc_rope(g->q,g->cs[m->profile[p]-1],&rp));rp.nseg=rows*m->nk;rp.per_row=m->nk;rp.x_row=k;
+            DY_STAGE(CC_DT_ROPE,cc_rope(g->k,g->cs[m->profile[p]-1],&rp));
+            DY_STAGE(CC_DT_NORM,dory_device_norm(g->q,rows*m->nh,m->hd));DY_STAGE(CC_DT_NORM,dory_device_norm(g->k,rows*m->nk,m->hd));
+            CcDoryPoint pp={0,rows*q,q,0,0,0,0,0};
+            DY_STAGE(CC_DT_POINT,cc_dory_point(g->q,g->q,NULL,g->qs[p],NULL,&pp));
             int slot=dory_cache_slot(m,i);
             /* A context shorter than the window uses full-context addressing. */
             int win=m->pattern[p]=='S' && m->window<s->capacity ? m->window:0;
-            CcDoryAttention ap={m->nh,m->nk,m->hd,pos,g->cap[slot],win,0,0,0,0,0,0,0,sqrtf((float)m->hd)};
-            DY_RUN(cc_dory_attention(g->q,g->k,g->v,g->keys[slot],g->values[slot],g->scores,g->attn,&ap));
+            for(int r=0;r<rows;r++) {
+                CcDoryAttention ap={m->nh,m->nk,m->hd,pos+r,g->cap[slot],win,(size_t)r*q,(size_t)r*k,(size_t)r*k,0,0,0,(size_t)r*q,sqrtf((float)m->hd)};
+                DY_STAGE(CC_DT_ATTN,cc_dory_attention(g->q,g->k,g->v,g->keys[slot],g->values[slot],g->scores,g->attn,&ap));
+            }
             pp.mode=2;
-            DY_RUN(cc_dory_point(g->attn,g->attn,g->gate,g->gs[p],NULL,&pp));
-            DY_RUN(dory_device_norm(g->attn,1,q));DY_RUN(dory_device_mm(s,&l->out,g->branch,g->attn));
+            DY_STAGE(CC_DT_POINT,cc_dory_point(g->attn,g->attn,g->gate,g->gs[p],NULL,&pp));
+            DY_STAGE(CC_DT_NORM,dory_device_norm(g->attn,rows,q));DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->out,g->branch,g->attn,rows,0));
         }
-        CcDoryResidual res={1,d,d,0,0,0,0,1e-6f};
-        DY_RUN(cc_dory_residual(g->h,g->branch,g->alpha[p],g->h,&res));
-        if(i>=m->ni && i<end && (i+1-m->ni)%m->nr==0)DY_RUN(dory_device_norm(g->h,1,d));
+        CcDoryResidual res={rows,d,d,0,0,0,0,1e-6f};
+        DY_STAGE(CC_DT_RESIDUAL,cc_dory_residual(g->h,g->branch,g->alpha[p],g->h,&res));
+        if(i>=m->ni && i<end && (i+1-m->ni)%m->nr==0)DY_STAGE(CC_DT_NORM,dory_device_norm(g->h,rows,d));
         if(s->trace) {DY_RUN(cc_read(g->h,0,s->h,(size_t)d*4));s->trace(s->h,d,i,s->trace_arg);}
     }
     if(need_logits) {
-        DY_RUN(dory_device_mm(s,&m->output,g->logits,g->h));
+        DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&m->output,g->logits,g->h,1,(size_t)(rows-1)*d));
         CcDoryPoint pp={0,m->vocab,m->vocab,0,0,0,0,0};
-        DY_RUN(cc_dory_point(g->logits,g->logits,NULL,g->os,NULL,&pp));
+        DY_STAGE(CC_DT_POINT,cc_dory_point(g->logits,g->logits,NULL,g->os,NULL,&pp));
     }
+    if(rows>1)DY_STAGE(CC_DT_COPY,cc_copy(g->h,0,g->h,(size_t)(rows-1)*d,d));
+    if(g->timing)DY_RUN(cc_dory_timing_mark(-1));
     DY_RUN(cc_submit(0));
     if(need_logits) {
         DY_RUN(cc_read(g->logits,0,s->logits,(size_t)m->vocab*4));
         for(int j=0;j<m->vocab;j++)if(!isfinite(s->logits[j]))goto failed;
     }
-    s->position++;return 0;
+    if(g->timing) {
+        CcDoryTiming measured={0};
+        if(!need_logits)DY_RUN(cc_finish()); /* diagnostic-only extra wait on headless tokens */
+        DY_RUN(cc_dory_timing_collect(&measured));
+        for(int i=0;i<CC_DORY_TIMING_BUCKETS;i++) {
+            g->timed.ms[i]+=measured.ms[i];g->timed.intervals[i]+=measured.intervals[i];
+        }
+    }
+    s->position+=rows;return 0;
 failed:
     g->failed=1;cc_finish();
     return dory_fail(m,"resident CUDA forward failed at position %d; no fallback",pos);
     #undef DY_RUN
+    #undef DY_STAGE
+}
+static int dory_device_forward(DoryState *s,int token,int need_logits) {
+    return dory_device_forward_rows(s,&token,1,need_logits);
 }
 #endif

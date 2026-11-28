@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "batch_capacity": 8,
+  "limits": {
+    "max_error": 0.001,
+    "rmse": 0.0001,
+    "min_cosine": 0.99999999,
+    "top1_exact": true
+  },
+  "cases": {
+    "dory-prefill-tiny.log": [
+      "PASS prefill loops=1 cache=per_loop serial_matrix_calls=337 prefill_matrix_calls=49 existing-prefix/reset/decode/guards=PASS",
+      "PASS prefill loops=2 cache=per_loop serial_matrix_calls=449 prefill_matrix_calls=65 existing-prefix/reset/decode/guards=PASS",
+      "PASS prefill loops=3 cache=per_loop serial_matrix_calls=561 prefill_matrix_calls=81 existing-prefix/reset/decode/guards=PASS",
+      "PASS prefill loops=4 cache=per_loop serial_matrix_calls=673 prefill_matrix_calls=97 existing-prefix/reset/decode/guards=PASS",
+      "PASS prefill loops=1 cache=last_loop serial_matrix_calls=337 prefill_matrix_calls=337 existing-prefix/reset/decode/guards=PASS",
+      "PASS prefill loops=2 cache=last_loop serial_matrix_calls=449 prefill_matrix_calls=449 existing-prefix/reset/decode/guards=PASS",
+      "PASS prefill loops=3 cache=last_loop serial_matrix_calls=561 prefill_matrix_calls=561 existing-prefix/reset/decode/guards=PASS",
+      "PASS prefill loops=4 cache=last_loop serial_matrix_calls=673 prefill_matrix_calls=673 existing-prefix/reset/decode/guards=PASS"
+    ],
+    "dory-prefill-real.log": [
+      "PASS prefill loops=1 cache=per_loop serial_matrix_calls=4033 prefill_matrix_calls=577 existing-prefix/reset/decode/guards=PASS",
+      "PASS prefill loops=2 cache=per_loop serial_matrix_calls=6273 prefill_matrix_calls=897 existing-prefix/reset/decode/guards=PASS",
+      "PASS prefill loops=3 cache=per_loop serial_matrix_calls=8513 prefill_matrix_calls=1217 existing-prefix/reset/decode/guards=PASS",
+      "PASS prefill loops=4 cache=per_loop serial_matrix_calls=10753 prefill_matrix_calls=1537 existing-prefix/reset/decode/guards=PASS",
+      "PASS prefill loops=1 cache=last_loop serial_matrix_calls=4033 prefill_matrix_calls=4033 existing-prefix/reset/decode/guards=PASS",
+      "PASS prefill loops=2 cache=last_loop serial_matrix_calls=6273 prefill_matrix_calls=6273 existing-prefix/reset/decode/guards=PASS",
+      "PASS prefill loops=3 cache=last_loop serial_matrix_calls=8513 prefill_matrix_calls=8513 existing-prefix/reset/decode/guards=PASS",
+      "PASS prefill loops=4 cache=last_loop serial_matrix_calls=10753 prefill_matrix_calls=10753 existing-prefix/reset/decode/guards=PASS"
+    ]
+  },
+  "source_sha256": {
+    "c/dory.h": "5bf4925aab75251e9dc3cbdab2408837ac1a83cfaa14658fee76f01229595c1d",
+    "c/dory_cuda_resident.h": "af2317d7b20275620ee74aaf2effe3cb75a5cc85d1c32a846763181389e3db31",
+    "c/tests/dory_prefill_harness.c": "2d7dd5129b80cc92d6b2877f176b7b599a0eaec482b7ed61eab1c0f81234a8c8"
+  },
+  "harness_sha256": "d2b0f484ec5eeb19672269a330ab6d7724c014adb2cb3af5730fcaa9b694b029",
+  "private_log_sha256": {
+    "dory-prefill-tiny.log": "a79a363b2cfe63182cc2ea05a0d77790eff192683b0bb4beea2e1f3e2bdc0e91",
+    "dory-prefill-real.log": "2f7dadc04686330f15a52cd2261ea2099e3c971a335e6caf7bef47671a245da1"
+  },
+  "scope": "16 tiny/original-checkpoint comparisons versus serial resident; existing prefix/reset/subsequent decode/invalid-span; no independent NVIDIA prefill comparison yet"
+}

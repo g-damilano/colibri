@@ -129,6 +129,15 @@ typedef struct {
     size_t q_off, k_off, v_off, kcache_off, vcache_off, score_off, out_off;
     float sqrt_hd;
 } CcDoryAttention;
+/* Diagnostic stream intervals, not CUPTI kernel-active or DRAM measurements.
+ * Markers include any stream idle gaps between host submissions. */
+#define CC_DORY_TIMING_BUCKETS 8
+enum { CC_DT_EMBED, CC_DT_MATRIX, CC_DT_NORM, CC_DT_POINT, CC_DT_ROPE,
+       CC_DT_ATTN, CC_DT_RESIDUAL, CC_DT_COPY };
+typedef struct {
+    double ms[CC_DORY_TIMING_BUCKETS];
+    unsigned long long intervals[CC_DORY_TIMING_BUCKETS];
+} CcDoryTiming;
 /* chain_qsa.comp (mode 0: nb block keys from b0; mode 1: S rows' selections) */
 typedef struct { int mode, ID, R, b0, half_, S, pos_base, budget, IQ, q_off, q_row, nbmax, sel_row; float eps;
                  int src_off, w_off, pk_off, nb; } CcQsa;
@@ -522,6 +531,9 @@ typedef struct ColiCudaChainOps {
     int  (*dory_point)(CcBuf *y, CcBuf *a, CcBuf *b, CcBuf *sc, CcBuf *tc, const CcDoryPoint *p);
     int  (*dory_attention)(CcBuf *q, CcBuf *k, CcBuf *v, CcBuf *kc, CcBuf *vc, CcBuf *sc, CcBuf *o, const CcDoryAttention *p);
     int  (*dory_embedding)(ColiCudaTensor *t, CcBuf *out, size_t off, int token);
+    int  (*dory_timing_config)(int capacity);
+    int  (*dory_timing_mark)(int bucket); /* -1 ends; otherwise begins next interval */
+    int  (*dory_timing_collect)(CcDoryTiming *out); /* requires completed end marker; no wait */
 } ColiCudaChainOps;
 #define CC_INK2_MOE      1   /* cc_moe's act 1, esc_off, planar 2 entries and NVFP4 (fmt 140) in a decode step's rows */
 #define CC_INK2_LOOPGATE 2   /* cc_ew's CC_EW_LOOPGATE */
@@ -564,6 +576,20 @@ static inline int cc_dory_attention(CcBuf *q, CcBuf *k, CcBuf *v, CcBuf *kc, CcB
 }
 static inline int cc_dory_embedding(ColiCudaTensor *t, CcBuf *out, size_t off, int token) {
     return cc_dory_resident_ready() ? cc_ops()->dory_embedding(t, out, off, token) : 0;
+}
+static inline int cc_dory_timing_ready(void) {
+    const ColiCudaChainOps *t=cc_ops();
+    return t && t->size >= offsetof(ColiCudaChainOps,dory_timing_collect)+sizeof t->dory_timing_collect &&
+           t->dory_timing_config && t->dory_timing_mark && t->dory_timing_collect;
+}
+static inline int cc_dory_timing_config(int capacity) {
+    return cc_dory_timing_ready() ? cc_ops()->dory_timing_config(capacity):0;
+}
+static inline int cc_dory_timing_mark(int bucket) {
+    return cc_dory_timing_ready() ? cc_ops()->dory_timing_mark(bucket):0;
+}
+static inline int cc_dory_timing_collect(CcDoryTiming *out) {
+    return cc_dory_timing_ready() ? cc_ops()->dory_timing_collect(out):0;
 }
 static inline int  cc_init(int device) { const ColiCudaChainOps *t = cc_ops(); return t ? t->init(device) : 0; }
 static inline int  cc_ready(void) { const ColiCudaChainOps *t = cc_ops(); return t ? t->ready() : 0; }

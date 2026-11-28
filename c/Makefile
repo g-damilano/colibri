@@ -880,6 +880,9 @@ tests/test_dory_cuda_abi$(EXE): tests/test_dory_cuda_abi.c cuda_chain.h backend_
 tests/dory_resident_harness$(EXE): tests/dory_resident_harness.c $(DORY_HEADERS) $(CUDA_OBJ) .build-config
 	$(CC) $(CFLAGS) -ffp-contract=off $< $(CUDA_OBJ) -o $@ $(LDFLAGS)
 
+tests/dory_prefill_harness$(EXE): tests/dory_prefill_harness.c $(DORY_HEADERS) $(CUDA_OBJ) .build-config
+	$(CC) $(CFLAGS) -ffp-contract=off $< $(CUDA_OBJ) -o $@ $(LDFLAGS)
+
 dory-check: dory$(EXE) tests/test_dory$(EXE) tests/dory_state_harness$(EXE) tests/test_dory_cuda_abi$(EXE)
 	./tests/test_dory$(EXE)
 	./tests/test_dory_cuda_abi$(EXE)

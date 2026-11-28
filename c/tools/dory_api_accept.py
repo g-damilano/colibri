@@ -20,18 +20,21 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--cuda", action="store_true")
     p.add_argument("--resident", action="store_true")
+    p.add_argument("--batch",type=int,default=1)
     p.add_argument("--loops", type=int, choices=range(1,5), default=1)
     p.add_argument("--qualify-tools", action="store_true")
     args = p.parse_args()
     if args.resident and not args.cuda:
         p.error("--resident requires --cuda")
+    if not 1<=args.batch<=128 or (args.batch>1 and not args.resident):
+        p.error("--batch requires 1..128 and resident CUDA for values >1")
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
     url = f"http://127.0.0.1:{port}"
     env = dict(os.environ, CTX="128", DORY_LOOPS=str(args.loops), GQ_EXACT="1",
                COLI_CUDA="1" if args.cuda else "0", PYTHONUTF8="1",
-               DORY_CUDA_RESIDENT="1" if args.resident else "0")
+               DORY_CUDA_RESIDENT="1" if args.resident else "0",DORY_PREFILL_BATCH=str(args.batch))
     if args.qualify_tools:
         env.update(CTX="2048", DORY_LOOPS="4")
     # Avoid the Windows venv redirector PID: wait for the real server process.
@@ -98,6 +101,7 @@ def main():
                 assert completion["choices"][0]["text"].startswith(" Paris")
                 record = {"passed": not args.qualify_tools, "cuda": args.cuda, "health": health,
                           "resident": args.resident, "loops": 4 if args.qualify_tools else args.loops,
+                          "prefill_batch_capacity":args.batch,
                           "models": models, "non_streaming": plain,
                           "streamed_text": streamed, "sse_chunks": len(chunks),
                           "request_replay_exact": True, "stop_sequence": stopped,

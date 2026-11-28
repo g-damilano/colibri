@@ -59,6 +59,12 @@ int main(int argc, char **argv) {
         assert(dory_forward(&a, 1) != 0 && a.position == 6);
         dory_state_reset(&a);
         assert(dory_forward(&a, m->vocab) != 0 && a.position == 0);
+        dory_state_reset(&fresh);
+        int prompt_ids[4]={1,2,3,4};
+        assert(dory_prefill(&fresh,prompt_ids,4)==0 && fresh.position==4);
+        assert(memcmp(fresh.logits,saved+(size_t)3*m->vocab,logits_bytes)==0);
+        int invalid_ids[2]={1,m->vocab};
+        assert(dory_prefill(&fresh,invalid_ids,2)!=0 && fresh.position==4);
         printf("depth=%d cache=%s kv_bytes=%zu isolation/reset/thread-exact/capacity/deferred-output=PASS\n",
                loops, mode, expected_bytes);
         free(saved);

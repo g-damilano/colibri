@@ -42,6 +42,46 @@ ahead of the user's publication-first gate.
 
 ## Current state
 
+### Device-timing / batched-prefill checkpoint (2026-11-28)
+
+The opt-in CUDA-event stage profiler is implemented and freshly compiled.
+257 existing chain checks and **515 Dory device/ABI checks** pass. Eighteen
+alternating timing-disabled/enabled probes retain identical complete final-logit
+hashes per configuration. Four-loop per-loop instrumented stream intervals
+attribute about **69.0% to matrices, 10.1% to attention, 8.2% standalone norms,
+6.1% fused residual, 4.3% pointwise and 2.3% RoPE**.
+`resident-device-timing.json`. Events perturb throughput (32.1783 → 26.0466
+tok/s) and include stream idle gaps; **not kernel-active time, isolated launch
+overhead or measured bandwidth**. Timing remains default-off.
+
+Added a validated-span `dory_prefill` API and metadata-derived row scheduling,
+with reusable scratch controlled by `DORY_PREFILL_BATCH` (1..128, default 1).
+Per-loop mode batches projections, RoPE, norm, pointwise and residual stages.
+Attention/KV commits stay chronological within each layer, preserving sliding
+rings. `last_loop` and debug traces explicitly retain serial token ordering.
+Only the last prompt row receives an output projection. No GQ_EXACT bypass.
+Tiny and original-checkpoint batch-8 tests pass **all eight depth/cache cases**
+each, including existing prefix, reset, subsequent decode and invalid-span
+guards. Four-loop real-checkpoint calls for 14 prompt tokens: **10753 → 1537**;
+last_loop retains the serial count.
+
+Repeated prefill performance probes pass: three alternating serial/batch-8
+repetitions per configuration, 64 prompt positions following one warmup,
+context capacity 256, one final output head. Four-loop per-loop improves
+**33.6186 → 85.4158 prompt tok/s (2.5407x)**; one-loop **89.2318 → 226.0774
+(2.5336x)**. Four-loop matrix API calls drop **49153 → 6145** per 64-position
+prompt. Last-loop retains **49153 calls** and matching complete-logit hashes;
+its 1.0032x timing ratio is noise, not a batching claim.
+`batched-prefill-performance.json`, `batched-prefill-state.json`.
+
+Serving now calls the same span API, checking cancellation between configured
+chunks and omitting intermediate chunk output heads. Default batch capacity
+remains 1; the installed runtime is unchanged. Independent NVIDIA final-logit
+and real gateway/HTTP batch-8 qualification are separate active gates.
+
+The earlier resident-forward checkpoint and its numerical/API evidence below
+remain preserved. No installed runtime or model registration is changed.
+
 ### Resident-forward integration checkpoint (2026-11-28)
 
 `DORY_CUDA_RESIDENT=1` with the existing CUDA selection opts into a new serial

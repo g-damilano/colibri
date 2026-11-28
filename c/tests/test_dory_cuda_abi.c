@@ -20,6 +20,7 @@ int main(void) {
     table.dory_residual = residual_stub;
     assert(!cc_dory_ready());
     assert(!cc_dory_resident_ready());
+    assert(!cc_dory_timing_ready());
     assert(!cc_dory_norm(NULL, NULL, NULL));
     assert(!cc_dory_residual(NULL, NULL, NULL, NULL, NULL));
     assert(calls == 0);

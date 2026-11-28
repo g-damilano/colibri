@@ -84,6 +84,27 @@ int main(void) {
     ck(cc_init(device), "chain init");
     ck(cc_dory_ready(), "Dory optional operations present");
     ck(cc_dory_resident_ready(), "Dory resident operations present");
+    ck(cc_dory_timing_ready(), "Dory diagnostic timing operations present");
+    ck(!cc_dory_timing_config(-1), "negative marker capacity refused");
+    ck(cc_dory_timing_config(8), "timing event pool allocation");
+    ck(!cc_dory_timing_mark(CC_DT_MATRIX), "marker outside frame refused");
+    CcBuf *timed=cc_buf(7*4,CC_DEV);
+    float input[7]={1,2,3,4,5,6,7};
+    CcDoryNorm tn={1,7,7,7,0,0,1e-6f};
+    CcDoryTiming measurement={};
+    ck(timed && cc_begin() && cc_write(timed,0,input,sizeof input), "timing fixture");
+    ck(!cc_dory_timing_config(16) && !cc_dory_timing_mark(-1) &&
+       !cc_dory_timing_mark(CC_DORY_TIMING_BUCKETS), "timing frame/empty/invalid guards");
+    ck(cc_dory_timing_mark(CC_DT_NORM) && cc_dory_norm(timed,timed,&tn) &&
+       cc_dory_timing_mark(CC_DT_POINT) && cc_dory_norm(timed,timed,&tn) &&
+       cc_dory_timing_mark(-1), "stream interval markers");
+    ck(!cc_dory_timing_mark(CC_DT_NORM) && !cc_dory_timing_collect(&measurement),
+       "ended marker and unfinished frame guards");
+    ck(cc_submit(1) && cc_dory_timing_collect(&measurement), "completed intervals collected");
+    ck(measurement.intervals[CC_DT_NORM]==1 && measurement.intervals[CC_DT_POINT]==1 &&
+       measurement.ms[CC_DT_NORM]>=0 && measurement.ms[CC_DT_POINT]>=0, "timing buckets/counts");
+    ck(!cc_dory_timing_collect(&measurement) && cc_dory_timing_config(0), "collection consumes pool; disabled cleanup");
+    cc_free(timed);
     for(int hd:{7,64,128,256}) {
         attention_test(hd,4,2,17,0,17);
         attention_test(hd,4,1,5,5,19);

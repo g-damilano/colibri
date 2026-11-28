@@ -8,6 +8,82 @@ production objective. No production-performance completion or competitive
 throughput claim is made. Installed binaries/configuration are not being
 replaced during profiling.
 
+## Resident device intervals and prefill scheduling (2026-11-28)
+
+`resident-device-timing.json`: opt-in `DORY_CUDA_TIMING=1` allocates reusable
+CUDA timing events once, brackets stage submissions on the existing chain stream,
+and collects completed intervals after the normal logits read. No per-stage
+wait is introduced. Headless diagnostic calls do wait to collect their events;
+timing-disabled execution remains the throughput path. Old DLLs reject timing
+requests through the appended size-versioned callbacks; no fallback.
+
+Three alternating disabled/enabled repetitions per configuration, original
+checkpoint, context capacity 256, one warmup then 16 full-logit positions:
+
+| Four-loop per_loop stage | Median interval ms/token | Share of instrumented intervals |
+|---|---:|---:|
+| Matrices | 26.3678 | 69.01% |
+| Attention (scores/FP64-sum softmax/values/KV) | 3.8504 | 10.08% |
+| Standalone normalization | 3.1357 | 8.21% |
+| Fused residual | 2.3281 | 6.09% |
+| Pointwise | 1.6472 | 4.31% |
+| RoPE | 0.8627 | 2.26% |
+
+All paired final-logit hashes are identical. Instrumentation reduces observed
+throughput from 32.1783 to 26.0466 tok/s. **These intervals include stream idle
+gaps between host submissions and timing-event overhead**; they are not pure
+kernel-active times, a CPU launch-cost breakdown, or DRAM bandwidth. They
+support prioritizing matrix reuse/batching, not a precise hardware bound.
+The fresh strict backend passes 257 unchanged chain checks and 515 Dory checks.
+
+The first batched prefill candidate uses `DORY_PREFILL_BATCH=1..128` to size
+reusable activation scratch at state creation (default 1, not promoted).
+`dory_prefill` validates the entire token span before mutation, handles
+continuation from existing KV, and computes only final-position logits.
+Per-loop cache slots permit layer-major row batches: existing chain matmuls
+process several FP32 rows, pointwise/norm/residual stages process row batches,
+and existing RoPE uses per-row position-table offsets. Attention appends and
+consumes each row chronologically before overwriting a sliding-ring row;
+no batch-wide KV overwrite can evict an earlier query's visible history.
+The last hidden row is copied to the decode entry slot once per chunk.
+
+`last_loop` deliberately remains token-major, as do debug traces whose callback
+ordering is part of the reference interface. This is explicit serial execution,
+not silent cache-mode substitution. GQ_EXACT remains set: packed GGUF matrices
+reuse the backend's existing FP32 multi-row block decoder, not reduced-precision
+activation tensor-core paths. No new matrix or attention kernel is introduced
+for batching. Tiny and original-checkpoint fixtures pass all eight depth/cache
+cases at batch capacity 8, including existing-prefix KV, repeated window-2
+wraps (tiny fixture), reset, subsequent decode, and invalid token/capacity
+guards. Four-loop real-checkpoint projection calls for a 14-token continuation
+drop from 10753 to 1537; last_loop retains the serial count.
+
+`batched-prefill-performance.json` contains three alternating serial/batch-8
+runs per configuration. Sixty-four prompt positions after one warmup token,
+context capacity 256, one final output head, exact activations and unchanged
+checkpoint/depth:
+
+| Depth/cache | Serial prompt tok/s | Batch-8 prompt tok/s | Ratio |
+|---|---:|---:|---:|
+| 1 / per_loop | 89.2318 | 226.0774 | 2.5336x |
+| 4 / per_loop | 33.6186 | 85.4158 | 2.5407x |
+| 4 / last_loop | 33.4158 | 33.5211 | 1.0032x (serial/noise) |
+
+Four-loop per-loop prompt time is 0.749276 s, with **49153 → 6145 matrix API
+calls**, zero chain-counted H2D bytes and 524288 D2H bytes for the single final
+logit vector. These counters omit implicit kernel-parameter/control traffic
+and are not bus measurements. This is short-prompt prefill, **not decode ITL,
+complete end-to-end TTFT, or an external competitive-reference benchmark**.
+The legacy profiler's ITL-named fields are explicitly labelled
+`one-prefill-span-not-ITL` in span mode; use `prefill_span_seconds`.
+
+Serving uses the validated-span API with cancellation checks between configured
+chunks; default capacity is still 1 and installed binaries are untouched.
+Independent NVIDIA final-logit and real batch-8 serving acceptance remain
+separate gates. A reproducible telemetry wrapper is:
+`dory_profile_run.py --resident --prefill --batch 8 --repeats 3` plus the usual
+engine/model/scratch/output arguments. `--device-timing` is diagnostic only.
+
 ## Initial baseline (2026-11-28)
 
 ### First resident-forward comparison

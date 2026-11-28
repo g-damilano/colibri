@@ -18,17 +18,21 @@ def main():
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--cuda", action="store_true")
     parser.add_argument("--resident", action="store_true")
+    parser.add_argument("--batch",type=int,default=1)
     parser.add_argument("--loops", type=int, choices=range(5), default=1,
                         help="0 uses the checkpoint's stored default")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.resident and not args.cuda:
         parser.error("--resident requires --cuda")
+    if not 1<=args.batch<=128 or (args.batch>1 and not args.resident):
+        parser.error("--batch requires 1..128 and resident CUDA for values >1")
     gateway.ARCH = "dory"
     family = resolve_model(args.model).descriptor
     assert family.id == "dory" and family.engine_artifact == "dory"
     env = dict(os.environ, CTX="128", DORY_LOOPS="1", GQ_EXACT="1",
-               COLI_CUDA="1" if args.cuda else "0", DORY_CUDA_RESIDENT="1" if args.resident else "0")
+               COLI_CUDA="1" if args.cuda else "0", DORY_CUDA_RESIDENT="1" if args.resident else "0",
+               DORY_PREFILL_BATCH=str(args.batch))
     if args.loops:
         env["DORY_LOOPS"] = str(args.loops)
     else:
@@ -69,6 +73,7 @@ def main():
         engine.close()
     record = {"passed": True, "family": family.id, "cuda": args.cuda,
               "resident": args.resident,
+              "prefill_batch_capacity":args.batch,
               "loops_override": args.loops or None,
               "engine_sha256": hashlib.sha256(args.engine.read_bytes()).hexdigest(), "cases": cases}
     args.out.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")

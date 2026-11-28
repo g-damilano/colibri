@@ -56,15 +56,17 @@ static uint64_t forward_matrix_bytes(const DoryModel *m) {
 }
 
 int main(int argc, char **argv) {
-    if (argc != 6 && (argc != 7 || strcmp(argv[6], "--final-logits"))) {
-        fprintf(stderr, "usage: dory_profile MODEL.gguf LOOPS CACHE CONTEXT TOKENS [--final-logits]\n");
+    if (argc != 6 && (argc != 7 || (strcmp(argv[6], "--final-logits") && strcmp(argv[6],"--prefill")))) {
+        fprintf(stderr, "usage: dory_profile MODEL.gguf LOOPS CACHE CONTEXT TOKENS [--final-logits|--prefill]\n");
         return 2;
     }
     int loops = atoi(argv[2]), context = atoi(argv[4]), tokens = atoi(argv[5]);
     int final_only = argc == 7;
+    int prefill=argc==7 && !strcmp(argv[6],"--prefill");
     if (loops < 1 || loops > 4 || tokens < 1 || context < tokens + 1) return 2;
     DoryModel *m = (DoryModel *)calloc(1, sizeof *m);
     DoryState state = {0};
+    int *prompt=NULL;
     int rc = 1;
     if (!m) return 1;
     double start = profile_now();
@@ -80,17 +82,26 @@ int main(int argc, char **argv) {
     CcStats chain_before={0},chain_after={0};
     cc_stats(&chain_before);
     uint64_t matvecs_before=m->cuda_matvecs;
+    CcDoryTiming timing_before={0};
+    if(state.device)timing_before=state.device->timed;
+    if(prefill) {
+        prompt=(int *)malloc((size_t)tokens*sizeof(int));
+        if(!prompt)goto done;
+        for(int i=0;i<tokens;i++)prompt[i]=(42+17*i)%m->vocab;
+    }
     double min_s = 1e30, max_s = 0, total_s = 0;
     for (int i = 0; i < tokens; i++) {
         /* Teacher-forced synthetic fixture, exactly the same token sequence
          * for every implementation: one warmup token then 42,59,76,... */
         int token = (42 + 17 * i) % m->vocab;
         start = profile_now();
-        if (dory_forward_logits(&state, token, !final_only || i == tokens - 1)) goto done;
+        if (prefill ? dory_prefill(&state,prompt,tokens) :
+            dory_forward_logits(&state, token, !final_only || i == tokens - 1)) goto done;
         double elapsed = profile_now() - start;
         total_s += elapsed;
         if (elapsed < min_s) min_s = elapsed;
         if (elapsed > max_s) max_s = elapsed;
+        if(prefill)break;
     }
     cc_stats(&chain_after);
     if(m->cuda_resident) {
@@ -117,7 +128,7 @@ int main(int argc, char **argv) {
            "\"logical_matrix_bytes_total\":%llu,\"final_logits_fnv1a64\":\"%016llx\","
             "\"final_logit0\":%.9g,\"execution\":\"%s\",\"device_kv_bytes\":%zu,"
             "\"matrix_api_timing_available\":%s,\"chain_waits\":%llu,\"chain_ops\":%llu,"
-            "\"latency_samples\":\"%s\"}\n",
+             "\"latency_samples\":\"%s\",\"device_timing_enabled\":%s,\"device_stream_intervals_ms\":[",
            m->loops, argv[3], context, tokens, load_seconds, cold_forward_seconds,
            total_s, tokens / total_s, total_s * 1000 / tokens, min_s * 1000, max_s * 1000,
            profile.seconds, total_s - profile.seconds, (unsigned long long)profile.calls,
@@ -128,10 +139,20 @@ int main(int argc, char **argv) {
             m->cuda_resident?"resident":"matrix-offload",m->cuda_resident?dory_state_kv_bytes(&state):0,
             m->cuda_resident?"false":"true",
             chain_after.waits-chain_before.waits,chain_after.ops-chain_before.ops,
-            final_only && m->cuda_resident?"enqueue-except-final-sync":"synchronous-logits");
+             prefill?"one-prefill-span-not-ITL":final_only && m->cuda_resident?"enqueue-except-final-sync":"synchronous-logits",
+             state.device && state.device->timing?"true":"false");
+    for(int i=0;i<CC_DORY_TIMING_BUCKETS;i++)
+        printf("%s%.9g",i?",":"",state.device?state.device->timed.ms[i]-timing_before.ms[i]:0.);
+    printf("],\"device_stream_interval_counts\":[");
+    for(int i=0;i<CC_DORY_TIMING_BUCKETS;i++)
+        printf("%s%llu",i?",":"",state.device?state.device->timed.intervals[i]-timing_before.intervals[i]:0);
+    printf("],\"device_timing_bucket_order\":[\"embedding\",\"matrix\",\"normalization\",\"pointwise\",\"rope\",\"attention\",\"residual\",\"copy\"],"
+           "\"prefill_requested\":%s,\"prefill_span_seconds\":%.9g,\"prefill_batch_capacity\":%d}\n",
+           prefill?"true":"false",prefill?total_s:0.,state.device?state.device->batch_rows:1);
     rc = 0;
 done:
     if (rc) fprintf(stderr, "dory_profile: %s\n", m->err);
+    free(prompt);
     dory_state_free(&state);
     dory_model_free(m);
     free(m);

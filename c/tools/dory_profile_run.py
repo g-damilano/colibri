@@ -35,9 +35,17 @@ def main():
     parser.add_argument("--resident", action="store_true",
                         help="Profile the opt-in device-resident schedule")
     parser.add_argument("--repeats", type=int, default=1)
+    parser.add_argument("--device-timing", action="store_true",
+                        help="Diagnostic CUDA stream intervals; perturbs scheduling, not kernel-active time")
+    parser.add_argument("--prefill", action="store_true", help="Use the prompt-span API, final logits only")
+    parser.add_argument("--batch", type=int, default=1, help="Resident prefill scratch row capacity (1..128)")
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("--repeats must be positive")
+    if not 1<=args.batch<=128 or (args.prefill and args.final_logits):
+        parser.error("--batch must be 1..128; --prefill and --final-logits are exclusive")
+    if (args.device_timing or args.batch>1) and not args.resident:
+        parser.error("--device-timing and --batch >1 require --resident")
     args.scratch.mkdir(parents=True, exist_ok=False)
     smi = os.environ.get("DORY_NVIDIA_SMI", "nvidia-smi")
     hardware = subprocess.check_output([smi, "--query-gpu=name,driver_version,memory.total",
@@ -48,9 +56,10 @@ def main():
         "engine_sha256": digest(args.engine), "cuda_backend_sha256": digest(args.engine.parent / "coli_cuda.dll"),
         "model_sha256": digest(args.model), "hardware": hardware,
         "workload": "one warmup token 1, then teacher-forced IDs (42+17*i)%vocab",
-         "output_heads": "final position only" if args.final_logits else "every position",
+         "output_heads": "final position only" if args.final_logits or args.prefill else "every position",
          "execution": "resident" if args.resident else "matrix-offload",
          "repeats": args.repeats,
+         "device_timing": args.device_timing, "prefill": args.prefill, "batch_capacity": args.batch,
          "interpretation": ("Resident matrix timing fields unavailable; chain counters measure API transfers, not CUPTI bus traffic."
                             if args.resident else "matvec_seconds includes host copy, launch and blocking result wait; non_matvec is host residual"),
          "instrumentation_limits": "GPU telemetry samples include load/warmup and other GPU users. Memory-controller utilization is not DRAM bandwidth. Transfer bytes derive from API shapes; not measured bus traffic.",
@@ -58,7 +67,8 @@ def main():
     record["source_sha256"]={p:digest(Path(p)) for p in (
         "c/dory.h","c/dory_cuda_resident.h","c/tools/dory_profile.c","c/tools/dory_profile_run.py")}
     env = dict(os.environ, GQ_EXACT="1", OMP_NUM_THREADS="8",
-               DORY_CUDA_RESIDENT="1" if args.resident else "0")
+               DORY_CUDA_RESIDENT="1" if args.resident else "0",
+               DORY_CUDA_TIMING="1" if args.device_timing else "0",DORY_PREFILL_BATCH=str(args.batch))
     configurations=[(loops,cache,repeat) for repeat in range(args.repeats)
                     for loops,cache in ((1,"per_loop"),(4,"per_loop"),(1,"last_loop"),(4,"last_loop"))]
     for loops, cache, repeat in configurations:
@@ -74,6 +84,8 @@ def main():
                            cache, str(args.context), str(args.tokens)]
                 if args.final_logits:
                     command.append("--final-logits")
+                if args.prefill:
+                    command.append("--prefill")
                 result = subprocess.run(command, env=env,
                     capture_output=True, timeout=1800)
                 elapsed = time.monotonic() - start

@@ -122,9 +122,11 @@ static int dory_serve(const char *dir, const char *context_text) {
         m->err[0] = 0;
         int stopped = 0, failed = 0, count = 0, limited = 0;
         if (!coli_serve_write_accept(stdout, cmd.id, n)) { free(ids); coli_serve_command_dispose(&cmd); goto done; }
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n;) {
             if (dory_control(&wire, cmd.id, &eof)) { stopped = 1; break; }
-            if (dory_forward_logits(&state, ids[i], i == n - 1)) { failed = 1; break; }
+            int rows=dory_prefill_chunk_size(&state,n-i);
+            if (dory_prefill_logits(&state,ids+i,rows,i+rows==n)) { failed = 1; break; }
+            i+=rows;
         }
         free(ids);
         double decode_start = dory_wall_seconds();

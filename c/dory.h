@@ -499,4 +499,35 @@ static int dory_forward(DoryState *s, int token) {
     return dory_forward_logits(s, token, 1);
 }
 
+/* Prompt continuation: final logits only. Validate the whole span before any
+ * state mutation. Aliased last_loop caches and token-major debug traces stay
+ * serial; per_loop can reorder independent virtual slots layer-major. */
+static int dory_prefill_chunk_size(const DoryState *s,int remaining) {
+#ifdef COLI_CUDA
+    if(s->device && !s->model->last_loop && !s->trace)
+        return remaining<s->device->batch_rows?remaining:s->device->batch_rows;
+#endif
+    return remaining>0?1:0;
+}
+static int dory_prefill_logits(DoryState *s,const int *tokens,int count,int need_logits) {
+    if(!tokens || count<1 || count>s->capacity-s->position)
+        return dory_fail(s->model,"invalid prefill span");
+    for(int i=0;i<count;i++)if(tokens[i]<0 || tokens[i]>=s->model->vocab)
+        return dory_fail(s->model,"invalid prefill token");
+    for(int i=0;i<count;) {
+        int rows=dory_prefill_chunk_size(s,count-i);
+#ifdef COLI_CUDA
+        if(s->device) {
+            if(dory_device_forward_rows(s,tokens+i,rows,need_logits && i+rows==count))return -1;
+        } else
+#endif
+        if(dory_forward_logits(s,tokens[i],need_logits && i+1==count))return -1;
+        i+=rows;
+    }
+    return 0;
+}
+static int dory_prefill(DoryState *s,const int *tokens,int count) {
+    return dory_prefill_logits(s,tokens,count,1);
+}
+
 #endif
