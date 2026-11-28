@@ -29,6 +29,14 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+Capped serving controller/worker CPU qualification now passes **70 tests/
+102 subtests**. Exact three-request native/HTTP wire parity, global caps,
+prefix correlation, artifact/settings rejection, lifecycle failures, interrupted
+finalization and real CPU process/grandchild cleanup are tested.
+See`serve-boundary-controller.md`. No GPU run or installed mutation.
+Live monitor qualification/exclusive lease remain HOLD; the latest read-only
+snapshot still finds installed and unrelated GPU engines resident.
+
 EXP-SERVE-BOUNDARY-001 CPU G0 passes **59 tests/67 subtests**:
 real HTTP handler/Engine transport with mocked child verifies identical
 short/long prompt bytes, effective environments and stop/length accounting.

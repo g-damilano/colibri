@@ -1,0 +1,15 @@
+{
+  "checked_utc": "2026-11-28T14:28:49.875691+00:00",
+  "scope": "Read-only resource snapshot, not an exclusive lease or monitor qualification",
+  "installed_runtime_modified": false,
+  "gpu_measurement_admitted": false,
+  "external_monitor_qualified": false,
+  "installed_owner_verified": true,
+  "health": "ok",
+  "active": 0,
+  "queued": 0,
+  "gpu_query_succeeded": true,
+  "foreign_gpu_servers": 1,
+  "installed_gpu_engines": 1,
+  "hold_reason": "No qualified live latched monitor/exclusive lease. Existing installed Dory and unrelated GPU resources are untouched; no stop/switch/inference."
+}

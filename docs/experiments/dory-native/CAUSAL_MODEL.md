@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Serving controller CPU result adds safety/measurement infrastructure, not a
+latency effect:70 tests/102 subtests pass. Capped worker/session plumbing is
+implemented; remaining admission uncertainty is a qualified **latched** live
+monitor plus exclusive ownership. Transient contention cannot be cleared by
+a later idle snapshot. Current GPU residency blocks admission. No change to
+matrix-versus-serving gain ranking without actual matched latency evidence.
+
 Serving G0 now establishes matched byte-level native/HTTP preparation through
 actual Python transport, with fake native compute;59 tests/67 subtests pass.
 It establishes **no** HTTP cost fraction or latency benefit. Event/prefix

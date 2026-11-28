@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "experiment_id": "EXP-SERVE-BOUNDARY-001",
+  "scope": "CPU controller/worker lifecycle, real Python handler/Engine with fake native transport, real CPU-only process-family watchdog",
+  "exit_code": 0,
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "tests/test_dory_boundary_controller.py",
+    "tests/test_dory_serving_boundary.py",
+    "tests/test_dory_gateway.py",
+    "tests/test_dory_experimental_install.py",
+    "tests/test_dory_frontier.py",
+    "tests/test_openai_server.py::BaseWireContractTest",
+    "tests/test_openai_server.py::SeedWireFrameTest",
+    "tests/test_openai_server.py::DispatcherTest",
+    "-q"
+  ],
+  "working_directory": "c",
+  "summary": "70 passed, 102 subtests passed in 4.31s",
+  "elapsed_seconds": 5.649743599999056,
+  "source_lf_sha256": {
+    "c/tools/dory_boundary_controller.py": "35386824730fda23a9d9effd4b398641a3ce64f9a15ccf92e43041aefdecb0d5",
+    "c/tests/test_dory_boundary_controller.py": "e2615b7db829efaa2527f8411d2be2c0c19fb97b31094baf43e136a484a19b67",
+    "c/tools/dory_serving_boundary.py": "a79d82cb821ce0b8d4ab7cdde922818a78bd3a3dcd99706289e6474adde6eadf",
+    "c/openai_server.py": "9cabfdaac97b8a644c7f314d1da486f700691f2334906efea9a0142a265887c1",
+    "c/dory_serve.h": "e44f04401834d48fccfb78ed8f421bf1a502463c53822fbad739327d83879b24"
+  },
+  "stdout_sha256": "32e19c167754e04e92e84469e4ecde6aaea0efc942c4dc86ac24873e0db13a27",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "gpu_runs": 0,
+  "installed_mutations": 0,
+  "latency_gain_measured": false,
+  "external_live_monitor_qualified": false,
+  "limits": {
+    "attempted_worker_starts": 8,
+    "timed_requests": 16,
+    "scheduled_warmups": 8,
+    "timed_tokens": 512,
+    "warmup_tokens": 256,
+    "campaign_deadline_seconds": 300,
+    "cleanup_timeout_separate": true
+  },
+  "earlier_review_scope": "Initial8 CPU tests/26 subtests passed before static review exposed containment/baseline/finalization coverage gaps; strengthened to11 controller tests/35 subtests. No GPU data or first-stage compiler artifacts exist for those uncommitted stages."
+}

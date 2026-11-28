@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-SERVE-BOUNDARY-CONTROLLER-CPU",
+      "path": "docs/experiments/dory-native/serve-boundary-controller-cpu.json",
+      "sha256": "e4aa77760ce22fec89f196f93d49174b3ff8dd6a4af10e42788b0d0b708c9597",
+      "lf_normalized_sha256": "b9e11a92e254f2766b45aac8c8db06faf366b3d79b170af3e92c5d792097b648",
+      "bytes": 2180,
+      "procedural_passed": true,
+      "experiment_id": "EXP-SERVE-BOUNDARY-001",
+      "interpretation": "70 CPU tests/102 subtests; capped orchestration, mocked native transport and real CPU process cleanup. No GPU latency or actual prefix result."
+    },
+    {
+      "id": "EVD-SERVE-BOUNDARY-CONTROLLER-SCOPE",
+      "path": "docs/experiments/dory-native/serve-boundary-controller.md",
+      "sha256": "1b34dcf796cddfb3613577da424d2e15a696bd8b23a7fae95bb9cc196d2e45eb",
+      "lf_normalized_sha256": "1b34dcf796cddfb3613577da424d2e15a696bd8b23a7fae95bb9cc196d2e45eb",
+      "bytes": 8785,
+      "procedural_passed": null,
+      "experiment_id": "EXP-SERVE-BOUNDARY-001",
+      "interpretation": "Explicit source/review scope, zero-installed-mutation lifecycle and remaining external-monitor/lease gate. No promotion or convergence."
+    },
+    {
+      "id": "EVD-SERVE-BOUNDARY-CONTROLLER-OWNERSHIP",
+      "path": "docs/experiments/dory-native/serve-boundary-controller-ownership.json",
+      "sha256": "7ef31e198619f8691cb25066a569b28b01bb22b7b5bf2a065ba8be08dd9b5218",
+      "lf_normalized_sha256": "9d68e7b5789f7c78b408d967a840bc6beda3a952b15cef37921968ceb360abe2",
+      "bytes": 614,
+      "procedural_passed": null,
+      "experiment_id": "EXP-SERVE-BOUNDARY-001",
+      "interpretation": "Read-only current ownership snapshot: installed idle but installed/foreign GPU resources resident. Not a lease; live monitor unqualified."
+    },
+    {
       "id": "EVD-SERVE-BOUNDARY-G0-TESTS",
       "path": "docs/experiments/dory-native/serve-boundary-g0-tests.json",
       "sha256": "604972a0b41ec196b0421f5ea4216d8bb4ecf6bb522ff22c62998080d2e581f0",

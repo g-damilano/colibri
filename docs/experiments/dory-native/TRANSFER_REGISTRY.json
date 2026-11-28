@@ -60,7 +60,10 @@
     {"id":"E23","path":"docs/experiments/dory-native/FRONTIER_NEXT.md","kind":"ranked_conditional_test_plan","scope":"Packed-code liveness/Q6 address G0 and matched native/HTTP latency plan; no recipient execution"},
     {"id":"E24","path":"docs/experiments/dory-native/serve-boundary-g0-tests.json","kind":"CPU_mocked_transport_tests","scope":"59 tests/67 subtests; actual handler/Engine mocked child wire/environment parity, not real tokenization, GPU or latency"},
     {"id":"E25","path":"docs/experiments/dory-native/serve-boundary-g0.md","kind":"observer_matching_scope","scope":"Boundary/SSE/prefix capture, earlier fixture errors and resource admission hold"},
-    {"id":"E26","path":"docs/experiments/dory-native/serve-boundary-ownership-g0.json","kind":"read_only_ownership_snapshot","scope":"Installed owner healthy/idle; foreign GPU server resident; not an exclusive lease"}
+    {"id":"E26","path":"docs/experiments/dory-native/serve-boundary-ownership-g0.json","kind":"read_only_ownership_snapshot","scope":"Installed owner healthy/idle; foreign GPU server resident; not an exclusive lease"},
+    {"id":"E27","path":"docs/experiments/dory-native/serve-boundary-controller-cpu.json","kind":"CPU_controller_and_watchdog_tests","scope":"70 tests/102 subtests; capped schedule, fake native transport, real CPU process containment; not live latency"},
+    {"id":"E28","path":"docs/experiments/dory-native/serve-boundary-controller.md","kind":"controller_scope_and_admission","scope":"Zero-installed-mutation lifecycle, explicit latched-monitor contract; platform live monitor remains unqualified"},
+    {"id":"E29","path":"docs/experiments/dory-native/serve-boundary-controller-ownership.json","kind":"read_only_resource_snapshot","scope":"Installed healthy/idle; both installed/unrelated GPU resources resident; admission HOLD"}
   ],
   "recipient_maps": [
     {
@@ -280,17 +283,17 @@
      },
      {
        "id":"M13","name":"matched serving boundary observation","layer":"shared_observer_with_architecture_adapters","owner":"parent serving G0",
-       "sources":[{"path":"c/tools/dory_serving_boundary.py","symbols":["ObservedEngine","SSECapture","PrefixCapture","capture_engine_stderr","prepare","environment_contract"]},{"path":"c/openai_server.py","symbols":["Engine.generate","APIHandler.chat_completion","APIServer.generate","tune_child_env"]}],
+       "sources":[{"path":"c/tools/dory_serving_boundary.py","symbols":["ObservedEngine","SSECapture","PrefixCapture","capture_engine_stderr","prepare","environment_contract"]},{"path":"c/tools/dory_boundary_controller.py","symbols":["run_campaign","ProcessWorker","PreserveRuntimeLease","worker_session","wait_for_start","terminate_job"]},{"path":"c/openai_server.py","symbols":["Engine.generate","APIHandler.chat_completion","APIServer.generate","tune_child_env"]}],
        "commit_anchor":"be9f2b3456de80d1848247ac1b55a6025e4cfaa9",
-       "status":"CPU_G0_observer_passed_no_live_measurement",
+       "status":"CPU_observer_controller_worker_tests_passed_live_monitor_and_lease_pending",
        "dependencies":["same rendered UTF8 and native tokenizer identity","explicit effective settings and actual artifact hashes","monotonic per-process clocks","single-slot serialized prefix diagnostics","exclusive GPU handoff before live execution"],
        "interactions":["prefix eligibility changes TTFT","stop/thinking/tool buffering changes visible-output boundary","sampling and queueing are not GPU matrix costs"],
-       "evidence":["E22","E23","E24","E25","E26"],
-       "local_observation":"Actual Python HTTP/native transport parity with fake native child;59 tests/67 subtests. No real latency or prefix gain measured.",
+       "evidence":["E22","E23","E24","E25","E26","E27","E28","E29"],
+       "local_observation":"70 CPU tests/102 subtests: actual Python transport with fake native child, capped orchestration and real CPU Job/watchdog cleanup. No real GPU latency/prefix gain.",
        "conditional_prior":{"direction":"unknown; measure before optimizing","range":"unknown including negligible cost","interaction":"outside-kernel trace time is not a removable HTTP budget"},
-       "reuse":"SSE accounting, usage/finish invariants, monotonic timing and OS-level stderr capture recipe.",
+       "reuse":"SSE accounting, usage/finish invariants, timing, stderr capture, caps/no-retry and lifecycle recipe. Windows Job containment is OS-specific.",
        "adaptation":"Replace Dory ChatML/profile validator/prefix regex with recipient real handler and transport proof. No transfer campaign admitted.",
-       "minimal_matched_test_plan":"CPU real-handler/real-Engine mocked-child prompt and frame parity first; guarded private controller and current exclusive-resource checks before capped live matched paths.",
+       "minimal_matched_test_plan":"CPU matching/controller preparation complete. Qualify bounded latched activity monitor and exact-device ownership, obtain exclusive lease, then capped matched native/HTTP screen. No recipient execution admitted.",
        "negative_transfer_flags":["different_prompt_template","chunk_not_token_ITL","headers_not_TTFT","diagnostic_has_no_request_ID","mock_not_compute_proof","foreign_GPU_residency"],
        "prediction_error":null
      }

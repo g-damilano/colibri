@@ -2,6 +2,14 @@
 
 ## Policy and evidence
 
+EXP-SERVE-BOUNDARY-001 controller increment:70 CPU tests/102 subtests pass.
+Eight attempted starts/16 timed requests/8 warmups,512 timed+256 warmup token
+caps;300s global deadline with separately bounded cleanup. No retry or live
+admission. Static review proof gaps repaired and adverse tests added; source/
+scope in`serve-boundary-controller.md`, receipt in`serve-boundary-controller-cpu.json`.
+Next serving gate is live-monitor adapter qualification/exclusive lease, not
+another engine optimization. NO_CHANGE retained.
+
 EXP-SERVE-BOUNDARY-001 CPU G0:59 tests/67 subtests pass; real-handler/real-Engine
 mocked-child wire and effective-environment parity established at short/long
 fixtures, stop/length endings. Boundary/prefix capture implemented and adverse

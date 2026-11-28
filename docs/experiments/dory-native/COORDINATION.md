@@ -47,6 +47,12 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Capped private controller is CPU-tested (`serve-boundary-controller.md`):
+70 tests/102 subtests, including real CPU-only worker/grandchild cleanup.
+No live benchmark dispatched or installed state changed. Next serving owner
+work is bounded latched-monitor adapter qualification; fresh exclusive lease
+is still required. Default lifecycle preserves installed state without mutation.
+
 Serving CPU G0 observer/matching is complete (`serve-boundary-g0.md`).
 No benchmark dispatched. Read-only health is idle, but installed Dory and an
 unrelated llama-server still occupy GPU resources; exclusive handoff unknown.

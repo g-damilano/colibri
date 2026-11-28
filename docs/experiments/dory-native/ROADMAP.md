@@ -89,6 +89,11 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+Controller/worker CPU plumbing now passes70 tests/102 subtests; see
+`serve-boundary-controller.md`. Serving next gate narrows to qualified latched
+activity/ownership monitor and exclusive lease before any native/HTTP GPU
+measurement. Snapshot-idle is not exclusivity. No performance acceptance yet.
+
 Serving CPU G0 now has tested boundary/prefix capture and actual-transport
 prompt/settings parity; see`serve-boundary-g0.md`. Native GPU behavior and
 HTTP latency remain unmeasured. Exclusive GPU ownership is not established,
