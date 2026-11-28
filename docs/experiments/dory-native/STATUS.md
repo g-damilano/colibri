@@ -2,6 +2,11 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
+Latest CPU re-rank/G0:`frontier-rerank-lifecycle-g0.md`;27tests/66subtests.
+Init-upload waits are pre-READY,not warm-serving work. Deprioritize that
+implementation;next baseline-only CPUtokenization discriminator,with qualified
+reference controls before candidate timing. No GPU/production change or gain.
+
 Latest live reference-only diagnostic:**NOISE_UNRESOLVED**,4workers/48quartets
 retained,all4fail fixed2%maximum/1%median gates.64vs4096warmup does not qualify
 controls.0candidate launches;4outputs bitwise match retained reference.

@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+No GPUwork queued from re-rank. CPUlifecycle G0passed27tests/66subtests;
+cold-init staging outsidewarmrequest path,deprioritized. Select baseline-only
+CPUtokenization identity/cost observation,no cache implementation or candidate
+timing until independently qualified controls. NR4route remains deferred.
+
 Reference-only campaign CLOSED_NOISE_UNRESOLVED:4starts/48quartets retained,
 all4noiseblocks fail;hard checks/cleanup pass,postrunworker scanempty.
 0candidate launches/no retries/no unowned stop. No warmup-only/candidate

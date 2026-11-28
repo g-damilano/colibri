@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-DORY-FRONTIER-RERANK-LIFECYCLE-G0",
+      "path": "docs/experiments/dory-native/frontier-rerank-lifecycle-g0.md",
+      "sha256": "e526982799bf68ab64a29d3972ada32d51cd66842752e58a51847e9301b69953",
+      "lf_normalized_sha256": "e526982799bf68ab64a29d3972ada32d51cd66842752e58a51847e9301b69953",
+      "bytes": 10390,
+      "procedural_passed": true,
+      "experiment_id": "EXP-DORY-LIFECYCLE-G0-001",
+      "interpretation": "Feasibility-first rerank retains NO_CHANGE. Cold-init staging outsidewarmrequests,deprioritized. Baseline-only CPUtokenization selected;actual tokenizer/IDs and independent reference controls before candidate timing,no GPUroute reopening."
+    },
+    {
+      "id": "EVD-DORY-LIFECYCLE-G0-CPU-WITNESS",
+      "path": "docs/experiments/dory-native/lifecycle-g0-result.json",
+      "sha256": "0aa4d71bc65f4cd0e6db5842143383a73e76d447c1e7136435bc63db7e0f34af",
+      "lf_normalized_sha256": "0aa4d71bc65f4cd0e6db5842143383a73e76d447c1e7136435bc63db7e0f34af",
+      "bytes": 2471,
+      "procedural_passed": true,
+      "experiment_id": "EXP-DORY-LIFECYCLE-G0-001",
+      "interpretation": "27CPUtests/66subtests;217physicalscale buffers/4505600bytes match history. Source init preREADY;naive deferred scratchreuse corrupts216buffers,immutable byte staging passes. Not CUDA/arithmetic proof or latency/VRAM improvement."
+    },
+    {
       "id": "EVD-NR4-RR-CONDITIONING-LIVE-ACTUAL",
       "path": "docs/experiments/dory-native/nr4-rr-noise-result.json",
       "sha256": "c29e7c21631f1361efb05a24aae8dd88f4485e73588f502fc9594bb93ed48719",

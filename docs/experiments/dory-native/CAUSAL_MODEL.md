@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Scope discriminator:H-INIT-STAGING could remove216explicit initwaits only,
+not warm request work. Adversarial deferred copies corrupt216/217buffers
+under naive scratchreuse;immutable slices preserve4505600syntheticbytes.
+No actual FPscale/CUDAproof or timing. Native tokenization precedes prefix
+reuse on requests,so H-CPU-TOKENIZE is applicable but cost/repeateligibility
+unknown. Re-rank to baseline-only CPUobservation;NO_CHANGE retained.
+
 Live H-NOISE-CONDITIONING sufficiency prediction fails:both4096warmup blocks
 and both64blocks noisy,max4.807/5.288/7.274/6.372%,med1.214/1.685/3.002/1.600%.
 Early/late median drift stays<5%,so coarse drift alone misses local variation.

@@ -35,6 +35,8 @@
     }
   },
   "evidence": [
+    {"id":"E111","path":"docs/experiments/dory-native/frontier-rerank-lifecycle-g0.md","kind":"feasibility_rerank_and_next_CPU_discriminator","scope":"NO_CHANGEincumbent;217scale waits preREADY only;baseline CPUtokenization selected,reference controls required before candidate timing"},
+    {"id":"E112","path":"docs/experiments/dory-native/lifecycle-g0-result.json","kind":"CPU_initializer_scope_and_async_lifetime_witness","scope":"27tests/66subtests;217buffers/4505600syntheticbytes,naive reuse corrupts216,immutable slices pass;not actual CUDA/arithmetic/performance"},
     {"id":"E108","path":"docs/experiments/dory-native/nr4-rr-noise-result.json","kind":"actual_reference_only_noise_discriminator","scope":"4workers/48RRquartets/34warmup spans retained;all4fail2%max/1%median,19maxviolations;4finitebitwise outputs,57476launchreports/0candidate"},
     {"id":"E109","path":"docs/experiments/dory-native/nr4-rr-noise-live.md","kind":"reference_noise_negative_result_frontier","scope":"Conditioning sufficiency unestablished;defer N1eager/rotating route,cancel warmup search/candidate timing;no causal noise attribution"},
     {"id":"E110","path":"docs/experiments/dory-native/nr4-rr-noise-replay-tests.json","kind":"CPU_retained_live_noise_evidence_replay","scope":"3tests/4subtests;all48published event arrays reproduce gates/accounting;raw artifact/output replay separately verified,no new GPUwork"},
@@ -391,9 +393,25 @@
        "reuse":"Inspect actual recipient allocated code before search; share only exact-code conversion recipe where geometry/formats/dispatch match.",
        "adaptation":"Do not apply to NR1, dense heads, other quantization equations or quantized activations by analogy. Keep recipient campaigns deferred.",
         "minimal_matched_test_plan":"Reuse E98corpus/E101-E110failedG2+completed reference-only diagnostic. All4conditioning blocks noisy;defer fixed N1desktop eager/rotating timing route,cancel warmup-only search/candidate screens. Reopen only for distinct predeclared control design or qualified conditions;no retries/threshold relaxation;all later gates unchanged.",
-        "negative_transfer_flags":["PTX_not_allocated_SASS","NR1_no_reuse","format_or_arithmetic_mismatch","live_float_cache_resource_cost","static_not_dynamic_count","subnormal_input_not_necessarily_subnormal_output","zero_only_output_scope"],
-       "prediction_error":null
-     }
+         "negative_transfer_flags":["PTX_not_allocated_SASS","NR1_no_reuse","format_or_arithmetic_mismatch","live_float_cache_resource_cost","static_not_dynamic_count","subnormal_input_not_necessarily_subnormal_output","zero_only_output_scope"],
+        "prediction_error":null
+      },
+      {
+        "id":"M15","name":"CPU request preparation phase attribution","layer":"shared_tokenizer_observer_with_Dory_scope_adapter","owner":"parent CPU-only G0",
+        "sources":[{"path":"c/dory_serve.h","symbols":["dory_serve"]},{"path":"c/tok.h","symbols":["tok_encode"]},{"path":"c/tests/dory_tokenize_harness.c","symbols":["main"]},{"path":"c/tools/dory_lifecycle_g0.py","symbols":["scale_plan","source_contract","DeferredCopies","lifetime_discriminator"]}],
+        "commit_anchor":"c3b91d4994297d7cd15e05359b108da9ae0b1acb",
+        "status":"CPU_scope_G0_passed_baseline_tokenization_discriminator_selected_no_candidate",
+        "dependencies":["exact rendered UTF8/tokenizer/build macro identity","complete native token IDs and capacity semantics","independently qualified CPU reference controls before candidate timing","actual repeat eligibility unknown"],
+        "interactions":["prefix reuse is checked after encoding","NFC/special tokens/BPE boundary semantics","state initialization before READY is not warm preparation","no GPU inference required for tokenizer baseline"],
+        "evidence":["E111","E112"],
+        "local_observation":"Source places one state init before READY and tok_encode before prefix matching.217scale uploads/220init waits reproduced from metadata/history. Adversarial CPUbyte model corrupts216buffers under naive reuse,immutable staging passes4505600bytes. No actual scale arithmetic,CUDArun,tokenization timing or implementation.",
+        "conditional_prior":{"direction":"unknown including negligible preparation cost","range":"no gain estimate or repeat-rate assumption","interaction":"component latency cannot be projected into decode throughput or HTTP TTFT without matched fractions"},
+        "reuse":"Lifecycle/metric separation and exact token-ID observer;not a memoization implementation.",
+        "adaptation":"Recipient render/template/tokenizer/NFC/mutable state/capacity must be mapped;no copied Dory timing thresholds as measured effects.",
+        "minimal_matched_test_plan":"EXP-CPU-TOKENIZE-BASELINE-001:reuse native CPUtokenizer harness,bind actual tokenizer/rendered bytes/options,untimed complete IDs first,then predeclare and qualify independent reference-only controls before component/candidate timing.2msusefulness policy scoped to tested histories;no cache patch or model inference.",
+        "negative_transfer_flags":["unknown_repeat_eligibility","UTF8_not_token_prefix","BPE_boundary_changes","tokenizer_or_NFC_mismatch","cold_init_not_warm_TTFT","CPU_mock_not_CUDA_proof"],
+        "prediction_error":null
+      }
   ],
   "failure_groups": [
     {"id":"F01","name":"arithmetic_or_semantics","members":["Q8_activation","TF32_FP16_BF16_substitution","CDF_tie_RNG_change","per_loop_to_last_loop","early_exit"]},
@@ -414,7 +432,9 @@
     {"id":"R8","source_ids":["F01","F02","F03","F04","F05","F06","E01"],"output_id":"O08","output":"failure groups/skips; streak count unknown, no all-pass claim","owner":"parent streak assurance"},
     {"id":"R9","source_ids":["E01","E09","E11","M12"],"output_id":"O09","output":"explicit unknowns and deferred closure","owner":"parent closure"}
   ],
-  "unknowns": [
+   "unknowns": [
+     "matched native CPU tokenization latency and independently qualified reference controls",
+     "real exact rendered-prompt repeat eligibility;no cache gain inferred from synthetic repeats",
     "unconstrained full F32 hardware ceiling",
     "Linux qualification",
     "other GPUs and per-device resource thresholds",

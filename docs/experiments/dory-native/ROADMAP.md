@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+Feasibility re-rank:`frontier-rerank-lifecycle-g0.md`;27CPUtests/66subtests.
+217scale waits occur before READY,not warm requests;naive fenceelision fails
+216buffers,immutable byte staging passes but adds3.797MiB scale-phase host
+payload. Deprioritize cold-init implementation. Select baseline-only CPU
+tokenization cost/identity discriminator;reference controls before candidate
+timing. NR4route remains deferred/NO_CHANGE;no GPUwork.
+
 Reference-only diagnostic completed:NOISE_UNRESOLVED. All4short/sustained
 blocks fail2%maximum/1%median gates;48quartets retained,19maxviolations.
 Defer fixed N1desktop eager/rotating route,cancel warmup-only search/candidate

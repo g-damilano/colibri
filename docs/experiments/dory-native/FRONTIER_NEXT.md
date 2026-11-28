@@ -1,5 +1,12 @@
 # Residual frontier: next minimum discriminators
 
+Current re-rank after NR4reference noise:
+`frontier-rerank-lifecycle-g0.md`. NO_CHANGEretained;selected next feasible
+information test is baseline-only CPUtokenization,not another GPUcandidate.
+Cold-init staging G0passed but is outside warm requests;no implementation
+queued. Independent reference controls required before any candidate timing.
+The original ranking below is historical and does not supersede this frontier.
+
 Baseline for this decision: `64b62417d25d2ce6baa951cc91bbf3a657087b84`.
 Requirement links: ROADMAP R1 preservation, R2 performance, R3 sequential DoE,
 R4 identity, R6 deferred transfer, R9 incomplete convergence.

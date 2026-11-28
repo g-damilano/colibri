@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-DORY-LIFECYCLE-G0-001:27CPUtests/66subtests;217scale buffers/4505600bytes
+and220initwaits match retained history. InitoutsideREADY/requestloop;zero
+warmwaits removable. Naive source reuse corrupts216buffers;immutable staging
+byte model passes,not arithmetic/CUDAqualification. Cold-init work deprioritized.
+Next baseline-only CPUtokenization,independent controls before candidate timing.
+See`frontier-rerank-lifecycle-g0.md`;0GPUruns/no implementation/gain.
+
 EXP-NR4-RR-CONDITIONING-LIVE-001:NOISE_UNRESOLVED;4reference-only workers/
 48quartets retained,19>2%violations,all4median>1%.57476reportedlaunches,
 0candidate modules/launches.4outputs equal retainedreference10240FP32 total.
