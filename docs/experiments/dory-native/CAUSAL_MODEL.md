@@ -1,0 +1,169 @@
+# Adaptive response model and hypothesis revisions
+
+This is a causal working model, not a hardware ceiling or a fixed run plan.
+Use `OPTIMIZATION_LEDGER.md`, `SEQUENTIAL_DOE.md` and `COORDINATION.md` for
+experiment records, design constraints and current resource ownership.
+
+## Current decomposition
+
+Teacher-forced forward is not sampled serving:
+
+`turn = prompt/template + prefill + repeated(forward + sampling + transport)`.
+
+GPU forward combines packed matrix work, normalization/residual/pointwise,
+attention/KV and overlapping host submission/readback. CUDA runtime API time
+overlaps GPU time; it cannot be added as an independent serial stage.
+
+After packed-prefill integration, G4 tracing observes matrix fractions
+**85.1% decode / 76.8% prefill of active kernel time**. These fractions exclude
+CPU sampling. Selected prefill kernels remain far from a saturated DRAM
+ceiling; shared memory still constrains wider launches. Full unconstrained
+expanded-F32 residency and a matched hardware-optimal reference remain open.
+
+## Hypothesis chain: predictions, observations, revisions
+
+| ID / mechanism | Falsifiable prediction before admission | Observation | Response-model update / next design |
+|---|---|---|---|
+| H-occupancy: reduce shared footprint by reducing row reuse | More concurrent blocks should improve prefill enough to outweigh duplicated work | Half-shared trial **−9.05% prefill**, despite numerical pass | Naive occupancy-only model contradicted. Close nearby row-budget sweeps; do not spend G3/G5 on them |
+| H-decode: fixed K-block geometry + four-code word extraction | Remove opaque table-driven integer geometry work; same integer codes/scales and FP32 dot; measurable matrix-time gain if compiler had not already eliminated it | CPU 4,194,304 codes/524,288 scale-min bits exact; short/long prefill **+31.17%/+22.49%**; selected instruction ratios **0.522–0.598**, time-sum ratio0.676; registers80→76/79 | Strong support for reducing executed decode work, **not** merely occupancy. Admit G3/G4, then G5. Generate NR1 extension rather than another tile-count sweep |
+| H-batch: amortize weight/projection/schedule work over more prompt rows | Batch32 improves per-loop prefill, potentially interacting with decoder; no last_loop reordering | Four-corner design: batch gain14–19%, decoder gain25–34%, interaction ratio0.997–1.020; all hashes identical | Main effects dominate observed interaction. Confirm on held-out depth2/256; keep larger batch configurable pending latency/cancellation tradeoff, not automatic default |
+| H-generalize: screening decoder gains survive independent workload | Positive effect at held-out depth2/256, exact hashes and external numerical gates | **149.60→191.97tok/s** batch8;223.70 batch32; sixteen independent NVIDIA cases pass | Adaptive selection bias reduced by independent confirmation. Still no proof for every hardware/model or default promotion |
+| H-sampling-cost: CPU full sort matters in sampled serving | Actual shared sampler should expose a significant top_p1 component absent from teacher-forced profiler | Synthetic top_p1 broad/peaked~12ms; greedy~0.017–0.040ms, peaked top_p.9~0.45ms | Split greedy, small-nucleus and full-sort workloads. Device sampler is not the first engineering investment |
+| H-radix: exact stable rank ordering without comparison sort | Same complete ranks, cuts, RNG calls/state and token sequence; large full-sort speed reduction, little greedy change | Independent1612-draw oracle; corrected same-binary CPU screen **~89% lower** top_p1 latency, broad top_p.9~70% lower; greedy unchanged | Admit hardening and actual sampled-turn test. Do not infer agent throughput from synthetic CPU time. Cold flag/cache semantics and concurrency need independent checks |
+| H-artifact: requested factor actually executes | Same candidate executable, explicit active selector and route | Initial parent sampler run used historical baseline at both factor levels; corrected identity check selected the candidate | Invalid experiment, **not** a null radix effect. Preserve failure; require artifact and activation evidence before interpreting performance |
+| H-cache-compaction: remove dead depth planes | Source must reveal genuinely allocated redundant boundary histories | RLT reserves dead boundary slots; Colibri already allocates only live attention histories and deduplicates aliases | Close this local singleton-memory hypothesis. Arena's378MiB saving is retained separately, not relabeled throughput |
+| H-loop-submit: merge loop submissions | There must be multiple host submissions/waits per recurrent token to remove | Colibri already uses one frame over all loops; ExactLoop's cited6→3 submission result was0.99x | Reject as inapplicable; real CUDA Graph replay is a separate mechanism with dynamic-parameter/lifetime cost |
+
+Sources and precision exclusions are linked in the three `reference-*-findings.md`
+reports. CPU gate formulas are the actual FP32 `expf` expressions; FP64 norm/
+softmax sums are retained. No probability assigned below is a measured posterior.
+
+## Newly generated candidates, ranked by current evidence
+
+### H-serial-decode — highest next GPU information value
+
+Apply the already-proven integer helper to NR1 Q5_K/Q6_K using a separate
+default-off selector, keeping accepted prefill fixed. This changes algorithmic
+decode work, not row sharing, activation precision or recurrence.
+
+- **Prior evidence:** large NR4 gain and reduced instruction counts.
+- **Prediction:** exact focused vectors; substantial instruction reduction and
+  positive short/long decode throughput if decoder issue cost remains exposed.
+  A rough +10–35% throughput hypothesis is an engineering screening range,
+  **not a confidence interval or promised gain**.
+- **Uncertainty:** faster device work may expose host launch/readback limits;
+  specialization can alter register allocation and code generation.
+- **Discriminator:** minimal complete-vector G1, then two paired same-build
+  continuations at short fused-attention history and long/wrapped history.
+  Primer is reported separately. Stop on numerical failure; reject a clear
+  slowdown without full API/regression. Do not increase repetitions unless
+  uncertainty changes the retain/reject decision.
+- **Cost:** cheap source extension and reused CPU helper proof; one strict
+  backend build. Primer setup dominates the small GPU screen, so record total
+  process cost rather than claiming timed decode alone is total expense.
+
+**Update after execution:** focused short and long/wrapped vectors are bitwise
+equal. Two balanced pairs observe **26.7739→33.8674tok/s (+26.49%)** at
+history32 and **22.5896→26.9077 (+19.12%)** at history1,025. Both effects
+fall inside the stated screening range; smaller long-history gain supports
+the predicted dilution by attention/other work. Eight independent NVIDIA
+depth/cache cases pass. Admit held-out history256/depth2, both caches; no
+additional nearby row/geometry sweep is justified.
+
+**Held-out result:** depth2/history256 confirms **+39.36% per_loop /
++39.19% last_loop**, with identical complete final hashes. The larger effect
+than depth4 is workload dependence, not a universal new gain estimate.
+Combined arena/prefill/serial/radix G4 passes both-cache serving/API/tools,
+cancellation/replay, short/wrapped prefix and actual NR1/multirow kernels.
+
+### H-grouping — independent scheduling hypothesis with overlapping specialization
+
+Group independent original packed projections, without weight copies or
+requantization. Source-reported grouping gains elsewhere are relevant priors,
+not local estimates.
+
+- **Predictions:** matrix launches769→385 for the recorded four-loop schedule;
+  bitwise per-output primitive results; any throughput benefit must be measured.
+  Fewer launches alone is insufficient.
+- **Causal possibilities:** less host launch work and fewer narrow-kernel tails.
+  Read-only original metadata gives first-layer Q/gate2560×4096,
+  K/V2560×1024, with Q5_K except V Q6_K. Original CTA count is
+  `min(ceil(O/8),1024)`:512/128/128/512. Grouping forms a1280-CTA union,
+  which may amortize narrow-grid tails; actual SM occupancy is not inferred
+  from these counts.
+- **Overlap/conflict:** grouped kernel also fixes format per CTA. Serial packed
+  decoding fixes format **and** block geometry; their gains may overlap.
+  Combined register/code size may regress. Do not add their percentages.
+- **Next design:** isolated ABI/synthetic GPU G1 before timing. If both candidates
+  survive separately, a minimal2×2 same-build interaction design is appropriate;
+  do not run unavailable/invalid combinations or integrate blindly.
+
+### H-actual-sampled-turn — cheap end-to-end confirmation
+
+Use a freshly compiled private server and the real gateway/native sampler,
+same packed backend in both arms, same prompt/call order and startup RNG state,
+prefix policy fixed. Sampled text/hash, counts, stop behavior and RNG semantics
+must agree before latency comparisons. Include greedy/top_p.9/top_p1 strata;
+do not pool their different sampler costs.
+
+Prediction: full-sort sampled turns improve, greedy remains unchanged; real
+benefit may be much smaller than89% because GPU forward and prefill remain.
+If actual requests have negligible sampler cost, close device-sampling work
+despite the attractive isolated sort result.
+
+**Design revision:** rather than spending eight fresh engine starts on two
+CPU-only replicates at two histories, use the same initial engine-start budget
+for **four serial-decoder×CPU-radix corners at short/long histories**. The same
+server/DLL serves every cell, accepted packed prefill is fixed, and each
+history's cell order is seeded and paired within decoder level.
+This measures actual combined benefit and interactions instead of multiplying
+isolated improvements. Preserve sampled text/count/stop across all four cells.
+The greedy CPU-flag contrast is a negative control: a large apparent effect
+would indicate drift/confounding and trigger selective augmentation.
+
+Interpret interactions in **seconds/token**, not just throughput ratios:
+independent additive latency reductions can produce a positive multiplicative
+throughput interaction solely through the reciprocal response. Add a fresh
+held-out confirmation pair only after seeing this initial batch.
+
+**Observed factorial:** all text hashes/counts/stops agree at prompt lengths
+34/1314. Private prefix diagnostics show eight cold warmups and 24 full hits.
+Combined full-sort throughput improves **82.38% short / 56.76% long** over
+both-off; greedy **37.75% / 27.48%**, nucleus **31.83% / 23.87%**.
+Radix alone at serial-on improves full-sort **45.29% / 28.96%**; nucleus
+changes **−3.19% / −0.66%**, unresolved at one observation per cell.
+Greedy CPU-flag contrasts are small, but do not estimate confidence intervals
+from this tiny design. Short full-sort latency interaction is about−0.094ms/token,
+consistent with nearly additive latency savings, despite a1.095 throughput
+interaction ratio. Long full-sort interaction is+1.529ms/token: do not claim
+perfect independence. Admit only a new-prompt, reversed-order two-pair radix
+confirmation with serial fixed on, not another four-corner grid.
+
+### Residual model after combined G4
+
+Identity-pinned tracing now measures matrix sums **90.415/120.565ms (~75.0%)**
+of grouped kernel time for short decode, versus ~85.1% before serial
+specialization. Normalization+residual are about18.3%; kernel-active/ROI is
+71.3%, leaving28.7% not covered by traced kernels (not automatically removable
+host work). Prefill matrix share remains~76.3%; attention~17.3%.
+Runtime launch API union overlaps device execution and is not an additive cost.
+These are traced diagnostics, not hardware-ceiling estimates.
+
+This strengthens the case for submission/pointwise fusion research **after**
+the cheap already-built grouped primitive gate. Grouping must beat the
+specialized serial path, not merely the old baseline. CUDA Graph feasibility
+requires buffer lifetime/dynamic KV parameter review; no graph speedup is
+assumed. Do not reopen rejected broad attention or row-sharing experiments.
+
+## Admission and cancellation rules
+
+Every completion updates this table, rankings and queue **before** another
+batch is selected. The four-cell design is conditional, not a standing grid.
+Response surfaces require a stable dispatcher regime; Bayesian optimization
+is unjustified for a few cheap cells. Failed artifact selection is measurement
+failure; failed performance with valid identity is algorithm evidence.
+
+Do not close the matrix dimension because one decoder improved. Reprofile;
+residual instruction mix, cache traffic and host limits still require matched
+comparison. Do not close attention/serving universally because their current
+short/greedy share is small. Global convergence remains unproven.

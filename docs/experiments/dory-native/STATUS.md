@@ -4,6 +4,35 @@ Updated: 2026-11-28. Development branch: `feature/dory-native`.
 Fork: https://github.com/g-damilano/colibri
 Upstream: https://github.com/JustVugg/colibri (PR target: `dev`).
 
+## Latest verified increment
+
+Remote `aa77b3557c1c7b5f3b4b23efa8c5bc09d998db05` equality is explicitly
+reconfirmed. Frozen packed-prefill G5 passes3065 tests/4032 subtests;
+ten fixture-dependent skips pass separately against byte-identical tests,
+giving3075 unique passes/4040 subtests and806 remaining skips.
+This does not qualify later serial/radix source changes.
+
+Serial packed decoding passes G1–G3: short/long G2 **+26.49%/+19.12%**,
+eight independent NVIDIA cases, and held-out depth2/history256 **+39.36% /
++39.19%** in per_loop/last_loop, with exact final hashes.
+CPU radix uses thread-local startup caching and preserves the existing
+sampling arithmetic/RNG; synthetic and independent oracle checks pass.
+
+Real warm native-gateway decoder×sampler factorial passes text/count/stop
+identity in all cells. Combined throughput improves **82.38% short / 56.76%
+long** for full-sort sampling and **37.75% / 27.48%** for greedy.
+Nucleus shows little radix benefit and an unresolved small regression.
+This is neither cold-start nor HTTP/OpenCode complete-agent latency.
+The initial registry-input harness failure is preserved separately; it ran
+no inference. The corrected runner validates the existing linked snapshot.
+
+Combined G4 passes both-cache serving/API/tools/cancellation/replay,
+eight short/two wrapped prefix cases and actual serial/multirow kernels,
+with arena enabled.26 focused Python tests/four subtests pass.
+All new selectors remain **default off**. New-prompt balanced radix confirmation
+and consolidated source-frozen G5 remain pending. Updated residuals and
+conditional next designs are in `CAUSAL_MODEL.md`; no convergence claim.
+
 ## Active strategy: reference-led parallel convergence
 
 Current validated shared baseline:

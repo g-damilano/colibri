@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "experiment_valid": false,
+  "stage": "family resolution before engine construction",
+  "gpu_inference_runs": 0,
+  "cause": "The parent benchmark passed a GGUF file to the directory-based family registry. Native serving requires the existing validated snapshot with config.json and tokenizer.",
+  "correction": "Separate --model original GGUF from --snapshot existing directory, validate that colibri_gguf.source links the declared original file, and hash both config and tokenizer. No model copies, registrations or installed configuration changes.",
+  "completed_pairs_to_preserve": 0,
+  "inference_failure": false
+}

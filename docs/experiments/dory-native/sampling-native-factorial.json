@@ -1,0 +1,729 @@
+{
+  "passed": true,
+  "identity": {
+    "engine_sha256": "2ead317112ab5bcfe0e02419536e282bd5afb136267f0fd9e08bcfb8caaafe74",
+    "backend_sha256": "1233173adb8c987526e8358b19b8b29b30f29c50bd54548b86ddabc40252f33c",
+    "sampler_source_sha256": "f9dec36d004882e8351c652309fa56711da01834908a8576d37ee586e59cf86d",
+    "runner_sha256": "9e76470837f2d4b1d1916d1201f4239d7593aa992debdb0283cccde4f226458c",
+    "model_sha256": "96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0",
+    "snapshot_config_sha256": "323fc8cfd5368652a860eec0643c08bfe890157521d38b7d5a6c79242b7528cd",
+    "tokenizer_sha256": "c807fb1d03eaf95ff61f8bdfe9bb62372394fdc0e24448addf2345af29bae141",
+    "tokens": 32,
+    "repeats": 1,
+    "design": "factorial",
+    "seed": 1729
+  },
+  "pairs": [
+    {
+      "block": "short",
+      "repeat": 0,
+      "cases": [
+        {
+          "enabled": false,
+          "decode_enabled": true,
+          "startup_seconds": 2.961204600000201,
+          "warmup_seconds": 0.30969180000101915,
+          "cases": [
+            {
+              "name": "greedy",
+              "temperature": 0.0,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.6941514999998617,
+              "wall_tok_s": 46.09944659055894,
+              "ttft_seconds": 0.0014819999996689148,
+              "median_chunk_interval_seconds": 0.021222299998044036,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 46.195,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 34,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "nucleus",
+              "temperature": 0.7,
+              "top_p": 0.9,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.7049761999987822,
+              "wall_tok_s": 45.39160329108312,
+              "ttft_seconds": 0.0019374000003153924,
+              "median_chunk_interval_seconds": 0.02183349999904749,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 45.484,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 34,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "full_sort",
+              "temperature": 0.7,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 1.0467891000007512,
+              "wall_tok_s": 30.56967253477996,
+              "ttft_seconds": 0.013237700000900077,
+              "median_chunk_interval_seconds": 0.03263690000312636,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 30.622,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 34,
+                "length_limited": true
+              }
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "decode_enabled": true,
+          "startup_seconds": 1.3303885999994236,
+          "warmup_seconds": 0.3094314000009035,
+          "cases": [
+            {
+              "name": "greedy",
+              "temperature": 0.0,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.6840905999997631,
+              "wall_tok_s": 46.77742977320706,
+              "ttft_seconds": 0.0012867000004916918,
+              "median_chunk_interval_seconds": 0.021154199999728007,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 46.871,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 34,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "nucleus",
+              "temperature": 0.7,
+              "top_p": 0.9,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.7282331000023987,
+              "wall_tok_s": 43.94197407381592,
+              "ttft_seconds": 0.0018294000001333188,
+              "median_chunk_interval_seconds": 0.021950900001684204,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 44.026,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 34,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "full_sort",
+              "temperature": 0.7,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.7205033999998705,
+              "wall_tok_s": 44.41339208115569,
+              "ttft_seconds": 0.0029782999990857206,
+              "median_chunk_interval_seconds": 0.022635200002696365,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 44.505,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 34,
+                "length_limited": true
+              }
+            }
+          ]
+        },
+        {
+          "enabled": false,
+          "decode_enabled": false,
+          "startup_seconds": 1.329736600000615,
+          "warmup_seconds": 0.3172831000010774,
+          "cases": [
+            {
+              "name": "greedy",
+              "temperature": 0.0,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.9423014999993029,
+              "wall_tok_s": 33.95940683531086,
+              "ttft_seconds": 0.0014780000019527506,
+              "median_chunk_interval_seconds": 0.030354300000908552,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 34.015,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 34,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "nucleus",
+              "temperature": 0.7,
+              "top_p": 0.9,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.9600089999985357,
+              "wall_tok_s": 33.333020836313835,
+              "ttft_seconds": 0.0018163999993703328,
+              "median_chunk_interval_seconds": 0.030908000000636093,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 33.386,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 34,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "full_sort",
+              "temperature": 0.7,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 1.3140620999984094,
+              "wall_tok_s": 24.35196936281682,
+              "ttft_seconds": 0.014115999998466577,
+              "median_chunk_interval_seconds": 0.041964300002291566,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 24.388,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 34,
+                "length_limited": true
+              }
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "decode_enabled": false,
+          "startup_seconds": 1.3321728000009898,
+          "warmup_seconds": 0.3209811999986414,
+          "cases": [
+            {
+              "name": "greedy",
+              "temperature": 0.0,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.9418083999989904,
+              "wall_tok_s": 33.977186867344045,
+              "ttft_seconds": 0.0014396999977179803,
+              "median_chunk_interval_seconds": 0.030382299999473616,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 34.031,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 34,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "nucleus",
+              "temperature": 0.7,
+              "top_p": 0.9,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.9656935999992129,
+              "wall_tok_s": 33.13680446885646,
+              "ttft_seconds": 0.0019409000015002675,
+              "median_chunk_interval_seconds": 0.03109290000065812,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 33.187,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 34,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "full_sort",
+              "temperature": 0.7,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.9907908999994106,
+              "wall_tok_s": 32.29743026507312,
+              "ttft_seconds": 0.002960900001198752,
+              "median_chunk_interval_seconds": 0.031819700001506135,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 32.345,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 34,
+                "length_limited": true
+              }
+            }
+          ]
+        }
+      ],
+      "native_text_count_stop_match": true
+    },
+    {
+      "block": "long",
+      "repeat": 0,
+      "cases": [
+        {
+          "enabled": true,
+          "decode_enabled": true,
+          "startup_seconds": 1.3403727000004437,
+          "warmup_seconds": 13.823357400000532,
+          "cases": [
+            {
+              "name": "greedy",
+              "temperature": 0.0,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.8994851999996172,
+              "wall_tok_s": 35.575904973215366,
+              "ttft_seconds": 0.010801899999933084,
+              "median_chunk_interval_seconds": 0.02866390000053798,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 36.014,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 1314,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "nucleus",
+              "temperature": 0.7,
+              "top_p": 0.9,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.9373806000003242,
+              "wall_tok_s": 34.13768110838749,
+              "ttft_seconds": 0.011441499998909421,
+              "median_chunk_interval_seconds": 0.030094999998254934,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 34.534,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 1314,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "full_sort",
+              "temperature": 0.7,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.9719284999991942,
+              "wall_tok_s": 32.92423259532623,
+              "ttft_seconds": 0.01224029999866616,
+              "median_chunk_interval_seconds": 0.031127100002777297,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 33.292,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 1314,
+                "length_limited": true
+              }
+            }
+          ]
+        },
+        {
+          "enabled": false,
+          "decode_enabled": true,
+          "startup_seconds": 1.3239226000005146,
+          "warmup_seconds": 13.83212690000073,
+          "cases": [
+            {
+              "name": "greedy",
+              "temperature": 0.0,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.904543199998443,
+              "wall_tok_s": 35.37697259794234,
+              "ttft_seconds": 0.01002890000017942,
+              "median_chunk_interval_seconds": 0.028580099999089725,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 35.775,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 1314,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "nucleus",
+              "temperature": 0.7,
+              "top_p": 0.9,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 0.9312097000001813,
+              "wall_tok_s": 34.36390321105307,
+              "ttft_seconds": 0.011467000000266125,
+              "median_chunk_interval_seconds": 0.02996809999967809,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 34.778,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 1314,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "full_sort",
+              "temperature": 0.7,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 1.2534392999987176,
+              "wall_tok_s": 25.529756407057558,
+              "ttft_seconds": 0.023790399998688372,
+              "median_chunk_interval_seconds": 0.03920459999790182,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 25.777,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 1314,
+                "length_limited": true
+              }
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "decode_enabled": false,
+          "startup_seconds": 1.3237050999996427,
+          "warmup_seconds": 13.846374999997352,
+          "cases": [
+            {
+              "name": "greedy",
+              "temperature": 0.0,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 1.1472014999999374,
+              "wall_tok_s": 27.893966317165507,
+              "ttft_seconds": 0.011248599999817088,
+              "median_chunk_interval_seconds": 0.03659780000089086,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 28.172,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 1314,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "nucleus",
+              "temperature": 0.7,
+              "top_p": 0.9,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 1.1616055999984383,
+              "wall_tok_s": 27.548076558896604,
+              "ttft_seconds": 0.011914899998373585,
+              "median_chunk_interval_seconds": 0.03708520000145654,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 27.819,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 1314,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "full_sort",
+              "temperature": 0.7,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 1.1931399999994028,
+              "wall_tok_s": 26.81998759576916,
+              "ttft_seconds": 0.01271909999923082,
+              "median_chunk_interval_seconds": 0.038047899997764034,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 27.067,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 1314,
+                "length_limited": true
+              }
+            }
+          ]
+        },
+        {
+          "enabled": false,
+          "decode_enabled": false,
+          "startup_seconds": 1.284575000001496,
+          "warmup_seconds": 13.85201959999904,
+          "cases": [
+            {
+              "name": "greedy",
+              "temperature": 0.0,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 1.1466303000015614,
+              "wall_tok_s": 27.907861845231565,
+              "ttft_seconds": 0.010151800001040101,
+              "median_chunk_interval_seconds": 0.036600499999622116,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 28.162,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 1314,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "nucleus",
+              "temperature": 0.7,
+              "top_p": 0.9,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 1.1610950000031153,
+              "wall_tok_s": 27.560191026500107,
+              "ttft_seconds": 0.011720500002411427,
+              "median_chunk_interval_seconds": 0.037060000002384186,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 27.83,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 1314,
+                "length_limited": true
+              }
+            },
+            {
+              "name": "full_sort",
+              "temperature": 0.7,
+              "top_p": 1.0,
+              "text_sha256": "2e9317b341b831cee82c90228ade9c918896dd42e12f9a53570d5865397db0c8",
+              "chunks": 32,
+              "wall_seconds": 1.5235821999995096,
+              "wall_tok_s": 21.003133273682444,
+              "ttft_seconds": 0.022801700000854908,
+              "median_chunk_interval_seconds": 0.04839690000153496,
+              "stats": {
+                "completion_tokens": 32,
+                "tokens_per_second": 21.157,
+                "cache_hit_percent": 0.0,
+                "rss_gb": 4.0,
+                "prompt_tokens": 1314,
+                "length_limited": true
+              }
+            }
+          ]
+        }
+      ],
+      "native_text_count_stop_match": true
+    }
+  ],
+  "summary": [
+    {
+      "block": "short",
+      "case": "greedy",
+      "cells": [
+        {
+          "decode_enabled": false,
+          "radix_enabled": false,
+          "median_wall_tok_s": 33.95940683531086
+        },
+        {
+          "decode_enabled": false,
+          "radix_enabled": true,
+          "median_wall_tok_s": 33.977186867344045
+        },
+        {
+          "decode_enabled": true,
+          "radix_enabled": false,
+          "median_wall_tok_s": 46.09944659055894
+        },
+        {
+          "decode_enabled": true,
+          "radix_enabled": true,
+          "median_wall_tok_s": 46.77742977320706
+        }
+      ],
+      "combined_change_percent": 37.745132004390825,
+      "latency_interaction_seconds_per_token": -0.0002989937499933114,
+      "throughput_interaction_ratio": 1.0141759808073127
+    },
+    {
+      "block": "short",
+      "case": "nucleus",
+      "cells": [
+        {
+          "decode_enabled": false,
+          "radix_enabled": false,
+          "median_wall_tok_s": 33.333020836313835
+        },
+        {
+          "decode_enabled": false,
+          "radix_enabled": true,
+          "median_wall_tok_s": 33.13680446885646
+        },
+        {
+          "decode_enabled": true,
+          "radix_enabled": false,
+          "median_wall_tok_s": 45.39160329108312
+        },
+        {
+          "decode_enabled": true,
+          "radix_enabled": true,
+          "median_wall_tok_s": 43.94197407381592
+        }
+      ],
+      "combined_change_percent": 31.827158089267506,
+      "latency_interaction_seconds_per_token": 0.0005491343750918531,
+      "throughput_interaction_ratio": 0.9737962309812394
+    },
+    {
+      "block": "short",
+      "case": "full_sort",
+      "cells": [
+        {
+          "decode_enabled": false,
+          "radix_enabled": false,
+          "median_wall_tok_s": 24.35196936281682
+        },
+        {
+          "decode_enabled": false,
+          "radix_enabled": true,
+          "median_wall_tok_s": 32.29743026507312
+        },
+        {
+          "decode_enabled": true,
+          "radix_enabled": false,
+          "median_wall_tok_s": 30.56967253477996
+        },
+        {
+          "decode_enabled": true,
+          "radix_enabled": true,
+          "median_wall_tok_s": 44.41339208115569
+        }
+      ],
+      "combined_change_percent": 82.38111020692556,
+      "latency_interaction_seconds_per_token": -9.420312505881157e-05,
+      "throughput_interaction_ratio": 1.0954417191579402
+    },
+    {
+      "block": "long",
+      "case": "greedy",
+      "cells": [
+        {
+          "decode_enabled": false,
+          "radix_enabled": false,
+          "median_wall_tok_s": 27.907861845231565
+        },
+        {
+          "decode_enabled": false,
+          "radix_enabled": true,
+          "median_wall_tok_s": 27.893966317165507
+        },
+        {
+          "decode_enabled": true,
+          "radix_enabled": false,
+          "median_wall_tok_s": 35.37697259794234
+        },
+        {
+          "decode_enabled": true,
+          "radix_enabled": true,
+          "median_wall_tok_s": 35.575904973215366
+        }
+      ],
+      "combined_change_percent": 27.47628310082806,
+      "latency_interaction_seconds_per_token": -0.00017591249991255609,
+      "throughput_interaction_ratio": 1.006124173046319
+    },
+    {
+      "block": "long",
+      "case": "nucleus",
+      "cells": [
+        {
+          "decode_enabled": false,
+          "radix_enabled": false,
+          "median_wall_tok_s": 27.560191026500107
+        },
+        {
+          "decode_enabled": false,
+          "radix_enabled": true,
+          "median_wall_tok_s": 27.548076558896604
+        },
+        {
+          "decode_enabled": true,
+          "radix_enabled": false,
+          "median_wall_tok_s": 34.36390321105307
+        },
+        {
+          "decode_enabled": true,
+          "radix_enabled": true,
+          "median_wall_tok_s": 34.13768110838749
+        }
+      ],
+      "combined_change_percent": 23.865908895779754,
+      "latency_interaction_seconds_per_token": 0.00017688437515062105,
+      "throughput_interaction_ratio": 0.9938537305526842
+    },
+    {
+      "block": "long",
+      "case": "full_sort",
+      "cells": [
+        {
+          "decode_enabled": false,
+          "radix_enabled": false,
+          "median_wall_tok_s": 21.003133273682444
+        },
+        {
+          "decode_enabled": false,
+          "radix_enabled": true,
+          "median_wall_tok_s": 26.81998759576916
+        },
+        {
+          "decode_enabled": true,
+          "radix_enabled": false,
+          "median_wall_tok_s": 25.529756407057558
+        },
+        {
+          "decode_enabled": true,
+          "radix_enabled": true,
+          "median_wall_tok_s": 32.92423259532623
+        }
+      ],
+      "combined_change_percent": 56.758671034008444,
+      "latency_interaction_seconds_per_token": 0.0015291062500182306,
+      "throughput_interaction_ratio": 1.009937517096121
+    }
+  ],
+  "limitations": "Real native Colibri gateway turns, not HTTP/OpenCode agent latency. Warm prefix-hit calls; startup/warmup separate. Existing process RNG/call order preserved, not a new per-request seed feature. No generated text published."
+}

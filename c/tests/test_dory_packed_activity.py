@@ -21,3 +21,12 @@ class PackedActivity(unittest.TestCase):
     def test_decode_and_unset_mode_do_not_assume_prefill_dispatch(self):
         verify_packed_activity({"top_kernels": []}, False, "1")
         verify_packed_activity({"top_kernels": []}, True, "default")
+
+    def test_serial_head_cannot_fake_multirow_activation(self):
+        serial = {"top_kernels": [{"name": "_Z18bd_gemv_f_packed_kILi1ELi114EEv"}]}
+        verify_packed_activity(serial, False, "default", "1")
+        verify_packed_activity(serial, True, "0", "1")
+        with self.assertRaises(ValueError):
+            verify_packed_activity(serial, True, "1", "1")
+        with self.assertRaises(ValueError):
+            verify_packed_activity(serial, False, "default", "0")

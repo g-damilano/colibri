@@ -28,7 +28,8 @@ class RegressionEvidence(unittest.TestCase):
                 self.assertNotIn("COLI_CUDA_DORY_ATTN_FUSED", kwargs["env"])
                 for key in ("DORY_CUDA_WEIGHT_ARENA", "COLI_CUDA_F32T",
                             "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS",
-                            "COLI_CUDA_BD_FLOAT_PACKED", "DORY_CPU_SAMPLE_RADIX"):
+                            "COLI_CUDA_BD_FLOAT_PACKED", "COLI_CUDA_BD_FLOAT_PACKED_DECODE",
+                            "DORY_CPU_SAMPLE_RADIX"):
                     self.assertNotIn(key, kwargs["env"])
                 self.assertTrue(kwargs["env"]["PATH"].startswith(str(tmp)))
                 return subprocess.CompletedProcess(command, code, output.encode(), b"")
@@ -37,7 +38,7 @@ class RegressionEvidence(unittest.TestCase):
                     "GQ_EXACT": "1", "DORY_CUDA_WEIGHT_ARENA": "1",
                     "COLI_CUDA_F32T": "1", "COLI_CUDA_BD_FLOAT_STATIC": "0",
                     "COLI_CUDA_BD_FLOAT_SUMS": "1", "COLI_CUDA_BD_FLOAT_PACKED": "1",
-                    "DORY_CPU_SAMPLE_RADIX": "1"}), \
+                    "DORY_CPU_SAMPLE_RADIX": "1", "COLI_CUDA_BD_FLOAT_PACKED_DECODE": "1"}), \
                     patch.object(runner.subprocess, "run", side_effect=run):
                 rc = runner.main()
             raw = (tmp / "result.json").read_text()

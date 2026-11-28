@@ -57,21 +57,23 @@ may proceed concurrently.
 | Legacy resource-aware half-shared row-sharing build + rotating screen | Completed/rejected | Strict build and numerical gates pass; prefill −9.05% same-build, decode +0.64% inconclusive |
 | Half-shared long-context G2 discrimination | Cancelled before admission | Decisive short-context prefill regression; no G3/G4/G5 expense |
 | Grouped projection candidate | G0 accepted; G1 isolated prototype in progress | Bounded by-value descriptors, original logical grids, unchanged dot tree; parent GPU gate pending |
-| Exact packed-word prefill decoder | G1–G4 passed; integrated default off | G5 configured regression pending; no default promotion |
+| Exact packed-word prefill decoder | G1–G5 pass; retained opt-in | Frozen full regression plus ten identified native-fixture supplements; no default promotion yet |
 | Packed decoder hardware counters | Completed/pass | Eight selected prefill launches, strict replay; instruction ratio0.522–0.598; diagnostics not throughput |
-| Serial packed-word decoder | Strict isolated build running | Separate selector, same validated helper; GPU G1/screen not admitted yet |
-| CPU radix sampler | Corrected CPU G2 promising; hardening in progress | Parent initially selected old probe; invalid trial preserved. Correct candidate~89% lower top_p1 sampler latency, no real-agent claim |
+| Serial packed-word decoder | G1–G4 pass; held-out depth2 both caches~+39%, invariant hashes | Integrated default off; consolidated G5 pending |
+| CPU radix sampler | TLS hardening/oracles and native factorial/G4 pass; full-sort gain survives real gateway | New-prompt reversed-order confirmation running; nucleus benefit unresolved; default off |
 | Graph/device sampling/recurrent candidates | G0 only | Queue only after source-supported feasibility and bottleneck budget |
 
 Update states on actual completion, record artifact/source/config identities
 and preserve complete pairs. Decisive performance failure closes the candidate
 without expensive downstream API/regression work. No speculative GPU
 benchmark is allowed to overlap an existing queue item.
-GPU queue is idle after the completed packed-word counter capture.
-Grouped and serial backend builds run independently, without GPU initialization
-or timing. Their future GPU G1/screen jobs remain queued. CPU-heavy final
-regression requires a frozen main source snapshot after pending sampler
-integration, not mixed revisions.
+GPU queue owns held-out native radix confirmation after completed serial G3,
+native factorial and combined G4. Grouped backend build/CPU ABI passed; its GPU
+primitive gate remains queued. Prefill G5 ran in a frozen aa77b355 worktree,
+excluding concurrent sampler changes; its ten extra fresh-worktree fixture
+skips were identified and passed as targeted, byte-identical supplemental
+tests using existing CPU fixtures. No full regression is claimed for the
+newer serial/radix combined source yet.
 
 ## Engineering-time budget
 

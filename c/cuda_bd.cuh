@@ -1955,14 +1955,18 @@ static int bd_gemv_f_launch(float *y, const float *x, const bd_u32 *W, const bd_
     dim3 g((unsigned)bx, (unsigned)((S + nr - 1) / nr));
     /* Constant-fold format decoding without changing the
      * float accumulation tree, packed weights, activation precision or layout.
-     * Only multi-row execution showed a benefit; serial decode retains the
-     * original generic kernel name/path. Keep the generic reference selectable. */
+     * Only multi-row execution showed a benefit in the original static-format trial.
+     * Serial decode retains the generic path unless separately opted into packed decoding. */
     static const bool fixed = []() {
         const char *v = getenv("COLI_CUDA_BD_FLOAT_STATIC");
         return !v || strcmp(v, "0");
     }();
     static const bool packed = []() {
         const char *v = getenv("COLI_CUDA_BD_FLOAT_PACKED");
+        return v && !strcmp(v, "1");
+    }();
+    static const bool packed_decode = []() {
+        const char *v = getenv("COLI_CUDA_BD_FLOAT_PACKED_DECODE");
         return v && !strcmp(v, "1");
     }();
     if (fixed && packed && nr > 1 && fmt == 113)
@@ -1978,6 +1982,10 @@ static int bd_gemv_f_launch(float *y, const float *x, const bd_u32 *W, const bd_
         bd_smem_raise((const void *)bd_gemv_f_k<BD_GEMV_NR>, sm, smem_max, &raised);
         coli_launch(bd_gemv_f_k<BD_GEMV_NR>, g, 256, sm, st, y, x, W, tab, fmt, I, O, rowWords, S, nr);
     } else {
+        if (packed_decode && fmt == 113)
+            return bd_gemv_f_fixed_launch<1, 113, true>(y, x, W, tab, I, O, rowWords, S, 1, g, sm, smem_max, st);
+        if (packed_decode && fmt == 114)
+            return bd_gemv_f_fixed_launch<1, 114, true>(y, x, W, tab, I, O, rowWords, S, 1, g, sm, smem_max, st);
         static unsigned raised;
         bd_smem_raise((const void *)bd_gemv_f_k<1>, sm, smem_max, &raised);
         coli_launch(bd_gemv_f_k<1>, g, 256, sm, st, y, x, W, tab, fmt, I, O, rowWords, S, 1);

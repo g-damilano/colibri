@@ -101,7 +101,7 @@ def application_results(text):
 
 def profiling_environment(static_format=False, default_format=False, input_sums="0",
                           weight_arena="default", attention_fused="default",
-                          packed_decode="default"):
+                          packed_decode="default", serial_packed="default"):
     env = dict(os.environ, GQ_EXACT="1", DORY_CUDA_RESIDENT="1",
                DORY_PREFILL_BATCH="8", DORY_CUDA_TIMING="0",
                COLI_CUDA_BD_FLOAT_STATIC="1" if static_format else "0", COLI_CUDA_F32T="0")
@@ -116,7 +116,8 @@ def profiling_environment(static_format=False, default_format=False, input_sums=
         env.pop(name, None)
     for name, value in (("DORY_CUDA_WEIGHT_ARENA", weight_arena),
                         ("COLI_CUDA_DORY_ATTN_FUSED", attention_fused),
-                        ("COLI_CUDA_BD_FLOAT_PACKED", packed_decode)):
+                        ("COLI_CUDA_BD_FLOAT_PACKED", packed_decode),
+                        ("COLI_CUDA_BD_FLOAT_PACKED_DECODE", serial_packed)):
         if value not in ("default", "0", "1"):
             raise ValueError("invalid profiling selector")
         env.pop(name, None)
@@ -146,6 +147,7 @@ def main():
     p.add_argument("--weight-arena", choices=("default", "0", "1"), default="default")
     p.add_argument("--attention-fused", choices=("default", "0", "1"), default="default")
     p.add_argument("--packed-decode", choices=("default", "0", "1"), default="default")
+    p.add_argument("--serial-packed", choices=("default", "0", "1"), default="default")
     p.add_argument("--extra-metric", action="append", default=[],
                    help="Additional explicit Nsight counter; repeat as needed")
     p.add_argument("--kernel", required=True, help="Nsight kernel filter, e.g. regex:bd_gemv_f_k")
@@ -162,7 +164,8 @@ def main():
     if not args.summarize_existing:
         args.scratch.mkdir(parents=True, exist_ok=False)
     env = profiling_environment(args.static_format, args.default_format, args.input_sums,
-                                args.weight_arena, args.attention_fused, args.packed_decode)
+                                args.weight_arena, args.attention_fused, args.packed_decode,
+                                args.serial_packed)
     app = [str(args.engine.resolve()), str(args.model.resolve()), str(args.loops),
            args.cache, str(args.context), str(args.tokens)]
     if args.prefill:
@@ -209,6 +212,7 @@ def main():
         "weight_arena_requested": args.weight_arena,
         "attention_fused_requested": args.attention_fused,
         "packed_decode_requested": args.packed_decode,
+        "serial_packed_requested": args.serial_packed,
         "runner_sha256": digest(Path(__file__)),
         "kernel_filter": args.kernel, "launch_skip": args.skip, "launch_count": args.count,
         "replay": "application/strict", "cache_control": "none",

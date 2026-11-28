@@ -14,6 +14,9 @@ blocks, build/runtime split-plot handling, minimal interaction screening,
 conditional augmentation, noise-aware repetitions and held-out confirmation.
 Reference review has since completed; new prototypes below were admitted
 against that review, not before it.
+`CAUSAL_MODEL.md` links falsifiable predictions, observations, mechanism
+revisions and the next smallest discriminating design. Queue entries are
+conditional and are replanned after informative results, not a fixed campaign.
 
 Strict reference: original packed weights, FP32 activations/KV, FP64
 normalization/softmax sums and the validated pointwise gate formulas;
@@ -105,9 +108,10 @@ recurrent-source and feasibility findings may change the order.
 | Packed arena | +396,361,728 free VRAM bytes with uploaded original weights; throughput effectively unchanged | Retained opt-in memory improvement; stop throughput tuning here |
 | Expanded F32 reference | Numerical qualification; full unconstrained residency remains unqualified | Diagnostic, not hardware ceiling; avoid repeated pressure timings |
 | Resource-aware half-shared row sharing | Strict build, 16 NVIDIA cases and invariant benchmark vectors pass; same-build prefill 93.2492→84.8132 tok/s (−9.05%), decode 31.3749→31.5752 (+0.64%, inconclusive) | Rejected/closed at initial screening. No long-context/API/full-suite expansion. Archived patch and JSON, restored source equal to baseline |
-| Packed-word integer decoding | CPU code/scale bits pass; G2 +31.17% short/+22.49% long, bitwise vectors; G3 sixteen NVIDIA cases and held-out depth2/256 pass; G4 arena/API/prefix/actual-kernel integration passes | Integrated default-off prototype; G5 pending, no default promotion |
+| Packed-word prefill decoding | CPU bits; G2 +31.17% short/+22.49% long; G3 sixteen NVIDIA cases and held-out depth2/256; G4 arena/API/prefix/kernels; frozen G5 plus ten targeted fixture supplements pass | Retained opt-in; default promotion still separate. Frozen suite3065+supplement10 unique passes,4040 combined subtests,806 remaining skips |
 | Decoder × batch DoE | Four corners at64/1025, full hashes invariant; decoder +25–34%, batch32 adds14–19%; small observed interaction; held-out149.60→191.97tok/s b8 or223.70 b32 | Qualify decoder first; keep batch8 default and batch32 configurable until cancellation/agent tradeoff covered |
 | Exact CPU radix sorting | Independent1612-draw oracle and sort/RNG checks; corrected same-binary CPU screen reduces broad/peaked top_p1 sorting path~89%, greedy unchanged | G3 hardening/integration pending; no real-agent claim; reject device rewrite as first step |
+| Serial packed-word extension | Bitwise short/long G1; G2 +26.49% history32/+19.12% history1025; eight NVIDIA depth/cache cases pass | Held-out G3 and real native decoder×sampler factorial now admitted; default off |
 
 ## Reference map
 

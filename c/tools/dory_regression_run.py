@@ -30,7 +30,8 @@ def main():
                 "DORY_ACTIVITY_OUT", "COLI_CUDA_DORY_ATTN_FUSED",
                 "DORY_CUDA_WEIGHT_ARENA", "COLI_CUDA_F32T",
                 "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS",
-                "COLI_CUDA_BD_FLOAT_PACKED", "DORY_CPU_SAMPLE_RADIX")
+                "COLI_CUDA_BD_FLOAT_PACKED", "COLI_CUDA_BD_FLOAT_PACKED_DECODE",
+                "DORY_CPU_SAMPLE_RADIX")
     for key in cleared:
         env.pop(key, None)
     start = time.perf_counter()
