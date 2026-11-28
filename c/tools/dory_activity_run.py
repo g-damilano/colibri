@@ -21,6 +21,8 @@ def main():
     p.add_argument("--scratch", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--repeats", type=int, default=3)
+    p.add_argument("--attention-fused", choices=("default", "0", "1"), default="default",
+                   help="Explicit Dory attention selector; default unsets the control")
     args = p.parse_args()
     if args.repeats < 1:
         p.error("repeats must be positive")
@@ -35,6 +37,9 @@ def main():
                            DORY_PREFILL_BATCH="8", DORY_CUDA_TIMING="0")
                 env.pop("DORY_ACTIVITY_DLL", None)
                 env.pop("DORY_ACTIVITY_OUT", None)
+                env.pop("COLI_CUDA_DORY_ATTN_FUSED", None)
+                if args.attention_fused != "default":
+                    env["COLI_CUDA_DORY_ATTN_FUSED"] = args.attention_fused
                 trace = args.scratch / (name+".jsonl")
                 if traced:
                     env.update(DORY_ACTIVITY_DLL=str(args.collector.resolve()), DORY_ACTIVITY_OUT=str(trace.resolve()))
@@ -74,6 +79,7 @@ def main():
         })
     result = {
         "passed": True, "cases": cases, "summary": summaries,
+        "attention_fused_selection": args.attention_fused,
         "engine_sha256": digest(args.engine), "collector_sha256": digest(args.collector),
         "backend_sha256": digest(args.engine.parent/"coli_cuda.dll"),
         "model_sha256": digest(args.model), "complete_logits_preserved_bitwise": True,

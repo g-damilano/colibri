@@ -25,12 +25,13 @@ static int equal(const std::vector<float> &a, const std::vector<float> &b) {
 static void attention_test(int hd, int heads, int kvh, int cap, int window, int steps) {
     const int qn=heads*hd, kn=kvh*hd;
     std::vector<float> q(qn), k(kn), v(kn), got(qn), want(qn);
+    std::vector<float> got_scores((size_t)cap*heads);
     std::vector<float> kh((size_t)steps*kn), vh(kh.size());
     CcBuf *qb=cc_buf(qn*4,CC_DEV), *kb=cc_buf(kn*4,CC_DEV), *vb=cc_buf(kn*4,CC_DEV);
     CcBuf *kc=cc_buf((size_t)cap*kn*4,CC_DEV), *vc=cc_buf((size_t)cap*kn*4,CC_DEV);
     CcBuf *sc=cc_buf((size_t)cap*heads*4,CC_DEV), *ob=cc_buf(qn*4,CC_DEV);
     ck(qb && kb && vb && kc && vc && sc && ob,"attention buffers");
-    double maxerr=0, squared=0, normgot=0, normwant=0, dot=0;
+    double maxerr=0, squared=0, normgot=0, normwant=0, dot=0, score_maxerr=0;
     for (int pos=0;pos<steps;pos++) {
         for (int j=0;j<qn;j++) q[j]=(float)((j*7+pos*3)%31-15)/17.f;
         for (int j=0;j<kn;j++) {
@@ -51,7 +52,8 @@ static void attention_test(int hd, int heads, int kvh, int cap, int window, int 
             ck(!cc_dory_attention(qb,kb,vb,kc,vc,sc,ob,&bad),"attention invalid scale");
         }
         ck(cc_dory_attention(qb,kb,vb,kc,vc,sc,ob,&p) && cc_submit(1) &&
-           cc_read(ob,0,got.data(),qn*4),"attention execution");
+           cc_read(ob,0,got.data(),qn*4) &&
+           cc_read(sc,0,got_scores.data(),got_scores.size()*4),"attention execution");
         int first=window && pos+1>window ? pos+1-window : 0;
         for(int h=0;h<heads;h++) {
             std::vector<float> scores(pos+1); float mx=-std::numeric_limits<float>::infinity(); double total=0;
@@ -61,6 +63,9 @@ static void attention_test(int hd, int heads, int kvh, int cap, int window, int 
                 scores[t]=sum/p.sqrt_hd; mx=fmaxf(mx,scores[t]);
             }
             for(int t=first;t<=pos;t++) { scores[t]=expf(scores[t]-mx); total+=scores[t]; }
+            for(int t=first;t<=pos;t++)
+                score_maxerr=fmax(score_maxerr,fabs((double)(scores[t]/(float)total)-
+                    got_scores[(size_t)h*cap+t-first]));
             for(int j=0;j<hd;j++) {
                 float sum=0;
                 for(int t=first;t<=pos;t++) sum+=(scores[t]/(float)total)*vh[(size_t)t*kn+(h/(heads/kvh))*hd+j];
@@ -74,6 +79,7 @@ static void attention_test(int hd, int heads, int kvh, int cap, int window, int 
     }
     double rmse=sqrt(squared/((double)steps*qn)), cosine=dot/sqrt(normgot*normwant);
     ck(maxerr<=.001 && rmse<=.0001 && cosine>=.99999999,"attention numerical gates");
+    ck(score_maxerr<=.000001,"attention probability scratch preserved");
     std::printf("PASS Dory attention hd=%d H=%d KVH=%d cap=%d window=%d steps=%d max=%.9g rmse=%.9g cosine=%.12g\n",
                 hd,heads,kvh,cap,window,steps,maxerr,rmse,cosine);
     for(CcBuf *b:{qb,kb,vb,kc,vc,sc,ob}) cc_free(b);
@@ -110,6 +116,11 @@ int main(void) {
         attention_test(hd,4,1,5,5,19);
         attention_test(hd,2,2,1,1,7);
     }
+    /* Cross the softmax's 256-thread stride and wrap a non-power-of-two ring.
+     * Also cover the fused candidate's 32 KiB shared-capacity fallback. */
+    attention_test(32,4,1,257,0,257);
+    attention_test(32,4,1,257,257,260);
+    attention_test(8192,2,1,1,1,2);
     for (int width : {7, 256, 2560, 16384}) {
         const int rows = 3, stride = width + 5, ys = width + 7;
         const size_t off = 3, yoff = 4;

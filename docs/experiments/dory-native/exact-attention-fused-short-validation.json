@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "strict_cuda_build_passed": true,
+  "source_sha256": {
+    "c/dory_cuda_attention.cuh": "d82b5a9354891b4884324b6de1fdc42a489e53d3b44793786a856807bc3d0560",
+    "c/cuda_chain.cu": "986f28b02606c25bbcd520c34faf85997b3f08cccd47ce6cc58aa643ecf5ea9a",
+    "c/cuda_bd.cuh": "b708c7d1a660d16045fad6d763b8503b137e5ac3b6dec212a6535ffc9100849a",
+    "c/backend_cuda.cu": "1491427803103b8c0efa1b73da53f672f8f7b8962e14db25687fed570d12e59d",
+    "c/backend_cuda_ink.cu": "ca9549435e1433873a73fab6f715a8ecdb32c5e8030f51e2cf35bf69f85ea810",
+    "c/cu_xb.cu": "d71e09fe63604ccd4d1298b2c35654bd366f07bb75a1e89619cce5eb2ebbc2cf"
+  },
+  "backend_sha256": "d4da701632d0f437770279827c33e1e5713b0d1392089795b3ff5e3722098f9b",
+  "selector": "COLI_CUDA_DORY_ATTN_FUSED=1; default remains off",
+  "visible_limit": 64,
+  "dynamic_shared_limit_bytes": 32768,
+  "preserves_probability_scratch": true,
+  "remaining": [],
+  "limits": "Qualified short-span opt-in revision, not rejected unrestricted fusion. Preserve original GPU path for visible spans above 64 or shared memory above 32 KiB. Different workloads/clocks and tracing affect rates; rotating trace-free pairs are the performance comparison. Actual GPU kernels and launch reductions verified. No physical-bandwidth, universal-hardware, unconstrained F32 reference or diminishing-returns claim.",
+  "general_cuda_chain_passed": true,
+  "dory_cuda_chain_checks": 1586,
+  "dory_cuda_chain_failures": 0,
+  "cpu_focused_tests": 28,
+  "cpu_subtests": 40,
+  "retained_as": "qualified opt-in; production selector default still off",
+  "nvidia_comparisons": 16,
+  "max_absolute_error": 5.137920379638672e-05,
+  "max_rmse": 9.691877912603679e-06,
+  "min_cosine": 0.9999999999928508,
+  "exact_top1": true,
+  "complete_benchmark_vectors_bitwise_invariant": true,
+  "performance_evidence": "exact-attention-fused-short-v1.json",
+  "context_evidence": "exact-attention-fused-short-context-v1.json",
+  "acceptance_evidence": "exact-attention-fused-short-acceptance.json",
+  "trace_evidence": "exact-attention-fused-short-acceptance-cupti.json",
+  "artifact_sha256": {
+    "coli_cuda.dll": "d4da701632d0f437770279827c33e1e5713b0d1392089795b3ff5e3722098f9b",
+    "cuda_chain_test.exe": "a7751ad6ee6f801b7bd8d80a6e80d3183d6dbf3464495b48d9c7e29636e32f22",
+    "dory_cuda_chain_test.exe": "e4a449e2f6e14a89ea7441769a81e958c3dd7db3a5a04df0e3121615845c953c",
+    "dory_activity_profile.exe": "60e2edca2db4750ef6c405e78bd1cdf8dc554152fff3cd4082b21b13a383b06d",
+    "dory_prefill_harness_final.exe": "9e8d5a815bb5ce54d98a8db96468f3d86d811a72e5bbd66a272fc4f292dfa64e"
+  }
+}

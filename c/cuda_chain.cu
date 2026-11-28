@@ -2522,6 +2522,19 @@ static int cc_dory_attention_(CcBuf *q, CcBuf *k, CcBuf *v, CcBuf *kc, CcBuf *vc
         (size_t)p->cap > (sc->bytes/4-p->score_off)/(size_t)p->heads) return 0;
     CcBuf *buf[] = {q,k,v,kc,vc,sc,o};
     for (int i=0;i<7;i++) for (int j=i+1;j<7;j++) if (buf[i] == buf[j]) return 0;
+    static const bool fused=[]() {
+        const char *v=getenv("COLI_CUDA_DORY_ATTN_FUSED");
+        return v && !strcmp(v,"1");
+    }();
+    size_t fused_shared=((size_t)p->hd+(size_t)visible)*4;
+    /* A single block per head regresses longer score spans. Limit the trial
+     * to the short-attention regime; retain the parallel scores path beyond. */
+    if(fused && visible<=64 && fused_shared<=32768) {
+        g_st.ops++;
+        coli_launch(dory_attention_fused_kernel,dim3(p->heads),256,fused_shared,c->stream,
+                    fp(q),fp(k),fp(v),fpw(kc),fpw(vc),fpw(sc),fpw(o),*p,first,visible);
+        return launched(c,"dory_attention_fused");
+    }
     g_st.ops += 3;
     coli_launch(dory_scores_kernel,dim3(p->heads,(visible+63)/64),256,(size_t)p->hd*4,c->stream,
                 fp(q),fp(k),fp(v),fpw(kc),fpw(vc),fpw(sc),*p,first,visible);

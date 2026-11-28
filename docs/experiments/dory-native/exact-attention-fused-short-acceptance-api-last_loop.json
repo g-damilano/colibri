@@ -1,0 +1,177 @@
+{
+  "passed": true,
+  "cuda": true,
+  "health": {
+    "status": "ok",
+    "arch": "dory",
+    "scheduler": {
+      "active": 0,
+      "queued": 0,
+      "capacity": 1,
+      "max_queue": 8,
+      "queue_timeout_seconds": 300.0,
+      "admitted": 0,
+      "completed": 0,
+      "failed": 0,
+      "rejected": 0,
+      "timed_out": 0,
+      "cancelled": 0
+    },
+    "engine_restarts": 0,
+    "kv_slots": 1,
+    "input_modalities": [
+      "text"
+    ],
+    "continue_assistant": false,
+    "context_compaction": true,
+    "context_tokens": 128,
+    "max_tokens": 128,
+    "capabilities": [
+      "chat",
+      "systemone"
+    ],
+    "live": [],
+    "system": {
+      "gpus": [
+        {
+          "name": "NVIDIA GeForce RTX 5080",
+          "util": 1.0,
+          "mem_used_gb": 10.08,
+          "mem_total_gb": 15.92,
+          "temp": 53.49,
+          "power_w": 65.3,
+          "power_max_w": 360.0
+        }
+      ]
+    }
+  },
+  "resident": true,
+  "loops": 4,
+  "prefix_reuse_requested": true,
+  "cache": "last_loop",
+  "prefill_batch_capacity": 8,
+  "requested_exact_float_rows": "4",
+  "requested_exact_float_input": "shared",
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "dory-4b-q5_k_m-loops4",
+        "object": "model",
+        "created": 1795854872,
+        "owned_by": "colibri",
+        "input_modalities": [
+          "text"
+        ],
+        "capabilities": [
+          "chat",
+          "systemone"
+        ],
+        "context_length": 128,
+        "max_model_len": 128
+      }
+    ],
+    "models": [
+      {
+        "name": "dory-4b-q5_k_m-loops4",
+        "description": "NVIDIA Nemotron-Labs Dory 1.0 4B Q5_K_M (loops 4), served by colibri; POST /v1/systemone answers typed questions.",
+        "release_date": "2026-11-28"
+      }
+    ]
+  },
+  "non_streaming": {
+    "id": "chatcmpl-5ab65e42f6c84476b42ba28b8de425cb",
+    "object": "chat.completion",
+    "created": 1795854874,
+    "model": "dory-4b-q5_k_m-loops4",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Hello! How can",
+          "refusal": null
+        },
+        "logprobs": null,
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 19,
+      "completion_tokens": 4,
+      "total_tokens": 23
+    }
+  },
+  "streamed_text": "Hello! How can",
+  "sse_chunks": 6,
+  "request_replay_exact": true,
+  "stop_sequence": {
+    "id": "chatcmpl-fb5c4db414a14d7a8f58b1b10e2e175d",
+    "object": "chat.completion",
+    "created": 1795854874,
+    "model": "dory-4b-q5_k_m-loops4",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "Hello",
+          "refusal": null
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 19,
+      "completion_tokens": 2,
+      "total_tokens": 21
+    }
+  },
+  "completion": {
+    "id": "cmpl-7eb71eb0b8ab407ba4799c92881a5c88",
+    "object": "text_completion",
+    "created": 1795854875,
+    "model": "dory-4b-q5_k_m-loops4",
+    "choices": [
+      {
+        "index": 0,
+        "text": " Paris. The capital",
+        "logprobs": null,
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5,
+      "completion_tokens": 4,
+      "total_tokens": 9
+    }
+  },
+  "request_timings": [
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 0.6979721000006975,
+      "stream": false
+    },
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 0.11244669999905454,
+      "stream": true
+    },
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 0.10876520000056189,
+      "stream": false
+    },
+    {
+      "path": "/v1/chat/completions",
+      "seconds": 0.07879390000016429,
+      "stream": false
+    },
+    {
+      "path": "/v1/completions",
+      "seconds": 0.2492369999999937,
+      "stream": false
+    }
+  ]
+}

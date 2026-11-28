@@ -42,6 +42,47 @@ ahead of the user's publication-first gate.
 
 ## Current state
 
+### Qualified short-span exact attention fusion (opt-in)
+
+The bounded revision passes all gates and is retained as
+`COLI_CUDA_DORY_ATTN_FUSED=1`; the default remains off pending final default-on
+build qualification. It fuses only **at most 64 visible positions** and at most
+32 KiB dynamic shared memory, retaining the original GPU path otherwise.
+No depth, cache capacity, precision, API output or model file changes.
+Probability scratch and current-token cache commits are preserved.
+
+`exact-attention-fused-short-validation.json` pins the exact successful build:
+strict CUDA compilation, general CUDA suite, **1,586 Dory checks**,
+**28 focused tests / 40 subtests**, **16 independent NVIDIA comparisons**
+at all four depths/both cache modes, complete benchmark vector bitwise
+identity, both-cache HTTP/SSE/tools/replay/cancellation, eight short and two
+wrapped-window prefix cases, and actual GPU-kernel execution.
+
+Six rotating-order short-workload repetitions:
+**31.8987 → 34.5419 tok/s** decode (**+8.29%**) and
+**94.2382 → 103.5770 tok/s** batch-8 prefill (**+9.91%**).
+These are short-visible-span measurements, not a claim of faster long-context
+decode. Four paired repetitions at 64 / 256 / 1,025 positions yield
+**+10.49% / +2.37% / +0.62%**, with complete vectors bitwise identical.
+The unrestricted variant's long-context regression is eliminated.
+
+Three trace-free/CUPTI pairs verify **15,488 launches / eight decode tokens**
+(**1,936/token**, down from 2,128) and **21,106 / 64-position prefill**
+(down from 33,202). All traces have zero dropped/error records and show
+`dory_attention_fused_kernel`. Prefill includes 6,048 fused calls plus the
+original path at visible span 65, confirming the cutoff actually executes.
+These traces observe process kernel activity, not device-wide utilization
+or measured DRAM bandwidth. Launch API time overlaps device work and is not
+pure host-launch overhead. Dynamic clocks/tracing change absolute rates;
+the rotating trace-free pairs are the optimization comparison.
+
+Matrices remain approximately **84.5% / 82.8%** of the traced decode/prefill
+kernel-active interval, respectively. This is a useful increment, not
+diminishing returns or completion of the production goal. Next: publish
+this qualified opt-in checkpoint, qualify the default-on build without
+the selector set, then return to dominant matrix/agent-path overheads.
+Installed Colibri remains untouched.
+
 ### Precision-matched GPU linear reference: numerical pass, memory limitation
 
 Initial implementation/evidence is published and remotely verified at
@@ -190,8 +231,61 @@ The next private candidate is limited to **at most 64 visible positions**,
 retaining the original GPU path beyond that boundary even when shared memory
 would fit. It additionally preserves the caller's probability scratch contents,
 and extended tests now read that scratch explicitly. Strict CUDA compilation
-is in progress; the short-span variant has **not** yet passed GPU or performance
-qualification and remains default-off.
+passes; extended GPU tests are running. The short-span variant has **not**
+yet passed GPU or performance qualification and remains default-off.
+`exact-attention-fused-short-validation.json` pins its distinct source/backend.
+Focused CPU/tooling regression now passes **23 tests / 32 subtests**,
+including serial acceptance orchestration, stop-on-failure and missing-case
+refusal mocks. Long-context/API/cache/actual-kernel gates remain mandatory.
+
+The short-span build subsequently passes the general CUDA suite and
+**1,586 Dory checks**, including caller-visible probability scratch. Independent
+NVIDIA/short timing, long-context paired timing, API/tools/prefix and actual
+kernel traces are now queued serially; no simultaneous GPU benchmarks.
+
+The server restart interrupted that sequence during the **first** 1,025-position
+run (exit `1073807364`), before API acceptance began. No owned GPU processes
+survived. Completed work is preserved: all **16 NVIDIA comparisons**, six
+rotating-order short-workload repetitions (decode **31.8987 → 34.5419 tok/s**,
+prefill **94.2382 → 103.5770 tok/s**, complete logits bitwise invariant), and
+four complete paired repetitions each at 64 / 256 positions
+(**+10.49% / +2.37%**, bitwise vectors).
+
+`dory_attention_context_run.py --resume` now checks engine/backend identity,
+batch/repeat settings, saved-vector hashes and exact pair equality before
+skipping completed pairs. Checkpoint writes are atomic. It refuses changed
+or failed evidence rather than silently replacing it. Resume/integrity and
+acceptance/arithmetic focused tests pass **11 tests / 8 subtests**.
+Only unfinished 1,025-position pairs and the not-yet-started API/cache/kernel
+gates were relaunched; no completed benchmark repetition was rerun.
+
+### Nominal linear-work arithmetic scenario (not an inference ceiling)
+
+`dory_linear_bounds.py` derives conventional dense linear FLOPs from the
+qualified reference profiler's metadata-derived F32 logical-weight accounting,
+not from reference timings or materialized model files. It preserves virtual
+recurrence multiplicity and the one-output-projection prefill schedule.
+CPU tests pass **3 tests / 8 subtests**, including invalid/inconsistent evidence
+refusal. `nominal-linear-arithmetic-scenario.json`.
+
+NVIDIA's public RTX 5080 specifications (retrieved 2026-11-28) list **10,752
+CUDA cores / 2.62 GHz nominal boost**:
+https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/ .
+At two conventional FLOPs per FMA/core-cycle this is **56.34 TFLOP/s**.
+The four-loop linear work is **18.287 GFLOPs/decode token** or
+**17.627 GFLOPs/prefill position** for the qualified 64-position final-only
+workload. An idealized linear-only nominal-peak scenario gives about
+**3,081 / 3,196 tok/s**, respectively.
+
+Those intentionally optimistic numbers exclude quantized decoding, traffic,
+FP64 normalization/softmax sums, nonlinear gates, attention, launch/scheduling
+costs and dependencies. Explicit multiply/add kernels need not attain FMA
+peak; nominal boost is not a measured maximum clock. This is **not** a
+certified end-to-end ceiling, physical-residency qualification, measured
+utilization or optimal-algorithm bound. Logical bytes are not DRAM traffic;
+no bandwidth roofline is inferred. In particular, this does **not** establish
+diminishing returns or justify stopping optimization. The memory-pressure
+reference timings are deliberately not used as an unconstrained ceiling.
 
 ### Qualified exact multi-row decoder
 

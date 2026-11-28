@@ -29,13 +29,15 @@ def main():
     parser.add_argument("--tokens", default="64,256,1025")
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--repeats", type=int, default=4)
+    parser.add_argument("--resume", action="store_true",
+                        help="Validate saved artifacts and resume complete-pair checkpoints only")
     args = parser.parse_args()
     lengths = list(dict.fromkeys(int(x) for x in args.tokens.split(",")))
     if not lengths or any(n < 1 or n >= 131072 for n in lengths):
         parser.error("positive token lengths below 131072 required")
     if not 1 <= args.batch <= 128 or args.repeats < 4 or args.repeats % 2:
         parser.error("batch 1..128 and even repeats >=4 required")
-    args.scratch.mkdir(parents=True, exist_ok=False)
+    args.scratch.mkdir(parents=True, exist_ok=args.resume)
     result = {"passed": False, "cases": [], "summary": [],
               "batch": args.batch, "repeats": args.repeats,
               "artifacts": {name: {"engine_sha256": digest(engine),
@@ -43,12 +45,47 @@ def main():
                             for name, engine in (("baseline", args.baseline),
                                                  ("candidate", args.candidate))},
               "limitations": "Same tokens/depth/cache/capacity within each pair; full final vectors must be bitwise identical. This extends validated retained-engine parity, not an independent long-context oracle. Only final logits written after timed prefill. Alternating mode order; no tracers/device timing. Not HTTP/agent latency or a measured hardware ceiling."}
+    completed = set()
+    if args.resume:
+        saved = json.loads(args.out.read_text(encoding="utf-8"))
+        for key in ("batch", "repeats", "artifacts"):
+            if saved[key] != result[key]:
+                raise ValueError("resume configuration/artifacts changed: " + key)
+        if saved.get("failed_case") or saved.get("failed_bitwise_pair"):
+            raise ValueError("cannot resume a failed numerical/process gate")
+        if "requested_lengths" in saved and saved["requested_lengths"] != lengths:
+            raise ValueError("resume token lengths changed")
+        pairs = {}
+        for case in saved["cases"]:
+            tokens, repeat, mode = case["tokens"], case["repeat"], case["mode"]
+            if tokens not in lengths or not 0 <= repeat < args.repeats or mode not in ("baseline", "candidate"):
+                raise ValueError("invalid saved case")
+            logits = args.scratch / f"{tokens}-{repeat}-{mode}.f32"
+            if digest(logits) != case["logits_sha256"]:
+                raise ValueError("saved complete-vector artifact changed")
+            pair = pairs.setdefault((tokens, repeat), {})
+            if mode in pair:
+                raise ValueError("duplicate saved case")
+            pair[mode] = logits
+        for key, pair in pairs.items():
+            if set(pair) != {"baseline", "candidate"}:
+                raise ValueError("saved checkpoint has an incomplete recorded pair")
+            if pair["baseline"].read_bytes() != pair["candidate"].read_bytes():
+                raise ValueError("saved complete vectors differ")
+            completed.add(key)
+        result = saved
+        result["resumed_after_interruption"] = True
+    result["requested_lengths"] = lengths
 
     def save():
-        args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        pending = args.out.with_name(args.out.name + ".tmp")
+        pending.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        pending.replace(args.out)
 
     for tokens in lengths:
         for repeat in range(args.repeats):
+            if (tokens, repeat) in completed:
+                continue
             outputs = []
             modes = [("baseline", args.baseline), ("candidate", args.candidate)]
             for name, engine in modes if repeat % 2 == 0 else reversed(modes):
@@ -87,6 +124,7 @@ def main():
             medians[name] = statistics.median(c["qpc"]["tokens_per_second"] for c in result["cases"]
                                              if c["tokens"] == tokens and c["mode"] == name)
         row = dict(tokens=tokens, **medians, candidate_change_percent=100 * (medians["candidate"] / medians["baseline"] - 1))
+        result["summary"] = [old for old in result["summary"] if old["tokens"] != tokens]
         result["summary"].append(row)
         print(json.dumps(row), flush=True)
         save()

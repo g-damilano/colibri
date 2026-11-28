@@ -12,7 +12,7 @@ import dory_attention_context_run as runner
 
 
 class ContextBenchmark(unittest.TestCase):
-    def execute(self, mismatch=False, failed=False):
+    def execute(self, mismatch=False, failed=False, resume=False, corrupt=False):
         with tempfile.TemporaryDirectory(prefix="dory-context-mock-") as tmp:
             tmp = Path(tmp)
             for name in ("baseline", "candidate", "coli_cuda.dll", "model"):
@@ -45,6 +45,16 @@ class ContextBenchmark(unittest.TestCase):
                         runner.main()
                 else:
                     runner.main()
+                    if resume:
+                        before = len(modes)
+                        sys.argv.append("--resume")
+                        if corrupt:
+                            (tmp / "private/1-0-baseline.f32").write_bytes(b"corrupt")
+                            with self.assertRaisesRegex(ValueError, "artifact changed"):
+                                runner.main()
+                        else:
+                            runner.main()
+                        self.assertEqual(len(modes), before)
             return json.loads((tmp / "result.json").read_text()), modes
 
     def test_alternating_order_and_post_roi_dump(self):
@@ -63,3 +73,13 @@ class ContextBenchmark(unittest.TestCase):
         result, _ = self.execute(failed=True)
         self.assertFalse(result["passed"])
         self.assertEqual(result["failed_case"]["exit_code"], 1)
+
+    def test_resume_does_not_repeat_completed_work(self):
+        result, modes = self.execute(resume=True)
+        self.assertTrue(result["passed"])
+        self.assertTrue(result["resumed_after_interruption"])
+        self.assertEqual(len(modes), 8)
+
+    def test_resume_refuses_changed_complete_vector(self):
+        _, modes = self.execute(resume=True, corrupt=True)
+        self.assertEqual(len(modes), 8)

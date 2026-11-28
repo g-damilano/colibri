@@ -1,0 +1,68 @@
+"""Acceptance orchestration must stop on failures, never skip failed gates."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import dory_backend_accept as runner
+
+
+class BackendAcceptance(unittest.TestCase):
+    def execute(self, fail=False, missing_prefix=False):
+        with tempfile.TemporaryDirectory(prefix="dory-backend-mock-") as tmp:
+            tmp = Path(tmp)
+            for name in ("coli_cuda.dll", "dory_final.exe", "prefix_cuda_final.exe",
+                         "dory_activity_profile.exe"):
+                (tmp / name).write_text("mock artifact")
+            calls = []
+            args = ["accept", "--engine-dir", str(tmp), "--model", str(tmp / "model"),
+                    "--snapshot", str(tmp / "snapshot"), "--collector", str(tmp / "collector"),
+                    "--scratch", str(tmp / "private"), "--out", str(tmp / "result.json"),
+                    "--attention-fused", "1"]
+
+            def run(command, **kwargs):
+                calls.append(command)
+                self.assertEqual(kwargs["env"]["COLI_CUDA_DORY_ATTN_FUSED"], "1")
+                self.assertNotIn("DORY_ACTIVITY_DLL", kwargs["env"])
+                text = ""
+                if "--out" in command:
+                    Path(command[command.index("--out") + 1]).write_text('{"passed":true}')
+                elif "prefix_cuda_final.exe" in command[0]:
+                    count = 2 if "--long-window" in command else 8
+                    if missing_prefix:
+                        count = 1
+                    text = "PASS prefix loops=4 cache=per_loop cuda=1 case\n" * count
+                return subprocess.CompletedProcess(command, 1 if fail else 0, text.encode(), b"")
+
+            with patch.object(sys, "argv", args), patch.object(runner.subprocess, "run", side_effect=run):
+                if fail:
+                    with self.assertRaisesRegex(RuntimeError, "no fallback"):
+                        runner.main()
+                elif missing_prefix:
+                    with self.assertRaisesRegex(ValueError, "missing prefix cases"):
+                        runner.main()
+                else:
+                    runner.main()
+            return json.loads((tmp / "result.json").read_text()), calls
+
+    def test_all_gates_serial_and_explicit_selection(self):
+        result, calls = self.execute()
+        self.assertTrue(result["passed"])
+        self.assertEqual(len(calls), 7)
+        self.assertIn("--qualify-tools", calls[1])
+        self.assertEqual([r["prefix_cases_passed"] for r in result["tasks"] if "prefix_cases_passed" in r],
+                         [8, 2])
+
+    def test_failed_child_stops_all_later_work(self):
+        result, calls = self.execute(fail=True)
+        self.assertFalse(result["passed"])
+        self.assertEqual(len(calls), 1)
+
+    def test_missing_prefix_case_is_not_a_pass(self):
+        result, calls = self.execute(missing_prefix=True)
+        self.assertFalse(result["passed"])
+        self.assertEqual(len(calls), 5)
