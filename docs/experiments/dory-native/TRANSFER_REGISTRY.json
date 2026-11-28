@@ -113,7 +113,9 @@
     {"id":"E76","path":"docs/experiments/dory-native/isolated-gpu-protocol-feasibility.md","kind":"isolation_obligations_authority_and_screen_plan","scope":"Enforced exclusion requires startup/continuous/final proof, reviewed wiring and explicit host/access authority; screen not executed"},
     {"id":"E77","path":"docs/experiments/dory-native/nr4-desktop-correctness-screen.md","kind":"explicit_desktop_tolerant_policy_and_screen_decision","scope":"User revised rule for one8start correctness diagnostic only; not strict admission/performance/fullG1"},
     {"id":"E78","path":"docs/experiments/dory-native/nr4-desktop-screen-tests.json","kind":"CPU_diagnostic_and_strict_regressions","scope":"43tests/42subtests; actual main text with CPU stubs, authority/plan/Job/latch and unchanged strict denial"},
-    {"id":"E79","path":"docs/experiments/dory-native/nr4-desktop-screen-result.json","kind":"actual_GPU_focused_bitwise_screen","scope":"8targets/4pairs,111finiteFP32/444bytes bitwise equal; rebuilt linked kernel identities; no timing/fullG1/promotion"}
+    {"id":"E79","path":"docs/experiments/dory-native/nr4-desktop-screen-result.json","kind":"actual_GPU_focused_bitwise_screen","scope":"8targets/4pairs,111finiteFP32/444bytes bitwise equal; rebuilt linked kernel identities; no timing/fullG1/promotion"},
+    {"id":"E80","path":"docs/experiments/dory-native/nr4-desktop-expansion-plan.json","kind":"file_only_adverse_expansion_selection","scope":"StageA4newpairs/8targets; signedzero/subnormal both formats; existing manifest/input hashes, no grant or launches"},
+    {"id":"E81","path":"docs/experiments/dory-native/nr4-desktop-expansion-plan.md","kind":"stage_specific_numerical_scope_and_authority_request","scope":"StageA only needs new scope approval/guard/bound/rebuild checks; full remainder124pairs/248targets and timings not authorized"}
   ],
   "recipient_maps": [
     {
@@ -354,12 +356,12 @@
         "status":"isolated_default_off_desktop_tolerant_four_pair_GPU_screen_passed_full_G1_G2_pending",
        "dependencies":["actual packed113/114 multirow dispatch","unchanged signed code values and exact FP32 casts","original FP grouping/contraction/scales/unit/reduction","same compiler/ISA and resource feasibility"],
        "interactions":["NR4 template can execute fewer live rows","register allocation versus dynamic shared-memory occupancy","no decode gain predicted for NR1","compiler may rematerialize cached casts"],
-        "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50","E51","E52","E53","E54","E55","E56","E57","E58","E59","E60","E61","E62","E63","E64","E65","E66","E67","E68","E69","E70","E71","E72","E73","E74","E75","E76","E77","E78","E79"],
+        "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50","E51","E52","E53","E54","E55","E56","E57","E58","E59","E60","E61","E62","E63","E64","E65","E66","E67","E68","E69","E70","E71","E72","E73","E74","E75","E76","E77","E78","E79","E80","E81"],
         "local_observation":"Payload casts128->32; allocated80 unchanged/no spills. New rebuilt diagnostic kernels match audited encodings. Actual desktop-tolerant RTX5080 screen:4pairs/8targets,111finiteFP32/444bytes full-buffer bitwise equal for Q5/Q6 nr2/3/4+tails. User-authorized policy revision, not strict admission; no speedup/fullG1/full-model proof.",
        "conditional_prior":{"direction":"unknown; less conversion work plausible but register/scheduling regression possible","range":"no numerical gain range assigned","interaction":"static96 duplicate conversions only at4live rows, not whole-model dynamic saving"},
        "reuse":"Inspect actual recipient allocated code before search; share only exact-code conversion recipe where geometry/formats/dispatch match.",
        "adaptation":"Do not apply to NR1, dense heads, other quantization equations or quantized activations by analogy. Keep recipient campaigns deferred.",
-        "minimal_matched_test_plan":"E79 four-pair desktop-tolerant screen passed;reuse exact scope, no repeat. Seek separate authorization for remaining adverse/full-corpus numerical expansion under declared diagnostic policy. Full-model/G2 requires appropriate qualification; no automatic grant, timing or promotion. Recipient campaigns deferred.",
+        "minimal_matched_test_plan":"Reuse E79 completed4pairs. E80/E81 define next8targets004/083/031/068 for missing signedzero/subnormal both formats;await StageA-only approval before guard/bound changes, CPU tests, rebuild/code re-extraction and execution. StageB/full-model/G2/recipient campaigns remain deferred;no automatic grants.",
        "negative_transfer_flags":["PTX_not_allocated_SASS","NR1_no_reuse","format_or_arithmetic_mismatch","live_float_cache_resource_cost","static_not_dynamic_count"],
        "prediction_error":null
      }

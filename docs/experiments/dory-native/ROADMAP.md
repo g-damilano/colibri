@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+StageA numerical expansion plan ready for user approval:004/083/031/068,
+8targets only, desktop-tolerant/no timings. It targets missing dedicated zero/
+subnormal patterns instead of repeating completed fixtures. StageB120pairs
+remains separately deferred. Native guard/180byte bound cannot run StageA
+unchanged; after approval, test stage-specific guard/288byte bound, rebuild
+and re-extract code before launch. See`nr4-desktop-expansion-plan.md`.
+
 User explicitly revised policy for one desktop-tolerant correctness-only
 screen. It passed8targets/4pairs bitwise on actual GPU, not exclusive/fullG1/
 performance qualification. Reuse this result for those exact cases/artifacts;

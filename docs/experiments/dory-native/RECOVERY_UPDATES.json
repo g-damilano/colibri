@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-EXPANSION-SELECTION",
+      "path": "docs/experiments/dory-native/nr4-desktop-expansion-plan.json",
+      "sha256": "c3b852ebb7c887d0674baad1a3ceb3cca753d649aa666367961912bfb64db78b",
+      "lf_normalized_sha256": "c3b852ebb7c887d0674baad1a3ceb3cca753d649aa666367961912bfb64db78b",
+      "bytes": 4817,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-DESKTOP-EXPANSION-PLAN-001",
+      "interpretation": "File-only StageA selection4newpairs/8targets,8inputhashes/manifest/prior-result identities and padding/dispatch/pattern coverage verified.760bytes planned, not measured. No new GPU calls or scope authority."
+    },
+    {
+      "id": "EVD-NR4-EXPANSION-AUTHORITY-PLAN",
+      "path": "docs/experiments/dory-native/nr4-desktop-expansion-plan.md",
+      "sha256": "f709c339d2fa2e152a25f72e3c9216100800456b9818cdf0c270d0b8b76c1e1b",
+      "lf_normalized_sha256": "f709c339d2fa2e152a25f72e3c9216100800456b9818cdf0c270d0b8b76c1e1b",
+      "bytes": 5962,
+      "procedural_passed": null,
+      "experiment_id": "EXP-NR4-DESKTOP-EXPANSION-PLAN-001",
+      "interpretation": "Missing signedzero/subnormal cases prioritized without repeat of completed screen. StageA-only approval requested; guard/bound tests/rebuild identities required first. Full remainder124pairs/248targets, StageB and timing remain deferred."
+    },
+    {
       "id": "EVD-NR4-DESKTOP-POLICY",
       "path": "docs/experiments/dory-native/nr4-desktop-correctness-screen.md",
       "sha256": "16287738d3b317442c3cd18c956517a6a9d6aac6c817a74175784d40d4da5a42",

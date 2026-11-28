@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Expansion StageA is CPU-planned only; no fresh grant, GPU query or worker.
+Previous8start grant consumed. Ask approval for next8targets/4new adverse
+pairs with desktop allowed; no bundled full-corpus/timing authority. No
+process stop, configuration change or automatic continuation.
+
 User explicitly authorized Windows-rendering coexistence for one8start
 correctness-only diagnostic. Completed8targets/4pairs with Jobs cleaned;
 no other app stopped, trace, timing or installed mutation. Grant consumed;

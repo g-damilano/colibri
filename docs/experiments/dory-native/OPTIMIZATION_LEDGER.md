@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-NR4-DESKTOP-EXPANSION-PLAN-001: file-only next4pairs/8starts selected from
+existing manifest, disjoint from completed screen. Targets signedzero/
+subnormal Q5/Q6, tails and Q6 alignment/padding. Plan760bytes/190values,
+not measured output. Full remaining124pairs includes4expectedrejects;
+no new execution authority, worker or GPU query. Await StageA approval.
+
 EXP-NR4-DESKTOP-CORRECTNESS-001: explicit user desktop-tolerant policy permits
 one4pair/8start correctness diagnostic. Rebuilt macro0/1 kernel encodings match
 prior compile evidence; actual GPU full buffers bitwise equal111FP32/444bytes,

@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Dedicated signed-zero/subnormal coverage is missing from the first NR4 screen.
+StageA004/083/031/068 isolates that numerical risk in both formats with
+NR4 tail/partial-output and Q6 padded/halfword layouts; predicted equality is
+untested, not another observation. Output classification will expose trivial
+zero buffers without inventing expected signs/nonzero counts; cosine remains
+undefined for zero norm. No performance ranking change from this plan.
+
 NR4's code-cache hypothesis now survives actual desktop-tolerant GPU comparison:
 Q5/Q6 nr2/3/4 with tail outputs,4pairs/111values, full-buffer bitwise equality.
 This reduces focused numerical uncertainty, not latency/throughput uncertainty.

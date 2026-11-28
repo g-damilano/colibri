@@ -29,6 +29,12 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+Next adverse numerical batch defined, **not authorized/executed**:4new pairs/
+8targets, signed-zero/subnormal in Q5/Q6, Q6 halfword/padding and NR4 tails.
+Prior4pairs reused. Full remaining scope124pairs/248targets is not requested
+as an automatic campaign. Await StageA scope approval; see
+`nr4-desktop-expansion-plan.md`. No new GPU queries or workers.
+
 **NR4 actual GPU correctness screen passes** under a separately explicit
 desktop-tolerant policy:8targets/4pairs,111 finite FP32 values/444bytes bitwise
 equal. CPU43tests/42subtests pass; rebuilt workers' four kernels/mode match
