@@ -47,6 +47,12 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+User's “Continues autonomously without asking” reply applied to the published
+two-generation boundary scope. Completed16target exits,4expectedrejects/
+12launchreports, no retries/other batches/timings/unowned stops. Jobs/files
+cleaned and no owned native process found. Desktop rendering left active;
+strict admission and installed runtime unchanged.
+
 No new grant or GPU use in boundary planning. Request covers only2specified
 generations/max16attempts;second contingent on first pass/cleanup/identity.
 No reset/retry or implicit continuation after failure; desktop rendering and

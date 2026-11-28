@@ -29,6 +29,13 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+**Boundary campaign passed:**2generations/16targets,4expected no-output
+rejections and12launch reports;6numericalpairs/432FP32/1728bytes bitwise equal.
+Both formats show predicted2319/2320 reject→NR1 and9279/9280 NR3→NR4 boundary.
+CPU53tests/66subtests;strict/prior screens and installed runtime unchanged.
+Combined16manifestpairs observed,112remain. No timings/fullG1/promotion.
+See`nr4-desktop-boundary.md`.
+
 Next boundary/rejection scope defined, **awaiting authorization**:2declared
 generations/at most16starts, both formats at2319/2320byte rejection→NR1 and
 9279/9280byte NR3→NR4 thresholds. No GPU query/target. Existing workers/

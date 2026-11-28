@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+E87–E89 boundary subset completed:16targets/2generations, both formats'
+reject/NR1 and NR3/NR4 thresholds match, six numerical pairs bitwise equal.
+Reuse16completed manifest cases (14numerical/2reject);112remain, including
+intermediate cap transitions, width limits and shapes. Keep next numerical
+scope bounded; no repeated screens, ETW search or performance inference.
+Installed/default qualification and G2 remain separate.
+
 Boundary subset of remaining StageB planned in E85/E86:8newpairs/16starts
 across2eight-start generations. Both formats, expected reject/NR1 exact fit
 and NR3 fallback/NR4 exact fit; same inputs within format isolate cap factor.

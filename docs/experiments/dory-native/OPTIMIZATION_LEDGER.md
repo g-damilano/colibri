@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-NR4-DESKTOP-BOUNDARY-001:2generations/16targets pass,4expected no-output
+rejects+12launchreports;6finite full-buffer pairs bitwise equal432FP32/1728bytes.
+Both formats' one-byte policy-cap boundaries match prediction. CPU53tests/
+66subtests;all4kernel identities/mode retained. Fixed format input blocks,
+not6independent samples;no speedup/fullG1/installed/promotion credit.
+Combined16manifestpairs tested,112remain;see`nr4-desktop-boundary.md`.
+
 EXP-NR4-DISPATCH-BOUNDARY-PLAN-001:CPU-only plan8newpairs/max16starts,
 2generations, reject→NR1 and NR3→NR4 one-byte cap thresholds in both formats.
 Plan4rejectedtargets/12launchreports,6numericalpairs/432FP32/1728bytes,

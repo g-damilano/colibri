@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-BOUNDARY-CAMPAIGN",
+      "path": "docs/experiments/dory-native/nr4-desktop-boundary.md",
+      "sha256": "51a21f8b525ee6f64ef045d8df41af5e54e2440d218ab5f3887fd0e9413d1954",
+      "lf_normalized_sha256": "51a21f8b525ee6f64ef045d8df41af5e54e2440d218ab5f3887fd0e9413d1954",
+      "bytes": 6034,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-DESKTOP-BOUNDARY-001",
+      "interpretation": "User's autonomous-continuation reply applied to published2generation/16start scope. Exact boundary/status predictions observed;fixed format blocks not6independent draws. No strict/fullG1/performance/promotion credit."
+    },
+    {
+      "id": "EVD-NR4-BOUNDARY-CPU-TESTS",
+      "path": "docs/experiments/dory-native/nr4-desktop-boundary-tests.json",
+      "sha256": "43f8e72f434812bf29dd037548a9273df24319590f3c44baf9f073d63cd503fa",
+      "lf_normalized_sha256": "43f8e72f434812bf29dd037548a9273df24319590f3c44baf9f073d63cd503fa",
+      "bytes": 1538,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-DESKTOP-BOUNDARY-001",
+      "interpretation": "53CPUtests/66subtests;native guards/rejection path/no-output rules/global deadline/generation gating and real CPU Job timeout tree cleanup;old strict and diagnostic regressions retained."
+    },
+    {
+      "id": "EVD-NR4-BOUNDARY-ACTUAL-RESULT",
+      "path": "docs/experiments/dory-native/nr4-desktop-boundary-result.json",
+      "sha256": "07b389a8f49874acdf2c433950d2c4d34ba38b5a5d7765db8fb174a8e8d75432",
+      "lf_normalized_sha256": "07b389a8f49874acdf2c433950d2c4d34ba38b5a5d7765db8fb174a8e8d75432",
+      "bytes": 6212,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-DESKTOP-BOUNDARY-001",
+      "interpretation": "16native exits0:4expected no-output rejects/12launch reports,6paired finite buffers bitwise equal432FP32/1728bytes. Source/PE/kernel/raw outputs bound;112manifestpairs remain. No retries/timings/installed changes."
+    },
+    {
       "id": "EVD-NR4-BOUNDARY-SELECTION",
       "path": "docs/experiments/dory-native/nr4-dispatch-boundary-plan.json",
       "sha256": "21634d7737f6790016b38ef94b9c3dcac65037bdbf096e4c9cb3c15415f61999",

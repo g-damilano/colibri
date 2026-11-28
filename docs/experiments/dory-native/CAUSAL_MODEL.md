@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Predicted boundary behavior observed in both formats:2319reject/2320NR1,
+9279NR3template4/9280NR4. Six paired outputs equal across macros; within-format
+outputs also equal across tested caps for these fixed mixed bytes only.
+NR1 remains unchanged-code control, not optimization benefit. These six pairs
+share two format input blocks;do not count as independent random samples.
+Numerical/dispatch uncertainty narrows;performance/ranking/convergence unchanged.
+
 Next falsifiable dispatch prediction:fixed I512/O9/S8/mixed bytes, cap2319
 rejects versus2320 choosesNR1;9279 choosesNR3/template4 versus9280 choosesNR4.
 Both formats blocked symmetrically, identical bytes within format. NR1 is an

@@ -1,0 +1,18 @@
+{
+  "experiment_id": "EXP-NR4-DESKTOP-BOUNDARY-001",
+  "passed": true,
+  "scope": "CPU-only boundary guard/rejection transport and existing desktop/strict-admission regressions",
+  "command": "python -m pytest tests/test_dory_nr4_desktop_boundary.py tests/test_dory_nr4_desktop_stage_a.py tests/test_dory_nr4_desktop_screen.py tests/test_dory_nr4_g1_process.py tests/test_dory_nr4_g1_admission.py tests/test_dory_nr4_g1_runner.py tests/test_dory_nr4_request.py -q",
+  "summary": "53 passed, 66 subtests passed in 40.61s",
+  "source_lf_sha256": {
+    "c/tests/dory_nr4_desktop_boundary_worker.cu": "50a7747d9f3bda392e7c3fbceddeda5369e041275022b78c914f1b2bc7bb8a21",
+    "c/tools/dory_nr4_desktop_boundary.py": "09f84dec7942d48a6b4a874cb15f5b5a61d3be90f60491a5e02fa47a9a97b6ba",
+    "c/tests/test_dory_nr4_desktop_boundary.py": "83d3a299132231034a7f83893da849bc187a67b07f0bdd8080ccff70de0f595a"
+  },
+  "native_guard_scope": "Actual native main compiled against CPU-only CUDA stubs;8case combinations, wrong identity/geometry/cap, rejection avoids explicit CUDA query",
+  "real_CPU_process_scope": "Private Job bootstrap, successful absent-output rejection/complete-output path, unexpected output/rejection denial, expiry before spawn, timeout kills CPU helper and inherited child; no CUDA linkage",
+  "simulation_scope": "Two bounded generations, failed Generation1 and expired campaign block Generation2; existing strict denial retained",
+  "gpu_runs_in_tests": 0,
+  "strict_admission_qualified": false,
+  "performance_qualified": false
+}
