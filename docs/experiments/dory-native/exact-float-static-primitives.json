@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "strict_cuda_build_passed": true,
+  "cases": [
+    {
+      "case": "baseline-chain-exact",
+      "checks_passed": 253,
+      "failures": [
+        "FAIL matmul_rows fmt 108 (Q8_0 blocks): each listed row the whole GEMV's bits, an id past the matrix -inf",
+        "FAIL 300 rows: the up projection and the mix in one pass, those of the two ops to the bit",
+        "FAIL 100 rows: the up projection and the mix in one pass, those of the two ops to the bit",
+        "FAIL the counters saw the frames, ops and matmuls"
+      ],
+      "private_stdout_sha256": "e65baa2b883dec3ba85840146632f7881547b3bf0c1a3a50b1f1c078e9e115fe"
+    },
+    {
+      "case": "candidate-chain-default",
+      "checks_passed": 257,
+      "failures": [],
+      "private_stdout_sha256": "92585d33619a57da1db5400b7a28e5a3ccdfa9bf1f92a37514f3a9d24ee9a6d9"
+    },
+    {
+      "case": "candidate-dory-exact",
+      "checks_passed": 515,
+      "failures": [],
+      "private_stdout_sha256": "90c18abb89841c751f45cd8c788ee793eb35877a39dee67b7502e4df80504465"
+    }
+  ],
+  "interpretation": "General-chain Q8 row gathering/hyperconnection/counter bitwise tests expect default quantized-activation execution. Forcing GQ_EXACT=1 reproduces the same four failures on the unchanged baseline. Candidate passes the unchanged general suite with GQ_EXACT unset and the Dory suite with GQ_EXACT=1. The incompatible exact-mode general-suite invocation remains a recorded failure, not a passed gate."
+}

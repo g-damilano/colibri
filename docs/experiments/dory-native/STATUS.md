@@ -51,6 +51,9 @@ local/remote equality is verified at
 ancestor. The commit uses the branch's established `OpenCode
 <opencode@localhost>` identity via command-local settings, not global user
 configuration.
+The full regression record is subsequently published and remote-verified at
+`8b817173e05c17aef7e4fc3acd5b9dae641bee57` (two additional audited text blobs,
+no findings).
 
 The next counter-motivated experiment constant-folds Q5_K/Q6_K format decoding
 in the existing exact float kernel (`COLI_CUDA_BD_FLOAT_STATIC=1`), without
@@ -58,11 +61,36 @@ changing accumulation expressions, activation precision, row layout, packed
 weights or supported fallback formats. Default remains generic. The strict
 private CUDA build passes warnings-as-errors. The configured Python regression
 passes **3,041 tests / 4,004 subtests, 806 skipped, 477 warnings**, in 388.25 s;
-`prefix-python-regression.json`. No performance/numerical result is claimed for
-the CUDA candidate yet. Its first general-chain run under `GQ_EXACT=1` reports
+`prefix-python-regression.json`. The CUDA candidate's first general-chain run under `GQ_EXACT=1` reports
 four failures (Q8 row gathering, two hyperconnection bit comparisons and final
-matmul count); baseline reproduction and a correctly configured general-suite
-run are in progress. These are not silently counted as passing gates.
+matmul count); the unchanged baseline reproduces all four. The candidate
+passes **257/257 general checks** with `GQ_EXACT` unset, as expected by its
+integer-activation bit comparisons, and **515/515 Dory checks** with exact
+mode enabled. `exact-float-static-primitives.json`. The incompatible general
+exact-mode invocation remains recorded as a failure, not a passing gate.
+The first fresh backend passes **16 NVIDIA final-logit depth/cache comparisons**
+(generic and specialized paths), plus serial/prefill/reset/continuation state
+checks. All trace-free benchmark final logits are bitwise invariant.
+Three rotating-order repetitions measure decode baseline/generic/static
+**32.7450 / 31.9404 / 31.9273 tok/s**, prefill
+**85.4330 / 85.7960 / 94.8040 tok/s**. Thus specialization improves batch-8
+prefill about **11%**, but shows no serial-decode benefit; the slightly lower
+fresh-backend decode rate is not being ignored or called a win.
+`exact-float-static-v1.json` and the applicable source-only
+`exact-float-static-v1.patch`.
+
+Eight additional strict-application-replay prefill kernel measurements pass
+final-logit identity: `exact-matrix-counters-prefill-static-v1.json`. Matching
+launch shapes execute **2.38–3.68% fewer warp instructions**, with similar
+active-warp fractions and lower measured durations; uncontrolled clocks/caches
+preclude treating separate replay timing as a trace-free speedup claim.
+
+The revised candidate restricts specialization to multi-row Q5_K/Q6_K,
+shares the arithmetic body and restores original generic kernel names for
+serial execution. Its strict private build is running. It must pass new
+numerical gates and longer six-repetition decode/prefill comparisons before
+promotion; production default remains generic. No final candidate performance
+qualification is claimed.
 `c/tools/dory_float_static_run.py` compares unchanged baseline, fresh generic
 and specialized candidate modes against existing independent NVIDIA vectors,
 then rotates trace-free benchmark order. Reject or retain only after gates.
