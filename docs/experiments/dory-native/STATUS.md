@@ -2,6 +2,12 @@
 
 Updated: 2026-11-29. Development branch: `feature/dory-native`.
 
+E143/M18 distinct valid-prefix selective restore G0:7752interval cases,
+200byte witnesses/69120bytes;logical subset equals fullrestore,checkpoint
+unchanged. Not reclamation.42tests/78subtests combined;0native/GPU/timing/
+serving. Native async/write coverage and useful workload gates remain;
+G1unselected/NO_CHANGE. `prefix-selective-restore-g0.md`.
+
 E142/M17 output-buffer G0 passes:131072IDs/891134decoded bytes agree with
 independent byte model;151byte vocabulary-derived bound,one embedded NUL.
 Unchanged decoder fresh/reused buffers+guards equal.37tests/69subtests combined.

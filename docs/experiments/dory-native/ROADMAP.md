@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+E143/M18 re-rank selects valid-prefix selective ring restore,not reclamation.
+CPU logical subset G0 passes7752interval cases/200byte witnesses;42tests/
+78subtests combined. Current conservative dirty bit restores untouched rows;
+position interval may permit fewer copy bytes,not a latency estimate. Next
+proof is exhaustive writer/stream/event coverage and span-layout contract
+before native implementation selection. G1unselected;NO_CHANGE,0newtiming.
+
 E142/M17 distinct output-path buffer discriminator complete:single-token
 decoder bound feasible,131072IDs/891134bytes/151byte capacity on exact serving
 vocab. No implementation selection:allocation's useful latency fraction

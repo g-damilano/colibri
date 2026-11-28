@@ -120,6 +120,13 @@ allocations. Neither establishes a uniform bandwidth or occupancy bottleneck.
 
 ## Pareto ranking: gain potential versus information/lifecycle cost
 
+E143/M18 latest distinct discriminator:valid-prefix selective ring restoration
+(not reclamation),`prefix-selective-restore-g0.md`. Logical G0 passes7752
+interval cases/200byte witnesses,42tests/78subtests combined. Before native
+G1selection,map all ring writers/stream ordering and zero/one/twospan layouts
+across repeats/cancel/batching/failures. Useful workload cost still unknown;
+NO_CHANGE/no newtiming. Earlier completed CPU checks are not queued again.
+
 E142/M17 selects and completes a distinct CPU-only output-buffer discriminator:
 131072IDs,151byte per-vocab bound,891134payload bytes independently checked.
 Reuse feasible at decoder/stdio storage boundary,but allocation cost unknown:

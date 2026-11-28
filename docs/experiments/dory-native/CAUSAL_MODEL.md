@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+E143/M18:dirty does not imply every saved ring row overwritten. For valid
+checkpoint n,committed P,ring C,the physical write set [n,P)modC intersect
+[0,min(n,C))matches fullrestore in7752oracle cases/200byte witnesses.
+Zero overlap can skip ring copies logically,not hidden/logits restore.
+No VRAM reduction or measured latency;async/unobserved writes can invalidate
+position-only reasoning. G1unselected pending writer/stream contract proof.
+
 E142/M17 distinguishes output allocation from prior input-encode work:
 one malloc/free per emitted nonEOS token in source,synchronous explicit-length
 DATA writer permits private reuse in principle.131072native token outputs

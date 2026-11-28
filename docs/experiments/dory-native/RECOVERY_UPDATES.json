@@ -5,6 +5,16 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-PREFIX-SELECTIVE-RESTORE-G0",
+      "path": "docs/experiments/dory-native/prefix-selective-restore-g0.md",
+      "sha256": "fddd76571490c9a3dc2dce00b8daa00599cb790e38980f86cfc9ea27e516ab3d",
+      "lf_normalized_sha256": "fddd76571490c9a3dc2dce00b8daa00599cb790e38980f86cfc9ea27e516ab3d",
+      "bytes": 8337,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PREFIX-SELECTIVE-RESTORE-G0-001",
+      "interpretation": "E143/M18 distinct valid-prefix restore subset G0,not reclamation:7752interval cases/200whole-KV-byte witnesses/69120bytes,42tests/78subtests combined. Logical copy subset feasible;hidden/logits restoration preserved,checkpoint unchanged. Native writer/stream/interval coverage+useful workload cost unresolved,G1unselected/NO_CHANGE.0native/GPU/timing/serving;closed timing designs and prior claims untouched."
+    },
+    {
       "id": "EVD-OUTPUT-BUFFER-G0",
       "path": "docs/experiments/dory-native/output-buffer-g0.md",
       "sha256": "99b8c6d6f1d6ae0a56bd87f0cc249afaa5af7fd53e2d4d39244aad41aa28d8fc",
