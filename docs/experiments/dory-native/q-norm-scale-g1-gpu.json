@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "device_cases_passed": 280,
+  "invalid_cases_passed": 24,
+  "checks_passed": 1874472,
+  "failures": 0,
+  "build_exit_code": 0,
+  "build_seconds": 2.598558799996681,
+  "source_revision": "1af3c5d520790325569f32a3d5819bd95fb7194b",
+  "source_sha256": {
+    "c/tests/dory_q_norm_scale_candidate.cuh": "7ed4a2275c11277cdca90b5c8116017accbed753af5ed5d2553ada344ef9b1b8",
+    "c/tests/test_dory_q_norm_scale.cu": "a5df2866c1ad1513308e36b0f463a135359c4ff67aa0e3d3b18288b910a54625",
+    "c/tests/test_dory_q_norm_scale_source.py": "f4cc1019bc91f1f29366264dac4557ff0b599a5a01338ff3c97693cbc46200dc"
+  },
+  "private_build_stdout_sha256": "952c4be5925cf9fc84b956047e94939d86affa0328d63407f9107d0fe741a49e",
+  "private_build_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Standalone synthetic focused correctness only; no production routing, backend ABI, full-model qualification or throughput claim.",
+  "gate_exit_code": 0,
+  "gate_seconds": 0.9438875000014377,
+  "private_gate_stdout_sha256": "be0009841d1064e139ffc41e10430d189c4c1be8e8cfedf1d8198d582e932abf",
+  "private_gate_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "executable_sha256": "537ada4e9a1d153c54fe9d33df08008a708a1d06cceb9a50b1cd36c2175d3669"
+}

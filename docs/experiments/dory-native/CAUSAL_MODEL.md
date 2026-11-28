@@ -216,6 +216,16 @@ tiny/finite/tail/in-place guards in a new isolated worktree. No ABI, resident
 routing, default or main-source change is admitted before that focused G1.
 See `point-norm-fusion-g0.md`.
 
+**Q epilogue focused G1:** standalone strict build passes280 complete-buffer
+bitwise GPU cases,24 prelaunch invalid cases and1,874,472 checks. Actual
+retained norm+scale kernels are the oracle; source/index checks also pass5/5.
+This covers signed zero, tiny/finite values, distinct per-head scales,
+token-row repetition, tails and in-place guards, not full-model throughput.
+Admit minimal default-off optional-ABI integration in the isolated
+`dory-point-norm-reference` worktree only; rebuild host against its headers,
+then full-model parity before same-build short/long G2. Keep accepted packed
+prefill/serial factors fixed on. No main-source or default changes yet.
+
 **Serial counter refresh:** eight properly aligned Q5_K/Q6_K launches retain
 the historical reference's grids/blocks and final hash. Executed instruction
 ratios are **0.311–0.370**, selected replay time sum ratio0.524, registers
@@ -232,6 +242,17 @@ explicitly invalid for the historical comparison; corrected skip768 aligns all
 eight shapes. Strict replay parity passes both captures. The output head is
 the one remaining generic NR1 launch/token, about6.009ms/8 tokens in G4.
 Measure its own counters before proposing format-specific work on it.
+
+**Output-head discriminator:** selected strict-replay BF16 head reads
+671,225,600 DRAM bytes in777.408us (~863.4GB/s), with **94.18% DRAM /
+8.23% SM throughput**,1.58% L2 hit rate and62.59% active warps.
+Stored head bytes are671,088,640; G4 head active time is6.009ms/eight tokens,
+roughly4% of short traced decode. Under the same traffic regime, moving from
+94.18% to100% bandwidth would save only~0.23% of token time; this is a
+diagnostic arithmetic scenario, not a universal ceiling or a measured gain.
+Close arithmetic-only single-row head tuning for now. Reopen only for a
+distinct validated reuse/bandwidth hypothesis without weight/precision/vocabulary
+changes. Residual packed-layer traffic and host/kernel boundaries remain open.
 
 ## Admission and cancellation rules
 

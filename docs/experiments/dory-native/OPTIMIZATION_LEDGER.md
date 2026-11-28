@@ -114,6 +114,7 @@ recurrent-source and feasibility findings may change the order.
 | Exact CPU radix sorting | Independent1612-draw oracle; TLS hardening; CPU top_p1~89% lower sort path; native factorial and held-out new-prompt confirmation: serial-on full-sort +43.11% short/+28.59% long; nucleus~+0.5/+1.1% | Retain opt-in; combined G4/frozen G5 pass; no HTTP/OpenCode agent claim or universal nucleus benefit; defer device rewrite |
 | Serial packed-word extension | Bitwise G1; G2 +26.49% short/+19.12% long; eight NVIDIA cases; held-out depth2/both caches~+39%; native factorial, combined G4 and frozen G5 pass | Retain default-off; actual-default promotion separate; reprofiled matrix share~75% short decode |
 | Grouped projections | Strict build/CPU ABI/12-case GPU parity pass,40 registers/zero frame; G2 short−6.64%/long−5.38%, all four paired contrasts negative despite384 fewer ops/token | Reject current implementation at G2; cancel matched-format attribution, packed integration and G3–G5; no generic claim that grouping never helps |
+| Serial packed counters / residual head | Eight aligned launches: instruction ratios0.311–0.370, replay time-sum ratio0.524, registers64→48/46; BF16 head94.18% DRAM/8.23% SM,~4% short decode time | Work-elimination mechanism supported; deprioritize arithmetic-only head tuning. Packed-layer geometry/traffic and fixed norm/point boundaries remain open |
 
 ## Reference map
 

@@ -8,6 +8,45 @@ production objective. No production-performance completion or competitive
 throughput claim is made. Installed binaries/configuration are not being
 replaced during profiling.
 
+## Latest opt-in qualified paths (2026-11-28)
+
+The historical sections below describe earlier default comparisons. New
+packed-prefill, serial-packed and CPU-radix selectors remain **default off**:
+
+```text
+GQ_EXACT=1
+DORY_CUDA_RESIDENT=1
+COLI_CUDA_F32T=0
+COLI_CUDA_BD_FLOAT_PACKED=1
+COLI_CUDA_BD_FLOAT_PACKED_DECODE=1
+DORY_CPU_SAMPLE_RADIX=1
+```
+
+These are startup controls, not live request switches. Keep existing model,
+depth, context and cache settings; no installed configuration is changed.
+Packed arena remains a separate opt-in memory optimization.
+
+- Packed prefill: +31.17% short/+22.49% long G2; G1–G5 evidence retained.
+- Serial packed: +26.49% short/+19.12% long; held-out depth2/history256
+  approximately+39% in both caches, exact final hashes and independent NVIDIA
+  numerical checks. These are different workload blocks, not additive gains.
+- Real warm prefix-hit native-gateway factorial: combined serial+radix
+  full-sort throughput+82.38% short/+56.76% long versus both off; independent
+  new-prompt, balanced serial-on radix confirmation+43.11%/+28.59%.
+  Nucleus does not show a useful established radix gain. This is **not**
+  HTTP/OpenCode full-agent or cold-start latency.
+- Combined API/tools/cancellation/prefix/actual-kernel gates pass.
+  Frozen consolidated revision`1af3c5d5` passes3070 full-suite tests plus10
+  fixture supplements,4040 combined subtests,806 remaining skips.
+
+Grouped projections are **rejected**:−6.64% short/−5.38% long despite bitwise
+correctness and fewer chain operations. Their archived patch is evidence,
+not a retained production feature. Source-only graph feasibility and isolated
+Q-norm/scale research do not establish further gains.
+
+See `STATUS.md`, `CAUSAL_MODEL.md` and the `matrix-serial-packed-*`,
+`sampling-native-*`, `fast-combined-*`, `grouped-g2-screen.json` evidence.
+
 ## Retained exact multi-row format specialization
 
 The final strict build specializes Q5_K/Q6_K format decoding only for multiple

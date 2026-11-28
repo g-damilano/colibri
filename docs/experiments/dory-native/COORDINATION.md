@@ -76,8 +76,11 @@ qualification/integration jobs are cancelled.
 Point→norm fusion has a new disjoint source-only G0 report owner; no code or
 production GPU admission. G0 now admits only isolated Q-norm→scale synthetic
 prototype in `dory-point-norm-reference`, base1af3c5d5; child owns new test-only
-files, parent owns future compilation/GPU admission. Serial packed selected
-counter refresh currently owns the GPU queue. Prefill G5 ran in a frozen aa77b355 worktree,
+files, parent owns future compilation/GPU admission. Standalone strict GPU G1
+now passes280 bitwise cases/24 invalid cases/1,874,472 checks. Child is admitted
+to minimal optional-ABI/default-off production integration in that worktree
+only; full-model parity and short/long G2 remain pending. Serial/head counter
+refresh is complete; GPU queue is idle. Prefill G5 ran in a frozen aa77b355 worktree,
 excluding concurrent sampler changes; its ten extra fresh-worktree fixture
 skips were identified and passed as targeted, byte-identical supplemental
 tests using existing CPU fixtures. No full regression is claimed for the

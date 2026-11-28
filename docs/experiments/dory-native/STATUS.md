@@ -63,6 +63,22 @@ Consolidated G5/grouped G1 evidence is pushed at
 `79b2bce9914664f6eb773315824a9c88e95f69a3`, with exact remote equality
 verified; audit8 text blobs/156,462 bytes/no findings.
 
+Grouped rejection/source archive and serial counter refresh are pushed and
+remotely verified at `846ba18af8b3e1fbe3d63a20d10da21c4cac61ca`;
+audit9 text blobs/257,453 bytes/no findings.
+Eight aligned serial launches reduce instruction counts to31.1–37.0% of
+historical generic counts; replay time sum52.4%, registers64→48/46.
+The first offset-misaligned capture is preserved as diagnostic-only evidence.
+The remaining generic BF16 head is94.18% DRAM throughput in one selected
+capture and~4% short traced decode time; arithmetic-only head tuning is
+deprioritized rather than declared a large remaining optimization.
+
+New Q-norm→scale epilogue standalone G1 passes a strict build,280
+complete-buffer bitwise cases,24 invalid cases and1,874,472 checks.
+Five source/index checks pass. This is synthetic device correctness only.
+Minimal optional-ABI integration is admitted in `dory-point-norm-reference`,
+not main; no full-model, throughput, G3–G5 or default claim for this candidate.
+
 ## Active strategy: reference-led parallel convergence
 
 Current validated shared baseline:
