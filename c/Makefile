@@ -864,7 +864,7 @@ DORY_HEADERS = dory.h dory_cuda_resident.h dory_prefix.h cuda_chain.h
 dory$(EXE): dory.c $(DORY_HEADERS) $(CUDA_OBJ) .build-config
 	$(CC) $(CFLAGS) -ffp-contract=off $< $(CUDA_OBJ) -o $@ $(LDFLAGS)
 
-dory-profile: tools/dory_profile.c $(DORY_HEADERS) $(CUDA_OBJ) .build-config
+dory-profile: tools/dory_profile.c tools/dory_f32_reference.h $(DORY_HEADERS) $(CUDA_OBJ) .build-config
 	$(CC) $(CFLAGS) -ffp-contract=off -I. $< $(CUDA_OBJ) -o dory_profile$(EXE) $(LDFLAGS)
 
 tests/test_dory$(EXE): tests/test_dory.c $(DORY_HEADERS)

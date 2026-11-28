@@ -42,6 +42,72 @@ ahead of the user's publication-first gate.
 
 ## Current state
 
+### Precision-matched GPU linear reference: numerical pass, memory limitation
+
+New **test-only** `dory_profile --f32-linear` expands physical linear weights
+once into GPU F32 storage, retaining the original embedding storage/decoder.
+No model files, production kernels or installed artifacts change. Resident
+CUDA / `GQ_EXACT=1` / `COLI_CUDA_F32T=0` are required; failures never select
+CPU execution or reduce depth/context. The metadata planner includes unique
+KV, scratch/scales and 256 MiB nominal allocator/module headroom and queries
+free VRAM before upload. This headroom is **not yet a sufficient physical
+residency guarantee** (see below).
+
+Strict warnings-as-errors host build passes against the retained validated
+CUDA DLL. CPU metadata tests pass **72** depth/cache/context/batch cases;
+the focused regression passes **13 tests / 32 subtests**. Initial compile
+failures (optional OpenMP pragmas in the serial test and a signedness warning
+in profiling byte accounting) were fixed before GPU qualification.
+
+`gpu-linear-reference-smoke.json` retains the first independent NVIDIA
+comparison. `gpu-linear-reference-qualified.json` records **40 numerical
+cases / 264 vectors**, both cache modes at depths 1–4, serial and batch-8
+prefill, plus batch-16 prefill at depths 1–4. All pass the unchanged gates.
+The **24** timed-shape packed/reference final-vector comparisons also pass.
+Across both sets: maximum absolute error **0.000164986**, maximum RMSE
+**0.0000298433**, minimum cosine **0.999999999911936**, exact top-1.
+Different matrix reduction trees are not bitwise equivalent.
+
+Six alternating-order repetitions, four loops / `per_loop`, capacity 256:
+
+| Workload | Packed tok/s | F32-linear tok/s |
+| --- | ---: | ---: |
+| 32-token full-logit decode | 31.8869 | 18.8125 |
+| 64-position prefill, batch 8 | 94.6433 | 29.0707 |
+| 64-position prefill, batch 16 | 103.0876 | 88.7672 |
+| 64-position prefill, batch 64 | 111.5967 | 180.8913 |
+
+Only the final benchmark vector is written **after** the timed ROI; numerical
+serial dumps include warmup plus all 14 positions. Prefill executes one
+output projection, serial decode one per token. Load/expansion is outside the
+warm forward ROI and reported separately; these are not HTTP/agent timings.
+
+GPU tensors total **15,225,323,520 bytes** (linear **14,554,234,880** plus
+embedding **671,088,640**), with no complete packed GPU duplicate.
+`gpu-linear-reference-probes.json` confirms actual generic F32 matrix kernels
+at batch 8 and `f32_gemm_k<16>` at batch 64; all three traces have no collector
+errors/dropped records. Four negative controls reject TF32 enablement,
+nonresident execution, nonexact execution and insufficient capacity-2048
+VRAM, with explicit errors. Trace timings are not the benchmark and API
+intervals are not pure launch overhead.
+
+**Limitation:** pre-admission free VRAM was 15,712,911,360 bytes, but every
+timed reference reports **zero free bytes after warmup and ROI**. Successful
+CUDA allocation/execution does not exclude WDDM physical-memory pressure or
+paging. These are numerically qualified, precision-matched **observations
+under memory pressure**, not an unconstrained resident baseline or hardware
+ceiling; the existing execution label `resident` describes API scheduling,
+not OS physical residency. The planner's payload arithmetic passes, but its
+nominal headroom is insufficient to establish that stronger claim.
+
+Next: qualify allocation overhead/physical residency and strengthen admission
+without silently shrinking context or changing model execution. Then use
+the observed batch-size crossover to motivate exact packed multi-row
+optimization. No production default changes follow from these observations.
+Hardware/arithmetic bounds, constrained-VRAM scheduling, wider configuration
+and hardware gates, real agent latency, Linux/upstream gates and diminishing
+returns remain incomplete.
+
 ### Qualified exact multi-row decoder
 
 Implementation and final evidence are published and local/remote equality was
