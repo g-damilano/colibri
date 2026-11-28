@@ -94,6 +94,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+OS→ETW search branch now bounded/deferred: E73/E74 document pinned consumer
+heuristics and WDDM/HAGS applicability, not a complete publication contract.
+Do not queue another generic search/mock/collector. Reopen with authoritative
+build/driver/mode-specific closure evidence or a separately reviewed alternate
+experiment protocol/environment. No unilateral admission relaxation.
+
 Authoritative per-engine old-buffer closure found; required OS→432 publication/
 multi-producer rundown/cutoff bridge still open. User allows GPU use: actual
 CUDA0/NVIDIA UUID+PCI/DXGI-LUID matching now verified, engine mapping not.

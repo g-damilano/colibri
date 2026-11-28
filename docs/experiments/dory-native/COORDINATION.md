@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+OS/ETW bridge research used pinned remote sources and existing local metadata
+only; no additional GPU/capability query, trace or worker. Public-source branch
+deferred pending new authoritative evidence; no controller reuse or monitor
+timeout relaxation authorized. GPU permission stays acknowledged.
+
 GPU-use permission now explicit; low-impact identity diagnostics executed
 without interrupting gaming/apps. Fresh point snapshot showed League process/
 nonzeroGPUuse, not exclusivity. No private G1/timing worker activated or

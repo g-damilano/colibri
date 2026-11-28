@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-OS-ETW-BRIDGE-SOURCES",
+      "path": "docs/experiments/dory-native/os-etw-bridge-audit.json",
+      "sha256": "cbe9dd6911b93dc4b95e688e428f94a96835eeb3ea3695494a7ae2d62bacbeee",
+      "lf_normalized_sha256": "cbe9dd6911b93dc4b95e688e428f94a96835eeb3ea3695494a7ae2d62bacbeee",
+      "bytes": 6504,
+      "procedural_passed": true,
+      "experiment_id": "EXP-OS-ETW-BRIDGE-001",
+      "interpretation": "Seven pinned consumer/controller file hashes and CPU source assertions; WDDM/HAGS applicability, installed schema/monitor binding. Not complete publication/rundown or provider correctness evidence."
+    },
+    {
+      "id": "EVD-OS-ETW-BRIDGE-DECISION",
+      "path": "docs/experiments/dory-native/os-etw-bridge-audit.md",
+      "sha256": "1ba3dbce8614fe291f5cbd24a3a30a5c2cb98339fe3e754fd0b0c2adc37bad1c",
+      "lf_normalized_sha256": "1ba3dbce8614fe291f5cbd24a3a30a5c2cb98339fe3e754fd0b0c2adc37bad1c",
+      "bytes": 7277,
+      "procedural_passed": null,
+      "experiment_id": "EXP-OS-ETW-BRIDGE-001",
+      "interpretation": "Bounded negative result; reject profiler heuristic completion as physical fence. Stop public-source branch pending new authoritative evidence or separately reviewed alternative; no live calls or gains."
+    },
+    {
       "id": "EVD-AUTHORIZED-DEVICE-IDENTITY",
       "path": "docs/experiments/dory-native/authorized-device-identity.json",
       "sha256": "c1f64ac5b9e87807caa4c4db6a6b0d4c599f4738d8eadd3ac690b6fc8e0adefe",

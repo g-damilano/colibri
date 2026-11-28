@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-OS-ETW-BRIDGE-001: bounded implementation/source search rejects borrowing
+PresentMon capturestate/heuristic packet completion as complete interval proof.
+Seven pinned consumer/controller files checked; WDDM2.4 DDI availability and
+WDDM2.7 HAGS applicability distinguished. OS publication/rundown/budget bridge
+not found in inspected scope; no universal impossibility claim. Stop branch
+without new evidence; no live calls or performance/G1 credit.
+
 EXP-DXGKRNL-CONTRACT-IDENTITY-001: user permitted GPU use, minor gaming allowed.
 Authorized identity diagnostic passes CUDA/NVIDIA UUID+PCI and DXGI-LUID join;
 5 CPU tests/12 subtests pass. No kernel/allocation requests or inference/

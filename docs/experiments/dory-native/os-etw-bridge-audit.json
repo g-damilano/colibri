@@ -1,0 +1,140 @@
+{
+  "experiment_id": "EXP-OS-ETW-BRIDGE-001",
+  "procedural_passed": true,
+  "scope": "Bounded source/contract audit; not a provider correctness or performance test",
+  "private_source_directory": "Temp/opencode/dory-os-etw-bridge-v1",
+  "sources": [
+    {
+      "repo": "GameTechDev/PresentMon",
+      "commit": "e580ac87f21ce7885df7bce46d5022ad789a2eac",
+      "path": "PresentData/ETW/Microsoft_Windows_DxgKrnl.h",
+      "sha256": "739be81c965a9cb98b6448fbbb92010cf16b934d7198f3bb9b9de4c930e06aa6",
+      "finding": "HardwareSchedulingLog keyword only; no complete432 serialization/closure implementation"
+    },
+    {
+      "repo": "GameTechDev/PresentMon",
+      "commit": "e580ac87f21ce7885df7bce46d5022ad789a2eac",
+      "path": "PresentData/GpuTrace.cpp",
+      "sha256": "d63cbc3b1d29a11814c0b1a94897a9e62d406ddb0b9d2d45e9c808f8ea640859",
+      "finding": "Lines8-12,321-325 heuristic retirement;377-404 missed-event attribution;431-435 scoped NVIDIA3000 out-of-order stops, not this machine observation"
+    },
+    {
+      "repo": "GameTechDev/PresentMon",
+      "commit": "e580ac87f21ce7885df7bce46d5022ad789a2eac",
+      "path": "IntelPresentMon/PresentMonService/EtwLogSession.cpp",
+      "sha256": "4a689ddabfa68227af0c7e7d07d7377644b27cd293681b8c887aa072dd8e639c",
+      "finding": "Inspected wrapper; no SchedulingLog/capturestate/rundown/flush match"
+    },
+    {
+      "repo": "GameTechDev/PresentMon",
+      "commit": "e580ac87f21ce7885df7bce46d5022ad789a2eac",
+      "path": "IntelPresentMon/Core/source/win/GpuUtilization.cpp",
+      "sha256": "5b2f11d0dacd395297183dceecbc2b97ea55ceb2103c3e47f5fa7414a6e92e29",
+      "finding": "Inspected utilization consumer; no SchedulingLog/capturestate/rundown/flush match"
+    },
+    {
+      "repo": "google/UIforETW",
+      "commit": "26f61a73bb07f951dd4cae411464774d0dae6cc8",
+      "path": "UIforETW/UIforETWDlg.cpp",
+      "sha256": "e39a95ce76fe4ecbd01166137964a7b61e13fae37b7fb837815efda88d3c8d20",
+      "finding": "Lines1335-1345 startup capturestate precedent, Windows8 comment, no explicit432/rundown/cutoff completion contract"
+    },
+    {
+      "repo": "GameTechDev/PresentMon",
+      "commit": "e580ac87f21ce7885df7bce46d5022ad789a2eac",
+      "path": "PresentData/PresentMonTraceSession.cpp",
+      "sha256": "0ad9a84dd077c653a4e44dde54b34a7778290a81648bfd5a529c279fa0f7262a",
+      "finding": "Lines254-255 timeout0;911-941 lifecycle/DMA then initial Context/Device capturestate, not consumer completion"
+    },
+    {
+      "repo": "GameTechDev/PresentMon",
+      "commit": "e580ac87f21ce7885df7bce46d5022ad789a2eac",
+      "path": "PresentData/PresentMonTraceConsumer.cpp",
+      "sha256": "50890564606cd689c0c57d2bc3fbeee356aba0cddc247a98bc1379b6435532ab",
+      "finding": "Lines1293-1319 mapping/missed Device_Start;3014-3034 IsEndRundown is NT_Process not DxgKrnl"
+    }
+  ],
+  "repository_trees": [
+    {
+      "repo": "microsoft/perfview",
+      "commit": "ea4e78e0e363a0838c963338619221f3e211ddb5",
+      "tree_response_sha256": "b5009ebf58a02d2dde844af922bd9312a00889d4228e9fe7c789005009a67a04",
+      "truncated": false,
+      "scope": "Path-only dxg/graphics/gpu/directx case-insensitive search; no matches, not a content search"
+    },
+    {
+      "repo": "GameTechDev/PresentMon",
+      "commit": "e580ac87f21ce7885df7bce46d5022ad789a2eac",
+      "tree_response_sha256": "6a1702417467c46a856cf33b7a6e4de8063f8e20018348f162d9f535283fda67",
+      "truncated": false
+    },
+    {
+      "repo": "google/UIforETW",
+      "commit": "26f61a73bb07f951dd4cae411464774d0dae6cc8",
+      "tree_response_sha256": "cf5ccae57a6dce2e37f2869f8d388b82a4a1e9d2eedd164b13bf0d94bd10a9a7",
+      "truncated": false
+    }
+  ],
+  "primary_contracts": [
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/dispmprt/ns-dispmprt-_driver_initialization_data",
+      "snapshot_commit": "0fc264fa5ac429ec5f2b54af2ac5b646e636d6eb",
+      "finding": "Scheduling-log DDI available Windows10 version1803/WDDM2.4; availability not installed invocation"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/dispmprt/nc-dispmprt-dxgkddi_control_etw_logging",
+      "snapshot_commit": "44f13b3a792737797f81b359eee282d04bd52e53",
+      "finding": "Enable/Flags/Level, no defined flags, no documented close/rundown/publication acknowledgment"
+    },
+    {
+      "url": "https://devblogs.microsoft.com/directx/hardware-accelerated-gpu-scheduling/",
+      "published": "2020-06-30",
+      "finding": "May2020/WDDM2.7 HAGS rollout and GPU-side quanta/context switching; historical default not installed state"
+    }
+  ],
+  "local_bindings": [
+    {
+      "path": "C:/Program Files (x86)/Windows Kits/10/Include/10.0.28000.0/shared/d3dkmdt.h",
+      "lf_normalized_sha256": "d8f0ec92fce79ffa208da7b4bb01b5cc901e0aba26acf93abb4be6199aad8472",
+      "lines": "2130-2144,2167-2181",
+      "finding": "Hardware scheduling supported/enabled/default are distinct"
+    },
+    {
+      "path": "c/tools/dory_boundary_monitor.py",
+      "lf_normalized_sha256": "296f477bf85cd441961d0c895dac9bd1054fd8bb36a890b5dd80633aa12f4870",
+      "read_age_gap_final_seconds": [0.5, 0.9, 0.75, 1],
+      "finding": "No inspected contract proves these default deadlines"
+    }
+  ],
+  "installed_event": {
+    "id": 432,
+    "version": 0,
+    "task": 260,
+    "opcode": 0,
+    "channel": 17,
+    "keyword_hex": "0x4000000004000000",
+    "metadata_sha256": "6140e899b5811331c2a2ac59d47d9d8d651ddc87f8ef25e6f21beb88bda592e0",
+    "scope": "Reused retained metadata, not runtime payload observation"
+  },
+  "verification": {
+    "seven_pinned_source_hashes_match": true,
+    "three_untruncated_tree_hashes_match": true,
+    "timeout0_and_initial_capturestate_source_assertions": true,
+    "NT_Process_end_rundown_scope_assertion": true,
+    "heuristic_retirement_comment_and_call_assertions": true,
+    "no_SchedulingLog_in_three_core_files_assertion": true,
+    "retained_installed432_metadata_identity_match": true,
+    "interpretation": "CPU receipt/source assertions only, not new provider tests"
+  },
+  "new_gpu_queries": 0,
+  "capability_queries": 0,
+  "trace_sessions_started": 0,
+  "explicit_driver_controls": 0,
+  "inference_runs": 0,
+  "performance_measurements": 0,
+  "complete_publication_verified": false,
+  "rundown_complete_verified": false,
+  "installed_scheduler_mode_observed": false,
+  "monitor_budget_qualified": false,
+  "decision": "DEFER_PUBLIC_SOURCE_BRANCH_PENDING_MATERIALLY_NEW_EVIDENCE"
+}

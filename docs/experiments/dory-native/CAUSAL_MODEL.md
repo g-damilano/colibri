@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Public consumer success does not imply exclusion coverage: inspected
+PresentMon code tolerates missing completions and heuristic retirement;
+NT_Process end-rundown is not DxgKrnl completion. WDDM2.4 DDI availability
+does not imply HAGS enabled (WDDM2.7 rollout; SDK support/enabled distinct).
+OS→432→rundown→bounded consumer cutoff remains an external technical gap.
+Stop this search branch absent new evidence; see`os-etw-bridge-audit.md`.
+
 New WDK contract narrows provider uncertainty: a synchronous per-node/engine
 scheduling-log switch prevents further GPU writes to the old buffer. It
 does not prove complete432 serialization, cross-producer rundown/cutoff or

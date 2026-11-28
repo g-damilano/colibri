@@ -29,6 +29,13 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+Bounded OS→ETW bridge search complete (`os-etw-bridge-audit.md`): pinned
+PresentMon consumers tolerate missing/out-of-order completions, so cannot
+certify physical coverage. WDK availability/HAGS mode are distinct; actual
+mode and publication/rundown/deadline bridge remain unknown. Stop repeating
+this source-search branch without new evidence. No GPU/trace/inference calls;
+GPU permission remains granted, private admission still unqualified.
+
 User now explicitly permits GPU use, with minor gaming disclosed. Used it
 for low-impact CUDA/NVIDIA UUID+PCI/DXGI-LUID identity checks (pass);5 CPU
 tests/12 subtests pass. No kernels/allocations requested, inference or timing.
