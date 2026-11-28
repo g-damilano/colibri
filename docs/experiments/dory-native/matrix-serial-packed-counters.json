@@ -1,0 +1,774 @@
+{
+  "passed": true,
+  "historical_matched_launch_comparison": {
+    "reference": "current-default-matrix-counters-decode.json",
+    "selected_grids_and_blocks_match": true,
+    "complete_final_hashes_match": true,
+    "reference_matching_skip": 769,
+    "candidate_matching_skip": 768,
+    "instruction_ratio_range": [0.3106936416184971, 0.3695826003518311],
+    "selected_time_sum_ratio": 0.5241279069767442,
+    "reference_registers_per_thread": 64,
+    "candidate_Q5_K_registers_per_thread": 48,
+    "candidate_Q6_K_registers_per_thread": 46,
+    "candidate_dram_percent_range": [34.38, 70.7],
+    "candidate_sm_percent_range": [19.09, 37.93],
+    "candidate_active_warps_percent_range": [23.18, 74.24],
+    "limitations": "Historical separate captures, not a same-build randomized throughput contrast. Instruction counts and resource records support removed decoder work; replay durations and selected DRAM throughput are diagnostic, not whole-model or hardware-ceiling estimates."
+  },
+  "engine_sha256": "0ba2960d721f93a654a8f9e010abeb62ff7c8820e047f8c1ebc0cca24fb14257",
+  "backend_sha256": "1233173adb8c987526e8358b19b8b29b30f29c50bd54548b86ddabc40252f33c",
+  "ncu_sha256": "3bc23637b929990c22fb23edb0163ed7dcc24f635e84e4a798e7f6dc87e32ed9",
+  "checkpoint": "NVIDIA-Nemotron-Labs-Dory1.0-4B-Q5_K_M.gguf",
+  "loops": 4,
+  "cache": "per_loop",
+  "tokens": 2,
+  "context": 256,
+  "prefill": false,
+  "prefill_batch": 8,
+  "static_format_requested": null,
+  "input_sums_requested": null,
+  "weight_arena_requested": "0",
+  "attention_fused_requested": "default",
+  "packed_decode_requested": "1",
+  "serial_packed_requested": "1",
+  "runner_sha256": "ce5e2d8bf1d395fabb0d911c6f0fe8db6f6331a6a51ddf29de7ae599c545b7a3",
+  "kernel_filter": "regex:bd_gemv_f_packed_k",
+  "launch_skip": 768,
+  "launch_count": 8,
+  "replay": "application/strict",
+  "cache_control": "none",
+  "clock_control": "none",
+  "pipeline_boost_state": "dynamic",
+  "number_format": "eu",
+  "requested_metrics": [
+    "gpu__time_duration.sum",
+    "dram__bytes_op_read.sum",
+    "dram__bytes_op_write.sum",
+    "lts__t_sectors.sum",
+    "lts__t_sector_hit_rate.pct",
+    "smsp__inst_executed.sum",
+    "sm__throughput.avg.pct_of_peak_sustained_elapsed",
+    "dram__throughput.avg.pct_of_peak_sustained_elapsed",
+    "sm__warps_active.avg.pct_of_peak_sustained_active"
+  ],
+  "profiled_application_results": 8,
+  "baseline": {
+    "loops": 4,
+    "cache": "per_loop",
+    "context": 256,
+    "tokens": 2,
+    "warmup_tokens": 1,
+    "load_seconds": 1.196845,
+    "cold_forward_seconds": 0.0612091,
+    "forward_seconds": 0.0410813,
+    "tokens_per_second": 48.6839511,
+    "mean_inter_token_ms": 20.54065,
+    "min_inter_token_ms": 20.2403,
+    "max_inter_token_ms": 20.841,
+    "matvec_seconds": 0,
+    "non_matvec_seconds": 0.0410813,
+    "matvec_calls": 1538,
+    "activation_h2d_bytes": 0,
+    "activation_d2h_bytes": 1048576,
+    "logical_matrix_bytes_per_token": 6835240960,
+    "gpu_tensor_count": 290,
+    "gpu_tensor_bytes": 3663134720,
+    "host_kv_bytes": 0,
+    "output_projection_calls": 2,
+    "logical_matrix_bytes_total": 13670481920,
+    "final_logits_fnv1a64": "cfc2e702b1518cc9",
+    "final_logit0": -1.68469083,
+    "execution": "resident",
+    "device_kv_bytes": 201326592,
+    "matrix_api_timing_available": false,
+    "chain_waits": 2,
+    "chain_ops": 4644,
+    "latency_samples": "synchronous-logits",
+    "device_timing_enabled": false,
+    "device_stream_intervals_ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "device_stream_interval_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "device_timing_bucket_order": [
+      "embedding",
+      "matrix",
+      "normalization",
+      "pointwise",
+      "rope",
+      "attention",
+      "residual",
+      "copy"
+    ],
+    "prefill_requested": false,
+    "prefill_span_seconds": 0,
+    "prefill_batch_capacity": 8,
+    "f32_linear_reference": false,
+    "reference_linear_bytes": 0,
+    "reference_embedding_bytes": 0,
+    "reference_kv_bytes": 0,
+    "reference_state_bytes": 0,
+    "reference_reserve_bytes": 0,
+    "reference_required_bytes": 0,
+    "reference_free_before_bytes": 0,
+    "reference_total_device_bytes": 0,
+    "reference_free_after_warmup_bytes": 0,
+    "reference_free_after_upload_bytes": 0,
+    "reference_free_after_state_bytes": 0,
+    "reference_free_after_roi_bytes": 0,
+    "gpu_weight_arena": false,
+    "gpu_weight_arena_bytes": 0,
+    "gpu_tensor_accounting": "backend-owned-counters",
+    "prime_tokens": 0,
+    "prime_seconds": 0,
+    "roi_start_position": 1,
+    "warmup_id": 1,
+    "token_start": 42,
+    "token_step": 17,
+    "logit_vectors_written": 0
+  },
+  "profiled_final_logits_match": true,
+  "kernels": [
+    {
+      "id": "0",
+      "name": "void bd_gemv_f_packed_k<1, 113>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(512, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 13696.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 7219968.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 0.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 296173.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 24.48,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 4044800.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 31.13,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 55.85,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 66.97,
+          "unit": "%"
+        }
+      },
+      "resources": {
+        "launch__registers_per_thread": {
+          "value": 48.0,
+          "unit": "register/thread"
+        },
+        "launch__registers_per_thread_allocated": {
+          "value": 48.0,
+          "unit": "register/thread"
+        },
+        "launch__shared_mem_per_block": {
+          "value": 12560.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_dynamic": {
+          "value": 11536.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_allocated": {
+          "value": 12672.0,
+          "unit": "byte/block"
+        },
+        "launch__occupancy_limit_registers": {
+          "value": 5.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_shared_mem": {
+          "value": 8.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_warps": {
+          "value": 6.0,
+          "unit": "block"
+        }
+      }
+    },
+    {
+      "id": "1",
+      "name": "void bd_gemv_f_packed_k<1, 113>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(128, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 5568.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 1802240.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 0.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 87935.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 35.88,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 1011200.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 19.09,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 34.38,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 23.18,
+          "unit": "%"
+        }
+      },
+      "resources": {
+        "launch__registers_per_thread": {
+          "value": 48.0,
+          "unit": "register/thread"
+        },
+        "launch__registers_per_thread_allocated": {
+          "value": 48.0,
+          "unit": "register/thread"
+        },
+        "launch__shared_mem_per_block": {
+          "value": 12560.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_dynamic": {
+          "value": 11536.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_allocated": {
+          "value": 12672.0,
+          "unit": "byte/block"
+        },
+        "launch__occupancy_limit_registers": {
+          "value": 5.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_shared_mem": {
+          "value": 8.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_warps": {
+          "value": 6.0,
+          "unit": "block"
+        }
+      }
+    },
+    {
+      "id": "2",
+      "name": "void bd_gemv_f_packed_k<1, 114>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(128, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 5536.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 2161152.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 0.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 99821.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 32.29,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 1183232.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 22.58,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 41.68,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 24.22,
+          "unit": "%"
+        }
+      },
+      "resources": {
+        "launch__registers_per_thread": {
+          "value": 46.0,
+          "unit": "register/thread"
+        },
+        "launch__registers_per_thread_allocated": {
+          "value": 48.0,
+          "unit": "register/thread"
+        },
+        "launch__shared_mem_per_block": {
+          "value": 12560.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_dynamic": {
+          "value": 11536.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_allocated": {
+          "value": 12672.0,
+          "unit": "byte/block"
+        },
+        "launch__occupancy_limit_registers": {
+          "value": 5.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_shared_mem": {
+          "value": 8.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_warps": {
+          "value": 6.0,
+          "unit": "block"
+        }
+      }
+    },
+    {
+      "id": "3",
+      "name": "void bd_gemv_f_packed_k<1, 113>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(512, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 13088.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 7208960.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 0.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 294161.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 23.7,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 4044800.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 32.51,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 58.36,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 66.32,
+          "unit": "%"
+        }
+      },
+      "resources": {
+        "launch__registers_per_thread": {
+          "value": 48.0,
+          "unit": "register/thread"
+        },
+        "launch__registers_per_thread_allocated": {
+          "value": 48.0,
+          "unit": "register/thread"
+        },
+        "launch__shared_mem_per_block": {
+          "value": 12560.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_dynamic": {
+          "value": 11536.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_allocated": {
+          "value": 12672.0,
+          "unit": "byte/block"
+        },
+        "launch__occupancy_limit_registers": {
+          "value": 5.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_shared_mem": {
+          "value": 8.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_warps": {
+          "value": 6.0,
+          "unit": "block"
+        }
+      }
+    },
+    {
+      "id": "4",
+      "name": "void bd_gemv_f_packed_k<1, 113>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(320, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 11360.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 7209728.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 256.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 279595.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 19.56,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 3302400.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 30.61,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 67.13,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 59.77,
+          "unit": "%"
+        }
+      },
+      "resources": {
+        "launch__registers_per_thread": {
+          "value": 48.0,
+          "unit": "register/thread"
+        },
+        "launch__registers_per_thread_allocated": {
+          "value": 48.0,
+          "unit": "register/thread"
+        },
+        "launch__shared_mem_per_block": {
+          "value": 19472.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_dynamic": {
+          "value": 18448.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_allocated": {
+          "value": 19584.0,
+          "unit": "byte/block"
+        },
+        "launch__occupancy_limit_registers": {
+          "value": 5.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_shared_mem": {
+          "value": 5.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_warps": {
+          "value": 6.0,
+          "unit": "block"
+        }
+      }
+    },
+    {
+      "id": "5",
+      "name": "void bd_gemv_f_packed_k<1, 113>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(896, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 20512.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 12616704.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 2304.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 528600.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 25.28,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 7078400.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 36.26,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 65.13,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 73.46,
+          "unit": "%"
+        }
+      },
+      "resources": {
+        "launch__registers_per_thread": {
+          "value": 48.0,
+          "unit": "register/thread"
+        },
+        "launch__registers_per_thread_allocated": {
+          "value": 48.0,
+          "unit": "register/thread"
+        },
+        "launch__shared_mem_per_block": {
+          "value": 12560.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_dynamic": {
+          "value": 11536.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_allocated": {
+          "value": 12672.0,
+          "unit": "byte/block"
+        },
+        "launch__occupancy_limit_registers": {
+          "value": 5.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_shared_mem": {
+          "value": 8.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_warps": {
+          "value": 6.0,
+          "unit": "block"
+        }
+      }
+    },
+    {
+      "id": "6",
+      "name": "void bd_gemv_f_packed_k<1, 113>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(896, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 19616.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 12616448.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 292608.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 530051.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 25.06,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 7078400.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 37.93,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 69.6,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 74.24,
+          "unit": "%"
+        }
+      },
+      "resources": {
+        "launch__registers_per_thread": {
+          "value": 48.0,
+          "unit": "register/thread"
+        },
+        "launch__registers_per_thread_allocated": {
+          "value": 48.0,
+          "unit": "register/thread"
+        },
+        "launch__shared_mem_per_block": {
+          "value": 12560.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_dynamic": {
+          "value": 11536.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_allocated": {
+          "value": 12672.0,
+          "unit": "byte/block"
+        },
+        "launch__occupancy_limit_registers": {
+          "value": 5.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_shared_mem": {
+          "value": 8.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_warps": {
+          "value": 6.0,
+          "unit": "block"
+        }
+      }
+    },
+    {
+      "id": "7",
+      "name": "void bd_gemv_f_packed_k<1, 114>(float *, const float *, const unsigned int *, const unsigned int *, int, int, int, int, int, int)",
+      "grid": "(320, 1, 1)",
+      "block": "(256, 1, 1)",
+      "metrics": {
+        "gpu__time_duration.sum": {
+          "value": 26016.0,
+          "unit": "ns"
+        },
+        "dram__bytes_op_read.sum": {
+          "value": 15096832.0,
+          "unit": "byte"
+        },
+        "dram__bytes_op_write.sum": {
+          "value": 2278400.0,
+          "unit": "byte"
+        },
+        "lts__t_sectors.sum": {
+          "value": 623137.0,
+          "unit": "sector"
+        },
+        "lts__t_sector_hit_rate.pct": {
+          "value": 24.43,
+          "unit": "%"
+        },
+        "smsp__inst_executed.sum": {
+          "value": 6492160.0,
+          "unit": "inst"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 26.05,
+          "unit": "%"
+        },
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 70.7,
+          "unit": "%"
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_active": {
+          "value": 43.77,
+          "unit": "%"
+        }
+      },
+      "resources": {
+        "launch__registers_per_thread": {
+          "value": 46.0,
+          "unit": "register/thread"
+        },
+        "launch__registers_per_thread_allocated": {
+          "value": 48.0,
+          "unit": "register/thread"
+        },
+        "launch__shared_mem_per_block": {
+          "value": 33296.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_dynamic": {
+          "value": 32272.0,
+          "unit": "byte/block"
+        },
+        "launch__shared_mem_per_block_allocated": {
+          "value": 33408.0,
+          "unit": "byte/block"
+        },
+        "launch__occupancy_limit_registers": {
+          "value": 5.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_shared_mem": {
+          "value": 3.0,
+          "unit": "block"
+        },
+        "launch__occupancy_limit_warps": {
+          "value": 6.0,
+          "unit": "block"
+        }
+      }
+    }
+  ],
+  "interpretation": "Selected kernel counters under strict application replay; caches are not flushed and clocks are not locked. Not whole-model traffic, agent latency, or production throughput. Baseline is trace-free; profiler runtime is not a throughput measurement."
+}

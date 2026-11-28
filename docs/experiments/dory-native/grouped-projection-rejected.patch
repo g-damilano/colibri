@@ -1,0 +1,640 @@
+diff --git a/c/backend_cuda.cu b/c/backend_cuda.cu
+index fa379d75..f0b8946d 100644
+--- a/c/backend_cuda.cu
++++ b/c/backend_cuda.cu
+@@ -1915,17 +1915,20 @@ static inline int bd_mmq_takes(const DeviceContext *ctx, const ColiCudaTensor *t
+ }
+ /* cuda_chain.cu's: x unchanged since this thread's last matmul on the stream (bd_xq_quant keeps its quantization) */
+ extern "C" void coli_cuda_bd_x_same(int on) { g_bd_x_same = on; }
++static int bd_float_exact(void) {
++    static const int exact = []() {
++        const char *e = std::getenv("COLI_CUDA_BD_FLOAT"), *q = std::getenv("GQ_EXACT");
++        return (e && *e == '1') || (q && *q == '1');
++    }();
++    return exact;
++}
+ static int bd_tensor_gemm(DeviceContext *ctx, ColiCudaTensor *t, float *y, const float *x, int S, cudaStream_t st);
+ static int bd_tensor_gemv(DeviceContext *ctx, ColiCudaTensor *t, float *y, const float *x, int S, cudaStream_t st) {
+     const bd_u32 *tab = bd_table(ctx);
+     if (!tab || ((uintptr_t)x & 15)) return 0;
+     /* the float form for every type and every row count: COLI_CUDA_BD_FLOAT=1 (tests), or
+      * GQ_EXACT=1, where the CPU's GGUF matmuls are the float reference (as cu_xb.cu's) */
+-    static int exact = -1;
+-    if (exact < 0) {
+-        const char *e = std::getenv("COLI_CUDA_BD_FLOAT"), *q = std::getenv("GQ_EXACT");
+-        exact = (e && *e == '1') || (q && *q == '1');
+-    }
++    const int exact = bd_float_exact();
+ #if !(defined(__HIP__) || defined(__HIP_PLATFORM_AMD__))
+     /* a verify's rows and several conversations' (bd_mmq_min to BD_MMQ_MAX_S): the tensor cores'
+      * integer steps (bd_mmg_k), each row the GEMV's bits */
+@@ -5297,6 +5300,69 @@ static void *gemv_sk_part(DeviceContext *ctx, cudaStream_t st, size_t bytes) {
+ }
+ #endif
+ 
++/* All contract/eligibility checks precede CUDA calls. Only NOT_TAKEN means
++ * nothing was launched and independent exact matmuls are permitted. */
++extern "C" int coli_cuda_tensor_group_async(const ColiCudaProjection *p, int n,
++                                            const float *x, int S, void *stream) {
++    if (!p || !x || n < 2 || n > COLI_CUDA_GROUP_MAX || S < 1)
++        return COLI_CUDA_GROUP_INVALID;
++    int device = -1, I = 0;
++    for (int j = 0; j < n; j++) {
++        const ColiCudaTensor *t = p[j].tensor;
++        if (!t || !t->weights || !p[j].out || t->I < 1 || t->O < 1)
++            return COLI_CUDA_GROUP_INVALID;
++        if (!j) { device = t->device; I = t->I; }
++        if (t->device != device || t->I != I) return COLI_CUDA_GROUP_INVALID;
++    }
++    if (S != 1 || !bd_float_exact()) return COLI_CUDA_GROUP_NOT_TAKEN;
++#if defined(__HIP__) || defined(__HIP_PLATFORM_AMD__)
++    (void)stream;
++    return COLI_CUDA_GROUP_NOT_TAKEN;
++#else
++    if ((uintptr_t)x & 15) return COLI_CUDA_GROUP_INVALID;
++    BdFloatGroup g = {};
++    g.x = x; g.I = I; g.n = n;
++    int blocks = 0;
++    for (int j = 0; j < n; j++) {
++        const ColiCudaTensor *t = p[j].tensor;
++        if (t->fmt != 113 && t->fmt != 114) return COLI_CUDA_GROUP_NOT_TAKEN;
++        const size_t rb = bd_file_row_bytes(t->fmt,I);
++        if (!rb || t->row_words != (int)((rb+3)/4) ||
++            (size_t)t->O > t->weight_bytes/((size_t)t->row_words*4))
++            return COLI_CUDA_GROUP_INVALID;
++        const uintptr_t y = (uintptr_t)p[j].out, xp = (uintptr_t)x;
++        const size_t bytes = (size_t)t->O*4, xb = (size_t)I*4;
++        if ((y & 3) || bytes > UINTPTR_MAX-y || xb > UINTPTR_MAX-xp ||
++            (y < xp+xb && xp < y+bytes)) return COLI_CUDA_GROUP_INVALID;
++        for (int k = 0; k < j; k++) {
++            const uintptr_t z = (uintptr_t)p[k].out;
++            if (y < z+(size_t)p[k].tensor->O*4 && z < y+bytes)
++                return COLI_CUDA_GROUP_INVALID;
++        }
++        int bx = (t->O-1)/8+1;
++        if (bx > 4*BD_GEMV_BLOCKS) bx = 4*BD_GEMV_BLOCKS;
++        g.p[j] = {(const bd_u32 *)t->weights,p[j].out,t->fmt,t->O,t->row_words,bx};
++        blocks += bx;
++    }
++    DeviceContext *ctx = find_ctx(device);
++    if (!ctx) return COLI_CUDA_GROUP_INVALID;
++    const size_t sm = bd_gemv_f_smem(I,1);
++    if (sm > ctx->smem_optin) return COLI_CUDA_GROUP_NOT_TAKEN;
++    if (fault_injected() || !select_ctx(ctx)) return COLI_CUDA_GROUP_ERROR;
++    g.tab = bd_table(ctx);
++    if (!g.tab) return COLI_CUDA_GROUP_ERROR;
++    if (sm > 48*1024 &&
++        !cuda_ok(cudaFuncSetAttribute(bd_gemv_f_group_k,cudaFuncAttributeMaxDynamicSharedMemorySize,(int)sm),
++                 "group float shared memory")) return COLI_CUDA_GROUP_ERROR;
++    /* Group outputs mutate device memory: invalidate any cached input snapshot
++     * before later independent backend operations can advertise x_same. */
++    bd_xq_forget((cudaStream_t)stream);
++    coli_launch(bd_gemv_f_group_k,dim3((unsigned)blocks),256,sm,(cudaStream_t)stream,g);
++    return cuda_ok(cudaGetLastError(),"group float gemv launch") ?
++        COLI_CUDA_GROUP_DONE : COLI_CUDA_GROUP_ERROR;
++#endif
++}
++
+ extern "C" int coli_cuda_tensor_gemm_async(ColiCudaTensor *t, float *y_dev, const float *x_dev, int S, void *stream) {
+     if (fault_injected()) return 0;
+     if (!t || !y_dev || !x_dev || S < 1) return 0;
+diff --git a/c/backend_cuda.h b/c/backend_cuda.h
+index ff98ca5b..8384c4fa 100644
+--- a/c/backend_cuda.h
++++ b/c/backend_cuda.h
+@@ -102,6 +102,17 @@ static inline int coli_cuda_init_disposition(int nctx, int count,
+ 
+ /* Opaque, persistent device copy of one resident quantized tensor. */
+ typedef struct ColiCudaTensor ColiCudaTensor;
++/* Internal stream operation shared by the backend and chain, not a new loader
++ * requirement. Only NOT_TAKEN permits independent calls; ERROR may follow a
++ * launch and must never be retried. INVALID is a caller contract violation. */
++enum {
++    COLI_CUDA_GROUP_INVALID = -2, COLI_CUDA_GROUP_NOT_TAKEN = -1,
++    COLI_CUDA_GROUP_ERROR = 0, COLI_CUDA_GROUP_DONE = 1
++};
++#define COLI_CUDA_GROUP_MAX 4
++typedef struct { ColiCudaTensor *tensor; float *out; } ColiCudaProjection;
++int coli_cuda_tensor_group_async(const ColiCudaProjection *p, int n,
++                                const float *x, int S, void *stream);
+ 
+ /* Devices are CUDA ordinals, not positions in the input list.
+  * Repeating the same ordered list preserves active contexts. Changing an
+diff --git a/c/cuda_bd.cuh b/c/cuda_bd.cuh
+index 63c02997..fea26edc 100644
+--- a/c/cuda_bd.cuh
++++ b/c/cuda_bd.cuh
+@@ -1587,17 +1587,18 @@ __global__ static void __launch_bounds__(256) bd_gemv_rows_i8_k(float *__restric
+ __host__ __device__ inline size_t bd_gemv_f_smem(int I, int nr) { return (size_t)nr * (size_t)(bd_x4(I / 4) + 1) * 16; }
+ template <int NR, int FMT>
+ __device__ __forceinline__ void bd_gemv_f_body(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
+-        const bd_u32 *__restrict__ tab, int format, int I, int O, int rowWords, int S, int nr) {
++        const bd_u32 *__restrict__ tab, int format, int I, int O, int rowWords, int S, int nr,
++        int logical_x, int logical_y, int logical_grid_x) {
+     const int fmt = FMT ? FMT : format;
+     COLI_PDL_WAIT();
+     extern __shared__ float4 bd_smf[];
+-    int s0 = (int)blockIdx.y * nr, nrow = min(nr, S - s0);
++    int s0 = logical_y * nr, nrow = min(nr, S - s0);
+     int I4 = I / 4, XR = bd_x4(I4) + 1;
+     const float4 *x4 = reinterpret_cast<const float4 *>(x + (size_t)s0 * I);
+     for (int k = threadIdx.x; k < nrow * I4; k += blockDim.x) { int r = k / I4, kk = k - r * I4; bd_smf[r * XR + bd_x4(kk)] = x4[(size_t)r * I4 + kk]; }
+     __syncthreads();
+     int lane = threadIdx.x & 31, warp = threadIdx.x >> 5, units = I / 32;
+-    for (int o = (int)blockIdx.x * 8 + warp; o < O; o += (int)gridDim.x * 8) {
++    for (int o = logical_x * 8 + warp; o < O; o += logical_grid_x * 8) {
+         const bd_u32 *Wr = W + (size_t)o * rowWords;
+         float acc[NR];
+         #pragma unroll
+@@ -1656,14 +1657,47 @@ __device__ __forceinline__ void bd_gemv_f_body(float *__restrict__ y, const floa
+ template <int NR>
+ __global__ static void __launch_bounds__(256) bd_gemv_f_k(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
+         const bd_u32 *__restrict__ tab, int fmt, int I, int O, int rowWords, int S, int nr) {
+-    bd_gemv_f_body<NR, 0>(y, x, W, tab, fmt, I, O, rowWords, S, nr);
++    bd_gemv_f_body<NR, 0>(y, x, W, tab, fmt, I, O, rowWords, S, nr,
++                          (int)blockIdx.x, (int)blockIdx.y, (int)gridDim.x);
+ }
+ template <int NR, int FMT>
+ __global__ static void __launch_bounds__(256) bd_gemv_f_fixed_k(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
+         const bd_u32 *__restrict__ tab, int fmt, int I, int O, int rowWords, int S, int nr) {
+-    bd_gemv_f_body<NR, FMT>(y, x, W, tab, fmt, I, O, rowWords, S, nr);
++    bd_gemv_f_body<NR, FMT>(y, x, W, tab, fmt, I, O, rowWords, S, nr,
++                            (int)blockIdx.x, (int)blockIdx.y, (int)gridDim.x);
+ }
+ 
++#if !defined(__HIP__) && !defined(__HIP_PLATFORM_AMD__)
++/* CTA union only: each member retains its original grid-stride ownership and
++ * stages x independently. Everything is passed by value, no metadata allocation
++ * or host-array lifetime dependency. Same NR=1 dot body as the reference. */
++struct BdFloatProjection {
++    const bd_u32 *w;
++    float *y;
++    int fmt, O, row_words, blocks;
++};
++struct BdFloatGroup {
++    BdFloatProjection p[4];
++    const float *x;
++    const bd_u32 *tab;
++    int I, n;
++};
++static_assert(sizeof(BdFloatGroup) <= 512, "projection metadata must remain small launch parameters");
++__global__ static void __launch_bounds__(256) bd_gemv_f_group_k(BdFloatGroup g) {
++    int local = (int)blockIdx.x, member = 0;
++    while (member < g.n && local >= g.p[member].blocks) {
++        local -= g.p[member].blocks; member++;
++    }
++    if (member == g.n) return;
++    const BdFloatProjection p = g.p[member];
++    /* Uniform across a whole CTA, including all barriers in the shared body. */
++    if (p.fmt == 113)
++        bd_gemv_f_body<1, 113>(p.y,g.x,p.w,g.tab,113,g.I,p.O,p.row_words,1,1,local,0,p.blocks);
++    else
++        bd_gemv_f_body<1, 114>(p.y,g.x,p.w,g.tab,114,g.I,p.O,p.row_words,1,1,local,0,p.blocks);
++}
++#endif
++
+ /* BF16 rows (fmt 130) for a decode step's or a verify's rows: a warp a row, each lane eight weights
+  * (16 bytes) a step, so a warp's loads cover 512 contiguous bytes; x read through the cache as two
+  * float4s a step, each weight exact as a float (a BF16 is a float's top half), the NR rows of x
+diff --git a/c/cuda_chain.cu b/c/cuda_chain.cu
+index 83fb4b79..5036458a 100644
+--- a/c/cuda_chain.cu
++++ b/c/cuda_chain.cu
+@@ -2349,6 +2349,35 @@ static int cc_matmul(ColiCudaTensor *t, CcBuf *x, size_t xo, CcBuf *y, size_t yo
+     if (!ok) { c->lost = 1; last.x = nullptr; return 0; }
+     return 1;
+ }
++static int cc_matmul_group_(const CcProjection *p, int n, CcBuf *x, size_t xo, int S) {
++    CcCtx *c = live();
++    if (!c) return COLI_CUDA_GROUP_ERROR;
++    if (!c->in_frame || !p || !x || n < 2 || n > COLI_CUDA_GROUP_MAX || S < 1 ||
++        x->dev != c->device || x->kind != CC_DEV) return COLI_CUDA_GROUP_INVALID;
++    ColiCudaProjection group[COLI_CUDA_GROUP_MAX] = {};
++    int common_I = 0;
++    for (int j = 0; j < n; j++) {
++        int fmt, I, O;
++        CcBuf *y = p[j].out;
++        if (!p[j].tensor || !y || y->dev != c->device || y->kind != CC_DEV ||
++            !coli_cuda_tensor_shape(p[j].tensor,&fmt,&I,&O) ||
++            coli_cuda_tensor_device(p[j].tensor) != c->device || I < 1 || O < 1)
++            return COLI_CUDA_GROUP_INVALID;
++        if (!j) common_I = I;
++        if (I != common_I || xo > x->bytes/4 || p[j].out_off > y->bytes/4 ||
++            (size_t)S > (x->bytes/4-xo)/(size_t)I ||
++            (size_t)S > (y->bytes/4-p[j].out_off)/(size_t)O)
++            return COLI_CUDA_GROUP_INVALID;
++        /* Conservative buffer-level alias rejection, including disjoint views. */
++        if (y == x) return COLI_CUDA_GROUP_INVALID;
++        for (int k = 0; k < j; k++) if (p[k].out == y) return COLI_CUDA_GROUP_INVALID;
++        group[j] = {p[j].tensor,y->d+p[j].out_off};
++    }
++    const int status = coli_cuda_tensor_group_async(group,n,x->d+xo,S,(void *)c->stream);
++    if (status == COLI_CUDA_GROUP_DONE) { g_st.matmuls += n; g_st.ops++; }
++    else if (status == COLI_CUDA_GROUP_ERROR) c->lost = 1;
++    return status;
++}
+ static int cc_addnorm(CcBuf *x, CcBuf *t, CcBuf *w, CcBuf *y, const CcAddNorm *p) {
+     CcCtx *c = live();
+     if (!c || !x || !t || !w || !y || !p || p->rows < 1 || p->D < 1) return 0;
+@@ -3926,5 +3955,6 @@ static const ColiCudaChainOps g_cc_ops = {
+ #else
+     nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
+ #endif
++    cc_matmul_group_,
+ };
+ extern "C" const ColiCudaChainOps *coli_cuda_chain_ops(void) { return &g_cc_ops; }
+diff --git a/c/cuda_chain.h b/c/cuda_chain.h
+index 7b5682ff..fb8c3657 100644
+--- a/c/cuda_chain.h
++++ b/c/cuda_chain.h
+@@ -53,6 +53,7 @@ extern "C" {
+ #endif
+ 
+ typedef struct CcBuf CcBuf;
++typedef struct { ColiCudaTensor *tensor; CcBuf *out; size_t out_off; } CcProjection;
+ #define CC_DEV  0
+ #define CC_UP   1
+ #define CC_DOWN 2
+@@ -534,6 +535,9 @@ typedef struct ColiCudaChainOps {
+     int  (*dory_timing_config)(int capacity);
+     int  (*dory_timing_mark)(int bucket); /* -1 ends; otherwise begins next interval */
+     int  (*dory_timing_collect)(CcDoryTiming *out); /* requires completed end marker; no wait */
++    /* Exact packed decode CTA union (2..4 projections, common x). Status is
++     * COLI_CUDA_GROUP_*; only NOT_TAKEN allows independent calls. Optional tail. */
++    int  (*matmul_group)(const CcProjection *p, int n, CcBuf *x, size_t xo, int S);
+ } ColiCudaChainOps;
+ #define CC_INK2_MOE      1   /* cc_moe's act 1, esc_off, planar 2 entries and NVFP4 (fmt 140) in a decode step's rows */
+ #define CC_INK2_LOOPGATE 2   /* cc_ew's CC_EW_LOOPGATE */
+@@ -591,6 +595,12 @@ static inline int cc_dory_timing_mark(int bucket) {
+ static inline int cc_dory_timing_collect(CcDoryTiming *out) {
+     return cc_dory_timing_ready() ? cc_ops()->dory_timing_collect(out):0;
+ }
++static inline int cc_matmul_group(const CcProjection *p, int n, CcBuf *x, size_t xo, int S) {
++    const ColiCudaChainOps *t = cc_ops();
++    if (!t || t->size < offsetof(ColiCudaChainOps,matmul_group)+sizeof t->matmul_group || !t->matmul_group)
++        return COLI_CUDA_GROUP_NOT_TAKEN;
++    return t->matmul_group(p,n,x,xo,S);
++}
+ static inline int  cc_init(int device) { const ColiCudaChainOps *t = cc_ops(); return t ? t->init(device) : 0; }
+ static inline int  cc_ready(void) { const ColiCudaChainOps *t = cc_ops(); return t ? t->ready() : 0; }
+ static inline int  cc_lost(void) { const ColiCudaChainOps *t = cc_ops(); return t ? t->lost() : 1; }
+diff --git a/c/dory_cuda_resident.h b/c/dory_cuda_resident.h
+index 9576be31..8649ec02 100644
+--- a/c/dory_cuda_resident.h
++++ b/c/dory_cuda_resident.h
+@@ -12,7 +12,7 @@ typedef struct DoryDeviceState {
+     CcBuf *cs[2], *os;
+     int cap[DORY_MAX_LAYERS*4], failed;
+     size_t kv_bytes;
+-    int timing, batch_rows;
++    int timing, batch_rows, group_projections;
+     CcDoryTiming timed;
+ } DoryDeviceState;
+ 
+@@ -61,6 +61,12 @@ static int dory_device_init(DoryState *s) {
+     s->device=(DoryDeviceState *)calloc(1,sizeof *s->device);
+     DoryDeviceState *g=s->device;
+     if (!g || !cc_init(m->cuda_device)) return dory_fail(m,"resident CUDA state initialization failed");
++    const char *group=getenv("DORY_CUDA_GROUP_PROJECTIONS");
++    if(group) {
++        if(strcmp(group,"0") && strcmp(group,"1"))
++            return dory_fail(m,"DORY_CUDA_GROUP_PROJECTIONS must be 0 or 1");
++        g->group_projections=!strcmp(group,"1");
++    }
+     const char *timing=getenv("DORY_CUDA_TIMING");
+     if(timing && strcmp(timing,"0")) {
+         if(strcmp(timing,"1"))
+@@ -161,6 +167,18 @@ static int dory_device_mm(DoryState *s,DoryWeight *w,CcBuf *out,CcBuf *in,int ro
+     if(!cc_matmul(w->gpu,in,off,out,0,rows))return 0;
+     s->model->cuda_matvecs++;return 1;
+ }
++/* Only NOT_TAKEN is retryable. Descriptors are copied into launch parameters
++ * before return, so these stack arrays never outlive the host call. */
++static int dory_device_group(DoryState *s,DoryWeight **weights,CcBuf **out,int n) {
++    CcProjection p[COLI_CUDA_GROUP_MAX];
++    if(n<2 || n>COLI_CUDA_GROUP_MAX)return 0;
++    for(int j=0;j<n;j++) {p[j].tensor=weights[j]->gpu;p[j].out=out[j];p[j].out_off=0;}
++    int status=cc_matmul_group(p,n,s->device->h,0,1);
++    if(status==COLI_CUDA_GROUP_DONE) {s->model->cuda_matvecs+=n;return 1;}
++    if(status!=COLI_CUDA_GROUP_NOT_TAKEN)return 0;
++    for(int j=0;j<n;j++)if(!dory_device_mm(s,weights[j],out[j],s->device->h,1,0))return 0;
++    return 1;
++}
+ static int dory_device_forward_rows(DoryState *s,const int *tokens,int rows,int need_logits) {
+     DoryModel *m=s->model; DoryDeviceState *g=s->device;
+     int d=m->d,q=m->nh*m->hd,k=m->nk*m->hd,pos=s->position,end=m->ni+m->nr*m->loops;
+@@ -180,13 +198,23 @@ static int dory_device_forward_rows(DoryState *s,const int *tokens,int rows,int
+             DY_STAGE(CC_DT_POINT,cc_ew(g->h,g->h,g->input,NULL,NULL,&add));DY_STAGE(CC_DT_NORM,dory_device_norm(g->h,rows,d));
+         }
+         if(m->pattern[p]=='-') {
+-            DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->gate,g->gate,g->h,rows,0));DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->up,g->up,g->h,rows,0));
++            if(g->group_projections && rows==1) {
++                DoryWeight *wg[]={&l->gate,&l->up};CcBuf *yg[]={g->gate,g->up};
++                DY_STAGE(CC_DT_MATRIX,dory_device_group(s,wg,yg,2));
++            } else {
++                DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->gate,g->gate,g->h,rows,0));DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->up,g->up,g->h,rows,0));
++            }
+             CcDoryPoint pp={1,rows*m->f,m->f,0,0,0,0,0};
+             DY_STAGE(CC_DT_POINT,cc_dory_point(g->gate,g->gate,g->up,g->gs[p],g->us[p],&pp));
+             DY_STAGE(CC_DT_NORM,dory_device_norm(g->gate,rows,m->f));DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->down,g->branch,g->gate,rows,0));
+         } else {
+-            DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->q,g->q,g->h,rows,0));DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->k,g->k,g->h,rows,0));
+-            DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->v,g->v,g->h,rows,0));DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->gate,g->gate,g->h,rows,0));
++            if(g->group_projections && rows==1) {
++                DoryWeight *wg[]={&l->q,&l->k,&l->v,&l->gate};CcBuf *yg[]={g->q,g->k,g->v,g->gate};
++                DY_STAGE(CC_DT_MATRIX,dory_device_group(s,wg,yg,4));
++            } else {
++                DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->q,g->q,g->h,rows,0));DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->k,g->k,g->h,rows,0));
++                DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->v,g->v,g->h,rows,0));DY_STAGE(CC_DT_MATRIX,dory_device_mm(s,&l->gate,g->gate,g->h,rows,0));
++            }
+             CcRope rp={0};rp.nseg=rows*m->nh;rp.per_row=m->nh;rp.x_row=q;rp.x_seg=m->hd;rp.half_=m->hd/2;rp.cs_off=pos*m->hd;rp.cs_row=m->hd;
+             DY_STAGE(CC_DT_ROPE,cc_rope(g->q,g->cs[m->profile[p]-1],&rp));rp.nseg=rows*m->nk;rp.per_row=m->nk;rp.x_row=k;
+             DY_STAGE(CC_DT_ROPE,cc_rope(g->k,g->cs[m->profile[p]-1],&rp));
+diff --git a/c/tests/test_dory_projection_group.py b/c/tests/test_dory_projection_group.py
+new file mode 100644
+--- /dev/null
++++ b/c/tests/test_dory_projection_group.py
+@@ -0,0 +1,98 @@
++"""CPU source/CTA-map invariants only; no compiler, CUDA runtime, or GPU.
++
++Actual ABI mock and GPU bitwise gates are separate C/CUDA harnesses. These
++tests deliberately do not claim to execute the C dispatcher or CUDA arithmetic.
++"""
++from pathlib import Path
++import subprocess
++import unittest
++
++ROOT = Path(__file__).resolve().parents[2]
++C = ROOT / "c"
++BASE = "6b2aa2fb291ac47f486240e76bf2cf6378d6e8af"
++
++
++def text(name):
++    return (C / name).read_text(encoding="utf-8")
++
++
++def body(source, symbol):
++    start = source.index("{", source.index(symbol))
++    depth = 1
++    end = start + 1
++    while depth:
++        depth += (source[end] == "{") - (source[end] == "}")
++        end += 1
++    return source[start:end]
++
++
++class GroupInvariants(unittest.TestCase):
++    def test_dot_body_unchanged_except_logical_coordinates(self):
++        original = subprocess.check_output(
++            ["git", "show", f"{BASE}:c/cuda_bd.cuh"], cwd=ROOT, text=True
++        )
++        old = body(original, "void bd_gemv_f_body(")
++        old = old.replace("(int)blockIdx.y", "logical_y")
++        old = old.replace("(int)blockIdx.x", "logical_x")
++        old = old.replace("(int)gridDim.x", "logical_grid_x")
++        self.assertEqual(old, body(text("cuda_bd.cuh"), "void bd_gemv_f_body("))
++
++    def test_cta_union_preserves_grid_stride_ownership(self):
++        # Deliberately include tiny tails and >8192 outputs (1024-CTA cap).
++        for widths in ((1, 7), (7, 9, 65), (8201, 9, 8192, 129)):
++            counts = [min((o + 7) // 8, 1024) for o in widths]
++            seen = [set() for _ in widths]
++            for global_cta in range(sum(counts)):
++                local, member = global_cta, 0
++                while local >= counts[member]:
++                    local -= counts[member]
++                    member += 1
++                for warp in range(8):
++                    rows = range(local * 8 + warp, widths[member], counts[member] * 8)
++                    for row in rows:
++                        self.assertNotIn(row, seen[member])
++                        seen[member].add(row)
++            self.assertEqual([len(s) for s in seen], list(widths))
++
++    def test_kernel_metadata_by_value_and_uniform_dispatch(self):
++        source = text("cuda_bd.cuh")
++        self.assertIn("bd_gemv_f_group_k(BdFloatGroup g)", source)
++        kernel = body(source, "void __launch_bounds__(256) bd_gemv_f_group_k(")
++        self.assertIn("bd_gemv_f_body<1, 113>", kernel)
++        self.assertIn("bd_gemv_f_body<1, 114>", kernel)
++        self.assertNotIn("threadIdx", kernel)
++        self.assertIn("local,0,p.blocks", kernel)
++        self.assertIn("BdFloatProjection p[4];", source)
++
++    def test_optional_tail_is_last_and_size_guarded(self):
++        source = text("cuda_chain.h")
++        table = source.split("typedef struct ColiCudaChainOps {", 1)[1].split("} ColiCudaChainOps", 1)[0]
++        self.assertTrue(table.rstrip().endswith("int S);"))
++        self.assertEqual(table.rfind("(*matmul_group)"), table.rfind("(*"))
++        wrapper = body(source, "int cc_matmul_group(")
++        self.assertIn("offsetof(ColiCudaChainOps,matmul_group)", wrapper)
++        self.assertIn("COLI_CUDA_GROUP_NOT_TAKEN", wrapper)
++        self.assertIn("!t->matmul_group", wrapper)
++
++    def test_resident_only_retries_not_taken(self):
++        source = text("dory_cuda_resident.h")
++        helper = body(source, "int dory_device_group(")
++        self.assertLess(helper.index("status!=COLI_CUDA_GROUP_NOT_TAKEN"),
++                        helper.index("dory_device_mm("))
++        self.assertIn('getenv("DORY_CUDA_GROUP_PROJECTIONS")', source)
++        self.assertEqual(source.count("if(g->group_projections && rows==1)"), 2)
++        self.assertIn("s->model->cuda_matvecs+=n", helper)
++
++    def test_backend_no_group_allocation_or_copy(self):
++        group = body(text("backend_cuda.cu"), 'int coli_cuda_tensor_group_async(')
++        self.assertEqual(group.count("coli_launch("), 1)
++        self.assertNotRegex(group, r"cuda(?:Malloc|Memcpy|Free)")
++        self.assertLess(group.index("sm > ctx->smem_optin"), group.index("fault_injected()"))
++        self.assertIn("if (S != 1 || !bd_float_exact())", group)
++        self.assertIn("t->fmt != 113 && t->fmt != 114", group)
++        self.assertIn("COLI_CUDA_GROUP_ERROR", group)
++        self.assertNotIn("tensor_gemm_async", group)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/c/tests/test_cuda_projection_group_abi.c b/c/tests/test_cuda_projection_group_abi.c
+new file mode 100644
+--- /dev/null
++++ b/c/tests/test_cuda_projection_group_abi.c
+@@ -0,0 +1,27 @@
++/* CPU-only optional-table mock. No CUDA backend/runtime linked.
++ * Parent may compile with gcc -std=c11 -Wall -Wextra -Werror -pedantic. */
++#include "../cuda_chain.h"
++#include <assert.h>
++
++static ColiCudaChainOps mock;
++static int calls, result;
++const ColiCudaChainOps *coli_cuda_chain_ops(void) { return &mock; }
++static int grouped(const CcProjection *p,int n,CcBuf *x,size_t off,int rows) {
++    assert(p && n==2 && !x && off==7 && rows==1);
++    calls++;
++    return result;
++}
++int main(void) {
++    CcProjection p[2]={{0}};
++    mock.size=offsetof(ColiCudaChainOps,matmul_group);
++    mock.matmul_group=grouped; /* inaccessible tail must never be read/called */
++    assert(cc_matmul_group(p,2,NULL,7,1)==COLI_CUDA_GROUP_NOT_TAKEN && calls==0);
++    mock.size=sizeof mock;
++    mock.matmul_group=NULL;
++    assert(cc_matmul_group(p,2,NULL,7,1)==COLI_CUDA_GROUP_NOT_TAKEN && calls==0);
++    mock.matmul_group=grouped;
++    for(result=COLI_CUDA_GROUP_INVALID;result<=COLI_CUDA_GROUP_DONE;result++)
++        assert(cc_matmul_group(p,2,NULL,7,1)==result);
++    assert(calls==4);
++    return 0;
++}
+diff --git a/c/tests/test_cuda_projection_group.cu b/c/tests/test_cuda_projection_group.cu
+new file mode 100644
+--- /dev/null
++++ b/c/tests/test_cuda_projection_group.cu
+@@ -0,0 +1,148 @@
++/* Parent-run G1 gate: exact independent packed GEMVs versus grouped CTA union.
++ * Links backend_cuda.cu + cuda_chain.cu, like test_cuda_chain. No model needed.
++ * Does not claim parity with an independent arithmetic oracle or speedup. */
++#define COLI_CUDA_CHAIN_NO_WRAPPERS
++#include "../cuda_chain.h"
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <cmath>
++#include <vector>
++
++static const ColiCudaChainOps *T;
++static int fails;
++static bool ck(bool ok,const char *what) {
++    if(!ok) {std::fprintf(stderr,"FAIL %s\n",what);fails++;}
++    return ok;
++}
++static unsigned next(unsigned &s) {s=s*1664525u+1013904223u;return s;}
++static void environment(const char *key,const char *value) {
++#ifdef _WIN32
++    _putenv_s(key,value);
++#else
++    if(*value)setenv(key,value,1);else unsetenv(key);
++#endif
++}
++/* Separate final gate: injected backend failure is ERROR, not NOT_TAKEN, and
++ * the chain is lost. Run last because this context cannot be reused. */
++static void failure_gate(void) {
++    std::vector<unsigned char> packed(176*8,0);
++    ColiCudaTensor *w=NULL;
++    CcBuf *x=T->buf(256*4,CC_DEV),*a=T->buf(8*4,CC_DEV),*b=T->buf(8*4,CC_DEV);
++    if(!ck(x && a && b && coli_cuda_tensor_upload(&w,packed.data(),NULL,113,256,8,0),
++           "failure gate setup"))return;
++    CcProjection p[2]={{w,a,0},{w,b,0}};
++    if(ck(T->begin()!=0,"failure frame")) {
++        environment("COLI_GPU_FAIL_AFTER","0");
++        ck(T->matmul_group(p,2,x,0,1)==COLI_CUDA_GROUP_ERROR,"failure not retryable");
++        ck(T->lost()!=0,"failure loses chain");
++        environment("COLI_GPU_FAIL_AFTER","");
++    }
++    T->free(x);T->free(a);T->free(b);coli_cuda_tensor_free(w);
++}
++static bool run_case(int I,int n,int variant,bool capped) {
++    ColiCudaTensor *w[4]={},*native=NULL,*mismatch=NULL;
++    CcBuf *ref[4]={},*out[4]={},*x=NULL;
++    CcProjection p[4]={};
++    int widths[4]={capped?8201:65,7,9,129};
++    unsigned seed=17u+(unsigned)variant;
++    bool ok=true;
++    std::vector<float> host_x((size_t)2*I+8);
++    for(size_t i=0;i<host_x.size();i++)
++        host_x[i]=((int)(next(seed)>>16)-32768)*(1.f/32768.f);
++    x=T->buf(host_x.size()*4,CC_DEV);
++    ok=ck(x!=NULL,"input allocation");
++    for(int j=0;j<n && ok;j++) {
++        int fmt=variant==0?113:variant==1?114:((j&1)?114:113);
++        const int block_bytes=fmt==113?176:210;
++        std::vector<unsigned char> packed((size_t)(I/256)*widths[j]*block_bytes);
++        for(size_t b=0;b<packed.size();b++)packed[b]=(unsigned char)(next(seed)>>24);
++        /* Finite half scales (1/32,1/64), original Q5_K/Q6_K packed layout.
++         * Remaining scales/weights are deterministic nonzero random bits. */
++        for(size_t b=0;b<packed.size();b+=(size_t)block_bytes) {
++            size_t d=b+(fmt==113?0:208);
++            packed[d]=0;packed[d+1]=0x28;
++            if(fmt==113) {packed[b+2]=0;packed[b+3]=0x24;}
++        }
++        ok=ck(coli_cuda_tensor_upload(&w[j],packed.data(),NULL,fmt,I,widths[j],0)!=0,"packed upload");
++        ref[j]=T->buf(((size_t)2*widths[j]+8)*4,CC_DEV);
++        out[j]=T->buf(((size_t)2*widths[j]+8)*4,CC_DEV);
++        ok=ck(ok && ref[j] && out[j],"output allocation");
++        p[j]={w[j],out[j],3};
++    }
++    std::vector<float> f32((size_t)(I+256)*widths[0],0.25f);
++    if(ok)ok=ck(coli_cuda_tensor_upload(&native,f32.data(),NULL,0,I,widths[0],0) &&
++                coli_cuda_tensor_upload(&mismatch,f32.data(),NULL,0,I+256,widths[0],0),
++                "unsupported and mismatch upload");
++    /* Two changing inputs exercise parameter lifetime and cached-input guards. */
++    for(int step=0;step<2 && ok;step++) {
++        for(size_t i=0;i<host_x.size();i++)host_x[i]*=-0.75f;
++        ok=ck(T->begin() && T->write(x,0,host_x.data(),host_x.size()*4),"begin/write");
++        for(int j=0;j<n && ok;j++) {
++            ok=ck(T->zero(ref[j],0,T->bytes(ref[j])/4) &&
++                  T->zero(out[j],0,T->bytes(out[j])/4) &&
++                  T->matmul(w[j],x,4,ref[j],3,1),"independent projection");
++        }
++        if(ok)ok=ck(T->matmul_group(p,n,x,4,1)==COLI_CUDA_GROUP_DONE,"group taken");
++        if(ok)ok=ck(T->submit(1)!=0,"group completed");
++        for(int j=0;j<n && ok;j++) {
++            size_t count=T->bytes(out[j])/4;
++            std::vector<float> a(count),b(count);
++            ok=ck(T->read(ref[j],0,a.data(),count*4) &&
++                  T->read(out[j],0,b.data(),count*4),"read outputs");
++            for(int k=0;k<widths[j] && ok;k++)ok=ck(std::isfinite(a[3+k]),"finite reference");
++            if(ok)ok=ck(!std::memcmp(a.data(),b.data(),count*4),"bitwise outputs and zero guards");
++        }
++    }
++    if(ok) {
++        ok=ck(T->begin()!=0,"validation frame");
++        CcStats before={},after={};T->stats(&before);
++        ok=ck(T->matmul_group(p,n,x,4,2)==COLI_CUDA_GROUP_NOT_TAKEN,"S2 not taken") && ok;
++        ok=ck(T->matmul_group(p,1,x,4,1)==COLI_CUDA_GROUP_INVALID,"invalid count") && ok;
++        ok=ck(T->matmul_group(NULL,n,x,4,1)==COLI_CUDA_GROUP_INVALID,"null group") && ok;
++        ok=ck(T->matmul_group(p,n,x,(size_t)-1,1)==COLI_CUDA_GROUP_INVALID,"input overflow") && ok;
++        ok=ck(T->matmul_group(p,n,x,1,1)==COLI_CUDA_GROUP_INVALID,"unaligned input") && ok;
++        CcProjection bad[4];std::memcpy(bad,p,sizeof p);
++        bad[0].tensor=native;
++        ok=ck(T->matmul_group(bad,n,x,4,1)==COLI_CUDA_GROUP_NOT_TAKEN,"native F32 not taken") && ok;
++        bad[0].tensor=mismatch;
++        ok=ck(T->matmul_group(bad,n,x,4,1)==COLI_CUDA_GROUP_INVALID,"input width mismatch") && ok;
++        bad[0]=p[0];
++        bad[1].out=bad[0].out;
++        ok=ck(T->matmul_group(bad,n,x,4,1)==COLI_CUDA_GROUP_INVALID,"alias outputs") && ok;
++        bad[1]=p[1];bad[1].out=x;
++        ok=ck(T->matmul_group(bad,n,x,4,1)==COLI_CUDA_GROUP_INVALID,"alias input") && ok;
++        bad[1]=p[1];bad[1].out_off=T->bytes(out[1])/4;
++        ok=ck(T->matmul_group(bad,n,x,4,1)==COLI_CUDA_GROUP_INVALID,"output bounds") && ok;
++        T->stats(&after);
++        ok=ck(before.ops==after.ops && before.matmuls==after.matmuls && !T->lost(),
++              "preflight does not launch or lose device") && ok;
++        ok=ck(T->submit(1)!=0,"validation submit") && ok;
++    }
++    T->finish();
++    for(int j=0;j<n;j++) {T->free(ref[j]);T->free(out[j]);coli_cuda_tensor_free(w[j]);}
++    coli_cuda_tensor_free(native);coli_cuda_tensor_free(mismatch);
++    T->free(x);
++    std::printf("%s I=%d n=%d format_variant=%d capped=%d\n",ok?"PASS":"FAIL",I,n,variant,(int)capped);
++    return ok;
++}
++int main(void) {
++    environment("GQ_EXACT","1");environment("COLI_CUDA_BD_FLOAT","1");
++    environment("COLI_GPU_FAIL_AFTER","");
++    int device=0;
++    if(!ck(coli_cuda_init(&device,1)!=0,"CUDA required"))return 1;
++    T=coli_cuda_chain_ops();
++    if(!ck(T && T->size>=offsetof(ColiCudaChainOps,matmul_group)+sizeof T->matmul_group &&
++           T->matmul_group && T->init(0),"group ABI/init"))return 1;
++    for(int n=2;n<=4;n++)
++        for(int variant=0;variant<3;variant++)
++            if(!run_case(256,n,variant,false))goto done;
++    if(!run_case(256,4,2,true))goto done; /* original per-member grid cap */
++    if(!run_case(2048,4,2,false))goto done;
++    if(!run_case(8192,2,2,false))goto done;
++    failure_gate();
++done:
++    T->shutdown();coli_cuda_shutdown();
++    std::printf("grouped projection failures=%d\n",fails);
++    return fails?1:0;
++}

@@ -50,9 +50,18 @@ synthetic cases (113/114/mixed,2/3/4 members, tails/capped grids, widths256–81
 bitwise guards, preflight/ABI and injected-error behavior. Its refreshed host
 profiler is being built against the grouped headers before a minimal G2
 screen. That old-decoder experiment can measure grouping plus format folding,
-**not** incremental value over serial packed decoding. Graph source analysis
+**not** incremental value over serial packed decoding. Completed balanced G2
+regresses **−6.64% short / −5.38% long**, with exact final hashes and all
+four paired contrasts negative despite384 fewer chain ops/token.
+**Reject this implementation**; cancel attribution/packed-integration/G3–G5
+followups and leave grouped source isolated. Graph source analysis
 finds289–481 mutable nodes/token rather than a few cheap scalar updates;
 `cuda-graph-feasibility-manifest.md` proposes a bounded attention-island gate.
+`grouped-projection-rejected.patch` archives the exact six-source/three-test
+delta against6b2aa2fb; reverse-apply check against the tested worktree passes.
+Consolidated G5/grouped G1 evidence is pushed at
+`79b2bce9914664f6eb773315824a9c88e95f69a3`, with exact remote equality
+verified; audit8 text blobs/156,462 bytes/no findings.
 
 ## Active strategy: reference-led parallel convergence
 

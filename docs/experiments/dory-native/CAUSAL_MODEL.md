@@ -107,6 +107,22 @@ later scheduling attribution must match decoder specialization, rather than
 credit grouping for a shared format-folding improvement.
 See `grouped-resource-review.md`.
 
+**G1/G2 outcome and queue revision:**12 synthetic GPU cases, preflight and
+error/ABI behavior pass bitwise. Same-build balanced per_loop/depth4
+continuation screening regresses **30.9643→28.9086tok/s (−6.64%)** at
+history32 and **25.3855→24.0201 (−5.38%)** at history1025.
+All four paired contrasts are negative(−6.85/−6.42/−4.19/−6.55%).
+Complete final hashes agree and chain ops drop384/token, preserving logical
+matvec count. Total process cost70.12s.
+
+This contradicts the predicted useful scheduling win for this implementation,
+despite lower registers/fewer launches. It does not prove all grouping schemes
+are useless or identify the exact slowdown mechanism. **Reject at G2**;
+cancel matched-format attribution, packed-combination, G3/G4/G5 expansion.
+Do not spend another build explaining a candidate already off the Pareto frontier.
+Retain the qualified serial-packed path and redirect source research to
+point→norm fusion; no speculative integration of the grouped ABI enters main.
+
 ### H-actual-sampled-turn — cheap end-to-end confirmation
 
 Use a freshly compiled private server and the real gateway/native sampler,
@@ -187,6 +203,35 @@ Generate an independent source-only point→norm fusion assessment: this may
 remove fixed, non-position-dependent launches without hundreds of node updates,
 but only if original FP32 intermediates and256-thread FP64 reductions survive.
 No fusion implementation or gain is assumed from this new hypothesis.
+
+**Point/norm G0:** source confirms residual is already fused. Q per-head norm
+followed by Q scale is genuinely separate and retains multiple head CTAs;
+it is the cheapest correctness discriminator. FFN/attention gate→norm fusion
+would serialize7168/4096 gate evaluations into one CTA and may regress.
+Generous all-norm+point deletion is only~8% of traced ROI throughput and is
+not achievable by fusion; low-single-digit gain is a planning hypothesis,
+with regression plausible. Admit only a standalone Q-norm/scale epilogue
+prototype with actual device oracle, distinct per-head scales, signed-zero/
+tiny/finite/tail/in-place guards in a new isolated worktree. No ABI, resident
+routing, default or main-source change is admitted before that focused G1.
+See `point-norm-fusion-g0.md`.
+
+**Serial counter refresh:** eight properly aligned Q5_K/Q6_K launches retain
+the historical reference's grids/blocks and final hash. Executed instruction
+ratios are **0.311–0.370**, selected replay time sum ratio0.524, registers
+64→48/46. Observed DRAM throughput spans34.38–70.70% of peak, SM throughput
+19.09–37.93%, active warps23.18–74.24%. This supports work elimination and
+mixed geometry/bandwidth limitations, not a single occupancy diagnosis or
+saturated whole-model roofline. Reject further changes based solely on register
+count: grouped G2 already falsifies that shortcut.
+
+The first refreshed counter selection inherited generic skip769, but the
+packed-only filter excludes the BF16 output head and shifted selection by one
+matrix. Preserve it as `matrix-serial-packed-counters-offset-sample.json`,
+explicitly invalid for the historical comparison; corrected skip768 aligns all
+eight shapes. Strict replay parity passes both captures. The output head is
+the one remaining generic NR1 launch/token, about6.009ms/8 tokens in G4.
+Measure its own counters before proposing format-specific work on it.
 
 ## Admission and cancellation rules
 

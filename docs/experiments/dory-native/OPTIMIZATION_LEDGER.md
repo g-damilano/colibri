@@ -113,7 +113,7 @@ recurrent-source and feasibility findings may change the order.
 | Decoder × batch DoE | Four corners at64/1025, full hashes invariant; decoder +25–34%, batch32 adds14–19%; small observed interaction; held-out149.60→191.97tok/s b8 or223.70 b32 | Qualify decoder first; keep batch8 default and batch32 configurable until cancellation/agent tradeoff covered |
 | Exact CPU radix sorting | Independent1612-draw oracle; TLS hardening; CPU top_p1~89% lower sort path; native factorial and held-out new-prompt confirmation: serial-on full-sort +43.11% short/+28.59% long; nucleus~+0.5/+1.1% | Retain opt-in; combined G4/frozen G5 pass; no HTTP/OpenCode agent claim or universal nucleus benefit; defer device rewrite |
 | Serial packed-word extension | Bitwise G1; G2 +26.49% short/+19.12% long; eight NVIDIA cases; held-out depth2/both caches~+39%; native factorial, combined G4 and frozen G5 pass | Retain default-off; actual-default promotion separate; reprofiled matrix share~75% short decode |
-| Grouped projections | Strict build/CPU ABI and12-case bitwise synthetic GPU G1 pass;40 registers, zero frame/min-stack | Admit cheap existing-build G2, explicitly grouping+format folding versus generic; no additive claim over packed decoder |
+| Grouped projections | Strict build/CPU ABI/12-case GPU parity pass,40 registers/zero frame; G2 short−6.64%/long−5.38%, all four paired contrasts negative despite384 fewer ops/token | Reject current implementation at G2; cancel matched-format attribution, packed integration and G3–G5; no generic claim that grouping never helps |
 
 ## Reference map
 

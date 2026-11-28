@@ -56,7 +56,7 @@ may proceed concurrently.
 |---|---|---|
 | Legacy resource-aware half-shared row-sharing build + rotating screen | Completed/rejected | Strict build and numerical gates pass; prefill −9.05% same-build, decode +0.64% inconclusive |
 | Half-shared long-context G2 discrimination | Cancelled before admission | Decisive short-context prefill regression; no G3/G4/G5 expense |
-| Grouped projection candidate | Strict DLL/CPU ABI and12-case synthetic GPU G1 pass | Refreshed grouped-header host build, then minimal generic/grouped G2; packed-overlap attribution remains open |
+| Grouped projection candidate | G1 bitwise/ABI pass; balanced G2 short−6.64%/long−5.38%, four negative pairs | Rejected. Matched-format attribution, packed combination and G3–G5 cancelled |
 | Exact packed-word prefill decoder | G1–G5 pass; retained opt-in | Frozen full regression plus ten identified native-fixture supplements; no default promotion yet |
 | Packed decoder hardware counters | Completed/pass | Eight selected prefill launches, strict replay; instruction ratio0.522–0.598; diagnostics not throughput |
 | Serial packed-word decoder | G1–G5 pass; held-out depth2 both caches~+39%, invariant hashes | Integrated default off; actual-default promotion is separate |
@@ -70,10 +70,14 @@ benchmark is allowed to overlap an existing queue item.
 Consolidated CPU-heavy G5 completed at source-frozen `1af3c5d5` in
 `dory-fast-release-g5`;3070 full-suite passes plus10 verified supplemental
 fixture tests/4040 combined subtests,806 remaining skips.
-Grouped primitive GPU G1 passed; refreshed host compilation precedes minimal
-G2 (now the sole GPU family after successful refreshed host build).
+Grouped primitive GPU G1/refreshed host build pass; G2 completed and rejects
+the implementation despite fewer launches. GPU queue is idle; its remaining
+qualification/integration jobs are cancelled.
 Point→norm fusion has a new disjoint source-only G0 report owner; no code or
-GPU admission. Prefill G5 ran in a frozen aa77b355 worktree,
+production GPU admission. G0 now admits only isolated Q-norm→scale synthetic
+prototype in `dory-point-norm-reference`, base1af3c5d5; child owns new test-only
+files, parent owns future compilation/GPU admission. Serial packed selected
+counter refresh currently owns the GPU queue. Prefill G5 ran in a frozen aa77b355 worktree,
 excluding concurrent sampler changes; its ten extra fresh-worktree fixture
 skips were identified and passed as targeted, byte-identical supplemental
 tests using existing CPU fixtures. No full regression is claimed for the
