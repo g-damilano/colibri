@@ -1,0 +1,43 @@
+{
+  "passed": false,
+  "read_only": true,
+  "driver_policy_changed": false,
+  "sdk_abi": "CUPTI 13.2.23 Windows x64",
+  "device_index": 0,
+  "calls": [
+    {
+      "api": "cuptiProfilerInitialize",
+      "code": 0,
+      "result": "CUPTI_SUCCESS"
+    },
+    {
+      "api": "cuptiPmSamplingGetCounterAvailability(size)",
+      "code": 0,
+      "result": "CUPTI_SUCCESS"
+    },
+    {
+      "api": "cuptiPmSamplingGetCounterAvailability(image)",
+      "code": 35,
+      "result": "CUPTI_ERROR_INSUFFICIENT_PRIVILEGES"
+    }
+  ],
+  "cuda_runtime": {
+    "set_device": 0,
+    "initialize_context": 0
+  },
+  "counter_permission_denied": true,
+  "blocker": "NVIDIA driver denies hardware performance-counter access; a user/admin policy decision is required. No bypass or elevation attempted.",
+  "cupti_dll_sha256": "aeb6d49275a63a12112c9fb0bf79e66e28ad6003f28b54bc1125e5a40426de4f",
+  "status": "blocked_user_admin_counter_permission",
+  "source_sha256": {
+    "c/tools/dory_counter_access.py": "57b4eae31a979cd33e7410d5681b06acc5da7b85e64d4ba6b396bdc8248915c4"
+  },
+  "abi_checks": {
+    "initialize_bytes": 16,
+    "counter_availability_bytes": 40,
+    "device_index_offset": 16,
+    "image_pointer_offset": 32,
+    "passed": true
+  },
+  "official_remediation": "https://developer.nvidia.com/ERR_NVGPUCTRPERM"
+}

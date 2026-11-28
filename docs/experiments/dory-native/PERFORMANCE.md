@@ -8,6 +8,28 @@ production objective. No production-performance completion or competitive
 throughput claim is made. Installed binaries/configuration are not being
 replaced during profiling.
 
+## Hardware-counter gate: user/admin permission required
+
+Before downloading another profiler or claiming instruction/cache/DRAM
+metrics, the read-only `dory_counter_access.py` probe used the existing private
+CUPTI SDK to query counter availability. CUDA device/context initialization,
+profiler initialization and the image-size query succeed, but fetching the
+actual availability image returns **35 /
+`CUPTI_ERROR_INSUFFICIENT_PRIVILEGES`**. `hardware-counter-access.json`.
+
+No sampling session, kernel replay, driver-setting change, elevation or
+permission bypass was attempted. No hardware-counter metrics were collected.
+Prior CUPTI kernel-active/runtime API timings are a different capability and
+must not be represented as instruction throughput or cache/DRAM traffic.
+
+User/admin action is required according to
+https://developer.nvidia.com/ERR_NVGPUCTRPERM . Current Windows NVIDIA App:
+**System → Advanced → Developer → Manage GPU Performance Counters**.
+Alternatively, an administrator can run only the profiling process elevated.
+The agent pauses for that security-sensitive choice rather than changing
+policy autonomously. The equivalent GPU-reference baseline and targeted
+optimization remain pending, not qualified by this probe.
+
 ## CUPTI kernel-active versus host API baseline
 
 `resident-cupti-baseline.json` replaces event-interval attribution as the

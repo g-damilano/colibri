@@ -42,6 +42,41 @@ ahead of the user's publication-first gate.
 
 ## Current state
 
+### Hardware-counter access blocker (2026-11-28)
+
+The next instruction-throughput/cache/DRAM measurement step is **blocked by
+NVIDIA driver permissions**, not by inference or SDK initialization.
+`c/tools/dory_counter_access.py` queries only counter availability through the
+existing private, checksum-verified CUPTI 13.2.23 SDK. It neither starts a
+sampling/replay session nor changes driver policy.
+
+Actual device-0 results:
+
+- CUDA `cudaSetDevice` / context initialization: success.
+- `cuptiProfilerInitialize`: `CUPTI_SUCCESS`.
+- `cuptiPmSamplingGetCounterAvailability(size)`: `CUPTI_SUCCESS`.
+- `cuptiPmSamplingGetCounterAvailability(image)`:
+  **35 / `CUPTI_ERROR_INSUFFICIENT_PRIVILEGES`**.
+
+Structured evidence: `hardware-counter-access.json`. No counter-derived
+instruction, cache or DRAM measurements are claimed; the prior CUPTI activity
+timestamps remain valid but cannot substitute for hardware counters. The
+existing controlled NVIDIA oracle is CPU-only and is not a GPU throughput
+baseline. No new inference optimization or reference-throughput qualification
+has been performed at this blocked checkpoint.
+
+Human/admin action is required before resuming counter measurements. NVIDIA's
+current Windows instructions:
+https://developer.nvidia.com/ERR_NVGPUCTRPERM
+
+The current NVIDIA App exposes **System → Advanced → Developer → Manage GPU
+Performance Counters** (App 11.0.6+). An administrator can choose the desired
+access policy. Alternatively, run the profiling process with administrator
+privileges. These are security-sensitive user/admin choices; the agent has
+not altered either. Windows Control Panel support is deprecated with R610;
+prefer the documented NVIDIA App controls. Installed Colibri/model/authentication
+state is untouched. Development pauses here pending the user's action.
+
 ### Kernel-active / runtime-launch profiling checkpoint (2026-11-28)
 
 The CUDA-event interval ambiguity is now resolved using a **standalone CUPTI
