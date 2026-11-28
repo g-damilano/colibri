@@ -6,6 +6,15 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+H-CPU-OWNERSHIP: source-predicted ephemeral scratch confirmed by untimed
+observer, zero live bytes after each frozen encode. Long1053alloc/free pairs,
+51667requested bytes,40275peak. Competing H-ADDED-BYTE-FILTER: actual raw-byte
+matcher invoked5042949memcmp calls on long versus1099hm_getcomparisons;
+1000added tokens start only"<"/"[". Counts are not time fractions or actual
+examined bytes;allocator dominance and noise cause remain unknown.
+Rerank non-timing G0ordered matching model above workspace implementation/
+full-prompt cache. No gain or control qualification inferred. E119/E120.
+
 H-CPU-TOKENIZE stable-reference prediction failed in sole live CPUcampaign:
 short block locally valid (0.083955ms/encode), long quartet2 RR7.497643%
 violates2%; workers3/4cancelled. Cause unknown, not evidence for cache gain

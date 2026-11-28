@@ -1,0 +1,50 @@
+{
+  "experiment_id": "EXP-CPU-TOKENIZE-OWNERSHIP-001",
+  "baseline_revision": "7b75a259f237ac5b1a1e005a540163366586ce79",
+  "passed": true,
+  "scope": "Untimed logical source allocator/comparison request attribution; not production machine-operation counts or performance",
+  "test_command": "python -m pytest tests/test_dory_tokenizer_attribution.py tests/test_dory_tokenizer_baseline.py tests/test_dory_serving_boundary.py -q",
+  "test_summary": "24 passed, 83 subtests passed in 0.99s",
+  "frozen_release_identity_sha256": "4cd04c8ccdfdce3dd8e4e885daf7eba54fac14b63b7840c1aa085103579d8174",
+  "frozen_files_reverified": 48,
+  "private_root": "Temp/opencode/dory-tokenizer-attribution-v1",
+  "raw_receipt_sha256": "5c3e919d7d7d0b86276e7ada78812c54292256ec0d4c1ee7f78c3a519922f224",
+  "observer_sha256": "caa438efe2beddc22c567d1d366c1559b107abc6e4c1ef0a5c37327db00f8f75",
+  "native_stdout_sha256": {
+    "forward": "16fea114993e2c124e925a0dd29b364b037b579d6fa06070daff6c32c52d219f",
+    "reverse": "34cf65a537b75c2efa9b885d3563f15da1247fdd26aaac8ac925c35d77d4c9b1"
+  },
+  "source_sha256": {
+    "c/tests/dory_tokenizer_attribution.c": "afa80e9f05f885fee0ab16dd78fe866d2ef1c762f43aa2aa5963d208ba937ff0",
+    "c/tools/dory_tokenizer_attribution.py": "1caa6735af59fbc6a7315227e895fc7515507a9e9d8111f2c77567526b891913",
+    "c/tests/test_dory_tokenizer_attribution.py": "ac3649a1cbbf9aea182aba82c9e296a024724337a71768da2f8c195f70597438"
+  },
+  "actual_profile": {"nsp":1000,"rankbpe":0,"ndig1":1,"gpt2":0,"deepseek":0,"kimi":0,"o200k":1,"tekken":2,"nfc":0},
+  "added_token_first_byte_distribution": {"60":993,"91":7},
+  "added_token_unique_contents": 1000,
+  "cases": [
+    {"id":"short","IDs":22,"allocations":27,"frees":27,"requested_bytes":714,"peak_live_requested_bytes":311,"final_live_requested_bytes":0,"added_token_memcmp_calls":59949,"hm_get_memcmp_calls":45},
+    {"id":"long","IDs":1047,"allocations":1053,"frees":1053,"requested_bytes":51667,"peak_live_requested_bytes":40275,"final_live_requested_bytes":0,"added_token_memcmp_calls":5042949,"hm_get_memcmp_calls":1099},
+    {"id":"unicode","IDs":38,"allocations":50,"frees":50,"requested_bytes":2029,"peak_live_requested_bytes":973,"final_live_requested_bytes":0,"added_token_memcmp_calls":96949,"hm_get_memcmp_calls":186},
+    {"id":"special","IDs":25,"allocations":28,"frees":28,"requested_bytes":625,"peak_live_requested_bytes":211,"final_live_requested_bytes":0,"added_token_memcmp_calls":53922,"hm_get_memcmp_calls":44},
+    {"id":"empty","IDs":0,"allocations":0,"frees":0,"requested_bytes":0,"peak_live_requested_bytes":0,"final_live_requested_bytes":0,"added_token_memcmp_calls":0,"hm_get_memcmp_calls":0},
+    {"id":"boundary","IDs":35,"allocations":42,"frees":42,"requested_bytes":736,"peak_live_requested_bytes":315,"final_live_requested_bytes":0,"added_token_memcmp_calls":56949,"hm_get_memcmp_calls":59}
+  ],
+  "two_process_order_independent_complete_ID_site_trace_match": true,
+  "caller_guards_and_shallow_Tok_struct_checks": true,
+  "deep_Tok_dynamic_immutability_proven": false,
+  "tokenizer_process_starts": 2,
+  "instrumented_encodes": 12,
+  "positive_ownership_self_test_starts": 1,
+  "negative_ownership_self_test_starts": 4,
+  "timing_runs": 0,
+  "reference_controls_qualified": false,
+  "candidate_implemented": false,
+  "candidate_timing_allowed": false,
+  "GPU_runs": 0,
+  "model_inference": false,
+  "installed_mutations": 0,
+  "performance_qualified": false,
+  "promotion": false,
+  "decision": "UNTIMED_ATTRIBUTION_PASS_NO_CHANGE_ORDERED_ADDED_BYTE_FILTER_G0_MODEL_NEXT"
+}

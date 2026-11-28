@@ -1,5 +1,12 @@
 # Residual frontier: next minimum discriminators
 
+Current non-timing priority after actual allocation attribution:
+H-ADDED-BYTE-FILTER ordered matching G0semantic model/adverse tests.
+Long1053allocations/40275peak scratch vs5042949added comparisons;added table
+starts only"<"/"[". These are logical counts,not measured time fractions.
+Caller-workspace feasibility is conditional second;full-prompt cache lower.
+See `tokenizer-ownership-attribution.md`;CPU/GPUtiming remains deferred.
+
 CPUreference campaign now closed negative: `cpu-tokenizer-reference-live.md`.
 Long worker2 RR7.497643% fails2%; no retry, no candidate timing/cache patch.
 Next queue is non-timing attribution/eligibility evidence, not another warmup

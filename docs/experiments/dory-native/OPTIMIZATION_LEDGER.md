@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-CPU-TOKENIZE-OWNERSHIP-001: new untimed native source-call observer,
+2fresh processes/12encodes,6complete frozen vectors/site counts agree across
+orders. 24tests/83subtests incl4negative ownership selftests (noencode).
+Long1053alloc/free pairs/40275peak bytes,5042949added comparisons;zero retained.
+No production/candidate/timing changes. New cheap G0ordered-byte matching
+model priority;workspace conditional,cache deprioritized. E119/E120.
+
 EXP-CPU-TOKENIZE-REFERENCE-001: single live run,2workers/2576encodes;
 short block passes locally, long quartet2 RR7.497643% fails2%, remaining
 2workers cancelled. 3.8039147s measured spans,5.1567583s outer wall wrapper.

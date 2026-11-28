@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Untimed tokenizer allocation attribution completed,2native observers/
+12encodes plus ownership-only selftests,0GPU/timing. Frozen48files intact.
+24tests/83subtests pass;next non-timing matcher applicability model only,
+no GPUqueue/installed/failed-reference-control changes. E119/E120.
+
 Sole CPUreference campaign completed early-stop: longworker2 noise7.497643%
 fails2%; workers3/4cancelled. No owned worker remains, logs released.
 CPUtiming deferred/no retry;0GPU/candidate, installed NO_CHANGE unchanged.

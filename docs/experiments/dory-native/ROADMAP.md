@@ -94,6 +94,14 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+EXP-CPU-TOKENIZE-OWNERSHIP-001: untimed actual allocation/site ownership
+attribution passed24tests/83subtests. Long1053allocations/40275peak bytes,
+5042949added-token comparisons; no retained scratch. All6frozen vectors/site
+counts match opposite-order processes. New information priority: ordered
+added-token first-byte G0semantic model (993entries start"<",7start"["),
+then conditional caller-workspace feasibility;full-prompt memoization down.
+No time ratios or bottleneck claim;failed CPUtiming and NR4 remain deferred.
+
 EXP-CPU-TOKENIZE-REFERENCE-001 executed once: INVALID_REFERENCE_NOISE on
 long worker2 quartet2 (7.497643% >2%); laterworkers cancelled,0candidate/GPU.
 Defer CPUtiming; do not repeat sealed design or infer cache/usefulness from

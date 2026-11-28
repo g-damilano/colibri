@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-TOKENIZER-OWNERSHIP-ATTRIBUTION",
+      "path": "docs/experiments/dory-native/tokenizer-ownership-attribution.md",
+      "sha256": "2bc311f12be89f82a27d15d3a2822a0e14bccd9c60e6a3f60d645bebfb36c802",
+      "lf_normalized_sha256": "2bc311f12be89f82a27d15d3a2822a0e14bccd9c60e6a3f60d645bebfb36c802",
+      "bytes": 10026,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-OWNERSHIP-001",
+      "interpretation": "Untimed unchanged actual tokenizer source allocator/comparison-request observation;long1053alloc/free pairs,40275peak bytes,zero retained,5042949added memcmp calls. Logical counts not latency/traffic or noise cause. Rerank ordered-byte G0semantic model ahead of workspace/cache implementation."
+    },
+    {
+      "id": "EVD-TOKENIZER-OWNERSHIP-RECEIPT",
+      "path": "docs/experiments/dory-native/tokenizer-ownership-attribution-result.json",
+      "sha256": "198e5c0fb40ab77a4eae62e6d3db64a74c964c86877158dd28448dad19d7a338",
+      "lf_normalized_sha256": "198e5c0fb40ab77a4eae62e6d3db64a74c964c86877158dd28448dad19d7a338",
+      "bytes": 3560,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-OWNERSHIP-001",
+      "interpretation": "24tests/83subtests,2fresh tokenizer processes/12untimed encodes;6complete vectors/site traces order invariant,48frozen files unchanged.4negative ownership selftests,no model/GPU/candidate/timing;failed reference controls remain deferred."
+    },
+    {
       "id": "EVD-CPU-TOKENIZER-REFERENCE-LIVE",
       "path": "docs/experiments/dory-native/cpu-tokenizer-reference-live.md",
       "sha256": "a0ac443d8b4e0269897d2900525d64b46ba85b7567f3814aeb20103a880b97e7",

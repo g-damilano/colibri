@@ -2,6 +2,12 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
+Latest: untimed tokenizer ownership attribution passes24tests/83subtests.
+Long:1053malloc/free pairs,51667cumulative requested bytes,40275peak live,
+zero retained scratch;5042949added-token memcmp calls (not time/traffic).
+Next cheap G0: ordered first-byte matching applicability model; no engine
+patch/timing or cache implementation. E119/E120, `tokenizer-ownership-attribution.md`.
+
 Latest: sole CPU reference campaign stopped on worker2 long-input RR noise
 7.497643% >2%. Worker1 short locally valid at0.083955ms/encode; workers3/4
 cancelled. 2576encodes,0candidate/GPU. Campaign controls unqualified; timing
