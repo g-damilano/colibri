@@ -2,6 +2,14 @@
 
 ## Policy and evidence
 
+EXP-NR4-FLOAT-CODES-NATIVE-LINK-PREP-001: CPU request entry92checks and
+combined38tests/57subtests pass. Two strict offline EXE links exit0; eight
+contained read-only extraction processes bind/recheck final kernel encodings
+and resources against compileG0 for both modes/all4kernels/twoTUcopies.
+128-case actual linked identity CLI check passes and default run deniesHOLD.
+Neither CUDA-linked EXE launched; no installed change or deviceG1/performance
+acceptance. See`nr4-g1-native-entry-linked.md`.
+
 EXP-NR4-FLOAT-CODES-PROCESS-PREP-001:37 CPU tests/57 subtests, real process
 pair/deadline/descendant/exit/cleanup failures and synthetic linked-image
 integrity checks pass. Four contained read-only re-extractions match existing

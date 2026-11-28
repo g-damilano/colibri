@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+NR4 reference/candidate executables now linked and offline-code-identity
+checked/re-extracted. Never launched; source main and parent GPU fence still
+unconditionalHOLD. Private root`Temp/opencode/dory-nr4-worker-linked-v1`.
+No source/link success authorizes device G1, installed reload or GPU ownership.
+
 New NR4 process adapter runs only CPU stand-ins; native identity is denied
 before spawn. Offline pinned disassembler processes are separately contained
 and read binaries only. No CUDA worker executed or installed session changed.

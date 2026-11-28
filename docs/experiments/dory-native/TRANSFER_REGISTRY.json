@@ -84,7 +84,12 @@
     {"id":"E47","path":"docs/experiments/dory-native/nr4-g1-worker-compile.json","kind":"offline_worker_object_compile","scope":"Strict macro0/1 SM120 object builds against verified isolated header pass; no link/load/device execution or linked-kernel identity"},
     {"id":"E48","path":"docs/experiments/dory-native/nr4-g1-process-tests.json","kind":"CPU_process_and_linked_integrity_tests","scope":"37 tests/57 subtests; real private Job-contained stand-ins and synthetic PE/receipt tests, no actual worker attestation"},
     {"id":"E49","path":"docs/experiments/dory-native/nr4-g1-offline-process-smoke.json","kind":"contained_read_only_existing_DLL_reextraction","scope":"Four offline tool processes match prior macro0/1 kernel encodings/resources; not linked executable or device execution"},
-    {"id":"E50","path":"docs/experiments/dory-native/nr4-g1-process-adapter.md","kind":"process_preparation_and_identity_frontier","scope":"CPU native-shaped protocol/cleanup and fresh-extraction boundary; native entry/linking and ownership/provider remain pending"}
+    {"id":"E50","path":"docs/experiments/dory-native/nr4-g1-process-adapter.md","kind":"process_preparation_and_identity_frontier","scope":"CPU native-shaped protocol/cleanup and fresh-extraction boundary; native entry/linking and ownership/provider remain pending"},
+    {"id":"E51","path":"docs/experiments/dory-native/nr4-g1-native-entry-tests.json","kind":"CPU_native_request_tests","scope":"38 tests/57 subtests including92 actual-header standalone CPU checks; native main still HOLD"},
+    {"id":"E52","path":"docs/experiments/dory-native/nr4-g1-linked-build.json","kind":"offline_native_EXE_links","scope":"Two strict links exit0 against isolated source; images never launched"},
+    {"id":"E53","path":"docs/experiments/dory-native/nr4-g1-linked-identity.json","kind":"actual_linked_code_reextraction","scope":"All4 kernels/twoTUcopies/mode encodings and resources match compileG0; independently re-extracted, no execution"},
+    {"id":"E54","path":"docs/experiments/dory-native/nr4-g1-linked-cli.json","kind":"linked_manifest_file_only_check","scope":"128 fixture cases validated with actual final identity; default execution deniedHOLD"},
+    {"id":"E55","path":"docs/experiments/dory-native/nr4-g1-native-entry-linked.md","kind":"offline_identity_result_scope","scope":"Final linked-code gate passes offline; provider/admission/device G1 still pending"}
   ],
   "recipient_maps": [
     {
@@ -322,15 +327,15 @@
        "id":"M14","name":"NR4 exact float-code conversion reuse","layer":"shared_backend_format_and_dispatch_conditional","owner":"parent matrix/compiler G0",
        "sources":[{"path":"c/cuda_bd.cuh","symbols":["bdf_decode_packed","bd_gemv_f_body","bd_gemv_f_launch"]},{"path":"c/tools/dory_packed_compiler_audit.py","symbols":["q6_streams","ptx_conversions","bound_liveness"]}],
        "commit_anchor":"05cef55a6859ba5ec9ad4d52e0e2523227a7c7ca",
-       "status":"isolated_default_off_compile_G0_passed_GPU_G1_pending",
+       "status":"isolated_default_off_linked_code_G0_passed_GPU_G1_pending",
        "dependencies":["actual packed113/114 multirow dispatch","unchanged signed code values and exact FP32 casts","original FP grouping/contraction/scales/unit/reduction","same compiler/ISA and resource feasibility"],
        "interactions":["NR4 template can execute fewer live rows","register allocation versus dynamic shared-memory occupancy","no decode gain predicted for NR1","compiler may rematerialize cached casts"],
-       "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50"],
+       "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50","E51","E52","E53","E54","E55"],
        "local_observation":"Compile candidate reduces NR4 payload casts128->32; raw registers78/80 but allocated80 unchanged, no spills/shared/CTA footprint loss. Default-off and enabledNR1 encoding controls pass. No GPU/parity/speedup proof.",
        "conditional_prior":{"direction":"unknown; less conversion work plausible but register/scheduling regression possible","range":"no numerical gain range assigned","interaction":"static96 duplicate conversions only at4live rows, not whole-model dynamic saving"},
        "reuse":"Inspect actual recipient allocated code before search; share only exact-code conversion recipe where geometry/formats/dispatch match.",
        "adaptation":"Do not apply to NR1, dense heads, other quantization equations or quantized activations by analogy. Keep recipient campaigns deferred.",
-       "minimal_matched_test_plan":"Compile discriminator, fixtures, CPU comparison and real-process cleanup/protocol preparation pass. Existing DLL code re-extracted through contained tools; no linked worker attested. Next CPU native entry/link + fresh final-code binding, then reviewed ownership/interval provider before device G1/full-model parity/G2. E50 records limits.",
+       "minimal_matched_test_plan":"Native request/offline links and final-image fresh extraction/re-extraction pass; all4kernels/twoTUcopies/mode retain expected encodings/resources. Neither EXE launched. Qualified ownership/interval provider and reviewed admission/process wiring still required before device G1/full-model parity/G2. See E55.",
        "negative_transfer_flags":["PTX_not_allocated_SASS","NR1_no_reuse","format_or_arithmetic_mismatch","live_float_cache_resource_cost","static_not_dynamic_count"],
        "prediction_error":null
      }

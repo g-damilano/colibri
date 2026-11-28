@@ -94,6 +94,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+NR4 native entry/offline final-code identity now passes:
+`nr4-g1-native-entry-linked.md`.38 CPU tests/57 subtests, two strict EXE
+links and fresh independent kernel/resource re-extraction pass, no worker
+execution. Next unresolved gate is qualified ownership/interval provider and
+reviewed admission/process wiring before any device G1. Retain NO_CHANGE.
+
 NR4 process prep passes37 CPU tests/57 subtests; contained read-only extraction
 of both existing DLLs reproduces code/resources. See`nr4-g1-process-adapter.md`.
 Saved receipt integrity is not linked-worker attestation. Next CPU work:

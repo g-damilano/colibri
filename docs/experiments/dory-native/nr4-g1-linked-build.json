@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "scope": "Offline link only; native main parses request then returns GPU HOLD; executables never launched",
+  "gpu_runs": 0,
+  "worker_executed": false,
+  "source_lf_sha256": {
+    "c\\tests\\dory_nr4_g1_worker.cu": "b7d1d14a8a00124a33a0c3eaf37614691a5c88a467736c353925a5559948bb74",
+    "c\\tests\\dory_nr4_request.h": "a136aa9de47a73d0abbfb2cf0b9fdf55d372b457d311a95bdbbf67c314a56331"
+  },
+  "isolated_header_sha256": "f321cd651f83c5fb66191c4cf2ff2c24feaa0b67cbcb8764f68ef6b47a34b5cb",
+  "companion_source_sha256": {
+    "backend_cuda.cu": "f86f24b08ff578a040eb6d17970a173e7156b7156385c701ffa2991da241055b",
+    "cuda_chain.cu": "de42c02ecec77e31f2d774e04ef46dd7f801f98aa4f004542bf39b106faa8ba5",
+    "cu_xb.cu": "d71e09fe63604ccd4d1298b2c35654bd366f07bb75a1e89619cce5eb2ebbc2cf",
+    "backend_cuda_ink.cu": "ca9549435e1433873a73fab6f715a8ecdb32c5e8030f51e2cf35bf69f85ea810"
+  },
+  "build_script_sha256": "c96a8f53f4668dcd290ab03d62446ecebd10e70ae10d173606e4b513c1509c23",
+  "builds": [
+    {
+      "mode": 0,
+      "exit_code": 0,
+      "elapsed_seconds": 176.42269849999866,
+      "stdout_sha256": "b82afc3dc3589a20530ebe608aaf0f08810d13e0294e405e251082807d7f8cf0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable_sha256": "9207f21be7c2aaab74df56675d4637e05a54b9488e392d799097f4eaa9061d40"
+    },
+    {
+      "mode": 1,
+      "exit_code": 0,
+      "elapsed_seconds": 174.91066259999934,
+      "stdout_sha256": "0663c97575d785d2c4ea0e1ba593440d790bd7626d725199fbf76a9e5b184eb6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable_sha256": "ef3f255b7109f7707ac6ddc6c3cfec0a226ed783962dc5573744b59483a8cc23"
+    }
+  ],
+  "nvcc_sha256": "af8e36313284de7861f056d0a1f88aaecef8f32ce5689d175e12ae2c2389e72b",
+  "compile_options": "--use-local-env -O3 -std=c++17 -ftz=false -arch=sm_120 -Werror all-warnings -Xcompiler=-W3,/WX,/MD -DCOLI_CUDA_BUILDING_DLL -DCOLI_CUDA_BD_NR4_FLOAT_CODES={0|1}; explicit isolated backend include; cudart link; worker+cuda_chain+cu_xb+backend_cuda_ink",
+  "installed_mutations": 0
+}

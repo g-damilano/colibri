@@ -8,6 +8,7 @@
 #include <stdexcept>
 #include <climits>
 #include <cmath>
+#include "dory_nr4_request.h"
 #ifndef DORY_NR4_BACKEND
 #error DORY_NR4_BACKEND_must_name_verified_isolated_backend_cuda_cu
 #endif
@@ -33,12 +34,6 @@ static std::vector<unsigned char> read_exact(const char *path, size_t count) {
     return data;
 }
 
-struct Nr4Request {
-    int device, fmt, I, O, S, rowWords;
-    size_t cap;
-    const char *weights, *activations, *output;
-};
-
 /* Future admitted entry point: parent must bind source/compiler/binary/code
  * identity, fixture hashes, exclusive owner and full interval evidence first.
  * The executable main below intentionally never calls this function. */
@@ -46,11 +41,7 @@ extern "C" int dory_nr4_prepared_device_case(const Nr4Request *request) {
     if (!request) return 2;
     const Nr4Request &r = *request;
     // Bounds match this finite fixture corpus and precede CUDA or allocation.
-    if (r.device < 0 || (r.fmt != 113 && r.fmt != 114) ||
-        r.I <= 0 || r.I > 22528 || r.I % 256 ||
-        r.O <= 0 || r.O > 9 || r.S <= 0 || r.S > 8 ||
-        r.rowWords != (r.I / 256 * (r.fmt == 113 ? 176 : 210) + 3) / 4 ||
-        !r.weights || !r.activations || !r.output || r.cap > INT_MAX) return 2;
+    if (!nr4_valid_request(r)) return 2;
     float *xd = nullptr, *yd = nullptr;
     bd_u32 *wd = nullptr;
     cudaStream_t stream = nullptr;
@@ -125,7 +116,12 @@ extern "C" int dory_nr4_prepared_device_case(const Nr4Request *request) {
     return result;
 }
 
-int main() {
+int main(int argc, char **argv) {
+    Nr4Request request = {};
+    if (!nr4_parse_request(argc, argv, request)) {
+        std::fputs("FAIL: invalid NR4 fixture request\n", stderr);
+        return 2;
+    }
     // Fail before explicit CUDA calls; no token/env/file bypass. A future
     // qualified provider + reviewed adapter must be integrated before wiring
     // the prepared entry point. This executable is NOT run in CPU validation.

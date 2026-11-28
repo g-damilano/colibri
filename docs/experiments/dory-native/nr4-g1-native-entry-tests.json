@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "scope": "CPU-only request header harness and process/identity/fixture/parser regressions",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "tests/test_dory_nr4_request.py",
+    "tests/test_dory_nr4_g1_process.py",
+    "tests/test_dory_nr4_g1_runner.py",
+    "tests/test_dory_nr4_g1_fixtures.py",
+    "tests/test_dory_packed_compiler_audit.py",
+    "-q"
+  ],
+  "summary": "38 passed, 57 subtests passed in 29.49s",
+  "exit_code": 0,
+  "source_lf_sha256": {
+    "c/tests/dory_nr4_request.h": "a136aa9de47a73d0abbfb2cf0b9fdf55d372b457d311a95bdbbf67c314a56331",
+    "c/tests/dory_nr4_g1_worker.cu": "b7d1d14a8a00124a33a0c3eaf37614691a5c88a467736c353925a5559948bb74",
+    "c/tests/test_dory_nr4_request.py": "4b98a919a7268b60e8e83d042684dfa043de6abc50b5f119e27fa479d8681869"
+  },
+  "cpu_request_checks": 92,
+  "gpu_runs": 0,
+  "cuda_worker_executed": false,
+  "device_correctness": "UNQUALIFIED"
+}

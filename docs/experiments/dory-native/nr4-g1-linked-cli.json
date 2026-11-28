@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "scope": "Real linked-worker manifest file-only CLI check and permanent admission rejection; no worker launched",
+  "identity_sha256": "e3c85e488307ef6128f44d9bdbffb6093e2779eaa79609371cfaf4419729845c",
+  "file_only_check": {
+    "passed": true,
+    "scope": "identity and input check only",
+    "cases": 128,
+    "gpu_execution": "HOLD",
+    "gpu_runs": 0
+  },
+  "default_execution_denied": true,
+  "gpu_runs": 0,
+  "worker_executed": false
+}

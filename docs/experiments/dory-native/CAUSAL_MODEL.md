@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+NR4 final linked-code discriminator passes offline: newly linked macro0/1
+EXEs retain prior expected encodings/resources in both TU copies; NR1 identity
+holds and NR4 caching survives linking without new stack/local footprint.
+This reuses compile-G0 only after fresh actual-image extraction/re-extraction,
+not by DLL analogy. No device/parity/performance observation or prediction
+error exists. Source main and parent still HOLD.
+
 NR4 process/identity learning: Windows Job exit accounting can lag process
 signal; bounded drain fixes a CPU lifecycle false failure, not a device
 regression. Receipt hashes alone cannot prove PE-to-SASS extraction provenance;

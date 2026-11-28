@@ -29,6 +29,13 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+NR4 native entry/offline linking complete:38 tests/57 subtests, including92
+standalone CPU parser checks; both executable links exit0. Fresh final-code
+extraction and independent re-extraction match all four kernels/two TU copies
+per mode, including resources. Actual linked manifest file-only check passes;
+default execution remains denied. No worker launched or installed/device
+qualified. See`nr4-g1-native-entry-linked.md`.
+
 NR4 process preparation:37 CPU tests/57 subtests pass, including real private
 Job-contained children, exit/cleanup/failure handling and linked-identity
 integrity checks. Four read-only tool processes re-extract both existing

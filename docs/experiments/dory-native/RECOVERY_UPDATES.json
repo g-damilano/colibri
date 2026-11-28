@@ -5,6 +5,56 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-G1-NATIVE-ENTRY-TESTS",
+      "path": "docs/experiments/dory-native/nr4-g1-native-entry-tests.json",
+      "sha256": "cabfa065f9783c2f43cc931231d5023fa4e355f0663fc2c1210ddf4fdca9a3ef",
+      "lf_normalized_sha256": "dce06b667bc9b953f1d8966d5cf0a1e2796156c35360a54c77852c1a92d79986",
+      "bytes": 951,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-NATIVE-LINK-PREP-001",
+      "interpretation": "38 CPU tests/57 subtests;92 standalone native request checks. No CUDA-linked worker execution."
+    },
+    {
+      "id": "EVD-NR4-G1-LINKED-BUILD",
+      "path": "docs/experiments/dory-native/nr4-g1-linked-build.json",
+      "sha256": "84888f49bd2790af6170ab7b90cff023410cd21260e5068a1bdafe1350c86759",
+      "lf_normalized_sha256": "da0458c61d6f5e9457f9d7dac1b1624c78ec94d2126428b4837a877cb211ca99",
+      "bytes": 2189,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-NATIVE-LINK-PREP-001",
+      "interpretation": "Two strict offline EXE links pass, no image loading/execution/installation or device G1."
+    },
+    {
+      "id": "EVD-NR4-G1-LINKED-IDENTITY",
+      "path": "docs/experiments/dory-native/nr4-g1-linked-identity.json",
+      "sha256": "3c1ac7a9e116afc9b133dfc139e245c0dd515c464077783673836327aaacfb10",
+      "lf_normalized_sha256": "51f536bace17f353b7468b7a3caf12fbf3f49b4403b84dd7003198af6fcb925f",
+      "bytes": 3647,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-NATIVE-LINK-PREP-001",
+      "interpretation": "Final EXE code/resources match compileG0 for all4 kernels/twoTUcopies/mode; fresh independent re-extraction agrees. Offline identity only."
+    },
+    {
+      "id": "EVD-NR4-G1-LINKED-CLI",
+      "path": "docs/experiments/dory-native/nr4-g1-linked-cli.json",
+      "sha256": "edadfd561ede0d20f9e5866d06a575371f9241dbdb2efb1c942173f3ff3ee19b",
+      "lf_normalized_sha256": "5205d46d131d888117281814e3c9da624b5e3fe8dd599f3dbc87582c97667cf5",
+      "bytes": 481,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-NATIVE-LINK-PREP-001",
+      "interpretation": "Actual final artifact identity/corpus file-only check passes128 cases; default execution is deniedHOLD."
+    },
+    {
+      "id": "EVD-NR4-G1-NATIVE-LINK-SCOPE",
+      "path": "docs/experiments/dory-native/nr4-g1-native-entry-linked.md",
+      "sha256": "298d0c07d168219387fe4b99594879c56c64cb74fba737b4559b1986828a84b8",
+      "lf_normalized_sha256": "298d0c07d168219387fe4b99594879c56c64cb74fba737b4559b1986828a84b8",
+      "bytes": 5164,
+      "procedural_passed": null,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-NATIVE-LINK-PREP-001",
+      "interpretation": "Native parser/offline linked-code result and remaining ownership/provider/device gates. No throughput or correctness claim."
+    },
+    {
       "id": "EVD-NR4-G1-PROCESS-TESTS",
       "path": "docs/experiments/dory-native/nr4-g1-process-tests.json",
       "sha256": "7bd11288c0c89b39ad626ce9d7ae437915e1a3854c1fd84a537db6bbc223e2f4",
