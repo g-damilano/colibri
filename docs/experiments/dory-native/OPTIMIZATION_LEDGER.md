@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-NR4-DESKTOP-CORRECTNESS-001: explicit user desktop-tolerant policy permits
+one4pair/8start correctness diagnostic. Rebuilt macro0/1 kernel encodings match
+prior compile evidence; actual GPU full buffers bitwise equal111FP32/444bytes,
+finite, all8exits0; CPU43tests/42subtests pass. Prediction matched in scope.
+No timings/fullG1/exclusive-provider/promotion credit. Candidate survives
+focused screen only; remaining adverse/full corpus requires scope approval.
+
 EXP-ISOLATED-GPU-PROTOCOL-G0-001: eight isolation alternatives assessed;
 dedicated headless whole-device enforcement preferred conditionally, not
 qualified. Named environment/access/authority missing. Gate-bound plan keeps

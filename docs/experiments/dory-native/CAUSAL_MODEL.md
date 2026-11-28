@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+NR4's code-cache hypothesis now survives actual desktop-tolerant GPU comparison:
+Q5/Q6 nr2/3/4 with tail outputs,4pairs/111values, full-buffer bitwise equality.
+This reduces focused numerical uncertainty, not latency/throughput uncertainty.
+Explicit one-screen policy revision, not ETW proof, enabled the diagnostic;
+no exclusive-interval or all128-case/full-model credit. Additional adverse
+coverage is a distinct next discriminator; NO_CHANGE remains installed.
+
 Exclusion-by-construction could replace missing ETW observations only after
 independent qualification of startup/continuous denial/final cutoff, identity,
 trust boundary, revocation and deadlines. Dedicated/headless is a topology

@@ -29,6 +29,12 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+**NR4 actual GPU correctness screen passes** under a separately explicit
+desktop-tolerant policy:8targets/4pairs,111 finite FP32 values/444bytes bitwise
+equal. CPU43tests/42subtests pass; rebuilt workers' four kernels/mode match
+audited encodings. No timings, strict admission/fullG1 or promotion. Installed
+runtime/Windows rendering untouched. See`nr4-desktop-correctness-screen.md`.
+
 Alternative isolated-GPU protocol evaluated: dedicated/headless whole-device
 host is conditional, not supplied/qualified. Process/container/WSL or compute
 mode alone cannot meet all-attachment gates. Need named environment/access/

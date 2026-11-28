@@ -47,6 +47,12 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+User explicitly authorized Windows-rendering coexistence for one8start
+correctness-only diagnostic. Completed8targets/4pairs with Jobs cleaned;
+no other app stopped, trace, timing or installed mutation. Grant consumed;
+no automatic new batch. Strict monitor/native main remain HOLD, separate
+diagnostic entrypoint only. See`nr4-desktop-correctness-screen.md`.
+
 No alternate GPU environment provisioned or contacted. Await named host/access
 and owner authority for isolation qualification; current GPU-use permission
 does not authorize reboot/display/driver/DDA changes, cloud spending or uploads.

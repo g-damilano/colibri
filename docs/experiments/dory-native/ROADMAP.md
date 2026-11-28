@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+User explicitly revised policy for one desktop-tolerant correctness-only
+screen. It passed8targets/4pairs bitwise on actual GPU, not exclusive/fullG1/
+performance qualification. Reuse this result for those exact cases/artifacts;
+do not rerun or resume ETW search. Next decision-relevant step is separately
+authorized remaining adverse/full-corpus correctness expansion with a declared
+desktop-tolerant scope. Strict admission/G2/installed promotion remain deferred.
+
 Alternative route E75/E76 evaluated against current gates: qualify enforced
 whole-device exclusion on a dedicated headless host, not sampled idle.
 Blocked on user environment choice/access and precise authority. Do not

@@ -1,0 +1,17 @@
+{
+  "experiment_id": "EXP-NR4-DESKTOP-CORRECTNESS-001",
+  "passed": true,
+  "scope": "CPU-only diagnostic policy/plan/budget/Job and existing strict-admission regressions",
+  "command": "python -m pytest tests/test_dory_nr4_desktop_screen.py tests/test_dory_nr4_g1_process.py tests/test_dory_nr4_g1_admission.py tests/test_dory_nr4_g1_runner.py tests/test_dory_nr4_request.py -q",
+  "summary": "43 passed, 42 subtests passed in 31.73s",
+  "source_lf_sha256": {
+    "c/tests/dory_nr4_desktop_worker.cu": "ee35882ce02691fa0b37659b3c428145079dee3ddc09444ec99856f9558096dc",
+    "c/tools/dory_nr4_desktop_screen.py": "729f1a120b160abac8cdc8d181fb19447b6b53c2156370c329bcbf7022be5b30",
+    "c/tests/test_dory_nr4_desktop_screen.py": "0b3514afb4d6e9d49cba44e3c7cb0b489896077393fa3881e28d526769cf14fc"
+  },
+  "prior_test_failure": "Failure-path test directory deletion encountered Windows inherited file-handle release race after Job count zero; new diagnostic verifies bounded exclusive access to owned log/output files on success and failure. Repaired before GPU execution.",
+  "additional_regression_observation": "A concurrent-build suite run failed an existing CPU timeout_tree PID-absence subtest, cause unestablished; focused rerun7tests/6subtests and final full43tests/42subtests passed. No GPU worker had run.",
+  "gpu_runs_in_tests": 0,
+  "strict_admission_qualified": false,
+  "new_policy": "Explicit user-authorized desktop-tolerant correctness-only screen; not performance/strict admission"
+}

@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-DESKTOP-POLICY",
+      "path": "docs/experiments/dory-native/nr4-desktop-correctness-screen.md",
+      "sha256": "16287738d3b317442c3cd18c956517a6a9d6aac6c817a74175784d40d4da5a42",
+      "lf_normalized_sha256": "16287738d3b317442c3cd18c956517a6a9d6aac6c817a74175784d40d4da5a42",
+      "bytes": 6372,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-DESKTOP-CORRECTNESS-001",
+      "interpretation": "Explicit user rule revision for one desktop-tolerant correctness-only screen; strict exclusion/monitor/native main unchanged. Prediction matched only four tested cases; no fullG1/performance/promotion."
+    },
+    {
+      "id": "EVD-NR4-DESKTOP-TESTS",
+      "path": "docs/experiments/dory-native/nr4-desktop-screen-tests.json",
+      "sha256": "fac72ee6b36b8da1d1e6a437c3610bcab59f0f3db2d8ca5a6fb6e1a7a750219c",
+      "lf_normalized_sha256": "fac72ee6b36b8da1d1e6a437c3610bcab59f0f3db2d8ca5a6fb6e1a7a750219c",
+      "bytes": 1499,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-DESKTOP-CORRECTNESS-001",
+      "interpretation": "43 CPU tests/42 subtests; diagnostic authority/Job/guard/plan/latch plus strict-denial regressions. Handle-release race repaired; separate existing descendant subtest failure and successful reruns retained."
+    },
+    {
+      "id": "EVD-NR4-DESKTOP-GPU-RESULT",
+      "path": "docs/experiments/dory-native/nr4-desktop-screen-result.json",
+      "sha256": "bf8829807e6d3cadc17817e68e4a808743e2df993904c761b98f0963f35e785e",
+      "lf_normalized_sha256": "bf8829807e6d3cadc17817e68e4a808743e2df993904c761b98f0963f35e785e",
+      "bytes": 5420,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-DESKTOP-CORRECTNESS-001",
+      "interpretation": "Actual8GPUtargets/4pairs,111finiteFP32/444bytes bitwise equal; new linked-code/source/raw-output identities bound. No retries/timing/model weights/installed mutation; not strict admission/fullG1 or accepted gain."
+    },
+    {
       "id": "EVD-ISOLATED-GPU-FEASIBILITY",
       "path": "docs/experiments/dory-native/isolated-gpu-protocol-feasibility.json",
       "sha256": "62c3cf59d50b0a4cf836b6202f3e5757ac70507c62a11e1a2e0f3d9ac733fe30",
