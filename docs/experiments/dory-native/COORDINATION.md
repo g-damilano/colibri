@@ -60,15 +60,17 @@ may proceed concurrently.
 | Exact packed-word prefill decoder | G1–G5 pass; retained opt-in | Frozen full regression plus ten identified native-fixture supplements; no default promotion yet |
 | Packed decoder hardware counters | Completed/pass | Eight selected prefill launches, strict replay; instruction ratio0.522–0.598; diagnostics not throughput |
 | Serial packed-word decoder | G1–G4 pass; held-out depth2 both caches~+39%, invariant hashes | Integrated default off; consolidated G5 pending |
-| CPU radix sampler | TLS hardening/oracles and native factorial/G4 pass; full-sort gain survives real gateway | New-prompt reversed-order confirmation running; nucleus benefit unresolved; default off |
+| CPU radix sampler | TLS/oracles, native factorial/G4 and new-prompt reversed-pair confirmation pass; full-sort+43.11/+28.59% at short/long | Retain opt-in; no useful nucleus effect established; frozen G5 running |
 | Graph/device sampling/recurrent candidates | G0 only | Queue only after source-supported feasibility and bottleneck budget |
 
 Update states on actual completion, record artifact/source/config identities
 and preserve complete pairs. Decisive performance failure closes the candidate
 without expensive downstream API/regression work. No speculative GPU
 benchmark is allowed to overlap an existing queue item.
-GPU queue owns held-out native radix confirmation after completed serial G3,
-native factorial and combined G4. Grouped backend build/CPU ABI passed; its GPU
+Timed GPU queue is paused for consolidated CPU-heavy G5 at source-frozen
+`1af3c5d5` in `dory-fast-release-g5`, after completed serial G3, native
+factorial, independent radix confirmation and combined G4.
+Grouped backend build/CPU ABI passed; its GPU
 primitive gate remains queued. Prefill G5 ran in a frozen aa77b355 worktree,
 excluding concurrent sampler changes; its ten extra fresh-worktree fixture
 skips were identified and passed as targeted, byte-identical supplemental

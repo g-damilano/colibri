@@ -65,9 +65,10 @@ agent-path time when the mechanism affects those paths.
 
 ## Amdahl and Pareto rules
 
-Matrix kernels account for ~84% of traced decode active-kernel time. A 2×
-matrix-only improvement would yield at most ~1.72× **active-kernel** speedup
-under that decomposition, not automatically end-to-end. Full elimination of a
+Before serial specialization, matrix kernels account for ~84–85% of traced
+decode active-kernel time; combined G4 lowers the share to~75%.
+A 2× matrix-only improvement would now yield at most~1.60× **active-kernel**
+speedup under that decomposition, not automatically end-to-end. Full elimination of a
 2% active-kernel component buys at most ~2.04% active-kernel speedup. Current
 non-kernel traced ROI includes copies, host work, waits and tracing effects;
 it is not a CUDA Graph speedup budget.
@@ -110,8 +111,8 @@ recurrent-source and feasibility findings may change the order.
 | Resource-aware half-shared row sharing | Strict build, 16 NVIDIA cases and invariant benchmark vectors pass; same-build prefill 93.2492→84.8132 tok/s (−9.05%), decode 31.3749→31.5752 (+0.64%, inconclusive) | Rejected/closed at initial screening. No long-context/API/full-suite expansion. Archived patch and JSON, restored source equal to baseline |
 | Packed-word prefill decoding | CPU bits; G2 +31.17% short/+22.49% long; G3 sixteen NVIDIA cases and held-out depth2/256; G4 arena/API/prefix/kernels; frozen G5 plus ten targeted fixture supplements pass | Retained opt-in; default promotion still separate. Frozen suite3065+supplement10 unique passes,4040 combined subtests,806 remaining skips |
 | Decoder × batch DoE | Four corners at64/1025, full hashes invariant; decoder +25–34%, batch32 adds14–19%; small observed interaction; held-out149.60→191.97tok/s b8 or223.70 b32 | Qualify decoder first; keep batch8 default and batch32 configurable until cancellation/agent tradeoff covered |
-| Exact CPU radix sorting | Independent1612-draw oracle and sort/RNG checks; corrected same-binary CPU screen reduces broad/peaked top_p1 sorting path~89%, greedy unchanged | G3 hardening/integration pending; no real-agent claim; reject device rewrite as first step |
-| Serial packed-word extension | Bitwise short/long G1; G2 +26.49% history32/+19.12% history1025; eight NVIDIA depth/cache cases pass | Held-out G3 and real native decoder×sampler factorial now admitted; default off |
+| Exact CPU radix sorting | Independent1612-draw oracle; TLS hardening; CPU top_p1~89% lower sort path; native factorial and held-out new-prompt confirmation: serial-on full-sort +43.11% short/+28.59% long; nucleus~+0.5/+1.1% | Retain opt-in; combined G4 pass, frozen G5 running; no HTTP/OpenCode agent claim or universal nucleus benefit; defer device rewrite |
+| Serial packed-word extension | Bitwise G1; G2 +26.49% short/+19.12% long; eight NVIDIA cases; held-out depth2/both caches~+39%; native factorial and combined G4 pass | Retain default-off; consolidated G5 running; reprofiled matrix share~75% short decode |
 
 ## Reference map
 

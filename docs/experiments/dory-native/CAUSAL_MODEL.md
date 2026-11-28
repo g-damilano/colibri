@@ -98,6 +98,15 @@ not local estimates.
   survive separately, a minimal2×2 same-build interaction design is appropriate;
   do not run unavailable/invalid combinations or integrate blindly.
 
+**Static resource update:** actual grouped DLL metadata reports40 registers,
+zero frame/minimum stack, versus64 registers/zero frame/minimum stack for
+generic NR1. No descriptor-local-copy issue is evidenced; cancel the proposed
+`__grid_constant__` qualifier trial. SASS/spill counts remain unknown because
+the disassemblers are absent. The grouped primitive gate remains first; any
+later scheduling attribution must match decoder specialization, rather than
+credit grouping for a shared format-folding improvement.
+See `grouped-resource-review.md`.
+
 ### H-actual-sampled-turn — cheap end-to-end confirmation
 
 Use a freshly compiled private server and the real gateway/native sampler,
@@ -138,6 +147,16 @@ consistent with nearly additive latency savings, despite a1.095 throughput
 interaction ratio. Long full-sort interaction is+1.529ms/token: do not claim
 perfect independence. Admit only a new-prompt, reversed-order two-pair radix
 confirmation with serial fixed on, not another four-corner grid.
+
+**Independent confirmation:** a new prompt and reversed-order pairs at each
+history confirm serial-on radix full-sort gains **+43.11% short / +28.59% long**.
+Text/count/stop agree in every pair. Nucleus changes **+0.51% / +1.12%**,
+versus greedy controls **−0.78% / −1.61%**. This does not establish a useful
+nucleus effect or persistent nucleus regression. Retain the default-off radix
+option for demonstrated full-sort value; do not spend more GPU time resolving
+sub-percent nucleus behavior before larger residual mechanisms.
+Consolidated source-frozen G5 at `1af3c5d5` is now running with timed GPU work
+paused. No defaults change on the basis of a partial suite.
 
 ### Residual model after combined G4
 

@@ -30,8 +30,13 @@ Combined G4 passes both-cache serving/API/tools/cancellation/replay,
 eight short/two wrapped prefix cases and actual serial/multirow kernels,
 with arena enabled.26 focused Python tests/four subtests pass.
 All new selectors remain **default off**. New-prompt balanced radix confirmation
-and consolidated source-frozen G5 remain pending. Updated residuals and
-conditional next designs are in `CAUSAL_MODEL.md`; no convergence claim.
+passes with full-sort **+43.11% / +28.59%** at short/long histories.
+Nucleus changes+0.51%/+1.12%, within the small-control-drift scale; no broad
+nucleus benefit is claimed. Consolidated source-frozen G5 is running at
+`1af3c5d520790325569f32a3d5819bd95fb7194b`, with timed GPU work paused.
+That increment is pushed and exact remote equality verified; publication
+audit:32 text blobs/556,057 bytes/no findings. Updated residuals and conditional
+next designs are in `CAUSAL_MODEL.md`; no convergence claim.
 
 ## Active strategy: reference-led parallel convergence
 
