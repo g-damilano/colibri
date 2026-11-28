@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+E142/M17 distinct output-path buffer discriminator complete:single-token
+decoder bound feasible,131072IDs/891134bytes/151byte capacity on exact serving
+vocab. No implementation selection:allocation's useful latency fraction
+unknown,NO_CHANGE.37tests/69subtests combined;0GPU/timing/serving. Future
+candidate needs derived bound,private ownership,error/cancel/protocol proof;
+do not transplant fixed151 or reopen failed timing designs.
+
 E141 re-ranks remaining frontier against NO_CHANGE and rejects minimal
 resident attention score deletion/shrink at G0: explicit scratch preservation,
 full-capacity admission and coupled cache pitch,128KiB/state at context2048.

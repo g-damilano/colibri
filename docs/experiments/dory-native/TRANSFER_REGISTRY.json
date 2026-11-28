@@ -35,6 +35,7 @@
     }
   },
   "evidence": [
+    {"id":"E142","path":"docs/experiments/dory-native/output-buffer-g0.md","kind":"untimed_output_decoder_buffer_bound_and_ownership_G0","scope":"131072IDs/891134bytes,151byte derived bound;native fresh/reuse+independent bytes;37tests/69subtests combined. Initial expected9/actual8 fixture corrected;useful allocation cost unknown,no production candidate/GPU/timing/serving"},
     {"id":"E141","path":"docs/experiments/dory-native/attention-scratch-g0.md","kind":"source_bound_attention_score_footprint_discriminator","scope":"5tests/15subtests,80geometry cases;single resident buffer,live probability scratch,full capacity admission and coupled KV pitch reject minimal static shrink;no GPU/timing/savings"},
     {"id":"E139","path":"docs/experiments/dory-native/prefix-lifecycle-eligibility.md","kind":"retained_serving_lifecycle_eligibility_mapping","scope":"32files/81diagnostics,16private stderr hashes;resave/reuse/unjoined misses,no persistent invalid ownership window proof"},
     {"id":"E140","path":"docs/experiments/dory-native/prefix-lifecycle-eligibility-result.json","kind":"lifecycle_parser_scope_identity_and_CPU_test_receipt","scope":"26tests/43subtests;actualeligibility UNKNOWN,defer backend/G1,no newserving/native/GPU/timing or savings"},
@@ -485,6 +486,28 @@
         "adaptation":"Map recipient checkpoint ownership/window/aliasing/allocator/stream failure semantics;do not transplant Dory byte totals.",
         "minimal_matched_test_plan":"E139-E140accessible bounded lifecycle evidence insufficient for persistent invalid ownership eligibility;defer backend implementation. Reopen only with owner/generation,valid transition,owned reservations,decision-relevant idle interval and completion evidence plus checkedrelease contract. Do not evictvalid checkpoint,infer intervals from TTFT/hit% or collect new telemetry automatically. NO_CHANGE/no recipient campaign.",
         "negative_transfer_flags":["descriptor_not_CUDA","requested_payload_not_physical_VRAM","invalid_interval_may_be_brief","valid_prefix_eviction_forbidden","async_users_can_outlive_invalidation","void_free_error_reporting","reallocation_and_stream_sync_cost"],
+        "prediction_error":null
+      },
+      {
+        "id":"M17","name":"Single-token serving output buffer reuse feasibility","layer":"shared_tokenizer_and_writer_with_private_serving_ownership","owner":"parent CPU-only G0",
+        "sources":[
+          {"path":"c/dory_serve.h","symbols":["dory_serve"]},
+          {"path":"c/tok.h","symbols":["tok_decode","tok_load","tk_build_bytemap"]},
+          {"path":"c/serve_codec.h","symbols":["coli_serve_write_data"]},
+          {"path":"c/tools/dory_output_buffer_g0.py","symbols":["source_contract","table","payload","validate","run"]},
+          {"path":"c/tests/dory_output_buffer_g0.c","symbols":["main"]}
+        ],
+        "commit_anchor":"4badc4f12566b9087973fd52a554085c961a34b6",
+        "status":"G0_bound_feasible_useful_cost_unknown_production_G1_deferred",
+        "dependencies":["exact loaded tokenizer table including added overrides","single-token non-NFC decode","explicit-length synchronous writer","private serving-worker/request storage"],
+        "interactions":["EOS before decode","embedded NUL and empty DATA","stdio serialization/flush unchanged","startup bound scan and retained allocation","write/cancel/OOM cleanup"],
+        "evidence":["E142"],
+        "local_observation":"131072IDs/891134decoded bytes agree native fresh/reused+independent Python inverse.151byte bound on qualified vocabulary,one embedded NUL.37tests/69subtests combined;initial fixture9 corrected to8. No production candidate or latency measurement.",
+        "conditional_prior":{"direction":"may avoid per-emitted-token allocation pair only where same ownership/writer applies","range":"latency improvement unknown,not derived from call counts","interaction":"decode/flush/GPU costs remain;startup/lifetime costs may outweigh gain"},
+        "reuse":"Whole-vocabulary bound/byte validation and explicit writer lifetime proof;not fixed151byte constant or implemented optimization.",
+        "adaptation":"Derive recipient bound;verify decoder/NFC/multi-token semantics,writer lifetime and concurrency independently.",
+        "minimal_matched_test_plan":"Deferred G1: private derived buffer,complete byte/guard and DATA framing tests,EOS/empty/NUL/cancel/write/OOM cleanup;only a distinct useful-cost basis and valid independent controls could justify later timing. No recipient campaign.",
+        "negative_transfer_flags":["fixed_Dory_bound_not_portable","async_writer_lifetime","shared_mutable_Tok_workspace","multi_token_decode","NFC_difference","allocation_count_not_latency"],
         "prediction_error":null
       }
   ],

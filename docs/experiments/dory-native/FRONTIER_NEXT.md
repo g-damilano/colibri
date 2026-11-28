@@ -120,6 +120,12 @@ allocations. Neither establishes a uniform bandwidth or occupancy bottleneck.
 
 ## Pareto ranking: gain potential versus information/lifecycle cost
 
+E142/M17 selects and completes a distinct CPU-only output-buffer discriminator:
+131072IDs,151byte per-vocab bound,891134payload bytes independently checked.
+Reuse feasible at decoder/stdio storage boundary,but allocation cost unknown:
+defer production/G1,retain NO_CHANGE. No new timing campaign or candidate
+selected. See `output-buffer-g0.md`;closed exclusions below remain closed.
+
 Latest ranking: `attention-scratch-g0.md` (E141) supersedes the historical
 priority table below. The bounded CPU score-footprint discriminator rejects
 static deletion/visible-only shrinking under current contracts,5tests/

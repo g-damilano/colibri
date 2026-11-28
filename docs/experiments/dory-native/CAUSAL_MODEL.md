@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+E142/M17 distinguishes output allocation from prior input-encode work:
+one malloc/free per emitted nonEOS token in source,synchronous explicit-length
+DATA writer permits private reuse in principle.131072native token outputs
+match independent byte inverse;vocabulary-derived151byte bound includes
+literal added tokens and embedded NUL. No allocator fraction/latency measured:
+feasibility only,not bottleneck dominance;production/G1 deferred,NO_CHANGE.
+
 E141: resident score storage is live even on fused dispatch;parallel fallback
 reads it,range guard requires fullcapacity and cap couples score/KV pitch.
 Single allocation/state,not perlayer;context2048/16heads=>131072requested

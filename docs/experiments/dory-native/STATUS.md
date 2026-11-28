@@ -2,6 +2,12 @@
 
 Updated: 2026-11-29. Development branch: `feature/dory-native`.
 
+E142/M17 output-buffer G0 passes:131072IDs/891134decoded bytes agree with
+independent byte model;151byte vocabulary-derived bound,one embedded NUL.
+Unchanged decoder fresh/reused buffers+guards equal.37tests/69subtests combined.
+Useful allocation cost unknown:defer production/G1,NO_CHANGE;0GPU/timing/
+serving. `output-buffer-g0.md` retains initial corrected test-fixture failure.
+
 Latest frontier discriminator E141: resident attention score static shrink
 rejected at G0,5tests/15subtests;80source/geometry cases. One buffer/state,
 128KiB at context2048,caller-visible score writes and coupled KV pitch prevent

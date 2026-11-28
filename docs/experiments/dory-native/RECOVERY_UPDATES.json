@@ -5,6 +5,16 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-OUTPUT-BUFFER-G0",
+      "path": "docs/experiments/dory-native/output-buffer-g0.md",
+      "sha256": "99b8c6d6f1d6ae0a56bd87f0cc249afaa5af7fd53e2d4d39244aad41aa28d8fc",
+      "lf_normalized_sha256": "99b8c6d6f1d6ae0a56bd87f0cc249afaa5af7fd53e2d4d39244aad41aa28d8fc",
+      "bytes": 7217,
+      "procedural_passed": true,
+      "experiment_id": "EXP-OUTPUT-BUFFER-G0-001",
+      "interpretation": "E142/M17 distinct output-buffer G0:131072native IDs/891134decoded bytes match fresh/reuse guards and independent inverse;151byte per-vocab bound,one NUL output.37tests/69subtests combined. Initial fixture9->8 and read-only CP1252 replay failure retained. Useful allocation cost unknown=>defer production/G1.0GPU/timing/serving;NO_CHANGE;old negatives/consumed claim unchanged."
+    },
+    {
       "id": "EVD-PREFIX-LIFECYCLE-ELIGIBILITY",
       "path": "docs/experiments/dory-native/prefix-lifecycle-eligibility.md",
       "sha256": "ae6a787c810ca330a6d2217657e8ca73889f13b580bbcbe6dd3b200cf0f1e013",
