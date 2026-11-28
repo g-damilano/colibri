@@ -135,6 +135,64 @@ refusal before upload, successful F32 expansion and fresh-slot ownership.
 The mock's initial tensor-type/const compile errors were corrected; the
 final harness and profiler both compile with warnings-as-errors.
 
+### Rejected unrestricted attention fusion; short-span trial active
+
+The memory-admission follow-up is published and remotely verified at
+`e937205dbe5d74a6fc3e90f7a5f0d796dde72fe3` (7 audited text blobs,
+102,584 bytes, no findings). No unconstrained full-checkpoint F32 reference
+is admitted on this GPU.
+
+Next candidate: `COLI_CUDA_DORY_ATTN_FUSED=1`, default **off**, combines
+scores, softmax and values in one block per query head for bounded shared
+capacity (at most 32 KiB dynamic). Longer geometries retain the original
+GPU three-stage path. Dot-product lane assignment/addition tree, FP64 softmax
+sum tree, FP32 probability division and sequential value accumulation are
+preserved; current K/V are read directly, avoiding grouped-query-head
+cross-block dependence on cache writers. No online/approximate softmax,
+reduced-precision state or changed cache capacity is introduced.
+
+Strict private CUDA compilation passes with warnings-as-errors and the
+shared `/MD` runtime. The general CUDA suite and **1,571 Dory checks** pass,
+including non-power-of-two ring wrap, 257-position softmax strides and
+large-head fallback. Focused CPU regression remains **14 tests / 32 subtests**.
+All **16 NVIDIA comparisons** pass (worst absolute error
+`5.137920379638672e-05`, RMSE `9.691877912603679e-06`, minimum cosine
+`0.9999999999928508`, exact top-1). Six rotating-order repetitions yield
+baseline/control/fused decode **32.3267 / 32.0975 / 34.5665 tok/s**
+(**+6.93%** over retained baseline) and batch-8 prefill
+**93.0639 / 93.2190 / 103.4175 tok/s** (**+11.13%**).
+Complete benchmark logits are bitwise invariant.
+`exact-attention-fused-v1.json`. The longer-context gate **rejects unrestricted
+fusion** despite exact full-vector parity. Four alternating-order repetitions:
+
+| Prefill positions | Retained tok/s | Unrestricted fused tok/s | Change |
+| --- | ---: | ---: | ---: |
+| 64 | 93.6611 | 103.7849 | +10.81% |
+| 256 | 91.9332 | 81.9081 | -10.90% |
+| 1,025 | 81.3381 | 44.2749 | -45.57% |
+
+`exact-attention-fused-context-v1.json`. One block per query head sacrifices
+score-span parallelism; reduced launch count is not a sufficient optimization
+criterion. No claim is made that this alone explains every measured cost.
+The rejected source is preserved as `exact-attention-fused-unbounded-v1.patch`
+against `e937205d` (reverse applicability checked before editing the candidate).
+API/prefix gates were not run for the rejected unrestricted variant.
+Focused CPU tests, including benchmark-integrity mocks, pass **17 tests /
+32 subtests**. The mocks reject mismatching complete vectors and failed
+processes and verify alternating order/post-ROI-only output.
+`exact-attention-fused-validation.json` records rejection/incomplete gates.
+Production default and installed engine
+remain unchanged; do not promote before GPU/API/cache/wrap gates and
+alternating trace-free performance evidence. Failed hypotheses must remain
+documented if rejected.
+
+The next private candidate is limited to **at most 64 visible positions**,
+retaining the original GPU path beyond that boundary even when shared memory
+would fit. It additionally preserves the caller's probability scratch contents,
+and extended tests now read that scratch explicitly. Strict CUDA compilation
+is in progress; the short-span variant has **not** yet passed GPU or performance
+qualification and remains default-off.
+
 ### Qualified exact multi-row decoder
 
 Implementation and final evidence are published and local/remote equality was

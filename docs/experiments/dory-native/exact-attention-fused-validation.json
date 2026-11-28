@@ -1,0 +1,38 @@
+{
+  "passed": false,
+  "strict_cuda_build_passed": true,
+  "selector": "COLI_CUDA_DORY_ATTN_FUSED=1; default remains off",
+  "general_cuda_chain_passed": true,
+  "dory_cuda_chain_checks": 1571,
+  "dory_cuda_chain_failures": 0,
+  "cpu_focused_tests": 14,
+  "cpu_subtests": 32,
+  "source_sha256": {
+    "c/dory_cuda_attention.cuh": "5553bcffdb732ae1380fd8845f75a9d550a51e459eaff33d7dd0530c4c6a7554",
+    "c/cuda_chain.cu": "9b74e1898b8338b3ab5554c442307e3e8b977d61ed981a37100637b6618d9b4e",
+    "c/cuda_bd.cuh": "b708c7d1a660d16045fad6d763b8503b137e5ac3b6dec212a6535ffc9100849a",
+    "c/backend_cuda.cu": "1491427803103b8c0efa1b73da53f672f8f7b8962e14db25687fed570d12e59d",
+    "c/backend_cuda_ink.cu": "ca9549435e1433873a73fab6f715a8ecdb32c5e8030f51e2cf35bf69f85ea810",
+    "c/cu_xb.cu": "d71e09fe63604ccd4d1298b2c35654bd366f07bb75a1e89619cce5eb2ebbc2cf"
+  },
+  "artifact_sha256": {
+    "coli_cuda.dll": "23d08dd2aaa39b05ab8096cdafa3ed4158f60889c0f0dccbf4d7fb3b7e0c2c2e",
+    "cuda_chain_test.exe": "66ed5865b9dd66d1cc580313ee3f096e8f3eb0d0c5c7c544d674bebe2feaa0ef",
+    "dory_cuda_chain_test.exe": "da25bc4a6eccdf3e935d7ec1ff9e5856d98df3e94d425240a86ad9852a8046d9",
+    "dory_activity_profile.exe": "60e2edca2db4750ef6c405e78bd1cdf8dc554152fff3cd4082b21b13a383b06d",
+    "dory_prefill_harness_final.exe": "9e8d5a815bb5ce54d98a8db96468f3d86d811a72e5bbd66a272fc4f292dfa64e"
+  },
+  "remaining": [
+    "API/prefix/actual-kernel gates intentionally not completed for rejected unrestricted variant"
+  ],
+  "limitations": "Extended primitive tests preserve precision limits; no performance or production-readiness claim yet.",
+  "nvidia_comparisons": 16,
+  "max_absolute_error": 5.137920379638672e-05,
+  "max_rmse": 9.691877912603679e-06,
+  "min_cosine": 0.9999999999928508,
+  "benchmark_complete_logits_bitwise_invariant": true,
+  "performance_evidence": "exact-attention-fused-v1.json",
+  "rejected": true,
+  "rejection": "Long-context prefill regresses 10.90% at 256 positions and 45.57% at 1025, despite complete-vector bitwise parity. Do not promote unrestricted fusion.",
+  "context_evidence": "exact-attention-fused-context-v1.json"
+}

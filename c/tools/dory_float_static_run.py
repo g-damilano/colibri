@@ -35,7 +35,8 @@ def main():
     p.add_argument("--decode-tokens", type=int, default=8)
     p.add_argument("--candidate-default", action="store_true",
                    help="Qualify the candidate with the selected control unset")
-    p.add_argument("--selector", choices=("COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS"),
+    p.add_argument("--selector", choices=("COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS",
+                                         "COLI_CUDA_DORY_ATTN_FUSED"),
                    default="COLI_CUDA_BD_FLOAT_STATIC")
     p.add_argument("--candidate-value", choices=("1", "decode", "prefill"), default="1")
     args = p.parse_args()
@@ -43,7 +44,7 @@ def main():
         p.error("at least three repetitions and 1..255 decode tokens required")
     if args.selector not in args.header.read_text(encoding="utf-8"):
         p.error("candidate source does not contain the trial control")
-    if args.selector == "COLI_CUDA_BD_FLOAT_STATIC" and args.candidate_value != "1":
+    if args.selector != "COLI_CUDA_BD_FLOAT_SUMS" and args.candidate_value != "1":
         p.error("decode/prefill selector values apply only to input-sum reuse")
     args.scratch.mkdir(parents=True, exist_ok=False)
     with GGUFReader(str(args.model)) as reader:
@@ -53,7 +54,8 @@ def main():
         ("candidate_generic" if args.selector == "COLI_CUDA_BD_FLOAT_STATIC" else "candidate_control",
          args.candidate, args.candidate_harness, False),
         ("candidate_default" if args.candidate_default else
-         "candidate_static" if args.selector == "COLI_CUDA_BD_FLOAT_STATIC" else "candidate_sums",
+          "candidate_static" if args.selector == "COLI_CUDA_BD_FLOAT_STATIC" else
+          "candidate_sums" if args.selector == "COLI_CUDA_BD_FLOAT_SUMS" else "candidate_enabled",
          args.candidate, args.candidate_harness, None if args.candidate_default else True),
     ]
     result = {"passed": False, "quality": [], "performance": [], "summary": [],
@@ -66,7 +68,8 @@ def main():
                    DORY_CUDA_TIMING="0", DORY_PREFILL_BATCH="8")
         for key in ("DORY_ACTIVITY_DLL", "DORY_ACTIVITY_OUT",
                     "COLI_CUDA_BD_FLOAT_NR", "COLI_CUDA_BD_FLOAT_X",
-                    "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS"):
+                     "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS",
+                     "COLI_CUDA_DORY_ATTN_FUSED"):
             env.pop(key, None)
         if config[3] is not None:
             env[args.selector] = args.candidate_value if config[3] else "0"

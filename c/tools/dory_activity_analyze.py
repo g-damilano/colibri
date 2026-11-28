@@ -23,7 +23,8 @@ def union_ns(intervals):
 def category(name):
     if any(x in name for x in ("bd_gemv", "quant_matmul", "f32_gemm", "f32_gemv", "f32_few", "tcg_", "hcm_")):
         return "matrix"
-    if "dory_scores" in name or "dory_softmax" in name or "dory_values" in name:
+    if ("dory_scores" in name or "dory_softmax" in name or "dory_values" in name
+            or "dory_attention_fused" in name):
         return "attention"
     if "residual" in name:
         return "residual"

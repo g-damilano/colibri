@@ -2,9 +2,12 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from dory_activity_analyze import union_ns, analyze
+from dory_activity_analyze import union_ns, analyze, category
 
 class Intervals(unittest.TestCase):
+    def test_fused_attention_group(self):
+        self.assertEqual(category("_Z27dory_attention_fused_kernelPKf"), "attention")
+
     def test_union(self):
         self.assertEqual(union_ns([]), 0)
         self.assertEqual(union_ns([(3, 9), (0, 4), (2, 5), (11, 13), (13, 14)]), 12)
