@@ -2,13 +2,14 @@
 
 ## Current queue
 
-NO_CHANGE remains deployment incumbent. New selected non-timing G0:
-prefix reservation lifecycle,`frontier-prefix-retention-g0.md` (E134/E135).
-Actual prefix code/CPUdescriptors confirm long->short->miss high-water
-retention,8profiles/48stages,11tests/10subtests. Next bounded async-retirement/
-error/eligibility contract before any reclamation candidate. No physical
-VRAM/gain claim,valid checkpoint eviction or GPU/timing run.
-Both CPU negative diagnostics and consumedclaim remain untouched.
+NO_CHANGE remains deployment incumbent. Prefix-retention G0 is followed by
+CPU-tested retirement/eligibility contract (E136–E138),
+`prefix-retirement-contract.md`,21tests/43subtests. Pending users and
+failed/unknown cleanup block release;valid checkpoints preserved.
+Current void free lacks checked release acknowledgement and actual invalid
+window eligibility is unknown. Next map accessible lifecycle evidence
+before any backend implementation;G1unselected. No GPU/timing/physical
+VRAM claim,valid eviction or retry. Both CPU negatives/consumedclaim intact.
 
 ## Historical decision sequence (superseded by current queue)
 

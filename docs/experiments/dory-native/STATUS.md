@@ -2,6 +2,13 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
+Latest: prefix-retirement contract/CPUmodel passes21tests/43subtests:
+pending streams,stale/foreign proofs,partial/unknown cleanup,repeated
+growth/shortening and valid-checkpoint preservation. Current cc_free
+provides no checked release acknowledgement;traffic eligibility unknown.
+G1unselected/NO_CHANGE,no native/GPU/timing change. E136–E138,
+`prefix-retirement-contract.md`.
+
 Latest: frontier re-ranked against NO_CHANGE;new prefix high-water G0
 passes11tests/10subtests,actual prefix header+CPUdescriptor backend,
 8profiles/48stages. After long->short->miss,modeled retained payload

@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-PREFIX-RETIREMENT-CONTRACT-001: declared invalid-ring-only lifetime/
+eligibility/failure contract;CPUmodel21tests/43subtests pass.4stream-status,
+8partialrelease-position scenarios and16grow/shorten rounds;valid snapshots
+unchanged,failures quarantine. Source gap:checked finish exists,void free
+does not acknowledge release. G1unselected,0native/GPU/timing,NO_CHANGE.
+E136–E138.
+
 EXP-PREFIX-RETENTION-G0-001:new non-timing frontier probe,1CPU native
 descriptor worker/8profiles/48stages,11tests/10subtests. Actualprefix
 source+verbatim mapping/reset confirms highwater retained onshortsave/miss.

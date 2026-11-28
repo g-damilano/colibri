@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Prefix-retirement CPU specification complete21tests/43subtests. No native
+probe/reclamation/GPU/timing code released. Current release-ACK interface
+and actual-lifecycle eligibility gates HOLD;next evidence mapping only.
+Both timing negatives/consumedclaim unchanged;NO_CHANGE. E136–E138.
+
 New prefix-retention G0 uses CPU descriptors only (test COLI_CUDA branch,
 not CUDA backend).1native probe/48stages,11tests/10subtests;0GPU/timing/
 candidate/production changes. Priornoise receipts+consumedclaim unchanged.

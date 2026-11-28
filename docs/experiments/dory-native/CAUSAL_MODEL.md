@@ -6,6 +6,14 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+H-PREFIX-HIGHWATER retirement contract now CPUtested,21tests/43subtests.
+Only invalid,quiescent,owned ring shadows with current generation proof and
+checked release ACKs can release in stronger mock. Actual cc_free lacks
+those ACKs and invalid-window eligibility is unmeasured. Thus retention
+counts alone cannot admit G1;no physicalsaving or safety inference.
+Pending-user/free counterexample is model-only,not a production UAF.
+E136–E138;NO_CHANGE.
+
 H-PREFIX-HIGHWATER G0supported in actual-source/CPUdescriptor scope:
 grown reservations survive shortresave/reset/miss,even with valid=0;
 only explicitprefixfree clears modeled payload.603990016/226502656bytes

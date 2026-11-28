@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-PREFIX-RETIREMENT-CONTRACT",
+      "path": "docs/experiments/dory-native/prefix-retirement-contract.json",
+      "sha256": "5d4374cca9c5077c0b54765033b0663935123be07a4f9702e26ab4a2ff9f33da",
+      "lf_normalized_sha256": "5d4374cca9c5077c0b54765033b0663935123be07a4f9702e26ab4a2ff9f33da",
+      "bytes": 2191,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PREFIX-RETIREMENT-CONTRACT-001",
+      "interpretation": "Predeclared bounded invalid-ring-only contract:pending users/owner generation proof,checked release ACKs,valid checkpoint preservation,partial/unknown cleanup quarantine. No native implementation or execution."
+    },
+    {
+      "id": "EVD-PREFIX-RETIREMENT-CONTRACT-MODEL",
+      "path": "docs/experiments/dory-native/prefix-retirement-contract.md",
+      "sha256": "b037480ca40cd4bc263d08d76c93bd3acda658a5b08c1b6e3fb9f78a5453eb8d",
+      "lf_normalized_sha256": "b037480ca40cd4bc263d08d76c93bd3acda658a5b08c1b6e3fb9f78a5453eb8d",
+      "bytes": 8588,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PREFIX-RETIREMENT-CONTRACT-001",
+      "interpretation": "CPU spec/model passes21tests/43subtests;current checked completion API but void free has no checked perbuffer release ACK. Traffic eligibility unknown,G1not selected. Model counterexample not production UAF or CUDA retirement proof."
+    },
+    {
+      "id": "EVD-PREFIX-RETIREMENT-CONTRACT-RECEIPT",
+      "path": "docs/experiments/dory-native/prefix-retirement-contract-result.json",
+      "sha256": "d7c779461bf3215844cb390c72e82925b93a92f0396ed7035169c297bd346a95",
+      "lf_normalized_sha256": "d7c779461bf3215844cb390c72e82925b93a92f0396ed7035169c297bd346a95",
+      "bytes": 2133,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PREFIX-RETIREMENT-CONTRACT-001",
+      "interpretation": "4streamstatus/8partialrelease-position scenarios/16grow-shorten rounds;alias/proof/admission/payload/metadata/budget gates pass.0native/GPU/timing/candidate or measured savings;G0/failed diagnostics unchanged,NO_CHANGE."
+    },
+    {
       "id": "EVD-FRONTIER-PREFIX-RETENTION-G0",
       "path": "docs/experiments/dory-native/frontier-prefix-retention-g0.md",
       "sha256": "423b140430401610f2a682feb29ce2f0b82cc7a6a502b66e0c31358c5aa6a3b4",

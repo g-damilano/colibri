@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+EXP-PREFIX-RETIREMENT-CONTRACT-001: bounded CPUcontract/model passes
+21tests/43subtests. Invalidation not completion,valid checkpoints never
+reclaimed;failed/unknown cleanup quarantines,no rollback/retry. Current
+void cc_free is not checked-release evidence;actual eligibility unknown,
+so no native G1selected. Next accessible lifecycle eligibility mapping
+before backend work;NO_CHANGE,oldtiming negatives retained. E136–E138.
+
 EXP-PREFIX-RETENTION-G0-001: selected new memory-lifecycle uncertainty
 after CPUtiming deferral. Actualprefix control flow on CPUdescriptors passes
 8profiles/48stages,11tests/10subtests;short-save/miss retain long grown

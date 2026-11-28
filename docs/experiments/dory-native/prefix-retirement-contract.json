@@ -1,0 +1,20 @@
+{
+  "experiment_id": "EXP-PREFIX-RETIREMENT-CONTRACT-001",
+  "baseline_revision": "f7f45b2522d97bb5a30f568e3191d21d220f87d3",
+  "scope": "Bounded CPU specification/adversarial model only,not a production reclamation implementation",
+  "target": "Already-invalid prefix ring-shadow reservations only;retain host tokens/hidden/logits and device hidden buffer;never evict or resize a valid checkpoint",
+  "eligibility": "Prefix enabled,resident,capacity>window,nonzero owned ring reservations,checkpoint invalid,decision-relevant invalid lifecycle window evidenced. Actual traffic eligibility remains unknown.",
+  "retirement": "Invalidation is not completion. No release while compute or copy users/leases remain. Require successful completion of both streams plus owner/generation-bound quiescence proof;new users or state mutation invalidate proof.",
+  "ownership": "Unique owned ring buffers only;deduplicate recurrent aliases. Caller excludes concurrent admissions while retiring. Proof does not authorize freeing base KV,weights,host metadata,device hidden or another state's buffers.",
+  "cleanup": "Require checked per-buffer release acknowledgements before clearing ownership/accounting. Unknown/failed completion or release latches quarantine;no retry/reset/double-free,rollback or savings claim. Partial confirmed releases remain recorded,unconfirmed ownership is retained as unknown.",
+  "preservation": "All held attempts leave checkpoint payload/metadata/reservations unchanged. Valid checkpoints retain exact content and hit capability regardless of size or dirty status. No output/RNG/context/precision/cache policy change.",
+  "current_backend_gate": "cc_free is void,ignores synchronization/cudaFree result and has conditional lost/device behavior;current path is not a checked-release acknowledgement provider. No production G1 selected.",
+  "bounds": {"unique_slots":8,"rows":64,"row_bytes":4,"pending_leases":16,"scenario_events":256,"grow_shrink_rounds":16},
+  "execution_enabled": false,
+  "reclamation_candidate_implemented": false,
+  "native_or_CUDA_retirement_qualified": false,
+  "GPU_runs": 0,
+  "timing_runs": 0,
+  "production_mutations": 0,
+  "promotion": false
+}

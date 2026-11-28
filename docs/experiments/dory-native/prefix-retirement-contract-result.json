@@ -1,0 +1,40 @@
+{
+  "experiment_id": "EXP-PREFIX-RETIREMENT-CONTRACT-001",
+  "baseline_revision": "f7f45b2522d97bb5a30f568e3191d21d220f87d3",
+  "passed": true,
+  "scope": "Bounded CPU retirement/eligibility specification and adverse byte/lease model,not native/CUDA reclamation",
+  "contract_sha256": "5d4374cca9c5077c0b54765033b0663935123be07a4f9702e26ab4a2ff9f33da",
+  "test_command": "python -m pytest tests/test_dory_prefix_retirement_contract.py tests/test_dory_prefix_retention_g0.py tests/test_dory_lifecycle_g0.py -q",
+  "test_summary": "21 passed, 43 subtests passed in 0.42s",
+  "source_sha256": {
+    "c/tools/dory_prefix_retirement_contract.py": "5d66b98ba8123a96610eb68d375122d7e2bfb80e3be2e493247c31bbde775133",
+    "c/tests/test_dory_prefix_retirement_contract.py": "ba86870755e8ae03c8d4e734f1f66e95cd042fa30e68e9b715d546e271d7f3a5",
+    "c/tools/dory_prefix_retention_g0.py": "ace724642c25d1a621a104b7714b6ca3605a842afd49b19f1101842ac101770b",
+    "c/dory_prefix.h": "91c9c533d456b9d226f667e9d1ec684ff36bfc6bca277e2dc09c2fe957d6bf75",
+    "c/cuda_chain.cu": "dc2b8ed2a56776f18e9c559897cba58b67e12139411b739f5d87fe27a892745f"
+  },
+  "scenarios": {
+    "valid_short_after_long_preserved": true,
+    "two_streams_and_checked_mock_ack_required": true,
+    "failed_or_unknown_completion_quarantined": 4,
+    "partial_release_failure_or_unknown_positions": 8,
+    "grow_short_preserve_invalidate_mock_release_rounds": 16
+  },
+  "checked_completion_API_exists": true,
+  "checked_release_API_exists": false,
+  "actual_lifecycle_eligibility_established": false,
+  "actual_backend_retirement_qualified": false,
+  "G1_selected": false,
+  "prior_G0_raw_receipt_sha256": "17b01938fe39a02fd9ae4f13a271e8164bdc0fbcc45a9d20a9aaf40b64f3af86",
+  "failed_CPU_receipts_and_claim_unchanged": true,
+  "execution_enabled": false,
+  "candidate_implemented": false,
+  "native_probe_starts": 0,
+  "GPU_runs": 0,
+  "timing_runs": 0,
+  "production_mutations": 0,
+  "physical_VRAM_savings_measured": false,
+  "performance_qualified": false,
+  "promotion": false,
+  "decision": "CPU_CONTRACT_MODEL_PASS_CURRENT_BACKEND_ACK_AND_ELIGIBILITY_GATES_HOLD_NO_CHANGE"
+}
