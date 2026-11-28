@@ -1,0 +1,82 @@
+{
+  "scope_id": "S-DORY-20261128-01",
+  "status": "FROZEN_INPUTS_NOT_COMPLETION",
+  "baseline_id": "B-DORY-1AF",
+  "source_revision": "1af3c5d520790325569f32a3d5819bd95fb7194b",
+  "current_publication_revision": "ab96adbff95aadfbdae20989ae599dfa5038c948",
+  "source_relation": "Published revisions after 1af3c5d5 through ab96adbf changed evidence/documentation only; experimental production deltas remain isolated.",
+  "owner": "parent",
+  "incumbent": {
+    "installed_runtime": "Colibri v2.2.0 remains untouched",
+    "historical_reference": "aadc967 remains an ancestor; its evidence is preserved",
+    "model_sha256": "96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0",
+    "model": "Original NVIDIA Dory Q5_K_M GGUF; no copied or modified weights"
+  },
+  "numerical_limits": {
+    "maximum_absolute_error": 0.001,
+    "maximum_rmse": 0.0001,
+    "minimum_cosine": 0.99999999,
+    "exact_top1": true,
+    "preferred_changed_path_comparison": "Complete-buffer bitwise equality",
+    "sampling": "Preserve probabilities, ordering/ties, cuts, sequential FP64 sums/CDF, RNG draws/state, generated text/count/stop behavior"
+  },
+  "arithmetic": {
+    "activations_KV_products": "FP32",
+    "normalization_softmax_sums": "FP64",
+    "point_gates": "Validated FP32 expf/intrinsic formulas; do not substitute FP64 gates",
+    "unsupported_configurations": "Reject explicitly; never retry CUDA failures through a silent reference fallback"
+  },
+  "workload_blocks": [
+    {"id": "W-DECODE-L4-SHORT", "loops": 4, "cache": "per_loop", "capacity": 1100, "prime_tokens": 31, "roi_start": 32, "timed_tokens": 8},
+    {"id": "W-DECODE-L4-LONG", "loops": 4, "cache": "per_loop", "capacity": 1100, "prime_tokens": 1024, "roi_start": 1025, "timed_tokens": 8},
+    {"id": "W-CONFIRM-L2-MID", "loops": 2, "cache_blocks": ["per_loop", "last_loop"], "capacity": 512, "prime_tokens": 255, "roi_start": 256, "timed_tokens": 8},
+    {"id": "W-PREFILL-L4", "loops": 4, "cache": "per_loop", "batch": 8, "positions_blocks": [64, 1025], "last_loop_rule": "Serial execution is mandatory; never reorder recurrence"},
+    {"id": "W-NATIVE-SAMPLED", "loops": 4, "cache": "per_loop", "capacity": 2048, "sampling_blocks": ["greedy", "top_p=0.9", "top_p=1"], "history_blocks": ["short", "long"], "policy": "Warm prefix hits; startup/warmup separate; held-out new prompt uses reversed-order pairs"},
+    {"id": "W-NUMERICAL-DEPTH-CACHE", "loops_blocks": [1, 2, 3, 4], "cache_blocks": ["per_loop", "last_loop"], "oracle": "Previously generated independent NVIDIA complete vectors; identify exact sequence/shape and file hashes before reuse"}
+  ],
+  "controllable_factors_not_workload_blocks": [
+    "Packed prefill startup selector",
+    "Packed serial startup selector",
+    "CPU radix startup selector",
+    "Prefill batch within supported semantics",
+    "Arena storage",
+    "Isolated Q-norm/scale selector"
+  ],
+  "active_experiments": [
+    {
+      "id": "EXP-INSTALLED-UPDATE-001",
+      "owner": "parent",
+      "authority": "User explicitly requested applying retained advances to this PC's experimental Colibri.",
+      "runtime": "Existing qualified 1af3c5d5 native server/backend with explicit retained flags, not the unpromoted selector-default or QNS candidates.",
+      "strategy": "Dedicated c/dory-optimized runtime; model-local opt-in profile; keep root Dory reference and other-model CUDA DLL unchanged.",
+      "preservation": "Backup changed launcher/gateway files; preserve setup/authentication/history/registrations and original weights; verify rollback and installed inference.",
+      "status": "Focused routing/gateway tests pass; full regression and installation verification pending."
+    },
+    {
+      "id": "EXP-PACKED-DEFAULT-001",
+      "owner": "parent",
+      "worktree": "dory-packed-default-reference",
+      "base_revision": "ab96adbff95aadfbdae20989ae599dfa5038c948",
+      "delta": "Only two startup selector defaults and explanatory comment in cuda_bd.cuh",
+      "arms": ["Explicit packed=0 / serial=0", "Explicit packed=1 / serial=1", "Both selectors absent"],
+      "purpose": "Validate actual-default dispatch, not claim a new independent algorithmic speedup",
+      "promotion": "HOLD until applicable qualification and new assurance scope are satisfied; main/installed defaults unchanged"
+    },
+    {
+      "id": "EXP-QNS-001",
+      "owner": "q-norm agent; parent compilation/GPU",
+      "worktree": "dory-point-norm-reference",
+      "base_revision": "1af3c5d520790325569f32a3d5819bd95fb7194b",
+      "delta": "Default-off optional ABI Q per-head normalization then scale; no gated fusion",
+      "prediction": "Low-single-digit potential, planning range 0–3%; zero gain/regression plausible",
+      "next_gate": "Actual-DLL synthetic and full-model parity before matched short/long screening"
+    }
+  ],
+  "independence_limits": [
+    "One locally measured GPU/hardware/OS; do not infer cross-device qualification",
+    "Native gateway latency is not complete HTTP/OpenCode agent latency",
+    "Recipients receive static transfer plans only until authorized",
+    "No declaration of canonical external PDL/AST-STE100 compliance without an available definition and valid oracle"
+  ],
+  "closure": "BOUNDED; remaining opportunities and assurance gaps are explicit"
+}

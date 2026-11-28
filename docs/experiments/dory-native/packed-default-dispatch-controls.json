@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "experiment_id": "EXP-PACKED-DEFAULT-001",
+  "scope_id": "S-DORY-20261128-01",
+  "default_packed_rows": [
+    1,
+    4
+  ],
+  "explicit_zero_packed_rows": [],
+  "source": "Actual CUPTI activity, selectors absent vs explicit zero; no hidden packed flag",
+  "evidence": [
+    "packed-default-g4-acceptance-cupti.json",
+    "packed-default-reference-cupti.json"
+  ],
+  "promotion": false
+}

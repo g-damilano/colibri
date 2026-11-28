@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "experiment_id": "EXP-INSTALLED-UPDATE-001",
+  "scope_id": "S-DORY-20261128-01",
+  "command": "python -m pytest tests/test_dory_experimental_install.py tests/test_dory_gateway.py tests/test_dory_desktop_profiles.py tests/test_launcher_dispatch.py tests/test_openai_server.py tests/test_dory_assurance.py -q",
+  "working_directory": "c",
+  "tests_passed": 524,
+  "subtests_passed": 693,
+  "warnings": 1,
+  "seconds": 35.65,
+  "coverage": [
+    "Qualified Dory runtime discovery, original-engine fallback, explicit engine override",
+    "Dory-only profile defaults; no implicit global or other-family activation",
+    "Preserved operator overrides, depth/context/cache/GPU selection",
+    "Existing gateway, desktop profiles and all-family launcher dispatch",
+    "Bounded receipt controls without assurance-round credit"
+  ],
+  "initial_harness_error": {
+    "experiment_valid": false,
+    "cause": "First test invocation used repository root rather than required c working directory; imports failed during collection.",
+    "inference_runs": 0,
+    "correction": "Reran the same tests from c; all 524 passed."
+  },
+  "limitations": "Focused regression only; full configured regression and actual installed runtime verification remain separate gates. No QNS/grouped/unpromoted default code is deployed."
+}

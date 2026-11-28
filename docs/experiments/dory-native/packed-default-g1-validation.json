@@ -1,0 +1,337 @@
+{
+  "passed": true,
+  "experiment_id": "EXP-PACKED-DEFAULT-001",
+  "scope_id": "S-DORY-20261128-01",
+  "baseline_id": "B-DORY-1AF",
+  "build": {
+    "passed": true,
+    "exit_code": 0,
+    "seconds": 203.2706451999984,
+    "scope": "Isolated selector-default candidate build only; no main or installed changes and no GPU gate yet.",
+    "source_base": "ab96adbff95aadfbdae20989ae599dfa5038c948",
+    "cuda_bd_sha256": "002529a30975181c0da5a7942a1717ec4ba1ef9e38ec1e845b3b22c559ecd28d",
+    "private_stdout_sha256": "26827abb4b48814e90f0280f92217bd5e3786520ac9fa999f37989d5d2242051",
+    "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifact_sha256": {
+      "coli_cuda.dll": "8ec357964f332113f0622b544864fdb4d89c2ef3f60987999af39104294126db",
+      "cudart64_13.dll": "47c6fc219d98fb4bd4e569ce56fb08795e28d89ec0ce1b44753ca0c072a6345c",
+      "test_backend_cuda.exe": "9f00e7df4fba232270ec4a3803eee5bbe5ce5ef162eed788dc53e3e5038741a6",
+      "test_dory_cuda_chain.exe": "7fea841c09c3e29eb8922e9f916477bd4d96b1c782e016f4ab265e83c2f26ade"
+    }
+  },
+  "source_delta_is_only_two_defaults_and_comment": true,
+  "tasks": [
+    {
+      "name": "general-default-backend",
+      "exit_code": 0,
+      "process_seconds": 1.5320113000016136,
+      "private_stdout_sha256": "ea0742562b1b71e0c5a2fcdf6396c88f507329053ed521ba33af7ddf564db023",
+      "private_stderr_sha256": "e3010ea5c4a578a85b2be61721a29dba412b787c056572946cb7ef105ac8f7d8"
+    },
+    {
+      "name": "dory-chain",
+      "exit_code": 0,
+      "process_seconds": 0.46061870000266936,
+      "private_stdout_sha256": "3a4f5d39456caee294239b61424f828da8fe5d6bbb301ac298d3f520be9e4d9f",
+      "private_stderr_sha256": "9834b41eb75944cf3cb4e60f543d85370bc653d376fcdd6be6b9a33729a46c44"
+    },
+    {
+      "name": "numerical-zero",
+      "exit_code": 0,
+      "process_seconds": 18.50689859999693,
+      "private_stdout_sha256": "e3e9db4e0deaccd3cc6a1554e0bc6055cb5f2b0e8928fb2a4698109e79f10054",
+      "private_stderr_sha256": "fea53907788462fd06c0ac280d5dddc9527bd0d6cd3a2aa4c52c12b4f7a40a06"
+    },
+    {
+      "name": "numerical-default",
+      "exit_code": 0,
+      "process_seconds": 16.104659799999354,
+      "private_stdout_sha256": "e3e9db4e0deaccd3cc6a1554e0bc6055cb5f2b0e8928fb2a4698109e79f10054",
+      "private_stderr_sha256": "fea53907788462fd06c0ac280d5dddc9527bd0d6cd3a2aa4c52c12b4f7a40a06"
+    }
+  ],
+  "quality": [
+    {
+      "mode": "zero",
+      "loops": 1,
+      "cache": "per_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 5.137920379638672e-05,
+        "rmse": 9.691877912603679e-06,
+        "max_scaled_error": 3.9235864928250826e-05,
+        "cosine_similarity": 0.9999999999928508
+      },
+      "native_sha256": "d5c7a5e1d1b405f2bfa147792117d0d07a0637b93461e59ba04fa0f18bbfc175",
+      "oracle_sha256": "5a1baae7be32a22afca1663dbf3038d7a56ba2f3bea6257934e8c647986e2b07"
+    },
+    {
+      "mode": "zero",
+      "loops": 1,
+      "cache": "last_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 5.137920379638672e-05,
+        "rmse": 9.691877912603679e-06,
+        "max_scaled_error": 3.9235864928250826e-05,
+        "cosine_similarity": 0.9999999999928508
+      },
+      "native_sha256": "d5c7a5e1d1b405f2bfa147792117d0d07a0637b93461e59ba04fa0f18bbfc175",
+      "oracle_sha256": "5a1baae7be32a22afca1663dbf3038d7a56ba2f3bea6257934e8c647986e2b07"
+    },
+    {
+      "mode": "zero",
+      "loops": 2,
+      "cache": "per_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 3.337860107421875e-05,
+        "rmse": 7.1063083476333815e-06,
+        "max_scaled_error": 3.189720837348936e-05,
+        "cosine_similarity": 0.9999999999965867
+      },
+      "native_sha256": "c69668ca38bed32506f284b38779784ce5cfee10020ae35a3e7c698f608b0838",
+      "oracle_sha256": "7b96e6bb2941618ef825a3687db9c0b86cda9764dfd71c9e9cb427403456ec3d"
+    },
+    {
+      "mode": "zero",
+      "loops": 2,
+      "cache": "last_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 4.38690185546875e-05,
+        "rmse": 8.938561558440848e-06,
+        "max_scaled_error": 3.3924164778782445e-05,
+        "cosine_similarity": 0.9999999999946706
+      },
+      "native_sha256": "2bae1460c8bbe63f87db8cd9522a77341c38ce67df53bdfc11bf910618d5a9c4",
+      "oracle_sha256": "92614a6660d1315fef39305d36552eb9d9629f4f1ae67149e6616a3a04693126"
+    },
+    {
+      "mode": "zero",
+      "loops": 3,
+      "cache": "per_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 3.3855438232421875e-05,
+        "rmse": 6.49841592946594e-06,
+        "max_scaled_error": 2.7159205633732717e-05,
+        "cosine_similarity": 0.999999999996843
+      },
+      "native_sha256": "4fb18ca0f983ce49a9609999e55fd81c90f23b414f88298cab4ca8c60bf2366e",
+      "oracle_sha256": "3dc4dc262ca30b2c316a35a6bb7a238a958e57e000eeb95322acbcf5065978a6"
+    },
+    {
+      "mode": "zero",
+      "loops": 3,
+      "cache": "last_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 4.166364669799805e-05,
+        "rmse": 7.86750294047744e-06,
+        "max_scaled_error": 3.4404830482158166e-05,
+        "cosine_similarity": 0.9999999999953875
+      },
+      "native_sha256": "dc56cd6934de2e4ba993c6def3e182685dc86b0481718b568efa45aa14abb80a",
+      "oracle_sha256": "b850a7294243ffc0d5a613c861a53b1d8884d34b693e9a8d5c83958528fae890"
+    },
+    {
+      "mode": "zero",
+      "loops": 4,
+      "cache": "per_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 3.4809112548828125e-05,
+        "rmse": 7.197109874938372e-06,
+        "max_scaled_error": 2.5624969425881337e-05,
+        "cosine_similarity": 0.9999999999963645
+      },
+      "native_sha256": "da6ffc4b8447d97a0fc0b03e25432a8eb7658083171b40f80c317947c2af3b1c",
+      "oracle_sha256": "758492df8dc7358fac993371b45556393b292c3fb663ce95eba6732b9dcb5a52"
+    },
+    {
+      "mode": "zero",
+      "loops": 4,
+      "cache": "last_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 4.1484832763671875e-05,
+        "rmse": 8.746606350973646e-06,
+        "max_scaled_error": 3.776458295215604e-05,
+        "cosine_similarity": 0.9999999999942274
+      },
+      "native_sha256": "d64512e31abb37f5b2e0fe0f85a50aa43ca2d0d19f273bb378fd01122c157865",
+      "oracle_sha256": "dc19b97ec728ecdd32246226648c3418d4926140bc1fdc30d59972b1f76970eb"
+    },
+    {
+      "mode": "default",
+      "loops": 1,
+      "cache": "per_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 5.137920379638672e-05,
+        "rmse": 9.691877912603679e-06,
+        "max_scaled_error": 3.9235864928250826e-05,
+        "cosine_similarity": 0.9999999999928508
+      },
+      "native_sha256": "d5c7a5e1d1b405f2bfa147792117d0d07a0637b93461e59ba04fa0f18bbfc175",
+      "oracle_sha256": "5a1baae7be32a22afca1663dbf3038d7a56ba2f3bea6257934e8c647986e2b07"
+    },
+    {
+      "mode": "default",
+      "loops": 1,
+      "cache": "last_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 5.137920379638672e-05,
+        "rmse": 9.691877912603679e-06,
+        "max_scaled_error": 3.9235864928250826e-05,
+        "cosine_similarity": 0.9999999999928508
+      },
+      "native_sha256": "d5c7a5e1d1b405f2bfa147792117d0d07a0637b93461e59ba04fa0f18bbfc175",
+      "oracle_sha256": "5a1baae7be32a22afca1663dbf3038d7a56ba2f3bea6257934e8c647986e2b07"
+    },
+    {
+      "mode": "default",
+      "loops": 2,
+      "cache": "per_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 3.337860107421875e-05,
+        "rmse": 7.1063083476333815e-06,
+        "max_scaled_error": 3.189720837348936e-05,
+        "cosine_similarity": 0.9999999999965867
+      },
+      "native_sha256": "c69668ca38bed32506f284b38779784ce5cfee10020ae35a3e7c698f608b0838",
+      "oracle_sha256": "7b96e6bb2941618ef825a3687db9c0b86cda9764dfd71c9e9cb427403456ec3d"
+    },
+    {
+      "mode": "default",
+      "loops": 2,
+      "cache": "last_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 4.38690185546875e-05,
+        "rmse": 8.938561558440848e-06,
+        "max_scaled_error": 3.3924164778782445e-05,
+        "cosine_similarity": 0.9999999999946706
+      },
+      "native_sha256": "2bae1460c8bbe63f87db8cd9522a77341c38ce67df53bdfc11bf910618d5a9c4",
+      "oracle_sha256": "92614a6660d1315fef39305d36552eb9d9629f4f1ae67149e6616a3a04693126"
+    },
+    {
+      "mode": "default",
+      "loops": 3,
+      "cache": "per_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 3.3855438232421875e-05,
+        "rmse": 6.49841592946594e-06,
+        "max_scaled_error": 2.7159205633732717e-05,
+        "cosine_similarity": 0.999999999996843
+      },
+      "native_sha256": "4fb18ca0f983ce49a9609999e55fd81c90f23b414f88298cab4ca8c60bf2366e",
+      "oracle_sha256": "3dc4dc262ca30b2c316a35a6bb7a238a958e57e000eeb95322acbcf5065978a6"
+    },
+    {
+      "mode": "default",
+      "loops": 3,
+      "cache": "last_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 4.166364669799805e-05,
+        "rmse": 7.86750294047744e-06,
+        "max_scaled_error": 3.4404830482158166e-05,
+        "cosine_similarity": 0.9999999999953875
+      },
+      "native_sha256": "dc56cd6934de2e4ba993c6def3e182685dc86b0481718b568efa45aa14abb80a",
+      "oracle_sha256": "b850a7294243ffc0d5a613c861a53b1d8884d34b693e9a8d5c83958528fae890"
+    },
+    {
+      "mode": "default",
+      "loops": 4,
+      "cache": "per_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 3.4809112548828125e-05,
+        "rmse": 7.197109874938372e-06,
+        "max_scaled_error": 2.5624969425881337e-05,
+        "cosine_similarity": 0.9999999999963645
+      },
+      "native_sha256": "da6ffc4b8447d97a0fc0b03e25432a8eb7658083171b40f80c317947c2af3b1c",
+      "oracle_sha256": "758492df8dc7358fac993371b45556393b292c3fb663ce95eba6732b9dcb5a52"
+    },
+    {
+      "mode": "default",
+      "loops": 4,
+      "cache": "last_loop",
+      "passed": true,
+      "row": {
+        "position": 0,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 4.1484832763671875e-05,
+        "rmse": 8.746606350973646e-06,
+        "max_scaled_error": 3.776458295215604e-05,
+        "cosine_similarity": 0.9999999999942274
+      },
+      "native_sha256": "d64512e31abb37f5b2e0fe0f85a50aa43ca2d0d19f273bb378fd01122c157865",
+      "oracle_sha256": "dc19b97ec728ecdd32246226648c3418d4926140bc1fdc30d59972b1f76970eb"
+    }
+  ],
+  "default_promoted": false,
+  "limits": {
+    "abs": 0.001,
+    "rmse": 0.0001,
+    "cosine": 0.99999999,
+    "top1": "exact"
+  },
+  "method": "Independent selector-unset candidate, explicit-zero reference; unchanged kernel bodies; retained independent NVIDIA vectors. Default behavior is under qualification, not a new algorithm gain. No installed/main production changes.",
+  "complete_default_vs_zero_vectors_bitwise_equal": true,
+  "quality_cases_passed": 16
+}

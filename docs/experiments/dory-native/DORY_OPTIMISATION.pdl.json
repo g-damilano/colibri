@@ -1,0 +1,65 @@
+{
+  "schema": "repo-local-provisional-procedure-v1",
+  "title": "ADAPTIVE_TRANSFER_DOE",
+  "procedure": "ADAPTIVE_TRANSFER_DOE",
+  "status": "PROVISIONAL_BOUNDED",
+  "workload_manifest": "WORKLOAD_MANIFEST.json (parent-owned frozen inputs, not completion)",
+  "active_experiments": ["EXP-PACKED-DEFAULT-001", "EXP-QNS-001", "EXP-INSTALLED-UPDATE-001"],
+  "scope_id": "S-DORY-20261128-01",
+  "baseline_id": "B-DORY-1AF",
+  "source_id": "1af3c5d520790325569f32a3d5819bd95fb7194b",
+  "epoch": "material-goal-20261128-01",
+  "authority": {
+    "operational": "This repository-local JSON procedure governs operational choices provisionally; supplemental CALR/streak gaps do not block independent engine work.",
+    "canonical_external_grammar": null,
+    "canonical_status": "UNKNOWN",
+    "compliance": "NOT CLAIMED",
+    "ast_ste100": {"target": 0.8, "actual": null, "binding": "UNKNOWN", "decision": "HOLD"},
+    "reason": "Local CALR/STE100/PDL search found no canonical grammar or AST metric; none was supplied."
+  },
+  "requirements": {
+    "R1": "Preserve original weights, depth, precision, context, semantics and APIs. Installed updates require explicit authority, unchanged unrelated runtimes/configuration, preserved original files and verified rollback.",
+    "R2": "Use measured end-to-end performance and Pareto non-domination, not success flags alone.",
+    "R3": "Adapt DoE to informative evidence; execute the smallest discriminating design.",
+    "R4": "Require applicable proof gates E0..E5, aliases of existing G0..G5.",
+    "R5": "Publish provenance, controls, rejected candidates, uncertainty and authorized artifacts.",
+    "R6": "Defer recipient-specific transfer until authorized and independently qualified.",
+    "R7": "Route representations by lifecycle value; five eligible no-improvement rounds.",
+    "R8": "Ten distinct clean discovery and ten distinct clean validation rounds, separately.",
+    "R9": "Closure needs all requirements, frozen full scope, valid oracles and receipts; otherwise HOLD."
+  },
+  "proof_aliases": {
+    "E0": {"alias": "G0", "evidence": "Source mechanism, applicability, affected fraction, cost and risks"},
+    "E1": {"alias": "G1", "evidence": "Minimal opt-in implementation, edge cases and complete-vector numerical checks"},
+    "E2": {"alias": "G2", "evidence": "Paired rotating short/long trace-free end-to-end screen; reject grouped performance failures"},
+    "E3": {"alias": "G3", "evidence": "Expanded promising-candidate shape/depth/cache/quantization/numerical coverage"},
+    "E4": {"alias": "G4", "evidence": "Retained-path integration, actual kernels, storage and interactions"},
+    "E5": {"alias": "G5", "evidence": "Configured regression, APIs/tools/cancellation and artifact audit"}
+  },
+  "states": ["RECOVER", "MODEL", "ADAPTIVE_GATES", "TRANSFER_DEFERRED", "BOUNDED"],
+  "steps": [
+    {"id": "recover", "action": "Recover frozen WORKLOAD_MANIFEST inputs and actual prior evidence using RECOVERY_INDEX/ROADMAP. Preserve valid unchanged-identity proof and a rollback-protected installed incumbent.", "next": "model"},
+    {"id": "model", "action": "Use CAUSAL_MODEL, SEQUENTIAL_DOE and actual landscape/ledger reuse. Compare NO_CHANGE, minimal repair and alternative mechanisms; preserve R1 and rank non-dominated end-to-end gain against cost/uncertainty.", "next": "adaptive_gates"},
+    {"id": "adaptive_gates", "action": "Freeze experiment identities, scoped oracles, controls and evidence hashes; execute the smallest discriminating adaptive G0..G5 design. Stop correctness failures and clear G2 slowdowns; update model and checkpoint actual evidence. Parent owns build/GPU queue.", "next": "transfer_deferred"},
+    {"id": "transfer_deferred", "action": "Publish only authorized artifacts. Recipient campaigns stay deferred. The user explicitly authorized the experimental Dory installation update; apply only retained qualified paths with rollback, preservation checks and installed inference verification.", "next": "close_bounded"},
+    {"id": "close_bounded", "action": "Report measured scope, rejects, remaining opportunities and unresolved assurance gaps; no universal or canonical proof claim. Supplemental CALR/streak applicability is not fully defined and cannot be credited or used to block independent engine work.", "next_if_useful_work": "recover"}
+  ],
+  "round_policy": {
+    "role": "Supplemental prior requirements, retained without artificial completion; applicability not fully defined.",
+    "discovery": {"threshold": 10, "streak": 0, "requires": "Distinct full-scope clean discovery with no new evidence, defect or improvement"},
+    "validation": {"threshold": 10, "streak": 0, "requires": "Distinct full-scope validation with no defect or improvement; separate from discovery"},
+    "representation": {"threshold": 5, "streak": 0, "requires": "Distinct full-scope eligible representation review with no improvement"},
+    "reset": "Ineligible or duplicate rounds reset their corresponding streak; material changes reset all streaks. Seen IDs and fingerprints are never forgotten.",
+    "history": "New material goal resets closure accounting, not actual previous observations or otherwise applicable scope-identical proof.",
+    "independence": "Distinct IDs and content fingerprints prevent simple duplicate credit; they do not prove independent work or authenticity."
+  },
+  "validator_binding": {
+    "implementation": "c/tools/dory_assurance.py",
+    "scope": "Receipt integrity, frozen path/type/eq/lte/gte result predicates and streak accounting only",
+    "applicable_scope": [],
+    "oracles": {},
+    "evidence": {},
+    "all_engine_gates_mapped": false,
+    "decision": "HOLD"
+  }
+}

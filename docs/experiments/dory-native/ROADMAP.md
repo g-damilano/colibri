@@ -1,0 +1,132 @@
+# Dory recovery roadmap
+
+## Governing scope
+
+This is a recovery and decision map, **not a new qualification or convergence
+claim**. `RECOVERY_INDEX.json` separates a content-hashed chronological artifact
+inventory from causal experiment families. Its coverage receipts define the
+local directories, reachable Git refs, exclusions and review depth; “accessible”
+does not mean all upstream work, unreachable Git objects or missing private runs.
+Raw logs, private configuration, credentials, binaries and weights stay private.
+
+Recovery baseline: `ab96adbff95aadfbdae20989ae599dfa5038c948`; production source
+under `c/`, `colibri/`, `tests/`, `ui/`, `desktop/` is unchanged from the qualified
+combined source at `1af3c5d5`. Historical reports retain their own source identity.
+The installed correctness incumbent is unchanged by this recovery; existing
+user temporary directories are read-only. No builds, GPU work, timings,
+cross-model runs, commits or pushes are authorized by this document.
+
+## Requirement traceability
+
+Sources are the active user governance direction (U-current) and the preserved
+written contracts below, not a claim to have recovered private conversation
+history. Parent-owned PDL/CALR_ROUTE/RVR definitions supersede this routing map.
+
+| ID | Source → governing requirement | Required output / evidence |
+|---|---|---|
+| R1 preservation | U-current; [README gates](README.md#gates-in-order), [precision policy](OPTIMIZATION_LEDGER.md#policy-and-evidence) → preserve original weights, recurrence, depth/context/cache, validated arithmetic, API/tools and installed reference | Per-family preservation scope in [index](RECOVERY_INDEX.json); [STATUS](STATUS.md), [installed scope](INSTALLED-INTEGRATION.md); no skipped or alternate-precision gate silently credited |
+| R2 performance | U-current; [performance objective](PERFORMANCE.md#scope-and-preserved-reference) → useful verified end-to-end improvement, not fewer launches alone | [causal response model](CAUSAL_MODEL.md), [ledger decisions](OPTIMIZATION_LEDGER.md#experiment-decisions); paired trace-free workload results, separate TTFT/ITL/sampling/agent costs |
+| R3 adaptive DoE | U-current; [sequential design](SEQUENTIAL_DOE.md) → predict, discriminate cheaply, update mechanism, stop losing candidates, confirm held-out | `experiments` in index; [hypothesis chain](CAUSAL_MODEL.md#hypothesis-chain-predictions-observations-revisions); conditional frontier below, not a fixed sweep |
+| R4 proof | U-current; [progressive admission](OPTIMIZATION_LEDGER.md#progressive-admission) → identity/activation, numerical and independent-reference evidence before performance/promotion | Artifact hashes and chronology in index; explicit valid/invalid/unknown distinctions; E0–E5 aliases below |
+| R5 publication | U-current; [publication audit](STATUS.md#publication-audit-and-provenance) → preserve negative history, publish curated evidence, audit before authorized publication, verify remote identity | This roadmap + index; [LANDSCAPE](LANDSCAPE.md), [TRANSFER_REGISTRY](TRANSFER_REGISTRY.json), ledger/frontier |
+| R6 transfer defer | U-current; [reference map](OPTIMIZATION_LEDGER.md#reference-map) → investigate applicability but defer cross-model execution | Parent transfer registry: source claims ≠ local effects; no cross-model runs authorized |
+| R7 representation | U-current; [routing dispositions](CALR_ROUTE.md), [primary procedure](DORY_OPTIMISATION.pdl.json) → add/reuse procedural views only for proven lifecycle value; keep data precision obligations under R1 | Explicit O0–O6 dispositions and unresolved external definitions; no invented canonical or streak compliance |
+| R8 assurance streaks | U-current → CALR_ROUTE + RVR assurance, parent owns formal definitions and UNKNOWN policy | Parent PDL ledger must define eligibility, independence, reset and streak credit. This recovery assigns **no streak credits**, no derived streak lengths and no invented definitions |
+| R9 convergence | U-current; [admission rules](CAUSAL_MODEL.md#admission-and-cancellation-rules) → close dimensions only with applicable evidence and residual alternatives/costs | Parent ledger/frontier; local rejections do not close matrix/attention/serving globally. Convergence and diminishing returns remain unproven |
+
+## Gate aliases; no inflation
+
+**E0 ≡ existing G0**, E1 ≡ G1, E2 ≡ G2, E3 ≡ G3, E4 ≡ G4,
+E5 ≡ G5. These are aliases, not six additional stages or six additional passes.
+The existing [G0–G5 requirements](OPTIMIZATION_LEDGER.md#progressive-admission)
+remain authoritative. Earlier work predates that taxonomy: retrospective
+classification is not evidence that historical G/E gates were actually executed.
+Correctness, procedural completion, experimental validity, useful performance,
+integration, regression and actual-default dispatch are separate predicates.
+
+## Recovered causal landscape
+
+Stable family IDs below resolve to full records and artifact references in the
+index. Chronological artifact versions/commits are a separate inventory, not a
+count of independent experiments. Predictions not recorded before execution are
+labelled retrospective or unknown rather than reconstructed as preregistration.
+
+| Families | Recovery / causal lesson | Decision |
+|---|---|---|
+| X-baseline-toolchain, X-baseline-regression | Missing LTO, stale compiler artifacts/FMA, environment/encoding/PID and fixture teardown failures preceded clean baselines | Repairs are not inference speedups; original failed logs remain private, digest-indexed |
+| X-schema-link, X-cpu-initial, X-cpu-rounded, X-cpu-integer, X-cpu-norm | Initial mixed-arithmetic CPU comparison and three repair hypotheses failed; exact top-1 alone was insufficient | Do not relabel them successful or loosen their old thresholds |
+| X-cpu-f32, X-state, X-cuda-offload | Controlled independent F32-weight graph qualifies native CPU/CUDA numerical scope, not NVIDIA's default Q8/BF16 activation path | Retain strict reference; distinguish non-bitwise numerical agreement |
+| X-tokenizer, X-serving, X-tools | Pixtral/Tekken, registry/package, streaming and tool-template qualification required separate repairs | Text success is not tool or broad-agent qualification; timeout/setup failures preserved |
+| X-installation, X-clients, X-publication | Installed lifecycle first failed; bounded rerun passed. Restricted OpenCode and text passed; OpenBot remains unverified. Initial publication permission failure was resolved | Preserve installation and private configuration; no new installation/publication action here |
+| X-profiler, X-deferred-head, X-fresh-cuda | Coarse clocks/large-file build errors, inconclusive head-deferral timings and static-CRT control failures are distinct | Keep head work-count benefit separate from speed; shared CRT repair qualified separately |
+| X-device-primitives, X-resident, X-batched-prefill, X-prefix | Exact primitives/residency, causal batching and prefix reuse reduce different costs | Retain qualified scope; last_loop remains serial for batching; protocol DATA latency ≠ HTTP/agent TTFT |
+| X-row-count, X-global-input, X-input-sums, X-half-shared | Numerical passes but resource/locality hypotheses lose throughput; fewer registers/instructions or more active warps alone did not predict benefit | Rejected implementations archived; no nearby sweep without distinct mechanism |
+| X-static-format, X-packed-prefill, X-batch-doe, X-serial-packed | Work-eliminating decode specialization improves specific same-build workloads; held-out cases reduce selection bias | Older static-format default qualified; newer packed/serial options retained **default off** |
+| X-unbounded-attention, X-bounded-attention | Broad fusion loses long-context parallelism; bounded short-span version qualifies default with original fallback | Reject broad variant, retain bounded ≤64-position default; do not generalize short gains |
+| X-f32-reference, X-memory-footprint, X-weight-arena, X-native-f32-policy | Numerical F32 reference suffered memory pressure; empty allocation ≠ initialized residency; arena saves ~378 MiB but not throughput | Strict admission guard and opt-in arena retained; unconstrained full reference still unknown |
+| X-sampling-oracle, X-radix, X-native-factorial | Wrong-binary screen invalid; corrected CPU and actual native sampled-turn confirmation support full-sort radix benefit, not universal nucleus/agent benefit | Radix retained default off; no invented null result or multiplicative composition of isolated gains |
+| X-grouped | G1 parity and G2 procedural `passed:true` coexist with short −6.64% / long −5.38% throughput | **Rejected at G2**, no G3–G5 credit; archived patch is not retained production code |
+| X-counters, X-serial-counters, X-head-counters | Access denied then authorized; packed filter's first offset misaligned historical shapes; corrected eight-launch comparison supports work elimination; head near bandwidth limit | Misaligned sample invalid **for comparison**, not erased; counters are diagnostics, not end-to-end performance |
+| X-reference-review, X-graphs, X-q-norm-scale | Reference applicability excludes many precision substitutions; full graphs need many mutable bindings; focused Q epilogue passed standalone G1 | Parent-controlled next admissions only; no source-review speedup credit |
+| X-cache-compaction, X-loop-submit | Local source already avoids the proposed redundant depth histories and repeated loop-frame submissions | Close these specific applicability hypotheses; no local GPU null result invented |
+| X-profile-primer, X-default-cpu-build, X-mandatory-glm, X-nominal-bounds | Separate measurement-harness, fresh dependency-free host, mandatory existing-family preservation and nominal arithmetic diagnostics | No inference speedup or cross-model transfer credit; repeat only applicable future gates when authorized |
+| X-combined-g5 | Source-frozen combined G5 3070 tests plus 10 byte-identical supplements, 4040 subtests, 806 remaining skips | Scope-specific regression evidence, **not** default promotion or assurance streak credit |
+
+## Conditional frontier and handoff
+
+1. **Q norm/scale epilogue:** standalone 280 bitwise cases/24 invalid cases
+   passed. Optional-ABI integration is isolated; actual-chain/full-model parity
+   and parent-controlled short/long G2 remain pending at this snapshot.
+   Main `q-norm-scale-integration-g1.md` is an integration report, not a completed
+   device/inference run. Accept or stop based on new identity-pinned evidence.
+2. **Packed actual-default selector:** independent isolated candidate build is
+   in progress per parent task context; **not promoted**. Accepted packed/serial/
+   radix paths in main remain default off. Reused E/G evidence must establish
+   applicability; selector-unset execution is a distinct proof obligation.
+3. **Residual mechanisms:** packed-layer geometry/traffic, fixed point/norm
+   boundaries and measured host/kernel gaps stay open. Full graph replay is
+   not a cheap one-call claim; only the source-reviewed attention-island
+   discriminator is a possible future admission. Grouped rejection stays closed.
+4. **Representation/residency:** no unconstrained full-checkpoint F32 throughput
+   reference; allocation estimates, empty arenas and zero-free pressure runs
+   do not fill that gap. No precision/context/depth fallback.
+5. **End-to-end and transfer:** cold/HTTP/full-agent latency, broader hardware,
+   Linux/upstream/skipped configurations and compatible cross-model transfer
+   remain explicit gaps. No cross-model runs are authorized.
+
+Parent owns formal PDL, CALR_ROUTE/RVR, streak/reset/independence definitions,
+LANDSCAPE, TRANSFER_REGISTRY and the governing ledger/frontier. Until supplied,
+those formal fields are **UNKNOWN**. This roadmap supplies evidence routes and
+unknowns, not substitute definitions. Recovery's content scans are not rerun
+tests, independent replications, human code review or proof of remote equality.
+
+## Coverage receipt
+
+Snapshot receipts: **55 causal families; 4,819 filesystem text artifacts
+(129,524,827 bytes), 1,879 unique SHA-256 digests**. Copies across worktrees are
+not independent experiments. Of these, 237 are curated public artifacts and
+4,582 have private contents/locators withheld. Pattern/citation retrieval links
+associate 2,552 artifacts with families; 2,267 remain support/unclassified
+inventory, **not silently treated as recovered causal experiments**.
+
+Reachable Git recovery covers **59 commits, 314 Dory-related paths, 522
+path/blob versions**, including 225 historical evidence paths and 317 unique
+historical evidence blobs read/hashed. The explicit deletion search found no
+deleted selected Dory paths in reachable history; this is not a claim about
+unreachable or all-upstream history. There were no filesystem access errors;
+23 dependency/Git trees were excluded. All 73 absolute evidence locators
+discovered in parsed JSON existed at the check; this is not a check of every
+possible implicit/relative dependency. Two selected filesystem files were not
+strict JSON (one identified as a template/preset); neither is credited as a
+failed or passing experiment. Source/test bodies are history-inventoried but
+not exhaustively semantically reviewed.
+
+See `RECOVERY_INDEX.json` → `coverage`, `scope`, `chronology`,
+`history_artifacts`, `artifacts`, `gaps`. IDs are path-derived, never sorted
+counters; raw-byte SHA-256 changes identify changed content without renumbering
+the path. Git versions also retain canonical blob IDs. Private artifacts expose
+only opaque path-derived locators, byte counts, digests and review status, not
+raw content. Review depth distinguishes structural/keyword scans from semantic
+family synthesis. Missing paths/objects and excluded dependency trees are
+explicitly not reviewed. Generated recovery outputs themselves are excluded
+from their own hash inventory to avoid self-reference.

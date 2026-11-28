@@ -7411,6 +7411,20 @@ def tune_child_env(env, arch):
     ``coli chat`` already supplies these values, but users also launch this file
     directly.  Keep setdefault semantics so every explicit operator setting wins.
     """
+    if arch == "dory":
+        profile = env.get("DORY_EXPERIMENTAL_PROFILE")
+        if profile not in (None, "0", "qualified-v1"):
+            raise ValueError("unknown Dory experimental runtime profile")
+        if profile == "qualified-v1":
+            for name, value in (
+                    ("GQ_EXACT", "1"), ("DORY_CUDA_RESIDENT", "1"),
+                    ("COLI_CUDA_F32T", "0"), ("DORY_PREFILL_BATCH", "8"),
+                    ("DORY_PREFIX_REUSE", "1"), ("DORY_CUDA_WEIGHT_ARENA", "1"),
+                    ("COLI_CUDA_BD_FLOAT_PACKED", "1"),
+                    ("COLI_CUDA_BD_FLOAT_PACKED_DECODE", "1"),
+                    ("DORY_CPU_SAMPLE_RADIX", "1"), ("DORY_CUDA_TIMING", "0")):
+                env.setdefault(name, value)
+        return env
     if arch != "deepseek_v4":
         return env
     if not env.get("COLI_NO_OMP_TUNE"):

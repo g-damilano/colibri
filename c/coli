@@ -441,6 +441,10 @@ def engine_for(model):
         return GLM
     if family.id == "glm":
         return GLM
+    if family.id == "dory":
+        qualified = os.path.join(HERE, "dory-optimized", "dory" + _EXE)
+        if os.path.isfile(qualified):
+            return qualified
     name = family.engine_artifact
     local = os.path.join(HERE, name + _EXE)
     return local if os.path.exists(local) else os.path.join(_LIBEXEC, name + _EXE)
@@ -718,6 +722,11 @@ def env_for_engine(a, arch, plan=None):
         env.setdefault("DORY_LOOPS", str(settings["loops"]))
         env.setdefault("DORY_KV_CACHE", "per_loop")
         env.setdefault("GQ_EXACT", "1")
+        # A separately installed, qualified experimental runtime keeps its CUDA
+        # DLL away from other models. Explicit engine/profile overrides win.
+        if os.path.normcase(os.path.abspath(os.path.dirname(engine_for(a.model)))) == \
+                os.path.normcase(os.path.abspath(os.path.join(HERE, "dory-optimized"))):
+            env.setdefault("DORY_EXPERIMENTAL_PROFILE", "qualified-v1")
     if getattr(a, "auto_tier", False) and arch == "dory":
         print(f"  {C.dim}[Dory] experimental explicit matrix offload; "
               f"automatic resource tuning is not calibrated{C.r}", file=sys.stderr)
