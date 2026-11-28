@@ -47,6 +47,9 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+No timing queued:CPU-only G2proposal11tests/13subtests passes. Measurement
+policy approval still required;do not interpret schedule as GPU admission.
+
 Exact88residual campaign completed176starts/22bounded generations,40cases
 reused without launch;all128corpus cases now accounted for. No retry/weights/
 installed change/unowned stop/timing. Jobs/files cleaned;no owned native

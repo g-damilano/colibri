@@ -2,6 +2,11 @@
 
 ## Policy and evidence
 
+EXP-NR4-G2-PROTOCOL-CPU-001:11tests/13subtests pass deterministic balanced
+G2schedule/allocation/statistics with synthetic records;no GPU runs. Proposed
+desktop policy unresolved. CPU preparation reduces procedural uncertainty,
+not engine cost;NO_CHANGE retained. See`nr4-performance-protocol.md`.
+
 EXP-NR4-PROFILE-RESIDUAL-001:88new finite paired buffers equal2435FP32/9740bytes,
 176exits0/22generations;CPU63tests/228subtests. Reused40cases,CPU replay proves
 all128IDs exactly once:124numerical/4reject,4752FP32/19008bytes. Focused

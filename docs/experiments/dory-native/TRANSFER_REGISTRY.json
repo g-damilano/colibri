@@ -35,6 +35,8 @@
     }
   },
   "evidence": [
+    {"id":"E99","path":"docs/experiments/dory-native/nr4-performance-protocol.md","kind":"CPU_validated_G2_proposal","scope":"Inventory geometries/NR1/RRcontrols/balanced schedule/noise/stopping/work bounds;policy approval required,no timing"},
+    {"id":"E100","path":"docs/experiments/dory-native/nr4-performance-protocol-tests.json","kind":"CPU_G2_decision_tests","scope":"11tests/13subtests;synthetic inference/allocation/geometry checks,no native timing or performance credit"},
     {"id":"E01","path":"docs/experiments/dory-native/STATUS.md","kind":"local_qualified_history","revision":"1af3c5d520790325569f32a3d5819bd95fb7194b","scope":"Combined opt-in G5 plus fixture supplement: 3080 unique passes/4040 subtests, 806 remaining skips; not actual-default or agent-latency qualification"},
     {"id":"E02","path":"docs/experiments/dory-native/matrix-packed-g2-screen.json","kind":"local_Dory_measurement","scope":"Packed multirow short/long G2; not recipient result"},
     {"id":"E03","path":"docs/experiments/dory-native/matrix-packed-batch-doe.json","kind":"local_Dory_interaction","scope":"Decoder x batch; full-vector hashes; batch policy is separate"},

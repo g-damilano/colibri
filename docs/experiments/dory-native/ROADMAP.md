@@ -94,6 +94,11 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+G2 protocol CPU preparation now passes11tests/13subtests;see
+`nr4-performance-protocol.md`. Inventory shapes,NR1/RRcontrols,balanced order,
+fixed noise/stopping rules and work caps specified. No live timing implementation
+or approval;resolve desktop-coexistence measurement policy before GPU timing.
+
 Residual88profile pairs completed;reuse all128manifest observations rather
 than rerun. Numerical fixture frontier closes in declared desktop-tolerant
 scope only. Next gate is a qualified G2 measurement/admission contract,

@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+CPU G2 decision rules validated,not measured speedup:RR/unchangedNR1 must
+stay within noise;NR2–4 effects must exceed3% and2×RRmaximum,with fixed
+randomization tests/held-outs. Register count unchanged leaves NO_CHANGE
+plausible. Cache modes are workload blocks,not crossed causal factors.
+See`nr4-performance-protocol.md`;desktop policy approval remains unresolved.
+
 Full deterministic corpus now matches prediction:124finite bitwise pairs/
 4expected rejects,exactly128IDs once across5campaigns. This narrows focused
 numerical/dispatch uncertainty,not performance.56subnormal outputs observed;

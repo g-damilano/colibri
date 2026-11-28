@@ -1,0 +1,19 @@
+{
+  "experiment_id": "EXP-NR4-G2-PROTOCOL-CPU-001",
+  "passed": true,
+  "scope": "CPU scheduling/allocation/statistical tests; not a native benchmark",
+  "command": "python -m pytest tests/test_dory_nr4_performance_protocol.py -q",
+  "summary": "11 passed, 13 subtests passed in 0.22s",
+  "plan_encoding": "json.dumps(make_plan(),sort_keys=True,separators=(',',':')) plus LF",
+  "plan_sha256": "02ba012dd8d1ceaaaf242cc9a6472294b3e495f79dc034a4673418f0eca865a9",
+  "source_lf_sha256": {
+    "c/tools/dory_nr4_performance_protocol.py": "5f2d00ed62e78c9e98223091250c3225d62dbd0d3b690b1334b1380ba2e87173",
+    "c/tests/test_dory_nr4_performance_protocol.py": "6b85aae483c00740eec81f01f7b4ebc556b5f9d9d5b3980da9a0823c43004c40"
+  },
+  "gpu_runs": 0,
+  "measurement_policy_approved": false,
+  "native_safety_implemented": false,
+  "performance_qualified": false,
+  "promotion": false,
+  "decision": "CPU_PROTOCOL_PASS_WAIT_FOR_MEASUREMENT_POLICY_DECISION"
+}

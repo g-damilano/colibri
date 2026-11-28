@@ -1,6 +1,10 @@
 # Dory native development status
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
+
+Latest CPU preparation:`nr4-performance-protocol.md`;11tests/13subtests pass.
+No GPU timing or performance qualification. Desktop-coexistence policy approval
+still required;strict admission unchanged. Native safety/recorder not implemented.
 Fork: https://github.com/g-damilano/colibri
 Upstream: https://github.com/JustVugg/colibri (PR target: `dev`).
 

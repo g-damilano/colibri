@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-G2-PROTOCOL-CPU",
+      "path": "docs/experiments/dory-native/nr4-performance-protocol.md",
+      "sha256": "bfe250ca013b0a1169e2cd8053225ab1590fa2f5c42b711535554f0493d7a182",
+      "lf_normalized_sha256": "bfe250ca013b0a1169e2cd8053225ab1590fa2f5c42b711535554f0493d7a182",
+      "bytes": 6064,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-G2-PROTOCOL-CPU-001",
+      "interpretation": "Bounded proposed desktop-coexistence timing contract,inventory geometries/NR1/RRcontrols/balanced order/fixed stopping;policy approval unresolved,no GPU work."
+    },
+    {
+      "id": "EVD-NR4-G2-PROTOCOL-CPU-TESTS",
+      "path": "docs/experiments/dory-native/nr4-performance-protocol-tests.json",
+      "sha256": "3643be08caa701844e3a1dc560cab89672d7074f18a5fe90d964779a17778fe7",
+      "lf_normalized_sha256": "3643be08caa701844e3a1dc560cab89672d7074f18a5fe90d964779a17778fe7",
+      "bytes": 951,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-G2-PROTOCOL-CPU-001",
+      "interpretation": "11tests/13subtests pass with synthetic records;plan/source hashes bound,no measured speedup or implemented native safety."
+    },
+    {
       "id": "EVD-NR4-PROFILE-RESIDUAL-SCOPE",
       "path": "docs/experiments/dory-native/nr4-profile-residual-plan.json",
       "sha256": "b26fed10b8582e153345d2ed97e28bcca5a140e1d6e2bd4334b179431519fe62",
