@@ -52,7 +52,7 @@ __global__ static void dory_cuda_norm_kernel(const float *x, float *y, int width
             sum += (double)__fmul_rn(values[k], values[k]);
         }
     } else {
-        for (int col = threadIdx.x; col < width; col += 256) {
+        for (size_t col = threadIdx.x; col < (size_t)width; col += 256) {
             float value = input[col];
             sum += (double)__fmul_rn(value, value);
         }
@@ -70,7 +70,7 @@ __global__ static void dory_cuda_norm_kernel(const float *x, float *y, int width
             if (col < width) output[col] = __fmul_rn(__fmul_rn(values[k], inverse), scale);
         }
     } else {
-        for (int col = threadIdx.x; col < width; col += 256)
+        for (size_t col = threadIdx.x; col < (size_t)width; col += 256)
             output[col] = __fmul_rn(__fmul_rn(input[col], inverse), scale);
     }
 }
@@ -89,7 +89,7 @@ __global__ static void dory_cuda_residual_kernel(const float *residual, const fl
     float mixed[NV ? NV : 1];
     (void)mixed; /* NV=0 materializes its intermediate in the output buffer. */
     double rs = 0.0, bs = 0.0;
-    for (int col = threadIdx.x; col < width; col += 256) {
+    for (size_t col = threadIdx.x; col < (size_t)width; col += 256) {
         float r = residual[base + col], b = branch[base + col];
         rs += (double)__fmul_rn(r, r);
         bs += (double)__fmul_rn(b, b);
@@ -117,7 +117,7 @@ __global__ static void dory_cuda_residual_kernel(const float *residual, const fl
             ys += (double)__fmul_rn(value, value);
         }
     } else {
-        for (int col = threadIdx.x; col < width; col += 256) {
+        for (size_t col = threadIdx.x; col < (size_t)width; col += 256) {
             float r = __fmul_rn(__fmul_rn(residual[base + col], ri), scale);
             float b = __fmul_rn(__fmul_rn(branch[base + col], bi), scale);
             float value = __fadd_rn(r, __fmul_rn(__fsub_rn(b, r), alpha[col]));
@@ -135,7 +135,7 @@ __global__ static void dory_cuda_residual_kernel(const float *residual, const fl
             if (col < width) y[base + col] = __fmul_rn(__fmul_rn(mixed[k], yi), scale);
         }
     } else {
-        for (int col = threadIdx.x; col < width; col += 256)
+        for (size_t col = threadIdx.x; col < (size_t)width; col += 256)
             y[base + col] = __fmul_rn(__fmul_rn(y[base + col], yi), scale);
     }
 }

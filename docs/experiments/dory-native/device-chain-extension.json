@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "compilation_warnings": 0,
+  "existing_chain_checks_passed": 257,
+  "dory_chain_summary": "DORY_CHAIN checks=87 failures=0",
+  "widths": [
+    7,
+    256,
+    2560,
+    16384
+  ],
+  "checks": [
+    "exact values",
+    "independent offsets/strides",
+    "in-place residual",
+    "null inputs",
+    "old/partial ABI tables (CPU-only companion)",
+    "buffer bounds",
+    "overflowing offset",
+    "row overlap",
+    "unsafe alias",
+    "invalid/nonfinite/underflow epsilon",
+    "outside frame"
+  ],
+  "engine_integrated": false,
+  "cuda_backend_sha256": "5cd52f096f240abcd22be6c4a6c4f3e2503c7e933f5f0fd9873d8f47e6671a57",
+  "test_sha256": "c3ea86084fc76cb1ff2b4f2ff42fbdae956968ac6f550b2e3ea4b678952abc94",
+  "private_log_sha256": "316a34e1e979ec929e43252290fb8b885054a2c215bab400ba00b093e9e0aefa",
+  "private_build_log_sha256": "e189acba341c2b0f60b235b3b8e4596a4883725cc34d355a49aadb002bce0c2b",
+  "source_tree_commit": "a2c18dc097b304add09696b53d93a3ac913ff436",
+  "cpu_abi_guard": {
+    "passed": true,
+    "source_sha256": "7d8333b19490a42eb7bdba33b8acf63f1ab0917be7460dfca452dc1443e8b976",
+    "binary_sha256": "3b7251698c9a25aef56e1207c0455e0123f4640671611577c16dab1db466d26f",
+    "cuda_runtime_required": false
+  },
+  "selected_python_cuda_regressions": {
+    "tests": 21,
+    "skipped": 11,
+    "failures": 0,
+    "scope": [
+      "EW source guards",
+      "environment",
+      "engine binary detection",
+      "Makefile CUDA checks"
+    ]
+  }
+}

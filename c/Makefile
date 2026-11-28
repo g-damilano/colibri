@@ -872,8 +872,12 @@ tests/test_dory$(EXE): tests/test_dory.c
 tests/dory_state_harness$(EXE): tests/dory_state_harness.c
 	$(CC) $(NOCUDA_CFLAGS) -ffp-contract=off $< -o $@ $(NOCUDA_LDFLAGS)
 
-dory-check: dory$(EXE) tests/test_dory$(EXE) tests/dory_state_harness$(EXE)
+tests/test_dory_cuda_abi$(EXE): tests/test_dory_cuda_abi.c cuda_chain.h backend_cuda.h
+	$(CC) $(NOCUDA_CFLAGS) $< -o $@ $(NOCUDA_LDFLAGS)
+
+dory-check: dory$(EXE) tests/test_dory$(EXE) tests/dory_state_harness$(EXE) tests/test_dory_cuda_abi$(EXE)
 	./tests/test_dory$(EXE)
+	./tests/test_dory_cuda_abi$(EXE)
 	$(PYTHON) tools/test_dory_schema.py
 	$(PYTHON) tools/test_dory_native.py --engine ./dory$(EXE)
 	$(PYTHON) tools/test_dory_state.py --harness ./tests/dory_state_harness$(EXE)

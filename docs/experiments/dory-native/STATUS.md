@@ -192,6 +192,17 @@ execution from the passing small tool task.
   device, epsilon-underflow, stride and alias validation. Old DLLs/HIP reject
   this optional capability. New extension build and existing/new chain
   tests are active; do not claim them passing before results arrive.
+- Optional-chain extension v1 PASS: warning-free fresh backend, **257 existing**
+  chain checks and **87 Dory ABI/device** checks (exact values, independent
+  offsets/strides, alias/bounds/epsilon/frame guards). CPU-only availability
+  test also proves legacy/partial tables do not dispatch either callback.
+  Evidence: `device-chain-extension.json`. The normal inference engine still
+  does not select a device-resident forward path.
+- Wide-index hardening: fallback traversal now uses `size_t`, preventing
+  signed-loop rollover for very wide valid buffers. Added 65536-wide and
+  1048576-wide fixtures, matching current metadata dimension bounds. Extended
+  primitive/device-chain rebuild and tests are active; their pending results
+  are not covered by the earlier 162-case evidence.
 
 Active after publication:
 

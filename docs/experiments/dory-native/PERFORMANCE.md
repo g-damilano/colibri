@@ -254,9 +254,20 @@ positive finite/non-underflow epsilon and safe alias layouts. Old DLLs and the
 currently unsupported HIP extension report the capability absent, rather than
 silently running a different norm. Existing operation offsets are unchanged.
 
-The extension build and independent offset/stride/bounds/alias device tests
-are active. No complete resident forward path, engine speedup or rollout is
-claimed at this checkpoint.
+The first extension build passes with zero warnings, **257 existing chain
+checks** and **87 Dory chain checks**: exact results, independent offsets and
+strides, in-place residuals, bounds/overflow/alias/epsilon guards and rejected
+out-of-frame calls. `device-chain-extension.json`. A separate CPU-only C test
+also verifies that legacy-size and incomplete operation tables never dispatch
+Dory callbacks; it is part of `make dory-check` without a CUDA dependency.
+
+The fallback loop counters were then widened to `size_t` to avoid signed
+rollover for extremely wide valid buffers. Fixtures now include width 65536
+and a bounded one-row width-1048576 case; an extended primitive/chain build is
+active. The original 162-case evidence records its own original source hashes.
+
+No complete resident forward path, engine speedup or rollout is claimed at
+this checkpoint.
 
 ### Retained failed experiments
 

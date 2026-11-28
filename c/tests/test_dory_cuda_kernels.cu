@@ -47,8 +47,9 @@ static void compare(const std::vector<float> &actual, const std::vector<float> &
 int main(void) {
     int cases = 0;
     for (int width : {1, 7, 8, 32, 63, 64, 128, 256, 257, 1024, 1025,
-                      2560, 4096, 4097, 7168, 8192, 8193, 16384}) {
+                      2560, 4096, 4097, 7168, 8192, 8193, 16384, 65536, 1048576}) {
         for (int rows : {1, 3, 32}) {
+            if (width == 1048576 && rows != 1) continue; /* bounded large-row fixture cost */
             int stride = width + 5;
             size_t count = (size_t)rows * stride, bytes = count * sizeof(float);
             std::vector<float> r(count), b(count), alpha(width), expected(count), actual(count);
