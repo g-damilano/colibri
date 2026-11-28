@@ -29,6 +29,13 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+NR4 CPU admission integration passes49tests/57subtests: exact root registration
+before gate, pre-spawn cap reservation, revocation/cleanup latching and final
+coverage ordering. Actual linked identities yield file-only screen8starts/
+full256starts plans. Full scope needs at least32 eight-start generations;
+screen is not completeG1. No provider/worker/device execution or installed
+change. Live HOLD persists; see`nr4-g1-admission-integration.md`.
+
 NR4 native entry/offline linking complete:38 tests/57 subtests, including92
 standalone CPU parser checks; both executable links exit0. Fresh final-code
 extraction and independent re-extraction match all four kernels/two TU copies

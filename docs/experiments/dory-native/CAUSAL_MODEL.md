@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+NR4 admission economics: full fixture pairs imply256 bootstrap invocations,
+incompatible with the existing eight-start generation contract as one batch.
+Prepared an eight-start falsification screen, not fullG1 or an automatic
+multi-generation campaign. CPU monitor/protocol integration now latches
+revocation/cleanup failures and fences only after retirement. Actual physical
+coverage/ownership remains unknown; no device speedup/error inferred.
+
 NR4 final linked-code discriminator passes offline: newly linked macro0/1
 EXEs retain prior expected encodings/resources in both TU copies; NR1 identity
 holds and NR4 caching survives linking without new stack/local footprint.

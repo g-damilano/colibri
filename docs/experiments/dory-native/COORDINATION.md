@@ -47,6 +47,12 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+NR4 admission hook integration is CPU-simulation only; live native source
+main/parent gate still HOLD. Eight-start generation cap now checked before
+bootstrap spawn. Full256-call fixture plan needs at least32 qualified
+generations; none authorized. Use prepared8-call falsification screen only
+after physical provider/owner/wiring gates, not as completeG1.
+
 NR4 reference/candidate executables now linked and offline-code-identity
 checked/re-extracted. Never launched; source main and parent GPU fence still
 unconditionalHOLD. Private root`Temp/opencode/dory-nr4-worker-linked-v1`.

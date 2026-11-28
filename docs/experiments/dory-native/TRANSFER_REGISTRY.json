@@ -89,7 +89,10 @@
     {"id":"E52","path":"docs/experiments/dory-native/nr4-g1-linked-build.json","kind":"offline_native_EXE_links","scope":"Two strict links exit0 against isolated source; images never launched"},
     {"id":"E53","path":"docs/experiments/dory-native/nr4-g1-linked-identity.json","kind":"actual_linked_code_reextraction","scope":"All4 kernels/twoTUcopies/mode encodings and resources match compileG0; independently re-extracted, no execution"},
     {"id":"E54","path":"docs/experiments/dory-native/nr4-g1-linked-cli.json","kind":"linked_manifest_file_only_check","scope":"128 fixture cases validated with actual final identity; default execution deniedHOLD"},
-    {"id":"E55","path":"docs/experiments/dory-native/nr4-g1-native-entry-linked.md","kind":"offline_identity_result_scope","scope":"Final linked-code gate passes offline; provider/admission/device G1 still pending"}
+    {"id":"E55","path":"docs/experiments/dory-native/nr4-g1-native-entry-linked.md","kind":"offline_identity_result_scope","scope":"Final linked-code gate passes offline; provider/admission/device G1 still pending"},
+    {"id":"E56","path":"docs/experiments/dory-native/nr4-g1-admission-tests.json","kind":"CPU_admission_protocol_integration","scope":"49 tests/57 subtests; actual MonitorState plus synthetic evidence/fence and real CPU process cleanup; not live coverage"},
+    {"id":"E57","path":"docs/experiments/dory-native/nr4-g1-admission-plan.json","kind":"identity_bound_native_command_plan","scope":"Screen8/full256 starts, minimum1/32 generations; file-only and HOLD, no automatic reset/grant"},
+    {"id":"E58","path":"docs/experiments/dory-native/nr4-g1-admission-integration.md","kind":"admission_scope_and_cost_frontier","scope":"CPU hook lifecycle and cap/cleanup review fixes; physical interval/device/owner/live wiring still missing"}
   ],
   "recipient_maps": [
     {
@@ -330,12 +333,12 @@
        "status":"isolated_default_off_linked_code_G0_passed_GPU_G1_pending",
        "dependencies":["actual packed113/114 multirow dispatch","unchanged signed code values and exact FP32 casts","original FP grouping/contraction/scales/unit/reduction","same compiler/ISA and resource feasibility"],
        "interactions":["NR4 template can execute fewer live rows","register allocation versus dynamic shared-memory occupancy","no decode gain predicted for NR1","compiler may rematerialize cached casts"],
-       "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50","E51","E52","E53","E54","E55"],
+       "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44","E45","E46","E47","E48","E49","E50","E51","E52","E53","E54","E55","E56","E57","E58"],
        "local_observation":"Compile candidate reduces NR4 payload casts128->32; raw registers78/80 but allocated80 unchanged, no spills/shared/CTA footprint loss. Default-off and enabledNR1 encoding controls pass. No GPU/parity/speedup proof.",
        "conditional_prior":{"direction":"unknown; less conversion work plausible but register/scheduling regression possible","range":"no numerical gain range assigned","interaction":"static96 duplicate conversions only at4live rows, not whole-model dynamic saving"},
        "reuse":"Inspect actual recipient allocated code before search; share only exact-code conversion recipe where geometry/formats/dispatch match.",
        "adaptation":"Do not apply to NR1, dense heads, other quantization equations or quantized activations by analogy. Keep recipient campaigns deferred.",
-       "minimal_matched_test_plan":"Native request/offline links and final-image fresh extraction/re-extraction pass; all4kernels/twoTUcopies/mode retain expected encodings/resources. Neither EXE launched. Qualified ownership/interval provider and reviewed admission/process wiring still required before device G1/full-model parity/G2. See E55.",
+       "minimal_matched_test_plan":"Offline linked identity and CPU admission hooks pass. File-only screen4pairs/8starts first; not completeG1. Full128case pairs need256starts/minimum32generations under existing cap8, no automatic reset/grants. Physical provider/device mapping/owner and live wiring still gate any device launch. Then completeG1/full-model parity before G2; see E58.",
        "negative_transfer_flags":["PTX_not_allocated_SASS","NR1_no_reuse","format_or_arithmetic_mismatch","live_float_cache_resource_cost","static_not_dynamic_count"],
        "prediction_error":null
      }

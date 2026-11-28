@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "scope": "File-only plans against actual final linked identities; no grant/provider/process invocation",
+  "gpu_runs": 0,
+  "worker_executed": false,
+  "live_admission_qualified": false,
+  "automatic_restart_or_rebaseline": false,
+  "plans": [
+    {
+      "stage": "screen",
+      "starts": 8,
+      "unique_cases": 4,
+      "minimum_generations": 1,
+      "plan_sha256": "a1eca3dc989a6bae9843a11022e33475b17472c5e4276499f617692b62769727",
+      "case_ids": [
+        "NR4-G1-009",
+        "NR4-G1-098",
+        "NR4-G1-028",
+        "NR4-G1-100"
+      ],
+      "runtime_rows": [
+        2,
+        3,
+        4
+      ],
+      "gpu_execution": "HOLD"
+    },
+    {
+      "stage": "full",
+      "starts": 256,
+      "unique_cases": 128,
+      "minimum_generations": 32,
+      "plan_sha256": "74ff23777526ae15cdefb759d213a7be1671ed591fbed54d8e3e3dc7726eafe4",
+      "case_ids": null,
+      "runtime_rows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "gpu_execution": "HOLD"
+    }
+  ],
+  "source_lf_sha256": {
+    "c/tools/dory_nr4_g1_admission.py": "f78d6a1f14bdefd7fe19046025d0c89db856b419c7db69d59b90dedbe0cf2e44",
+    "c/tools/dory_nr4_g1_process.py": "b4590fd0aeb3c094bf8b6e8a2ec524b1d45a8c34e39b92b7def159d1b4aa2d3c"
+  },
+  "current_source_file_only_replay_matches_prior_plan_bytes": true
+}

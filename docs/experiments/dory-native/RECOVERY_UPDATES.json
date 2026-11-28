@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-G1-ADMISSION-TESTS",
+      "path": "docs/experiments/dory-native/nr4-g1-admission-tests.json",
+      "sha256": "7c880337de27f2297801da935e6bd5d7933b523acdf3b78194bbb1ddc51eb7d8",
+      "lf_normalized_sha256": "a0a1c74958aded5b82038cb7d024ac84cc773577e4d8b86d8280ea7b666353d8",
+      "bytes": 1291,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-ADMISSION-PREP-001",
+      "interpretation": "49 CPU tests/57 subtests; admission hooks use actual MonitorState with simulated evidence/finalization and real CPU children. No live coverage qualification."
+    },
+    {
+      "id": "EVD-NR4-G1-ADMISSION-PLAN",
+      "path": "docs/experiments/dory-native/nr4-g1-admission-plan.json",
+      "sha256": "ca510fa6054e75257d8ddeb4f28b0121191b16dffea112f893a1cf88414718cb",
+      "lf_normalized_sha256": "f3ceb858e35eb263fc5c575c65f690a5603c81fe49229bd4fce862e9e25b8237",
+      "bytes": 1380,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-ADMISSION-PREP-001",
+      "interpretation": "Actual final-artifact file-only screen8/full256-start plans; minimum1/32generations under cap8. No grant, process or automatic reset."
+    },
+    {
+      "id": "EVD-NR4-G1-ADMISSION-SCOPE",
+      "path": "docs/experiments/dory-native/nr4-g1-admission-integration.md",
+      "sha256": "901f04286038bbfda3877a44fc8f2817ee90e56a76b057b74c30b6b0ca75d5e0",
+      "lf_normalized_sha256": "901f04286038bbfda3877a44fc8f2817ee90e56a76b057b74c30b6b0ca75d5e0",
+      "bytes": 6577,
+      "procedural_passed": null,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-ADMISSION-PREP-001",
+      "interpretation": "Pre-spawn cap reservation, exception-safe ownership notification, CPU protocol limits and early falsification plan. Physical provider/device/owner/wiring remain HOLD."
+    },
+    {
       "id": "EVD-NR4-G1-NATIVE-ENTRY-TESTS",
       "path": "docs/experiments/dory-native/nr4-g1-native-entry-tests.json",
       "sha256": "cabfa065f9783c2f43cc931231d5023fa4e355f0663fc2c1210ddf4fdca9a3ef",

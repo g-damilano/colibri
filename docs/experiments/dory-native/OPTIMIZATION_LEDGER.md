@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-NR4-FLOAT-CODES-ADMISSION-PREP-001:49 CPU tests/57 subtests pass using
+existing MonitorState with synthetic evidence and real contained CPU children.
+Pre-spawn reservation enforces cap8; cleanup notification survives wait errors;
+revocation/final-fence failure permanently invalidate. File-only final-identity
+plans screen8/full256starts (minimum32generations); no automatic grant/reset.
+No live source/worker/device execution, G1/performance or installed change.
+
 EXP-NR4-FLOAT-CODES-NATIVE-LINK-PREP-001: CPU request entry92checks and
 combined38tests/57subtests pass. Two strict offline EXE links exit0; eight
 contained read-only extraction processes bind/recheck final kernel encodings

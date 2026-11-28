@@ -94,6 +94,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+NR4 CPU admission lifecycle prepared/verified49tests57subtests; exact linked
+identity command planning reveals full256starts/minimum32eight-start
+generations. Ranked a four-pair falsification screen ahead of full corpus.
+See`nr4-g1-admission-integration.md`. Native HOLD unchanged; real interval
+source/device mapping/owner authorization/wiring remain unresolved. NO_CHANGE.
+
 NR4 native entry/offline final-code identity now passes:
 `nr4-g1-native-entry-linked.md`.38 CPU tests/57 subtests, two strict EXE
 links and fresh independent kernel/resource re-extraction pass, no worker

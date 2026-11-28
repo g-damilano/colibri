@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "scope": "CPU-only admission protocol using actual MonitorState with synthetic observations/finalization and real private CPU process trees; NOT physical coverage/device qualification",
+  "command": "python -m pytest tests/test_dory_nr4_g1_admission.py tests/test_dory_nr4_g1_process.py tests/test_dory_nr4_g1_runner.py tests/test_dory_nr4_request.py tests/test_dory_nr4_g1_fixtures.py tests/test_dory_packed_compiler_audit.py -q",
+  "summary": "49 passed, 57 subtests passed in 39.58s",
+  "source_lf_sha256": {
+    "c/tools/dory_nr4_g1_admission.py": "f78d6a1f14bdefd7fe19046025d0c89db856b419c7db69d59b90dedbe0cf2e44",
+    "c/tools/dory_nr4_g1_process.py": "b4590fd0aeb3c094bf8b6e8a2ec524b1d45a8c34e39b92b7def159d1b4aa2d3c",
+    "c/tests/test_dory_nr4_g1_admission.py": "9a5d69ddb3f209b9ac617f44a66320dea04318ee0d4c8d0d4a15bd00b05294c3"
+  },
+  "gpu_runs": 0,
+  "live_admission_qualified": false,
+  "device_correctness": "UNQUALIFIED",
+  "earlier_preparation_failures": [
+    "Initial test collection syntax error fixed before execution",
+    "One CPU test expected ValueError instead of GateError; corrected fixture assertion",
+    "Independent review found pre-spawn reservation and cleanup-notification gaps; repaired and regression tested"
+  ]
+}
