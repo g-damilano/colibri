@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "kind": "CPU extracted actual helper vs original decoder branches; not GPU validation",
+  "source": "c/cuda_bd.cuh",
+  "source_scope": "isolated dory-matrix-reference candidate worktree, not retained main source",
+  "source_sha256": "0bc0b4dd0a4545edc4e7727710f073742778837142e0a3c1aeebaeb27e0288e5",
+  "harness_sha256": "2d89a1965e721629c5bf9d0cc64d7ae7b13e6e2afc24e82ccb82a9098ceda6a3",
+  "executable_sha256": "e51757a79a027115c2897b4e70bfea6862d66ddc7b6e985a73ba96889c7f4855",
+  "compile_command": "call \"C:\\Users\\giaco\\AppData\\Local\\Temp\\opencode\\dory-msvc\\setup_x64.cmd\" && cl /nologo /EHsc /O2 /fp:strict /std:c++17 check.cpp /Fe:check.exe",
+  "compile_output": "check.cpp\n",
+  "result": "PASS: 131072 units, 4194304 integer codes, 524288 scale/min bit comparisons"
+}

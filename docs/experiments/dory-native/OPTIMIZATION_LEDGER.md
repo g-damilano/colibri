@@ -9,6 +9,12 @@ sources are being inspected independently; GPU experiments remain serial.
 The already-started shared-memory row-sharing experiment is grandfathered as
 an unfinished screening run, not automatic admission to broader qualification.
 
+`SEQUENTIAL_DOE.md` defines factors/levels/feasibility separately from workload
+blocks, build/runtime split-plot handling, minimal interaction screening,
+conditional augmentation, noise-aware repetitions and held-out confirmation.
+Reference review has since completed; new prototypes below were admitted
+against that review, not before it.
+
 Strict reference: original packed weights, FP32 activations/KV, FP64
 normalization/softmax sums and the validated pointwise gate formulas;
 unchanged recurrence, depth, context,

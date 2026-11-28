@@ -23,6 +23,11 @@ independent reports have explicitly disjoint ownership.
 
 No inference concurrency is implied by research concurrency.
 
+Sequential experimental design is specified in `SEQUENTIAL_DOE.md`.
+Source/build changes are hard-to-change blocks; runtime selectors are subplot
+factors. Workload depth/context/cache are not tuning shortcuts. CPU-heavy
+sampling benchmarks also wait for the timed GPU queue to avoid host interference.
+
 ## Dependency map
 
 - Matrix decode/layout and grouped projections touch adjacent backend paths.

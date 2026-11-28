@@ -47,6 +47,22 @@ are FP64; the retained `dory_point_kernel` gates use FP32 `expf` and explicit
 FP32 operations. Preserve the validated actual formulas. This clarification
 does not alter kernels, weights or numerical policy.
 
+Reference-led strategy/negative-trial evidence and the focused long-history
+profiler extension are published and remotely verified at
+`57aa277578a6be19c8a39ea3c8d4599dc57eaf64`. Audit: **11 text blobs /
+305,080 bytes / no findings**. Profiler controls pass a strict host build,
+six actual-GPU bitwise continuation comparisons across both caches and four
+invalid CLI bounds; **26 focused Python tests / four subtests** pass.
+
+Sequential DoE is now explicit in `SEQUENTIAL_DOE.md`: algorithm/runtime
+factors versus depth/context/cache workload blocks, hard-to-change builds,
+conditional four-cell interaction augmentation, noise-aware replication and
+held-out confirmation. The isolated packed-word decoder passes **4,194,304
+integer codes / 524,288 scale-min bit comparisons**; parent-owned strict
+build/minimal full-vector and paired 64/1,025-position screens are running.
+Grouped projections passed G0 and are in isolated G1 implementation, with
+no GPU job admitted yet. No new throughput gain or convergence claim.
+
 ## Publication: authorization resolved and first push verified
 
 GitHub CLI authorization now includes `workflow`. The complete unchanged
