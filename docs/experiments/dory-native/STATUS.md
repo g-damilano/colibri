@@ -299,6 +299,11 @@ No Linux/upstream or skipped-gate claim is made.
 
 **Decision:** retain as an opt-in memory-footprint improvement, not a
 throughput improvement; individual storage remains the selectable default.
+Implementation and main evidence are published and exact remote equality
+verified at `030ada5bf4cf1926e03ed13dba9d4dc7d88485d9`.
+Publication audit: **26 text blobs / 645,937 bytes / no findings**;
+`aadc967` remains an ancestor. Detailed child API/serve/CUPTI summaries are
+published in the follow-up alongside this persistence record.
 No kernel, weight value, depth, context or precision reduction is involved.
 Remaining dominant matrix/bandwidth and launch costs, unconstrained F32
 reference residency, constrained-VRAM scheduling and real agent latency
