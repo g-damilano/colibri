@@ -74,6 +74,8 @@ def main():
     record = {"passed": True, "family": family.id, "cuda": args.cuda,
               "resident": args.resident,
               "prefill_batch_capacity":args.batch,
+              "requested_exact_float_rows":os.environ.get("COLI_CUDA_BD_FLOAT_NR","4"),
+              "requested_exact_float_input":os.environ.get("COLI_CUDA_BD_FLOAT_X","shared"),
               "loops_override": args.loops or None,
               "engine_sha256": hashlib.sha256(args.engine.read_bytes()).hexdigest(), "cases": cases}
     args.out.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")

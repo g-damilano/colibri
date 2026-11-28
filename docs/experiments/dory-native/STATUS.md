@@ -85,13 +85,39 @@ its observed variation is noise, not a claimed improvement.
 
 CUPTI confirms no reported local allocation for the captured matrix kernels;
 the failed row8 candidate consumes large dynamic shared-input tiles (up to
-92288 bytes) and increases matrix-active time. The revision tests reading the
+92288 bytes) and increases matrix-active time. The revision tested reading the
 same multi-row FP32 inputs through cached global loads rather than staging
 them in shared memory (`COLI_CUDA_BD_FLOAT_X=global`), removing that shared-input
 allocation while keeping arithmetic/packed weights unchanged. Single-row
-decode remains the proven shared path. Defaults remain shared/4; revision
-compilation and qualification are active, not yet claimed passing.
-Installed Colibri remains untouched.
+decode remains the proven shared path.
+
+The locality revision also **fails the throughput hypothesis** despite passing
+all 24 independent NVIDIA depth/cache comparisons: shared/4 **84.4651** prompt
+tok/s, global/4 **62.4691**, global/8 **62.5474** (three rotating-order trace-free
+repetitions, same candidate binary). Both global paths regress about **26%**.
+`exact-float-input-v2.json`. Follow-up CUPTI confirms matrix-active time rises
+**540.218 → 793.302 ms** even though dynamic shared input allocation falls to
+zero; neither variant reports local allocation. This measures execution time,
+not cache-miss/DRAM traffic or occupancy. `exact-float-input-reprofile.json`.
+
+Both strict candidate builds pass 257 existing / 515 Dory checks. The rejected
+global8 candidate passes four-loop gateway and HTTP text/SSE/replay/cancellation/
+stop/EOS/completion tests including cleanup: `exact-float-input-api.json`.
+This cycle therefore adds **no retained inference speedup**. The original
+production `cuda_bd.cuh` is restored with **no Git diff**, leaving shared/4 and
+all previous resident/prefill gains intact. Slower optional kernels and knobs
+are not compiled into the retained engine.
+
+For reproducibility only, `exact-float-locality-candidate.patch` archives the
+experimental backend source; `git apply --check` succeeds without applying it.
+The trial runner requires its exact experimental header explicitly, preventing
+accidental benchmarking of ignored knobs against the unpatched source.
+This guard and the archive's clean applicability are verified. The collector's
+import-library output is now explicitly confined to the private build directory,
+with a strict rebuild checking that no linker side-product escapes it.
+Installed Colibri remains untouched. Matrix work is still dominant; these
+rejections do not establish overall diminishing returns or close the external
+reference/bandwidth, prefix reuse or broad-coverage gates.
 
 ### Device-timing / batched-prefill checkpoint (2026-11-28)
 

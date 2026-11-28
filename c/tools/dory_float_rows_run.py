@@ -3,6 +3,8 @@
 
 Oracle inputs are previous independently generated NVIDIA full-logit vectors
 for the documented 15-token sequence, not another native engine's output.
+Requires the archived experimental backend patch; production backends ignore
+these trial knobs and must not be presented as a row/locality comparison.
 """
 import argparse
 import hashlib
@@ -26,10 +28,15 @@ def main():
     p.add_argument("--oracle-vectors", type=Path, required=True)
     p.add_argument("--scratch", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--candidate-header", type=Path, required=True,
+                   help="Exact experimental cuda_bd.cuh used to compile the candidate DLL")
     p.add_argument("--input-mode", choices=("shared","global"), default="shared")
     p.add_argument("--compare-input-modes", action="store_true",
                    help="Compare default shared/4 with cached-global/4 and cached-global/8")
     args = p.parse_args()
+    header = args.candidate_header.read_text(encoding="utf-8")
+    if "COLI_CUDA_BD_FLOAT_NR" not in header or (args.compare_input_modes and "COLI_CUDA_BD_FLOAT_X" not in header):
+        p.error("candidate header lacks trial controls; apply the archived patch in a disposable build tree")
     args.scratch.mkdir(parents=True, exist_ok=False)
     with GGUFReader(str(args.model)) as reader:
         vocab = len(reader.metadata["tokenizer.ggml.tokens"])
@@ -103,7 +110,8 @@ def main():
     result.update(passed=True,model_sha256=digest(args.model),engine_sha256=digest(args.engine),
                   backend_sha256=digest(args.engine.parent/"coli_cuda.dll"),
                   harness_sha256=digest(args.harness),
-                  source_sha256={n:digest(Path(n)) for n in ["c/cuda_bd.cuh","c/tools/dory_float_rows_run.py"]},
+                  candidate_header_sha256=digest(args.candidate_header),
+                  source_sha256={n:digest(Path(n)) for n in ["c/tools/dory_float_rows_run.py"]},
                   interpretation="Same candidate binary/backend, rotating-order three-repetition tests; tracing/event timing disabled. Decode single-row arithmetic must be bitwise invariant. Throughput is internal full-logit forward or short-prompt prefill, not external-reference throughput or DRAM bandwidth.")
     save()
 

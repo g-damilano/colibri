@@ -1,0 +1,159 @@
+{
+  "passed": true,
+  "scope": "Semantic/API verification of slower, rejected archived global8 candidate; not a production promotion",
+  "loops": 4,
+  "prefill_batch_capacity": 8,
+  "requested_exact_float_rows": "8",
+  "requested_exact_float_input": "global",
+  "gateway_cases": [
+    {
+      "name": "first",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 42.14,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "different_prompt",
+      "text": " Paris. The capital",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 44.374,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 5,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "replay",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 44.515,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "cancel",
+      "text": "Hello",
+      "chunks": 1,
+      "stats": {
+        "cancelled": true
+      }
+    },
+    {
+      "name": "after_cancel",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 44.71,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "stop",
+      "text": "Hello",
+      "stats": {
+        "completion_tokens": 1,
+        "tokens_per_second": 32.05,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 19,
+        "length_limited": false
+      }
+    },
+    {
+      "name": "eos",
+      "text": "OK",
+      "stats": {
+        "completion_tokens": 2,
+        "tokens_per_second": 67.364,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 23,
+        "length_limited": false
+      }
+    }
+  ],
+  "http": {
+    "streamed_text": "Hello! How can",
+    "sse_chunks": 6,
+    "request_replay_exact": true,
+    "request_timings": [
+      {
+        "path": "/v1/chat/completions",
+        "seconds": 0.45554979995358735,
+        "stream": false
+      },
+      {
+        "path": "/v1/chat/completions",
+        "seconds": 0.42004320002160966,
+        "stream": true
+      },
+      {
+        "path": "/v1/chat/completions",
+        "seconds": 0.4230381000088528,
+        "stream": false
+      },
+      {
+        "path": "/v1/chat/completions",
+        "seconds": 0.39088329998776317,
+        "stream": false
+      },
+      {
+        "path": "/v1/completions",
+        "seconds": 0.20126629999140278,
+        "stream": false
+      }
+    ]
+  },
+  "text": "Hello! How can",
+  "stop_finish_reason": "stop",
+  "completion_text": " Paris. The capital",
+  "engine_sha256": "6acf2a839f4d423c2d7903a03eb072094bdf8c72e53c3729f904ccac56e97b31",
+  "candidate_backend_sha256": "810200c10a2d4b3828769624ba45dd372878cbfdbc5f8b258e6aae9de6807591",
+  "candidate_header_sha256": "d20e6002bf0711a6b182cf11535c98ec0749398017ab8cdc8378ae8de8b3bee0",
+  "candidate_build_checks": {
+    "dory-float-rows-v1": {
+      "existing_chain_passed": 257,
+      "dory_device_passed": 515,
+      "private_test_log_sha256": "26becde37398dc071ea608d891e5312a32df5d4e8c04f0d714cb664f536c9a67",
+      "private_build_log_sha256": "b10b85cf48d53c4ca794adf5db91045a1ea64a68842698e5d15c0bcaf1a40ad9"
+    },
+    "dory-float-input-v2": {
+      "existing_chain_passed": 257,
+      "dory_device_passed": 515,
+      "private_test_log_sha256": "84d221e0ee51b941023eb8e60fe584fb32c25570467ebbd9b84e76e1f954c43a",
+      "private_build_log_sha256": "709f6e5a9178f45efb446415d919b93aa38e631764204cd89066b3d50a4f41ce"
+    }
+  },
+  "private_api_log_sha256": {
+    "dory-float-input-v2-serving-command.log": "ef9f377e86300a40b55175232db216b7b6acb5862b85c987a271005de04a5629",
+    "dory-float-input-v2-http-command.log": "55df10639e14c284b1769cb346487f72b43725c62f9602e2973aa9e2c1c4fad3",
+    "dory-float-input-v2-http.log": "63572a4f9fd652f05ab824c381e79c901114673c2536dc766461e2f8fd9bdfba"
+  },
+  "production_kernel_git_diff_empty": true,
+  "installed_runtime_changed": false,
+  "selected_python_regressions": {
+    "tests": 34,
+    "skipped": 13,
+    "failures": 0
+  },
+  "activity_analyzer_tests_passed": 2
+}

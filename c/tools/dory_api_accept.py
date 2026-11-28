@@ -102,6 +102,8 @@ def main():
                 record = {"passed": not args.qualify_tools, "cuda": args.cuda, "health": health,
                           "resident": args.resident, "loops": 4 if args.qualify_tools else args.loops,
                           "prefill_batch_capacity":args.batch,
+                          "requested_exact_float_rows":os.environ.get("COLI_CUDA_BD_FLOAT_NR","4"),
+                          "requested_exact_float_input":os.environ.get("COLI_CUDA_BD_FLOAT_X","shared"),
                           "models": models, "non_streaming": plain,
                           "streamed_text": streamed, "sse_chunks": len(chunks),
                           "request_replay_exact": True, "stop_sequence": stopped,

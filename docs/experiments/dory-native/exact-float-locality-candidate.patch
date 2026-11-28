@@ -1,0 +1,120 @@
+diff --git a/c/cuda_bd.cuh b/c/cuda_bd.cuh
+index f7f807c5d4b40398c19f2b712b59ac7eba05bd20..d2199c39c6c5ff32680a6dd2644607166977e367 100644
+--- a/c/cuda_bd.cuh
++++ b/c/cuda_bd.cuh
+@@ -1585,7 +1585,7 @@ __global__ static void __launch_bounds__(256) bd_gemv_rows_i8_k(float *__restric
+ /* The float form for every block type (bdf_decode): x as floats in shared memory (float4s
+  * with gx4's padding), a warp a row, a 32-weight unit a lane, decoded once for the nr rows. */
+ __host__ __device__ inline size_t bd_gemv_f_smem(int I, int nr) { return (size_t)nr * (size_t)(bd_x4(I / 4) + 1) * 16; }
+-template <int NR>
++template <int NR, bool SHARED = true>
+ __global__ static void __launch_bounds__(256) bd_gemv_f_k(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
+         const bd_u32 *__restrict__ tab, int fmt, int I, int O, int rowWords, int S, int nr) {
+     COLI_PDL_WAIT();
+@@ -1593,8 +1593,13 @@ __global__ static void __launch_bounds__(256) bd_gemv_f_k(float *__restrict__ y,
+     int s0 = (int)blockIdx.y * nr, nrow = min(nr, S - s0);
+     int I4 = I / 4, XR = bd_x4(I4) + 1;
+     const float4 *x4 = reinterpret_cast<const float4 *>(x + (size_t)s0 * I);
+-    for (int k = threadIdx.x; k < nrow * I4; k += blockDim.x) { int r = k / I4, kk = k - r * I4; bd_smf[r * XR + bd_x4(kk)] = x4[(size_t)r * I4 + kk]; }
+-    __syncthreads();
++    if (SHARED) {
++        for (int k = threadIdx.x; k < nrow * I4; k += blockDim.x) { int r = k / I4, kk = k - r * I4; bd_smf[r * XR + bd_x4(kk)] = x4[(size_t)r * I4 + kk]; }
++        __syncthreads();
++    }
++    /* Identical FP32 values/arithmetic; alternative locality for multi-row
++     * workloads whose shared-input footprint limits resident blocks. */
++    #define BD_FLOAT_X(R,K) (SHARED ? bd_smf[(R) * XR + bd_x4(K)] : x4[(size_t)(R) * I4 + (K)])
+     int lane = threadIdx.x & 31, warp = threadIdx.x >> 5, units = I / 32;
+     for (int o = (int)blockIdx.x * 8 + warp; o < O; o += (int)gridDim.x * 8) {
+         const bd_u32 *Wr = W + (size_t)o * rowWords;
+@@ -1616,11 +1621,10 @@ __global__ static void __launch_bounds__(256) bd_gemv_f_k(float *__restrict__ y,
+                 }
+                 #pragma unroll
+                 for (int r = 0; r < NR; r++) if (r < nrow) {
+-                    const float4 *xr = bd_smf + r * XR;
+                     float a = 0.f;
+                     #pragma unroll
+                     for (int j4 = 0; j4 < 8; j4++) {
+-                        float4 p = xr[bd_x4(8 * u + j4)];
++                        float4 p = BD_FLOAT_X(r,8 * u + j4);
+                         a += wf[4 * j4] * p.x + wf[4 * j4 + 1] * p.y + wf[4 * j4 + 2] * p.z + wf[4 * j4 + 3] * p.w;
+                     }
+                     acc[r] += a;
+@@ -1631,11 +1635,10 @@ __global__ static void __launch_bounds__(256) bd_gemv_f_k(float *__restrict__ y,
+             bdf_decode(fmt, Wr, (bd_u32)u, tab, wv, sA, mA, sB, mB);
+             #pragma unroll
+             for (int r = 0; r < NR; r++) if (r < nrow) {
+-                const float4 *xr = bd_smf + r * XR;
+                 float a = 0.f, b = 0.f, xa = 0.f, xb = 0.f;
+                 #pragma unroll
+                 for (int j4 = 0; j4 < 4; j4++) {
+-                    float4 p = xr[bd_x4(8 * u + j4)], q = xr[bd_x4(8 * u + 4 + j4)];
++                    float4 p = BD_FLOAT_X(r,8 * u + j4), q = BD_FLOAT_X(r,8 * u + 4 + j4);
+                     a += (float)wv[4 * j4] * p.x + (float)wv[4 * j4 + 1] * p.y + (float)wv[4 * j4 + 2] * p.z + (float)wv[4 * j4 + 3] * p.w;
+                     b += (float)wv[16 + 4 * j4] * q.x + (float)wv[16 + 4 * j4 + 1] * q.y + (float)wv[16 + 4 * j4 + 2] * q.z + (float)wv[16 + 4 * j4 + 3] * q.w;
+                     xa += p.x + p.y + p.z + p.w; xb += q.x + q.y + q.z + q.w;
+@@ -1650,6 +1653,7 @@ __global__ static void __launch_bounds__(256) bd_gemv_f_k(float *__restrict__ y,
+             if (lane == 0) y[(size_t)(s0 + r) * O + o] = v;
+         }
+     }
++    #undef BD_FLOAT_X
+ }
+ 
+ /* BF16 rows (fmt 130) for a decode step's or a verify's rows: a warp a row, each lane eight weights
+@@ -1875,17 +1879,49 @@ static int bd_gemv_rows_i8_launch(float *y, const float *x, const bd_u32 *W, con
+ }
+ static int bd_gemv_f_launch(float *y, const float *x, const bd_u32 *W, const bd_u32 *tab, int fmt, int I, int O, int rowWords, int S,
+                             size_t smem_max, cudaStream_t st) {
+-    int nr = S < BD_GEMV_NR ? S : BD_GEMV_NR;
+-    while (nr > 1 && bd_gemv_f_smem(I, nr) > smem_max) nr--;
+-    size_t sm = bd_gemv_f_smem(I, nr);
++    /* Exact FP32 multi-row reuse experiment. No activation quantization or
++     * arithmetic change; unsupported settings reject rather than fall back.
++     * Shared-memory capacity still limits the actual rows on each device. */
++    static int configured = -1;
++    if (configured < 0) {
++        const char *e = getenv("COLI_CUDA_BD_FLOAT_NR");
++        configured = BD_GEMV_NR;
++        if (e) {
++            char *end = nullptr;
++            long n = strtol(e, &end, 10);
++            configured = *e && !*end && (n == 1 || n == 2 || n == 4 || n == 8) ? (int)n : 0;
++        }
++    }
++    if (!configured) return 0;
++    static int input_mode = -1;
++    if (input_mode < 0) {
++        const char *e = getenv("COLI_CUDA_BD_FLOAT_X");
++        input_mode = !e || !strcmp(e,"shared") ? 1 : !strcmp(e,"global") ? 0 : 2;
++    }
++    if (input_mode == 2) return 0;
++    int use_shared = S == 1 || input_mode == 1; /* decode stays the proven path */
++    int nr = S < configured ? S : configured;
++    while (use_shared && nr > 1 && bd_gemv_f_smem(I, nr) > smem_max) nr--;
++    size_t sm = use_shared ? bd_gemv_f_smem(I, nr) : 0;
+     if (sm > smem_max) return 0;
+     int bx = (O + 7) / 8;
+     if (bx > 4 * BD_GEMV_BLOCKS) bx = 4 * BD_GEMV_BLOCKS;
+     dim3 g((unsigned)bx, (unsigned)((S + nr - 1) / nr));
+-    if (nr > 1) {
+-        static unsigned raised;   /* past 48 KiB a kernel asks for it, once a device */
+-        bd_smem_raise((const void *)bd_gemv_f_k<BD_GEMV_NR>, sm, smem_max, &raised);
+-        coli_launch(bd_gemv_f_k<BD_GEMV_NR>, g, 256, sm, st, y, x, W, tab, fmt, I, O, rowWords, S, nr);
++    if (!use_shared) {
++        if (nr > BD_GEMV_NR)
++            coli_launch((bd_gemv_f_k<8,false>), g, 256, 0, st, y, x, W, tab, fmt, I, O, rowWords, S, nr);
++        else
++            coli_launch((bd_gemv_f_k<BD_GEMV_NR,false>), g, 256, 0, st, y, x, W, tab, fmt, I, O, rowWords, S, nr);
++    } else if (nr > 1) {
++        if (nr > BD_GEMV_NR) {
++            static unsigned raised8;
++            bd_smem_raise((const void *)bd_gemv_f_k<8>, sm, smem_max, &raised8);
++            coli_launch(bd_gemv_f_k<8>, g, 256, sm, st, y, x, W, tab, fmt, I, O, rowWords, S, nr);
++        } else {
++            static unsigned raised;   /* past 48 KiB a kernel asks for it, once a device */
++            bd_smem_raise((const void *)bd_gemv_f_k<BD_GEMV_NR>, sm, smem_max, &raised);
++            coli_launch(bd_gemv_f_k<BD_GEMV_NR>, g, 256, sm, st, y, x, W, tab, fmt, I, O, rowWords, S, nr);
++        }
+     } else {
+         static unsigned raised;
+         bd_smem_raise((const void *)bd_gemv_f_k<1>, sm, smem_max, &raised);

@@ -53,8 +53,9 @@ disabling warnings. The collector itself compiled under MSVC `/W3 /WX /MD`.
 
 ### Exact row-reuse candidate
 
-The measured matrix dominance motivates reusing decoded packed weights across
-more FP32 input rows in the existing `bd_gemv_f_k` kernel. Optional
+The measured matrix dominance motivated reusing decoded packed weights across
+more FP32 input rows in the existing `bd_gemv_f_k` kernel. In the archived
+candidate only, optional
 `COLI_CUDA_BD_FLOAT_NR=1|2|4|8` controls its maximum tile rows; actual rows remain
 bounded by the device's shared-memory limit. Invalid settings fail dispatch.
 The default is still 4 and single-row decode keeps the same kernel. GQ_EXACT
@@ -76,12 +77,51 @@ registers/thread, up to about 92–97 KB dynamic shared memory, and report zero
 local bytes/thread. This does not measure occupancy or spill traffic, but
 does not support a claim that observed local-memory allocation caused the loss.
 
-The next revision offers `COLI_CUDA_BD_FLOAT_X=global` for **multi-row only**:
+The next archived revision offered `COLI_CUDA_BD_FLOAT_X=global` for **multi-row only**:
 reuse identical FP32 global input values through the device caches without
 reserving/staging a shared-input tile. Decode remains the reference shared
 path; defaults stay shared/4. Packed decoding, float accumulation order and
 GQ_EXACT do not change. This tests shared-memory/locality tradeoffs rather than
-assuming more row reuse wins. Compilation and qualification remain active.
+assuming more row reuse wins.
+
+That revision builds warning-free, passes 257 unchanged / 515 Dory device
+checks and all 24 independent NVIDIA depth/cache comparisons, but is also
+**rejected** by timing-disabled rotating-order tests:
+
+| Multi-row input / maximum rows | Median prompt tok/s | Relative to shared/4 |
+|---|---:|---:|
+| Shared / 4 | 84.4651 | 1.0000 |
+| Cached global / 4 | 62.4691 | 0.7396 |
+| Cached global / 8 | 62.5474 | 0.7405 |
+
+`exact-float-input-v2.json`. Single-row decode remains bitwise invariant; its
+small timing variation is not a gain. Post-revision CUPTI matrix-active sum
+rises from 540.218 ms to 793.302 ms, while dynamic shared memory falls to zero
+and reported local bytes/thread stay zero. Merely removing shared-input traffic
+is not an optimization; this evidence does not identify cache misses, DRAM
+traffic or occupancy. `exact-float-input-reprofile.json`.
+
+The rejected global8 candidate passes actual four-loop gateway/HTTP text/SSE,
+replay/cancellation/recovery/stop/EOS/completions including cleanup:
+`exact-float-input-api.json`. Numerical and API success does not override the
+performance regression.
+
+**Retention decision:** restore the original `c/cuda_bd.cuh` exactly at the Git
+content level. No slower optional kernels, dispatch branches or environment
+knobs remain in the production kernel; shared/4 and earlier resident/prefill
+gains are preserved. No new inference speedup is claimed this cycle. The
+experimental source is retained only as
+`exact-float-locality-candidate.patch`, verified by `git apply --check`.
+Apply it only in a disposable build tree to reproduce the experiment; the trial
+runner now requires `--candidate-header` naming the actual patched source.
+The runner was checked to reject the restored, unpatched production header
+before model access or GPU execution. Initial MSVC collector linker side-products
+landed in the working directory; those own files were moved to private build
+storage. The build command now sets `/IMPLIB` explicitly, and a strict rebuild
+verified that both import library and export object stay under the private
+output directory. Neither side-product was published.
+Private binaries/raw traces remain outside Git, with hashes in structured
+evidence. Dominant matrix costs remain open, not a diminishing-return finding.
 
 ## Resident device intervals and prefill scheduling (2026-11-28)
 
