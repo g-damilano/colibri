@@ -29,6 +29,12 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+NR4 G1 input preparation now passes CPU checks:128 cases,124 expected
+launchable/four dispatch rejections, runtime/live rows1–4, both formats,
+S1–8/tails/adverse inputs;12 tests/19 subtests pass. This is not a device G1
+pass. Candidate stays isolated/default-off; GPU HOLD unchanged.
+See`nr4-g1-fixtures-plan.md`.
+
 User-reported Dory-load console window fixed in the installed gateway.
 Windows Dory alone now uses CREATE_NO_WINDOW while preserving process groups/
 pipes.45 tests/55 subtests pass; the installed real gateway plus a CPU console

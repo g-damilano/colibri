@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "scope": "CPU fixture construction/dispatch/integrity and existing compiler parser tests; not device correctness",
+  "command": "python -m pytest tests/test_dory_nr4_g1_fixtures.py tests/test_dory_packed_compiler_audit.py -q",
+  "summary": "12 passed, 19 subtests passed in 4.82s",
+  "exit_code": 0,
+  "source_lf_sha256": {
+    "c/tools/dory_nr4_g1_fixtures.py": "f190d2db445a7039452eb9441a0d278e8db2a26de271e3a918eb9f9664c14048",
+    "c/tests/test_dory_nr4_g1_fixtures.py": "0ca717dacf4561b0d79b8503a343f1750e193d55f9cc9f8bcbbe3a332dd6b400"
+  },
+  "gpu_runs": 0
+}

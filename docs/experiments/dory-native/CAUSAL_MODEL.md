@@ -6,6 +6,11 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+NR4 fixture preparation covers width-driven shared-budget transitions as well
+as synthetic caps: runtime nr2/3 still templateNR4; tails keep parent resources.
+CPU byte/dispatch checks pass128 cases, not device output parity.
+No prediction error/speedup inferred. See`nr4-g1-fixtures-plan.md`.
+
 NR4 conversion-cache compile discriminator now passes: payload conversions
 128→32 survive SASS allocation, raw registers76→78/79→80 but both remain in
 allocated80 bins; no spills or shared/feasible-CTA footprint loss. Default-off

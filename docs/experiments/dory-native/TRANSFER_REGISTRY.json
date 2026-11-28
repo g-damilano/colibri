@@ -75,7 +75,10 @@
     {"id":"E38","path":"docs/experiments/dory-native/dory-console-window-fix.md","kind":"installed_lifecycle_repair","scope":"User-reported Dory-load console; one installed source file, no shortcut/native/weights change"},
     {"id":"E39","path":"docs/experiments/dory-native/nr4-float-code-cache-compile-g0.json","kind":"isolated_compile_discriminator","scope":"Two strict builds;128->32 NR4 casts, allocated80/no spills/unchanged footprints; no GPU or performance proof"},
     {"id":"E40","path":"docs/experiments/dory-native/nr4-float-code-cache-compile-g0.md","kind":"compile_scope_and_G1_frontier","scope":"Default-off isolated candidate; bitwise G1 pending resource admission"},
-    {"id":"E41","path":"docs/experiments/dory-native/nr4-float-code-cache-compile-only.patch","kind":"exact_isolated_source_archive","scope":"Compile-only macro0/default reference and macro1 candidate; reverse-apply check passes; not main CUDA source"}
+    {"id":"E41","path":"docs/experiments/dory-native/nr4-float-code-cache-compile-only.patch","kind":"exact_isolated_source_archive","scope":"Compile-only macro0/default reference and macro1 candidate; reverse-apply check passes; not main CUDA source"},
+    {"id":"E42","path":"docs/experiments/dory-native/nr4-g1-fixtures-cpu.json","kind":"CPU_fixture_preparation","scope":"128 input cases,124 expected launches/four rejects; regenerated binary bytes; no device oracle"},
+    {"id":"E43","path":"docs/experiments/dory-native/nr4-g1-fixtures-tests.json","kind":"CPU_fixture_and_parser_tests","scope":"12 tests/19 subtests; geometry, finite input bits, corruption and qualification-claim rejection"},
+    {"id":"E44","path":"docs/experiments/dory-native/nr4-g1-fixtures-plan.md","kind":"conditional_G1_runner_contract","scope":"Float dispatch, artifact/ownership admission, full buffer bitwise checks; runner/device work pending"}
   ],
   "recipient_maps": [
     {
@@ -316,12 +319,12 @@
        "status":"isolated_default_off_compile_G0_passed_GPU_G1_pending",
        "dependencies":["actual packed113/114 multirow dispatch","unchanged signed code values and exact FP32 casts","original FP grouping/contraction/scales/unit/reduction","same compiler/ISA and resource feasibility"],
        "interactions":["NR4 template can execute fewer live rows","register allocation versus dynamic shared-memory occupancy","no decode gain predicted for NR1","compiler may rematerialize cached casts"],
-       "evidence":["E33","E34","E35","E39","E40","E41"],
+       "evidence":["E33","E34","E35","E39","E40","E41","E42","E43","E44"],
        "local_observation":"Compile candidate reduces NR4 payload casts128->32; raw registers78/80 but allocated80 unchanged, no spills/shared/CTA footprint loss. Default-off and enabledNR1 encoding controls pass. No GPU/parity/speedup proof.",
        "conditional_prior":{"direction":"unknown; less conversion work plausible but register/scheduling regression possible","range":"no numerical gain range assigned","interaction":"static96 duplicate conversions only at4live rows, not whole-model dynamic saving"},
        "reuse":"Inspect actual recipient allocated code before search; share only exact-code conversion recipe where geometry/formats/dispatch match.",
        "adaptation":"Do not apply to NR1, dense heads, other quantization equations or quantized activations by analogy. Keep recipient campaigns deferred.",
-       "minimal_matched_test_plan":"Compile discriminator complete; retain isolated candidate. Focused actual-DLL bitwise G1 formats113/114,nr2/3/4,S2-8/tails/alignment/ranges before full-model parity and any G2. GPU idle ownership admission still required.",
+       "minimal_matched_test_plan":"Compile discriminator and CPU fixture preparation complete.128 input cases, byte/dispatch tests pass; no CUDA oracle. Review identity-bound float-path runner and authorize exclusive ownership before focused bitwise device G1, then full-model parity before G2. See E44.",
        "negative_transfer_flags":["PTX_not_allocated_SASS","NR1_no_reuse","format_or_arithmetic_mismatch","live_float_cache_resource_cost","static_not_dynamic_count"],
        "prediction_error":null
      }

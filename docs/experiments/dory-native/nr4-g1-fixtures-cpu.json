@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "scope": "CPU input preparation only; no output oracle",
+  "manifest_sha256": "c20511c96c727c109097d5f352f124bf7f1edcc3326ba92d67daac5e278751e3",
+  "generator_lf_sha256": "f190d2db445a7039452eb9441a0d278e8db2a26de271e3a918eb9f9664c14048",
+  "provenance_lf_sha256": {
+    "c/cuda_bd.cuh": "391731beefafe40b17684eee2c4eeff976b90ffff9ff3d7bf2048487d4a4794d",
+    "docs/experiments/dory-native/nr4-float-code-cache-compile-g0.json": "5da45a2bfb1524f87b6ad213da97910c2116f5b609223ca4eb4e388a95fc68c4",
+    "docs/experiments/dory-native/nr4-float-code-cache-compile-only.patch": "39a56f2897e729660eb7001c8f03dc0675ccc5d9887f96328ebce5c003b27f05"
+  },
+  "cases": 128,
+  "launchable_cases": 124,
+  "rejected_dispatch_cases": 4,
+  "runtime_rows": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "live_rows": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "formats": [
+    113,
+    114
+  ],
+  "widths": [
+    256,
+    512,
+    768,
+    2560,
+    4096,
+    7168
+  ],
+  "patterns": [
+    "signed_zero",
+    "subnormal",
+    "cancellation",
+    "finite_range",
+    "mixed"
+  ],
+  "boundary_widths": [
+    5376,
+    5632,
+    7424,
+    7680,
+    11008,
+    11264,
+    22272,
+    22528
+  ],
+  "gpu_execution": "HOLD",
+  "gpu_runs": 0,
+  "device_correctness": "UNQUALIFIED",
+  "all_payloads_regenerated_and_byte_checked": true
+}

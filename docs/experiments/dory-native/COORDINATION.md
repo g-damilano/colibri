@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+NR4 CPU fixtures prepared/verified; exact corpus and future runner/admission
+contract in`nr4-g1-fixtures-plan.md`. No runner/GPU execution implemented.
+Device G1 remains HOLD pending owner-authorized exclusive idle ownership;
+do not launch installed models or competing device work for fixture validation.
+
 NR4 cache isolated compile G0 passes; exact patch/receipt archived in
 `nr4-float-code-cache-compile-*`. No GPU or candidate installation.
 Next candidate gate is focused actual-DLL bitwise G1 only after idle ownership

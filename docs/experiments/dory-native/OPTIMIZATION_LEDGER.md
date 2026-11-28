@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-NR4-FLOAT-CODES-G1-PREP-001: CPU fixture-only increment.128 deterministic
+cases,124 expected launches/four rejects; formats113/114,S1–8,nr1–4,tails,
+Q6 odd/even alignment and adverse finite inputs.12 tests/19 subtests pass.
+No golden CUDA outputs, GPU call, device correctness/performance qualification
+or installed change. Runner/authorized ownership still pending; NO_CHANGE.
+
 EXP-NR4-FLOAT-CODES-G0-001: two same-source strict CPU builds pass. Cache32
 unscaled exact casts for multirow packed113/114 only, compile-default off.
 Allocated casts128→32, no spills, registers stay allocated80, shared and

@@ -94,6 +94,11 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+NR4 G1 preparation complete:128 CPU fixtures, byte/dispatch/manifest tests
+pass; see`nr4-g1-fixtures-plan.md`. Next discriminator is reviewed device
+fixture runner + authorized ownership, then complete-buffer bitwise G1.
+No GPU correctness or timing credit is earned by input generation.
+
 NR4 exact float-code cache now passes the isolated compile discriminator:
 128→32 casts, unchanged allocated80/shared occupancy footprint and NR1/default
 encoding controls. See`nr4-float-code-cache-compile-g0.md`; candidate not

@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-G1-FIXTURES-CPU",
+      "path": "docs/experiments/dory-native/nr4-g1-fixtures-cpu.json",
+      "sha256": "594cca415363def20f32d4afe6bae5b25a2cd51b0aa0736086d9728898327ffa",
+      "lf_normalized_sha256": "a7c0025809240978a41538c10190d764c43c872f857f481b4e4191769dc17122",
+      "bytes": 1371,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-G1-PREP-001",
+      "interpretation": "128 CPU input cases regenerated and byte checked; no output oracle or device G1 pass."
+    },
+    {
+      "id": "EVD-NR4-G1-FIXTURES-TESTS",
+      "path": "docs/experiments/dory-native/nr4-g1-fixtures-tests.json",
+      "sha256": "b006a15721aabc77b01274c1a415e58a4cbdecba7433480b2f578537ebadbc20",
+      "lf_normalized_sha256": "5af6a6772ae83adbc219c432f63b193386d4fa2167cfe5cb940ffbd989e2d193",
+      "bytes": 599,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-G1-PREP-001",
+      "interpretation": "12 CPU tests/19 subtests; fixture geometry, integrity, controls and compiler parser. No CUDA calls."
+    },
+    {
+      "id": "EVD-NR4-G1-FIXTURES-PLAN",
+      "path": "docs/experiments/dory-native/nr4-g1-fixtures-plan.md",
+      "sha256": "cc2a013f69211729b94b0df30d867956080e9f3dbe0bc2623c2e1bd53b7af070",
+      "lf_normalized_sha256": "cc2a013f69211729b94b0df30d867956080e9f3dbe0bc2623c2e1bd53b7af070",
+      "bytes": 5899,
+      "procedural_passed": null,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-G1-PREP-001",
+      "interpretation": "Future runner/identity/ownership and bitwise G1 contract; GPU HOLD remains, runner not implemented."
+    },
+    {
       "id": "EVD-NR4-FLOAT-CODES-COMPILE-G0",
       "path": "docs/experiments/dory-native/nr4-float-code-cache-compile-g0.json",
       "sha256": "c678c9a24f6962b127595d22cb002d6da45fcd28d26e3fd24c317eaf30f93e6c",
