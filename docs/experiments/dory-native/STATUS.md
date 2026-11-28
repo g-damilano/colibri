@@ -2,6 +2,12 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
+Latest: ordered first-byte G0model passes27tests/86subtests. Actual native
+1000entry order/6hit-span traces/22complete IDcapacity pairs agree. Long
+5042949->5924eligible comparisons in model only,NOT speedup. No native
+filter/candidate/timing retry/production change. Next isolated native G1
+proposal,controls still deferred. E121/E122, `tokenizer-first-byte-model.md`.
+
 Latest: untimed tokenizer ownership attribution passes24tests/83subtests.
 Long:1053malloc/free pairs,51667cumulative requested bytes,40275peak live,
 zero retained scratch;5042949added-token memcmp calls (not time/traffic).

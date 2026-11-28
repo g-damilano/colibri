@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+First-byte G0model complete:2CPU native processes(export+baseline trace/
+scheduled-span bridge),22reference encodes+22span replays,27tests/86subtests.
+No GPU/timing/candidate or production change;48frozen files intact.
+Next isolated native correctness-only G1proposal,no control retry. E121/E122.
+
 Untimed tokenizer allocation attribution completed,2native observers/
 12encodes plus ownership-only selftests,0GPU/timing. Frozen48files intact.
 24tests/83subtests pass;next non-timing matcher applicability model only,

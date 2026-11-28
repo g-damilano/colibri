@@ -1,0 +1,50 @@
+{
+  "experiment_id": "EXP-CPU-TOKENIZE-FIRSTBYTE-G0-001",
+  "baseline_revision": "38257a6a7c30ed192f791ebb449bf592fdb5a5fc",
+  "passed": true,
+  "scope": "Untimed Python ordered first-byte G0 model,actual native baseline hit observer and scheduled-span replay,not native matcher implementation",
+  "test_command": "python -m pytest tests/test_dory_tokenizer_match_model.py tests/test_dory_tokenizer_baseline.py tests/test_dory_serving_boundary.py -q",
+  "test_summary": "27 passed, 86 subtests passed in 0.93s",
+  "frozen_release_identity_sha256": "4cd04c8ccdfdce3dd8e4e885daf7eba54fac14b63b7840c1aa085103579d8174",
+  "frozen_files_reverified": 48,
+  "private_root": "Temp/opencode/dory-tokenizer-match-model-v1",
+  "raw_receipt_sha256": "8b4bd72109448748f64a649dd1aeec8c6c460f70a76d2b4d07e910d517c57058",
+  "bridge_sha256": "ff3f43b67127e57c9ed8d72999388692f8072c7da638641d350bdd495411d20a",
+  "stdout_sha256": {
+    "table": "0779b89139382d4a04d19142fdd38933a83ba48f8056a3ce3e9c94d978636a7d",
+    "bridge": "7d5473d43a9b7f356f1cbc79c25ac9266330b15b2e3a60b9669a2b8d8b73b75f"
+  },
+  "source_sha256": {
+    "c/tests/dory_tokenizer_match_model.c": "c4cf5b9b4ef8301bffc4d8d725c35df0cf0846a2b3daacaa5bf6d0d0590d3668",
+    "c/tools/dory_tokenizer_match_model.py": "f458e0a012dada5fb33890965622fa8a8cf5271cd42ba04b4e6a0b1d94bbe8b3",
+    "c/tests/test_dory_tokenizer_match_model.py": "0e613d84f963353ac2756f36ad247668e2fa21e3dc589f8671a20da75099b106"
+  },
+  "native_order_entries": 1000,
+  "frozen_native_exact_hit_traces": 6,
+  "complete_native_projected_frozen_ID_capacity_pairs": 22,
+  "native_process_starts": 2,
+  "native_reference_encodes": 22,
+  "scheduled_span_replays": 22,
+  "exhaustive_small_alphabet_input_table_combinations": 381,
+  "additional_seeded_model_cases": 128,
+  "cases": [
+    {"id":"short","reference_comparisons":59949,"filtered_comparisons":5924,"reference_visits":60948,"filtered_visits":6913,"exact_segments":true},
+    {"id":"long","reference_comparisons":5042949,"filtered_comparisons":5924,"reference_visits":5043948,"filtered_visits":6913,"exact_segments":true},
+    {"id":"unicode","reference_comparisons":96949,"filtered_comparisons":5924,"reference_visits":97948,"filtered_visits":6913,"exact_segments":true},
+    {"id":"special","reference_comparisons":53922,"filtered_comparisons":9877,"reference_visits":54921,"filtered_visits":10866,"exact_segments":true},
+    {"id":"empty","reference_comparisons":0,"filtered_comparisons":0,"reference_visits":0,"filtered_visits":0,"exact_segments":true},
+    {"id":"boundary","reference_comparisons":56949,"filtered_comparisons":5924,"reference_visits":57948,"filtered_visits":6913,"exact_segments":true}
+  ],
+  "count_ratios_are_not_speedups": true,
+  "production_mutations": 0,
+  "native_matcher_candidate_implemented": false,
+  "timing_runs": 0,
+  "failed_timing_controls_retried": false,
+  "reference_controls_qualified": false,
+  "candidate_timing_allowed": false,
+  "GPU_runs": 0,
+  "model_inference": false,
+  "performance_qualified": false,
+  "promotion": false,
+  "decision": "UNTIMED_ORDERED_FIRST_BYTE_G0_PASS_ISOLATED_NATIVE_G1_PROPOSAL_NEXT_NO_CHANGE"
+}

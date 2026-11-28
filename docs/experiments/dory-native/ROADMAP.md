@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+EXP-CPU-TOKENIZE-FIRSTBYTE-G0-001: ordered model applicability passes,
+27tests/86subtests incl381exhaustive+128seeded modelcases and native frozen
+order/6traces/22capacity pairs. Next separately scoped isolated native
+correctness-only G1proposal with immutable selector build/storage/error
+contract;no engine/default patch or timing. Count reductions are not gains.
+CPUreference failures and NR4deferral unchanged. E121/E122.
+
 EXP-CPU-TOKENIZE-OWNERSHIP-001: untimed actual allocation/site ownership
 attribution passed24tests/83subtests. Long1053allocations/40275peak bytes,
 5042949added-token comparisons; no retained scratch. All6frozen vectors/site

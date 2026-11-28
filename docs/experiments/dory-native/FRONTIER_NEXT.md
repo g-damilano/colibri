@@ -1,5 +1,12 @@
 # Residual frontier: next minimum discriminators
 
+Current: ordered first-byte G0model passes actual native order/hits/spans/
+22complete IDcapacity pairs and adverse oracle cases,27tests/86subtests.
+Next separately declare isolated native G1selector ownership/build/storage/
+failure contract,then focused correctness only. No engine patch selected;
+candidate timing stays blocked by failed controls. E121/E122,
+`tokenizer-first-byte-model.md`. Operation-count reductions are not gains.
+
 Current non-timing priority after actual allocation attribution:
 H-ADDED-BYTE-FILTER ordered matching G0semantic model/adverse tests.
 Long1053allocations/40275peak scratch vs5042949added comparisons;added table

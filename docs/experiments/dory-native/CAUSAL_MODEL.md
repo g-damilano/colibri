@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+H-ADDED-BYTE-FILTER G0supported: necessary first-byte predicate with
+preserved native table order yields exact hits/spans and22native/projected/
+frozen IDcapacity pairs;adverse oracle tests pass. Long logical eligible
+comparisons5042949->5924,not a cost fraction/speedup. Actual native index/
+storage/lifetime/error paths unimplemented. Advance isolated G1proposal,
+not G2;noisecause,latency benefit and end-to-end fraction unknown. E121/E122.
+
 H-CPU-OWNERSHIP: source-predicted ephemeral scratch confirmed by untimed
 observer, zero live bytes after each frozen encode. Long1053alloc/free pairs,
 51667requested bytes,40275peak. Competing H-ADDED-BYTE-FILTER: actual raw-byte

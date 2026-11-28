@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-TOKENIZER-FIRST-BYTE-MODEL",
+      "path": "docs/experiments/dory-native/tokenizer-first-byte-model.md",
+      "sha256": "d0cf4f146e1b485b0167dbfd32ddf98b22e5311129c66dfeff0c72fbdc065f31",
+      "lf_normalized_sha256": "d0cf4f146e1b485b0167dbfd32ddf98b22e5311129c66dfeff0c72fbdc065f31",
+      "bytes": 9090,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-FIRSTBYTE-G0-001",
+      "interpretation": "Untimed ordered first-byte applicability model preserves actual native order/hits/spans/complete IDs;adversarial oracle tests pass. Long logical eligible comparisons5042949->5924 is not a speedup. No native filter/index,production/timing retry or GPU."
+    },
+    {
+      "id": "EVD-TOKENIZER-FIRST-BYTE-MODEL-RECEIPT",
+      "path": "docs/experiments/dory-native/tokenizer-first-byte-model-result.json",
+      "sha256": "891b8089d42359a4101ea9db4e619b59ba368ce7eb13473c49db176f25c90acb",
+      "lf_normalized_sha256": "891b8089d42359a4101ea9db4e619b59ba368ce7eb13473c49db176f25c90acb",
+      "bytes": 3136,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-FIRSTBYTE-G0-001",
+      "interpretation": "27tests/86subtests;381exhaustive+128seeded modelcases,1000native ordered entries/6trace matches/22complete capacitypairs.48frozen files and prior failed timing receipt unchanged. G0only;isolated native G1proposal next,performance unqualified."
+    },
+    {
       "id": "EVD-TOKENIZER-OWNERSHIP-ATTRIBUTION",
       "path": "docs/experiments/dory-native/tokenizer-ownership-attribution.md",
       "sha256": "2bc311f12be89f82a27d15d3a2822a0e14bccd9c60e6a3f60d645bebfb36c802",

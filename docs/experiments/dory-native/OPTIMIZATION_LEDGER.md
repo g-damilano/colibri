@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-CPU-TOKENIZE-FIRSTBYTE-G0-001: untimed Python ordered model+native
+baseline observer/span bridge passes27tests/86subtests.2native processes,
+22reference encodes/22scheduled span replays,6trace matches,1000actual
+ordered entries. No nativefilter/candidate/timing/production/GPU changes.
+Long logical comparisons5042949->5924 is not speedup. E121/E122.
+
 EXP-CPU-TOKENIZE-OWNERSHIP-001: new untimed native source-call observer,
 2fresh processes/12encodes,6complete frozen vectors/site counts agree across
 orders. 24tests/83subtests incl4negative ownership selftests (noencode).
