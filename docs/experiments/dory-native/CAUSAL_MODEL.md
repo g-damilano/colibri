@@ -155,8 +155,10 @@ versus greedy controls **−0.78% / −1.61%**. This does not establish a useful
 nucleus effect or persistent nucleus regression. Retain the default-off radix
 option for demonstrated full-sort value; do not spend more GPU time resolving
 sub-percent nucleus behavior before larger residual mechanisms.
-Consolidated source-frozen G5 at `1af3c5d5` is now running with timed GPU work
-paused. No defaults change on the basis of a partial suite.
+Consolidated source-frozen G5 at `1af3c5d5` passes3070 tests/4032 subtests,
+plus10 byte-identical fixture supplements/8 subtests.806 remaining skips and
+476 full-suite warnings stay explicit. Tracked source is unchanged.
+No defaults change without separate actual-default dispatch qualification.
 
 ### Residual model after combined G4
 
@@ -173,6 +175,18 @@ the cheap already-built grouped primitive gate. Grouping must beat the
 specialized serial path, not merely the old baseline. CUDA Graph feasibility
 requires buffer lifetime/dynamic KV parameter review; no graph speedup is
 assumed. Do not reopen rejected broad attention or row-sharing experiments.
+
+**Graph feasibility revision:** source inventory finds1936–2128 nodes/token
+and289–481 mutable nodes, depending on attention regimes. Embedding changes
+a weight-row pointer, not a kernel token scalar. Full graph replay therefore
+is not admitted as a cheap one-call fix. Source-feasible warmed capture still
+needs backend-owned node bindings, lifetimes and topology handling.
+`cuda-graph-feasibility-manifest.md` narrows any future gate to one14/16-node
+attention island with exact KV/hidden comparisons and measured update cost.
+Generate an independent source-only point→norm fusion assessment: this may
+remove fixed, non-position-dependent launches without hundreds of node updates,
+but only if original FP32 intermediates and256-thread FP64 reductions survive.
+No fusion implementation or gain is assumed from this new hypothesis.
 
 ## Admission and cancellation rules
 

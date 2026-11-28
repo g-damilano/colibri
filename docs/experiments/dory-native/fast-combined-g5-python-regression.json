@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "command": "python -m pytest tests -q",
+  "working_directory": "c",
+  "python_version": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+  "elapsed_seconds": 381.1330332999969,
+  "environment": {
+    "PYTHONUTF8": "1",
+    "CC": "supplied existing compiler; bin prepended to process-local PATH",
+    "cleared_in_child": [
+      "GQ_EXACT",
+      "DORY_CUDA_RESIDENT",
+      "DORY_ACTIVITY_DLL",
+      "DORY_ACTIVITY_OUT",
+      "COLI_CUDA_DORY_ATTN_FUSED",
+      "DORY_CUDA_WEIGHT_ARENA",
+      "COLI_CUDA_F32T",
+      "COLI_CUDA_BD_FLOAT_STATIC",
+      "COLI_CUDA_BD_FLOAT_SUMS",
+      "COLI_CUDA_BD_FLOAT_PACKED",
+      "COLI_CUDA_BD_FLOAT_PACKED_DECODE",
+      "DORY_CPU_SAMPLE_RADIX"
+    ]
+  },
+  "private_stdout_sha256": "15590518aad31b2ebaa3552f86c467c7969d37f7fa6f369cf7245ebcba3c6b24",
+  "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runner_sha256": "02464209b354a30362badfecf05d220bab39486815721e7928570c39800aab15",
+  "limitations": "Configured Windows Python regression; skips/warnings remain explicit. Native CUDA, independent logits, HTTP/cache and upstream/Linux gates are separate.",
+  "tests_passed": 3070,
+  "tests_skipped": 816,
+  "warnings": 476,
+  "subtests_passed": 4032,
+  "source_revision": "1af3c5d520790325569f32a3d5819bd95fb7194b",
+  "source_tree": "c4c4ea154920d4eba070e3370e1a11547846c081",
+  "tracked_source_unchanged": true
+}

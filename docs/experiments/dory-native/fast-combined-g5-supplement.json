@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 2.4981005000008736,
+  "tests": [
+    "test_backend_loader.py::XdnaDefaultBuildIndependenceTest::test_default_host_imports_neither_xrt_nor_helper",
+    "test_cuda_env.py::CudaStartupTest::test_cuda_one_cpu_only_binary_exits_with_rebuild_message",
+    "test_cuda_env.py::CudaStartupTest::test_cuda_zero_suppresses_all_cuda_output",
+    "test_cuda_env.py::CudaStartupTest::test_cuda_zero_with_gpu_env_fails_guard",
+    "test_gguf_c.py::GgufPathJoin::test_absolute_paths_are_kept",
+    "test_gguf_c.py::GgufPathJoin::test_relative_paths_join_the_directory",
+    "test_make_qwen36_qpack_snap.py::MakeQwen36QpackSnapTest::test_roundtrip_against_engine_loader",
+    "test_missing_tensor_diagnostics.py::MissingTensorDiagnosticsTest::test_missing_embed_explains_instead_of_naming",
+    "test_rans_repack.py::TestRansRepack::test_parity_c_python_refusal_classes",
+    "test_rans_repack.py::TestRansRepack::test_roundtrip_stamp_and_determinism"
+  ],
+  "test_sources_byte_identical_to_frozen_G5": true,
+  "test_source_sha256": {
+    "test_backend_loader.py": "e039a4fb477a38ba3f816144e060822527985377e98602b021399036a5a16736",
+    "test_cuda_env.py": "ff5b9c9658c0c1e47f2c0263300ac8f9cf5e37b6e69f1b9b2957e7126d93458a",
+    "test_gguf_c.py": "5c4a0228b1b03fe426b61dff23688f1dc09d031c61477312b502a07cfd5cc1ce",
+    "test_make_qwen36_qpack_snap.py": "8ff183cb956f308035761a7210383a18712ee737f9175a5f42dd9accef18a674",
+    "test_missing_tensor_diagnostics.py": "b6ce4420f3735e74fb89ab0e508244d6a0e5d8abd4c6de4d6a494f56f9c890ff",
+    "test_rans_repack.py": "ea521ea5700239bd66e579babe4d0aa163bcbf83263bdc502156f0f934de197c"
+  },
+  "scope": "Ten additional skips in fresh G5 worktree mapped against previous full run. Re-execute only these identical test sources using existing main-workspace CPU fixture executables; no model copies or build/runtime/security changes. This supplements, not replaces, frozen full regression.",
+  "private_stdout_sha256": "ffad607172de07f8c6bf20c16e64dd0229de6a9d97b7fc1ac867b4ea961210a3",
+  "fixture_executable_sha256": {
+    "c/colibri.exe": "70db0add794d974abe3c1a8dbc27d33041a2c4cb30e247cab91bfaad60728897",
+    "c/tests/test_gguf_c.exe": "558d5b6b55b7f14aac04ca03ede90c13e80409ff75e43b8640e3d80d4f1ff73c"
+  },
+  "tests_passed": 10,
+  "subtests_passed": 8,
+  "source_revision": "1af3c5d520790325569f32a3d5819bd95fb7194b"
+}

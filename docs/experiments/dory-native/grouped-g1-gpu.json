@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "build_exit_code": 0,
+  "source_sha256": "a9a7524047865908ebfc436fbf735d5f2a836adc4a6c1d57452fb40d0544a565",
+  "backend_sha256": "e3aaf897ef3e2aef08c992e7f2c13b8cd5e59ada20bef9ac671d988deb3abb30",
+  "build_seconds": 1.7532977999981085,
+  "private_build_stdout_sha256": "627ab432590326359a016d92c4b4959a948a10b7aa40e5476050ed7ba43be4b1",
+  "private_build_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "gate_exit_code": 0,
+  "gate_seconds": 2.4910754000011366,
+  "executable_sha256": "7b7af4bbf911e7e2ee144cb32d90ac7836a1c43c4d4174496cf4c74e7d0033fb",
+  "private_gate_stdout_sha256": "1cf4b0818753df2911c93585edbacc2995551e18d4c9d5bb328927cd6c214344",
+  "private_gate_stderr_sha256": "9834b41eb75944cf3cb4e60f543d85370bc653d376fcdd6be6b9a33729a46c44"
+}

@@ -56,26 +56,28 @@ may proceed concurrently.
 |---|---|---|
 | Legacy resource-aware half-shared row-sharing build + rotating screen | Completed/rejected | Strict build and numerical gates pass; prefill −9.05% same-build, decode +0.64% inconclusive |
 | Half-shared long-context G2 discrimination | Cancelled before admission | Decisive short-context prefill regression; no G3/G4/G5 expense |
-| Grouped projection candidate | G0 accepted; G1 isolated prototype in progress | Bounded by-value descriptors, original logical grids, unchanged dot tree; parent GPU gate pending |
+| Grouped projection candidate | Strict DLL/CPU ABI and12-case synthetic GPU G1 pass | Refreshed grouped-header host build, then minimal generic/grouped G2; packed-overlap attribution remains open |
 | Exact packed-word prefill decoder | G1–G5 pass; retained opt-in | Frozen full regression plus ten identified native-fixture supplements; no default promotion yet |
 | Packed decoder hardware counters | Completed/pass | Eight selected prefill launches, strict replay; instruction ratio0.522–0.598; diagnostics not throughput |
-| Serial packed-word decoder | G1–G4 pass; held-out depth2 both caches~+39%, invariant hashes | Integrated default off; consolidated G5 pending |
-| CPU radix sampler | TLS/oracles, native factorial/G4 and new-prompt reversed-pair confirmation pass; full-sort+43.11/+28.59% at short/long | Retain opt-in; no useful nucleus effect established; frozen G5 running |
+| Serial packed-word decoder | G1–G5 pass; held-out depth2 both caches~+39%, invariant hashes | Integrated default off; actual-default promotion is separate |
+| CPU radix sampler | TLS/oracles, native factorial/G4, new-prompt confirmation and frozen G5 pass; full-sort+43.11/+28.59% at short/long | Retain opt-in; no useful nucleus effect established |
 | Graph/device sampling/recurrent candidates | G0 only | Queue only after source-supported feasibility and bottleneck budget |
 
 Update states on actual completion, record artifact/source/config identities
 and preserve complete pairs. Decisive performance failure closes the candidate
 without expensive downstream API/regression work. No speculative GPU
 benchmark is allowed to overlap an existing queue item.
-Timed GPU queue is paused for consolidated CPU-heavy G5 at source-frozen
-`1af3c5d5` in `dory-fast-release-g5`, after completed serial G3, native
-factorial, independent radix confirmation and combined G4.
-Grouped backend build/CPU ABI passed; its GPU
-primitive gate remains queued. Prefill G5 ran in a frozen aa77b355 worktree,
+Consolidated CPU-heavy G5 completed at source-frozen `1af3c5d5` in
+`dory-fast-release-g5`;3070 full-suite passes plus10 verified supplemental
+fixture tests/4040 combined subtests,806 remaining skips.
+Grouped primitive GPU G1 passed; refreshed host compilation precedes minimal
+G2 (now the sole GPU family after successful refreshed host build).
+Point→norm fusion has a new disjoint source-only G0 report owner; no code or
+GPU admission. Prefill G5 ran in a frozen aa77b355 worktree,
 excluding concurrent sampler changes; its ten extra fresh-worktree fixture
 skips were identified and passed as targeted, byte-identical supplemental
 tests using existing CPU fixtures. No full regression is claimed for the
-newer serial/radix combined source yet.
+newer serial/radix source beyond that explicit consolidated revision.
 
 ## Engineering-time budget
 

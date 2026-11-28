@@ -32,11 +32,27 @@ with arena enabled.26 focused Python tests/four subtests pass.
 All new selectors remain **default off**. New-prompt balanced radix confirmation
 passes with full-sort **+43.11% / +28.59%** at short/long histories.
 Nucleus changes+0.51%/+1.12%, within the small-control-drift scale; no broad
-nucleus benefit is claimed. Consolidated source-frozen G5 is running at
+nucleus benefit is claimed. Consolidated source-frozen G5 passes at
 `1af3c5d520790325569f32a3d5819bd95fb7194b`, with timed GPU work paused.
 That increment is pushed and exact remote equality verified; publication
 audit:32 text blobs/556,057 bytes/no findings. Updated residuals and conditional
 next designs are in `CAUSAL_MODEL.md`; no convergence claim.
+
+Frozen combined G5 passes **3070 tests/4032 subtests**,816 skips/476 warnings
+in381.13s, with tracked source unchanged. The ten identified fixture-dependent
+skips were rerun against byte-identical tests and hash-verified existing CPU
+fixtures: **10 tests/8 subtests pass**. Combined unique totals are
+**3080 tests/4040 subtests**,806 remaining skips; native G3/G4 and sampler
+oracles remain separate evidence. No actual-default promotion is implied.
+
+The previously queued grouped-projection strict GPU harness now passes12
+synthetic cases (113/114/mixed,2/3/4 members, tails/capped grids, widths256–8192),
+bitwise guards, preflight/ABI and injected-error behavior. Its refreshed host
+profiler is being built against the grouped headers before a minimal G2
+screen. That old-decoder experiment can measure grouping plus format folding,
+**not** incremental value over serial packed decoding. Graph source analysis
+finds289–481 mutable nodes/token rather than a few cheap scalar updates;
+`cuda-graph-feasibility-manifest.md` proposes a bounded attention-island gate.
 
 ## Active strategy: reference-led parallel convergence
 
