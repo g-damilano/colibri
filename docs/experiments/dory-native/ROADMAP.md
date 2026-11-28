@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+E147 implements disabled M18 receipt verifier:artifact bytes/pair,observed
+ordinary-launch coverage,status-only faults,checked owned cleanup and full
+initialized-pair lease coverage.66tests/116subtests combined. Native evidence
+provenance absent=>HOLD,not native qualification. Next build/seal isolated
+native hook and checked cleanup seams before device admission/G1selection;
+no more fixture-only proof as substitute. NO_CHANGE/no candidate timing.
+
 E145/E146 resolve retained-image dependency evidence and seal PDL0-only
 correctness plan,not native execution. Four attention kernels lack waits;
 implicit predecessor trigger does not prove PDLvisibility per CUDA13.2.

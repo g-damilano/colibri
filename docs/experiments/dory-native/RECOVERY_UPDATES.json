@@ -5,6 +5,16 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-PREFIX-RESTORE-PREFLIGHT-QUALIFICATION",
+      "path": "docs/experiments/dory-native/prefix-restore-preflight-qualification.md",
+      "sha256": "8666de7d54ba5687b59efb9da0a8537694e01a487b366a8355db0c90effe17cc",
+      "lf_normalized_sha256": "8666de7d54ba5687b59efb9da0a8537694e01a487b366a8355db0c90effe17cc",
+      "bytes": 7387,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PREFIX-RESTORE-PREFLIGHT-001",
+      "interpretation": "E147/M18 partial disabled harness admission-layer implementation:pair/launch/fault/cleanup/initialized-lease schemas CPU-qualified,66tests/116subtests,18bindings. Actual preflight HOLD with6missing trusted native evidence classes;positive fixtures cannot release. Native harness NOTqualified,G1unselected;0native/GPU/timing/serving,NO_CHANGE. Prior failed offline/timing receipts and consumed claim unchanged."
+    },
+    {
       "id": "EVD-PREFIX-RESTORE-LAUNCH-AUDIT",
       "path": "docs/experiments/dory-native/prefix-restore-launch-audit.md",
       "sha256": "d72f19b8377d7bd6f8156c7d7ecec9e55950ec6bbb600ea9f8e9265e19a8eaba",

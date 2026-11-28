@@ -2,6 +2,12 @@
 
 Updated: 2026-11-29. Development branch: `feature/dory-native`.
 
+E147/M18 disabled preflight/receipt verifier CPU-qualified,66tests/116subtests
+combined;18bound files. Actual preflight HOLD:sealed workers/native hooks/
+fault seams/checked cleanup/provider lease missing. Positive fixtures cannot
+release. Native harness NOTqualified,G1unselected,0native/GPU/timing/serving.
+`prefix-restore-preflight-qualification.md`;NO_CHANGE.
+
 E145/E146 M18 offline matched-image audit:4attention kernels have no dependency
 waits,3copy kernels have PTXwait/SASSACQBULK. PDL1visibility proof insufficient;
 installed effective mode UNKNOWN,no runtime failure observed. Disabled native

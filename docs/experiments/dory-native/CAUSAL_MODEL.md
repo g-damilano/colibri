@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+E147:environment0 is not observed launch route;positive receipt syntax is
+not provenance. Disabled CPU verifier checks pair/nonce/stream/site/fault/
+cleanup/lease semantics but always leaves native release unavailable.
+Void-free/Jobzero do not prove checked device release;allocation-only is not
+initialized-pair admission.66tests/116subtests;real preflight6missing trusted
+evidence classes,HOLD/G1unselected,not a new performance result.
+
 E145/E146:matched installed-hash image attention PTX/SASS has0dependencywaits;
 copy kernels have1each(ACQBULK). No explicit launch_dependents in retainedPTX
 does not establish visibility:CUDA13.2requires secondary synchronization or

@@ -120,6 +120,12 @@ allocations. Neither establishes a uniform bandwidth or occupancy bottleneck.
 
 ## Pareto ranking: gain potential versus information/lifecycle cost
 
+E147/M18 disabled preflight verifier implemented/CPU-qualified,
+`prefix-restore-preflight-qualification.md`,66tests/116subtests.
+Native harness NOTqualified:next seal actual native hooks/build and checked
+cleanup seams,then qualify observations/provider lease before G1selection.
+Fixture receipt acceptance cannot release native work. NO_CHANGE;0GPU/timing.
+
 E145/E146 M18 exact-image audit+disabled native G1plan complete,
 `prefix-restore-launch-audit.md`. Prospective variant PDL0 on both paths;
 PDL1visibility proof insufficient,installed mode unobserved. Next qualify

@@ -35,6 +35,7 @@
     }
   },
   "evidence": [
+    {"id":"E147","path":"docs/experiments/dory-native/prefix-restore-preflight-qualification.md","kind":"partial_disabled_harness_preflight_CPU_qualification","scope":"66tests/116subtests,18bindings. Pair/launch/fault/cleanup/initialized-lease receipt semantics checked;positive fixtures do not prove provenance or release.6missing native evidence classes=>HOLD,native harness NOTqualified/G1unselected,0native/GPU/timing"},
     {"id":"E145","path":"docs/experiments/dory-native/prefix-restore-launch-audit.md","kind":"offline_matched_image_PTX_SASS_dependency_and_launch_scope","scope":"7kernels,15bindings;4attention waits absent,3copy waits ACQBULK. PDL1visibility insufficient,installed mode unobserved;2offline failures preserved,corrected reuse.58tests/90subtests combined,0backendloads/GPU/timing"},
     {"id":"E146","path":"docs/experiments/dory-native/prefix-selective-restore-g1-plan.json","kind":"disabled_PDL0_only_bounded_native_correctness_plan","scope":"72synthetic/8actualmodel cases,max16384paired tokenrows/4starts/600seconds. FullK/V/hidden/logits+metadata,bitwise/numerical/failure gates;harness/admission unqualified,G1unselected,no execution or timing"},
     {"id":"E144","path":"docs/experiments/dory-native/prefix-selective-restore-contract.md","kind":"source_writer_stream_and_disabled_selective_restore_contract","scope":"11bound files,24paired FIFOscenarios/96rounds;53tests/83subtests combined. Position is enqueue extent not retirement;zero/one/two-span layout+failure contract. Native launch/PDL ordering unresolved,G1unselected,0native/GPU/timing/serving"},
@@ -523,19 +524,20 @@
           {"path":"c/tools/dory_prefix_restore_g0.py","symbols":["spans","plan","source_contract","witness","slot_count","analyze","record"]},
           {"path":"c/tools/dory_prefix_restore_contract.py","symbols":["source_map","regions","QueueModel","scenarios","record"]},
           {"path":"c/tools/dory_prefix_restore_launch_audit.py","symbols":["symbols","analyze","validate_plan","run"]},
+          {"path":"c/tools/dory_prefix_restore_preflight.py","symbols":["paired_artifacts","launch_log","faults","cleanup","device_admission","audit_available","record"]},
           {"path":"c/cuda_chain.cu","symbols":["cc_begin","cc_submit","cc_finish","cc_read","cc_copy_regions"]},
           {"path":"c/backend_gpu_compat.h","symbols":["coli_launch","COLI_PDL_WAIT"]}
         ],
         "commit_anchor":"998b5edd8e568c125f84832c6abfc8da46337a98",
-        "status":"offline_exact_image_audited_disabled_PDL0_G1plan_sealed_harness_admission_HOLD",
+        "status":"disabled_preflight_CPU_qualified_native_hooks_build_cleanup_provider_provenance_HOLD",
         "dependencies":["valid identity-matched exclusively owned checkpoint","committed position covers every scheduled ring write","same physical modulo and snapshot head pitch","native stream ordering/error proof before candidate admission"],
         "interactions":["last_loop alias writers","multirow prefill position advancement","partial failure/cancel/repeated restore","hidden/logits must still restore","two-span region overhead","snapshot/reservation unchanged"],
-        "evidence":["E139","E140","E143","E144","E145","E146"],
-        "local_observation":"E143/E144 logical/source contract passes. E145 exact-hash image has no attention dependency waits,copy waits lower to ACQBULK. PDL1proof insufficient,installed effective mode unknown. E146 disabled G1plan pins PDL0,72synthetic/8actualmodel cases.58tests/90subtests combined;no native candidate/traffic/latency qualification.",
+        "evidence":["E139","E140","E143","E144","E145","E146","E147"],
+        "local_observation":"E143-E146 logical/source/offline plan evidence retained,PDL1excluded. E147 disabled receipt verifier CPU-qualified:66tests/116subtests,18bindings. Actual preflight6missing trusted native evidence classes,HOLD. Positive schemas do not qualify native hooks/cleanup/provider;no native candidate/traffic/latency qualification.",
         "conditional_prior":{"direction":"possibly less valid-hit ring restore work,not reclamation or assumed latency gain","range":"workload frequency/latency effect unknown","interaction":"synchronization/region overhead and stream ownership remain;after fullturn no byte reduction"},
         "reuse":"Circular write-set/saved-row intersection and whole-buffer counterexamples,not an eviction or implemented copy optimization.",
         "adaptation":"Prove recipient saved physical layout,all writers,position publication,aliasing and stream/event lifetime;never transplant Dory byte totals.",
-        "minimal_matched_test_plan":"E145/E146 exact retained-image audit and disabled PDL0-only plan complete. Before G1selection qualify sealed harness,actual loaded pair,ordinary-launch receipt,error seams,cleanup and memory/device admission. Full K/V/hidden/logits+metadata across bounded batching/repeat/resave/resize/cancel/faults;do not synchronize away pending-order tests. PDL1excluded;no timing without valid independent controls,closed designs/recipient campaigns stay closed.",
+        "minimal_matched_test_plan":"E147 disabled receipt verifier CPU-qualified,not native harness. Next implement/seal native hook/build and checked cleanup seams;qualify actual loaded pair/ordinary launches/status-only faults/provider lease before G1selection. Positive JSON is not provenance. Preserve E146 bounds/full K/V/hidden/logits/failure gates and pending ordering. PDL1excluded;no timing without valid independent controls,closed designs/recipient campaigns stay closed.",
         "negative_transfer_flags":["position_may_miss_pending_or_failed_writes","snapshot_layout_mismatch","async_restore_ordering","hidden_restore_not_optional","copy_counts_not_latency","not_reclamation","fullturn_no_reduction"],
         "prediction_error":null
       }
