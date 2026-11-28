@@ -5,6 +5,16 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-PREFIX-RESTORE-NATIVE-HOOKS",
+      "path": "docs/experiments/dory-native/prefix-restore-native-hooks.md",
+      "sha256": "dcb9e1a00b1255de347134cb3d32b998cf458a1a1aa41ab73530ba05182eceec",
+      "lf_normalized_sha256": "dcb9e1a00b1255de347134cb3d32b998cf458a1a1aa41ab73530ba05182eceec",
+      "bytes": 7152,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PREFIX-RESTORE-NATIVE-HOOKS-001",
+      "interpretation": "E148/M18 native instrumentation header/private PDL0+checkedfree overlays implemented/sealed;108CPU fake-API assertions,14launch events,8status seams,3cleanup failure stages.68tests/116subtests combined. CUDAoverlays uncompiled/unexecuted,newimage correctly fails oldbackendpin;paired-reference seal/controller/fault wiring/cleanup/device admission HOLD,G1unselected. NO_CHANGE/no timing;prior negative receipts/claim unchanged."
+    },
+    {
       "id": "EVD-PREFIX-RESTORE-PREFLIGHT-QUALIFICATION",
       "path": "docs/experiments/dory-native/prefix-restore-preflight-qualification.md",
       "sha256": "8666de7d54ba5687b59efb9da0a8537694e01a487b366a8355db0c90effe17cc",

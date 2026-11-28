@@ -120,6 +120,13 @@ allocations. Neither establishes a uniform bandwidth or occupancy bottleneck.
 
 ## Pareto ranking: gain potential versus information/lifecycle cost
 
+E148/M18 isolated native hook source+backend overlays sealed/CPU-exercised:
+108assertions,68tests/116subtests. CUDAbuild/integration still HOLD.
+Next settle instrumented paired-reference seal/controller envelope/process
+budget/fault wiring,then compile/inspect instrumentation-only build before
+device admission. Old backendpin intentionally unchanged;E146disabled.
+NO_CHANGE/no candidate timing. `prefix-restore-native-hooks.md`.
+
 E147/M18 disabled preflight verifier implemented/CPU-qualified,
 `prefix-restore-preflight-qualification.md`,66tests/116subtests.
 Native harness NOTqualified:next seal actual native hooks/build and checked

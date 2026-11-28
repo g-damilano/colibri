@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+E148 advances from receipt schemas to native hook code:ordinary-only launch
+wrappers,status seams and checked set/sync/free shortcircuit.108CPU assertions
+pass but CUDAexecution unobserved. Instrumentation changes backend identity,
+so oldDLLpin must reject;new pairing/provenance seal needed before admission.
+Rawhook events are not initialized/loaded-module receipts. No performance gain.
+
 E147:environment0 is not observed launch route;positive receipt syntax is
 not provenance. Disabled CPU verifier checks pair/nonce/stream/site/fault/
 cleanup/lease semantics but always leaves native release unavailable.

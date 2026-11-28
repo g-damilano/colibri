@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+E148 implements/seals isolated PDL0 native hooks+checked-cleanup overlays.
+108CPU assertions/68tests+116subtests pass,not CUDAqualification. Newbackend
+hash cannot satisfy oldDLLpin:next review instrumented paired-reference/
+controller envelope/processbudget/fault wiring,then compile/inspect sealed
+instrumentation-only backend before device admission. E146disabled,
+G1unselected,NO_CHANGE,no candidate timing.
+
 E147 implements disabled M18 receipt verifier:artifact bytes/pair,observed
 ordinary-launch coverage,status-only faults,checked owned cleanup and full
 initialized-pair lease coverage.66tests/116subtests combined. Native evidence

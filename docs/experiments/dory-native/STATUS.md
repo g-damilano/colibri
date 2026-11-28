@@ -2,6 +2,13 @@
 
 Updated: 2026-11-29. Development branch: `feature/dory-native`.
 
+E148/M18 native hook header+private backend overlays implemented/sealed;
+108CPU fake-API checks,14launch events,8status seams,3cleanup failure stages.
+68tests/116subtests combined. CUDAoverlays NOTcompiled/executed;newimage would
+fail prior backendpin,do not relax. Native pairing/controller/fault wiring/
+cleanup/device admission HOLD,G1unselected/NO_CHANGE.
+`prefix-restore-native-hooks.md`.
+
 E147/M18 disabled preflight/receipt verifier CPU-qualified,66tests/116subtests
 combined;18bound files. Actual preflight HOLD:sealed workers/native hooks/
 fault seams/checked cleanup/provider lease missing. Positive fixtures cannot
