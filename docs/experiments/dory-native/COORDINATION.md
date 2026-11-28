@@ -50,8 +50,10 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 **Current ownership:** the user-authorized installed experimental desktop is
 active with four-loop Dory on CUDA after successful installed verification.
 Do not overlap private GPU benchmarks with that user-facing runtime.
-QNS actual-DLL/full-model G1 and further default-selector qualification remain
-queued, not deployed. Pause/restart the normal API only with an idle/ownership
+QNS actual-DLL/full-model G1 passes; initial G2 remains exploratory and QNS
+G3–G5 are deferred, not deployed. Idle normal desktop CPU/GPU handoff completed
+and the original loops4 CUDA runtime plus real API inference were reverified.
+Further default-selector qualification remains queued. Pause/restart only with an idle/ownership
 check and preservation of the user's work. CPU source research remains separate.
 The QNS integrated backend and refreshed host are already strictly built;
 CPU current/null/old-table ABI mocks pass (`q-norm-scale-integration-build.json`).

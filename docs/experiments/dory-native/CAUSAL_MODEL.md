@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Latest QNS update: integrated G1 is bitwise at all eight tested short/wrapped
+depth/cache pairs. Initial balanced G2 observes+0.37%/+1.83%, not an accepted
+effect: weak replication plus monitor stop/coverage caveat. Removing96
+launches/token does not imply proportional wall-time savings. Retain NO_CHANGE;
+defer broader qualification pending decision-relevant clean exclusive timing.
+See`q-norm-scale-integrated-decision.md`. No evidence for broad gated fusion.
+
 Teacher-forced forward is not sampled serving:
 
 `turn = prompt/template + prefill + repeated(forward + sampling + transport)`.

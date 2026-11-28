@@ -2,6 +2,12 @@
 
 ## Governing scope
 
+**Latest post-snapshot result:** QNS integrated G1 passes; small initial G2
+remains exploratory and does not justify promotion. NO_CHANGE retained,
+G3–G5 deferred. See`q-norm-scale-integrated-decision.md` for monitor failure
+adjudication, preservation and decision-relevant reopen rules. Dominant packed
+matrix residuals and real-serving/matched-reference ceilings remain open.
+
 **Subsequent authorized deployment:** the user requested application of retained
 advances to the existing experimental install. `installed-advancements-*`
 receipts record the dedicated Dory runtime, original-file preservation,

@@ -2,6 +2,15 @@
 
 ## Policy and evidence
 
+Latest EXP-QNS-001 increment: actual-chain and integrated full-model G1 pass
+with bitwise off/on vectors; initial balanced G2 is exploratory only
+(short+0.37%, long+1.83%; monitor stop/coverage limitation). Decision:
+NO_CHANGE in production, preserve candidate, defer G3–G5 and low-value sweeps.
+Prediction0–3% remains plausible, not confirmed. Exact identities, invalid
+monitor interpretation, preservation and reopen rules:
+`q-norm-scale-integrated-decision.md`. Installed qualified engine restored and
+real API inference passes. No candidate deployment or recipient experiment.
+
 Strategy revised 2026-11-28: optimize verified end-to-end improvement per unit
 of engineering time. No additional kernel development until the initial
 reference-source review is complete. Local Inkling and external recurrent

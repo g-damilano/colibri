@@ -15,7 +15,7 @@
     "radix": "qualified_opt_in_default_off",
     "grouped": "rejected_G2_isolated",
     "graphs": "deferred_source_feasibility_only",
-    "q_norm_scale": "standalone_280_bitwise_24_invalid_passed; isolated_integrated_source_returned_unbuilt",
+    "q_norm_scale": "actual_DLL_and_full_model_G1_passed; G2_exploratory_monitor_coverage_caveat; NO_CHANGE_G3_G5_deferred_not_main",
     "default_packed_candidate": "parent reports separate-worktree build running; not main and not qualified here"
   },
   "prior_policy": {
@@ -53,7 +53,9 @@
     {"id":"E16","path":"docs/experiments/dory-native/recurrent-cache-candidate-g0.md","kind":"pinned_source_review","pins":{"vllm_rlt":"4821d47cec92aa1d7d2ec4be5f589d19b2794ae3"},"scope":"Dory/Ouro prepared recurrence, live slots, prefix rejection and rollback guards"},
     {"id":"E17","path":"docs/experiments/dory-native/inventory.json","kind":"checkpoint_metadata","checkpoint_sha256":"96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0","scope":"D2560/F7168/H16/KV4/hd256,72 physical sublayers,16/40/16 boundaries/core,4 loops,window1024"},
     {"id":"E18","path":"docs/experiments/dory-native/OPTIMIZATION_LEDGER.md","kind":"decision_index","scope":"Rejected sum-cache/global-row/unbounded-attention/half-shared trials and progressive evidence"},
-    {"id":"E19","path":"docs/experiments/dory-native/SEQUENTIAL_DOE.md","kind":"existing_plan","scope":"Parent-owned DoE process reference, not authority to run recipients"}
+    {"id":"E19","path":"docs/experiments/dory-native/SEQUENTIAL_DOE.md","kind":"existing_plan","scope":"Parent-owned DoE process reference, not authority to run recipients"},
+    {"id":"E20","path":"docs/experiments/dory-native/q-norm-scale-integrated-g1-g2.json","kind":"integrated_G1_and_exploratory_G2","scope":"Actual-DLL and full-model G1 pass; timing_environment_valid=false remains unmodified; not performance acceptance"},
+    {"id":"E21","path":"docs/experiments/dory-native/q-norm-scale-integrated-decision.md","kind":"decision_and_monitor_adjudication","scope":"NO_CHANGE; stop control explains exit-code flag but incomplete coverage remains; installed runtime restored"}
   ],
   "recipient_maps": [
     {
@@ -162,15 +164,15 @@
       "id":"M05","name":"Q norm then scale epilogue","layer":"Dory_arithmetic_specific_on_shared_chain_infrastructure","owner":"parent and isolated QNS workstream",
       "sources":[{"path":"c/dory_cuda_kernels.cuh","symbols":["dory_cuda_norm_kernel","dory_cuda_sum","dory_cuda_inverse_norm"]},{"path":"c/dory_cuda_attention.cuh","symbols":["dory_point_kernel"]},{"path":"c/dory_cuda_resident.h","symbols":["dory_device_forward_rows"]}],
       "commit_anchor":"1af3c5d520790325569f32a3d5819bd95fb7194b",
-      "status":"standalone_G1_passed_isolated_integration_unbuilt_not_main",
+       "status":"integrated_G1_passed_G2_exploratory_NO_CHANGE_not_main",
       "dependencies":["unchanged256-thread FP64 sum tree","FP32 squares and distinct rounded multiplies","scale after norm","contiguous token/head/column mapping","optional ABI capability and explicit failure statuses"],
       "interactions":["one removed launch per virtual attention layer per batch","M10 node count changes","generic cc_norm recipients have different equations"],
-      "evidence":["E08","E09"],"local_observation":"280 bitwise+24 invalid primitive cases; no integration or throughput result",
+       "evidence":["E08","E09","E20","E21"],"local_observation":"Actual DLL280 cases/24 invalid/1878978 checks; eight complete-vector short/wrapped depth/cache pairs bitwise;16 NVIDIA checks. Initial G2+0.37%/+1.83% exploratory only: weak replication and monitor stop/coverage caveat.",
       "conditional_prior":{"direction":"small positive launch/IO reduction plausible for Dory; recipient arithmetic eligibility unestablished","range":"unknown including overhead/regression; no gain percentage assigned","interaction":"kernel launch count is not chain-op count; only fixed norm/point fraction affected"},
-      "reuse":"Qualified primitive body/oracle and shape/alias preflight as recipe; actual ABI translation unit still needs proof.",
+       "reuse":"Primitive oracle, actual ABI translation-unit and full-model G1 controls reusable as recipes; no recipient performance proof.",
       "adaptation":"No direct Inkling/Qwen routing; establish exact target normalization tree and post-norm scale location first.",
-      "minimal_matched_test_plan":"Parent-only pending actual-DLL ABI/legacy-tail/status and280 full-buffer cases, then Dory same-build full-model off/on at both caches/depths/boundaries before timing. No recipient plan admitted.",
-      "negative_transfer_flags":["generic_norm_not_Dory","stale_host_or_DLL","standalone_not_integration","unbuilt"],
+       "minimal_matched_test_plan":"Dory G1 complete; defer G3-G5. Reopen balanced longer-ROI exclusive timing only if resolving1-2% is decision-relevant, then held-out confirmation. No recipient campaign admitted.",
+       "negative_transfer_flags":["generic_norm_not_Dory","stale_host_or_DLL","launch_count_not_walltime","weak_small_effect_evidence","timing_monitor_coverage"],
       "prediction_error":null
     },
     {

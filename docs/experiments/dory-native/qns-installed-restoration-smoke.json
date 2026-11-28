@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "Post-QNS-handoff real installed API inference; no model/tier changes",
+  "model": "dory-4b-q5_k_m-loops4",
+  "completion_tokens": 2,
+  "finish_reason": "stop",
+  "private_content_sha256": "bb8d9ded4aa167716b5d51b33233617e2f101da8847050804016619e35ab8475",
+  "health": "ok",
+  "active": 0,
+  "queued": 0
+}

@@ -29,6 +29,15 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+QNS actual-DLL/full-model G1 now passes:280 cases/24 invalid/
+1,878,978 checks; eight short/wrapped off/on full-model pairs and all eight
+prefill vectors are bitwise equal, with16 independent numerical checks.
+Initial two-pair G2 observes+0.37% short/+1.83% long, but monitor termination/
+coverage limitations and weak small-effect evidence prevent acceptance.
+**NO_CHANGE retained; QNS stays isolated, G3–G5 deferred.** Installed loops4
+CUDA configuration/backend restored, followed by successful real API inference.
+See`q-norm-scale-integrated-decision.md`; procedural pass is not promotion.
+
 Remote `aa77b3557c1c7b5f3b4b23efa8c5bc09d998db05` equality is explicitly
 reconfirmed. Frozen packed-prefill G5 passes3065 tests/4032 subtests;
 ten fixture-dependent skips pass separately against byte-identical tests,

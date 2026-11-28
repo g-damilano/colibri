@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "controls": [
+    {
+      "mode": "bounded",
+      "exit_code": 0,
+      "stdout": [
+        {
+          "statuses": [
+            0
+          ],
+          "maximum_percent": 0,
+          "count": 16
+        }
+      ],
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "mode": "planned_break",
+      "exit_code": 1,
+      "stdout": [
+        {
+          "statuses": [
+            0
+          ],
+          "maximum_percent": 0,
+          "count": 16
+        }
+      ],
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "Monitoring termination semantics only; no inference, timing rerun or candidate change."
+}

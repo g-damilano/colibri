@@ -19,8 +19,11 @@ matched plans are in [TRANSFER_REGISTRY.json](TRANSFER_REGISTRY.json).
   main source or completed evidence.
 - Q-norm→scale standalone: **280 complete-buffer bitwise + 24 invalid cases,
   1,874,472 checks passed** (`q-norm-scale-g1-gpu.json`). Optional-ABI integrated
-  source has just returned in isolation (`q-norm-scale-integration-g1.md`);
-  **not built**, not full-model/performance qualified, not enabled in main.
+  source subsequently built and passed actual-DLL/full-model G1:
+  1,878,978 actual-chain checks and eight short/wrapped bitwise pairs.
+  Initial G2+0.37%/+1.83% is exploratory, not performance acceptance;
+  NO_CHANGE retained, G3–G5 deferred. Not enabled in main or installed.
+  See`q-norm-scale-integrated-decision.md` for timing/monitor limitations.
 - No recipient inference, compilation, benchmarks, GPU runs or downloads were
   performed for this landscape. Reference review is reused, not restarted.
 

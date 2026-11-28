@@ -5,6 +5,56 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-QNS-INTEGRATED-G1-G2",
+      "path": "docs/experiments/dory-native/q-norm-scale-integrated-g1-g2.json",
+      "sha256": "5737e1ab4b1fdd86bede1889726013aecdbd61bcab4e42ee93fe78b870844268",
+      "lf_normalized_sha256": "1f7862ebb8c192045a67e850a1f39ffcf8beab76cdf223c1a51c3345d750ed0c",
+      "bytes": 104747,
+      "procedural_passed": true,
+      "experiment_id": "EXP-QNS-001",
+      "interpretation": "G1 passes; exploratory G2 only, original timing_environment_valid=false preserved. No promotion or convergence."
+    },
+    {
+      "id": "EVD-QNS-MONITOR-CONTROL",
+      "path": "docs/experiments/dory-native/qns-monitor-stop-control.json",
+      "sha256": "b72338176127504159b9b330ef122037d2006dc4904e0021f62e7b8dd70887b9",
+      "lf_normalized_sha256": "59a46d382a9a7292b670230631d2f05cd252fa21578a5fcba8f444ac1331ee89",
+      "bytes": 838,
+      "procedural_passed": true,
+      "experiment_id": "EXP-QNS-001",
+      "interpretation": "Planned PowerShell pipeline break returns1 with valid samples; explains stop flag, not retroactive full timing certification."
+    },
+    {
+      "id": "EVD-QNS-RESTORATION",
+      "path": "docs/experiments/dory-native/qns-installed-restoration-smoke.json",
+      "sha256": "1e67acbfb99bf54f5ebba7b3f6112f883a2f612435e2c62857faee1b570b2a13",
+      "lf_normalized_sha256": "483dbf34f127c2020fe02b9ff1d2da5642418ada11ce67e9cbdab35845371810",
+      "bytes": 348,
+      "procedural_passed": true,
+      "experiment_id": "EXP-QNS-001",
+      "interpretation": "Real API inference after installed loops4 CUDA restoration, not a throughput benchmark."
+    },
+    {
+      "id": "EVD-QNS-INDEPENDENT-REVIEW",
+      "path": "docs/experiments/dory-native/q-norm-scale-independent-review.md",
+      "sha256": "51d11bd02a1c6764b1e34071efaef9f858c5519f757f184228491a692087df7c",
+      "lf_normalized_sha256": "51d11bd02a1c6764b1e34071efaef9f858c5519f757f184228491a692087df7c",
+      "bytes": 3082,
+      "procedural_passed": null,
+      "experiment_id": "EXP-QNS-001",
+      "interpretation": "Separate-context source review, not independent execution or assurance-round credit."
+    },
+    {
+      "id": "EVD-QNS-DECISION",
+      "path": "docs/experiments/dory-native/q-norm-scale-integrated-decision.md",
+      "sha256": "4fcecc16d0f7c4074b45702c6060566cc5719da2c10a20f79c6c008c80fe308c",
+      "lf_normalized_sha256": "4fcecc16d0f7c4074b45702c6060566cc5719da2c10a20f79c6c008c80fe308c",
+      "bytes": 5492,
+      "procedural_passed": null,
+      "experiment_id": "EXP-QNS-001",
+      "interpretation": "NO_CHANGE retained; G3-G5 deferred with explicit reopen criteria and transfer limits."
+    },
+    {
       "id": "EVD-8b566749568f",
       "path": "docs/experiments/dory-native/installed-advancements-deployment.json",
       "sha256": "bd2ceaa9c2b1dcfdedf0610951d7cd438e8a8d1842b06570306a8fb43b1944bd",
