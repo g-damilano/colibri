@@ -6,6 +6,11 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+H-CPU-TOKENIZE instrumentation feasibility now supported by synthetic native
+clock/encoder and actual Windows Job failure tests (44tests/111subtests).
+This does not measure encoder cost or qualify actual QPC/desktop stability.
+Real image remains unrun; independent reference-only controls are next.
+
 H-CPU-TOKENIZE now has untimed identity-matched baseline vectors:actual
 serving tokenizer c807fb1d(not earlier748dddee staging copy),TOK_NFCoff,
 rendered screen22/1047tokens. All6vectors/1167IDs agree native/reversedrepeat/

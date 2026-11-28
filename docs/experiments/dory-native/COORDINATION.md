@@ -47,6 +47,10 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+CPU QPC recorder/protocol qualification complete, 44tests/111subtests;
+synthetic clock/encoder only in native execution tests. Real-clock worker
+unrun. Next reference-only CPU campaign is separate; GPU queue unchanged.
+
 CPU-only tokenizer prep complete:24untimed native tokenizer starts,no model/
 GPUinference.34file bindings/6vectors/native+HF/22capacity checks pass.
 Future CPUreference-control plan disabled pending native clock/Jobtests;

@@ -94,6 +94,11 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+EXP-CPU-TOKENIZE-QPC-001: recorder/protocol CPU qualification passes
+44tests/111subtests; real QPC image built but unrun, 48-file seal verified.
+Next: single bounded reference-only campaign against unchanged plan; no
+candidate/cache implementation or NR4 reopening. E115/E116.
+
 EXP-CPU-TOKENIZE-BASELINE-001 untimed prep passes:21tests/65subtests,34bound
 files,6complete native/HFvectors and22capacity checks. Actual22/1047token
 screening prompts;do not reuse historical34/1314labels. Independent CPUcontrol

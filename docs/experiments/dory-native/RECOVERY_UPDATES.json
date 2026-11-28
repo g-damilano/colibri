@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-CPU-TOKENIZER-QPC-QUALIFICATION",
+      "path": "docs/experiments/dory-native/cpu-tokenizer-qpc-qualification.md",
+      "sha256": "52da4a679637bd39daf36d7742e8620af6fc9c4e454ac4d034752d0ffd60b0ee",
+      "lf_normalized_sha256": "52da4a679637bd39daf36d7742e8620af6fc9c4e454ac4d034752d0ffd60b0ee",
+      "bytes": 6797,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-QPC-001",
+      "interpretation": "CPU native synthetic-clock/encoder recorder and actual Job protocol/failure qualification only. Real QPC image built/offline inspected, NOT executed; reference campaign and performance remain unqualified."
+    },
+    {
+      "id": "EVD-CPU-TOKENIZER-QPC-RECEIPT",
+      "path": "docs/experiments/dory-native/cpu-tokenizer-qpc-qualification-result.json",
+      "sha256": "cd553736c4ce72b219859805f834dea2294a309ef086db9ae529173eee3e4946",
+      "lf_normalized_sha256": "cd553736c4ce72b219859805f834dea2294a309ef086db9ae529173eee3e4946",
+      "bytes": 2233,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-QPC-001",
+      "interpretation": "44tests/111subtests;48file frozen preparation/plan/build/observer seal. Retain development repairs and superseded offline build.0actual reference measurements/candidate timings/GPU runs/performance credit."
+    },
+    {
       "id": "EVD-CPU-TOKENIZE-PREPARATION-INTERPRETATION",
       "path": "docs/experiments/dory-native/cpu-tokenization-preparation.md",
       "sha256": "d357ca114f74f690ac1af76535549406fb892502ff35941aa61c3596dc06f758",

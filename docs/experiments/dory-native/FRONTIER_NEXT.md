@@ -1,5 +1,10 @@
 # Residual frontier: next minimum discriminators
 
+CPU recorder/protocol now qualified with synthetic native clock and Job
+failures: `cpu-tokenizer-qpc-qualification.md`, 44tests/111subtests.
+Real worker remains unrun. Next single sealed reference-only campaign;
+stop invalid/noisy controls without retry. No candidate/cache timing.
+
 Selected CPUtokenizer baseline preparation now passes untimed native/HF IDs
 and capacities:`cpu-tokenization-preparation.md`. Future controls bind actual
 22/1047token inputs;next native QPCrecorder CPUqualification,not a cache patch

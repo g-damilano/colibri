@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-CPU-TOKENIZE-QPC-001: reference-only recorder/protocol CPU tests pass
+44tests/111subtests; frozen plan/preparation/build/48-file seal verified.
+Real image compiled/offline QPC imports checked, never executed. Retain
+indentation/adversarial-test repairs and superseded offline build; zero
+actual reference timings/candidates/GPU runs or performance credit. E115/E116.
+
 EXP-CPU-TOKENIZE-BASELINE-001:untimed prep21CPUtests/65subtests;34files bind
 qualified tokenizer/compiler/macros/exes/renderedinputs/IDs.6native/HFvectors
 match1167IDs;22capacity guards pass. Earlierpreprocessor missingFOB64failure

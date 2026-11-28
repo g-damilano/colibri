@@ -2,6 +2,11 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
+Latest: reference-only QPC recorder/protocol CPU qualification passes
+44tests/111subtests, including synthetic native clock and actual Job failures.
+Real worker built/offline inspected, NOT executed; 48-file seal retained.
+Reference controls and cost remain unmeasured. See `cpu-tokenizer-qpc-qualification.md`.
+
 Latest CPU tokenizer preparation passes21tests/65subtests. Actual serving
 tokenizer/build/rendered bytes bound;6complete vectors(1167IDs) match native
 repeat and independent HFreference,22capacity checks pass. Screen counts22/
