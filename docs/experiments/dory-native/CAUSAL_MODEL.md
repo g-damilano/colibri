@@ -6,6 +6,14 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+M16eligibility evidence now scoped:81retained diagnostics,24completed
+miss/resave paths,48reportedreuse protections,9unjoined APImisses.
+Large APIreservation persists aftershortprompt but validity/idle/stream
+ownership notlogged;cannot infer reclaimable interval. Native canceled
+extensions recover committedprefix,reject cancellation=>invalid assumption.
+Actualtraffic eligibility unknown,defer backend/G1,no newruntime/timing.
+E139/E140;NO_CHANGE.
+
 H-PREFIX-HIGHWATER retirement contract now CPUtested,21tests/43subtests.
 Only invalid,quiescent,owned ring shadows with current generation proof and
 checked release ACKs can release in stronger mock. Actual cc_free lacks

@@ -35,6 +35,8 @@
     }
   },
   "evidence": [
+    {"id":"E139","path":"docs/experiments/dory-native/prefix-lifecycle-eligibility.md","kind":"retained_serving_lifecycle_eligibility_mapping","scope":"32files/81diagnostics,16private stderr hashes;resave/reuse/unjoined misses,no persistent invalid ownership window proof"},
+    {"id":"E140","path":"docs/experiments/dory-native/prefix-lifecycle-eligibility-result.json","kind":"lifecycle_parser_scope_identity_and_CPU_test_receipt","scope":"26tests/43subtests;actualeligibility UNKNOWN,defer backend/G1,no newserving/native/GPU/timing or savings"},
     {"id":"E136","path":"docs/experiments/dory-native/prefix-retirement-contract.json","kind":"bounded_invalid_prefix_ring_retirement_eligibility_contract","scope":"Owner/generation/stream proof,checked release ACKs,valid checkpoint preservation and failure quarantine;no production implementation"},
     {"id":"E137","path":"docs/experiments/dory-native/prefix-retirement-contract.md","kind":"CPU_retirement_contract_model_and_current_backend_gap","scope":"21tests/43subtests;source void-free ACKgap/actual eligibility unknown,G1not selected,no CUDA retirement proof"},
     {"id":"E138","path":"docs/experiments/dory-native/prefix-retirement-contract-result.json","kind":"CPU_contract_adversarial_scenarios_and_identity_receipt","scope":"Pending compute/copy,stale/foreign proof,partial/unknown cleanup,16grow-shorten rounds;0native/GPU/timing/savings"},
@@ -468,18 +470,19 @@
           {"path":"c/cuda_chain.cu","symbols":["cc_buf","cc_free"]},
           {"path":"c/tools/dory_prefix_retention_g0.py","symbols":["bindings","validate","run"]},
           {"path":"c/tests/dory_prefix_retention_g0.c","symbols":["main","emit","cc_buf","cc_copy_regions"]},
-          {"path":"c/tools/dory_prefix_retirement_contract.py","symbols":["RingContract","Fence","source_gap","scenarios"]}
+          {"path":"c/tools/dory_prefix_retirement_contract.py","symbols":["RingContract","Fence","source_gap","scenarios"]},
+          {"path":"c/tools/dory_prefix_lifecycle_evidence.py","symbols":["parse_log","classify","source_basis","analyze","record"]}
         ],
         "commit_anchor":"98c2efed67eb7e7efc20c336c3ac0240cc2f6cd1",
-        "status":"CPU_retirement_contract_pass_current_backend_checked_release_and_eligibility_HOLD_no_G1",
+        "status":"retained_lifecycle_eligibility_unestablished_backend_implementation_deferred_no_G1",
         "dependencies":["prefix feature enabled/resident snapshot ownership","capacity greater than window for ring shadows","successful async retirement before reclaim","valid checkpoint data/capabilities preserved","actual lifecycle eligibility unknown"],
         "interactions":["per_loop/last_loop unique-slot aliasing","grow/shrink allocation overhead","reset invalidation not release","compute/copy stream users and lost-device cleanup","copy counters versus requested reservation versus physical VRAM"],
-        "evidence":["E134","E135","E136","E137","E138"],
-        "local_observation":"Retained highwater G0 followed by bounded retirement/eligibility model21tests/43subtests. Pending streams block release,valid checkpoints unchanged,failed/unknown completion or partial cleanup quarantines.4streamstatus/8release-position scenarios/16grow-shorten rounds pass. Source checkedfinish exists but current voidfree lacks perbuffer ACKs;actual eligibility unknown,no G1.",
+        "evidence":["E134","E135","E136","E137","E138","E139","E140"],
+        "local_observation":"Retained evidence map32files/81diagnostics,26tests/43subtests.24completed miss/resave paths,48reportedreuse protections,9unjoined APImisses. Both prefill cancels recover committedprefix;APIshortprompt retains highwater but validity/idle/completion unrecorded. Persistent invalid eligibility notdemonstrated,currentvoidfree ACKgap remains;defer backend/G1.",
         "conditional_prior":{"direction":"possible lower retained checkpoint payload only under eligible lifecycle;latency can worsen","range":"no measured savings/gain or eligibility rate","interaction":"synchronizing free/reallocation may erase usefulness;valid cache cannot be dropped"},
         "reuse":"Source-bound lifecycle observer and memory-unit separation,not an eviction/reclamation implementation.",
         "adaptation":"Map recipient checkpoint ownership/window/aliasing/allocator/stream failure semantics;do not transplant Dory byte totals.",
-        "minimal_matched_test_plan":"E136-E138CPUcontract passes but actual checked-release/eligibility gates HOLD. Next map accessible lifecycle evidence to decision-relevant invalid windows versus brief misses/valid checkpoints before backend work. Any future native path needs checked stream/free acknowledgements and admission/publication failure proof;no candidate/GPU/timing/recipient run queued.",
+        "minimal_matched_test_plan":"E139-E140accessible bounded lifecycle evidence insufficient for persistent invalid ownership eligibility;defer backend implementation. Reopen only with owner/generation,valid transition,owned reservations,decision-relevant idle interval and completion evidence plus checkedrelease contract. Do not evictvalid checkpoint,infer intervals from TTFT/hit% or collect new telemetry automatically. NO_CHANGE/no recipient campaign.",
         "negative_transfer_flags":["descriptor_not_CUDA","requested_payload_not_physical_VRAM","invalid_interval_may_be_brief","valid_prefix_eviction_forbidden","async_users_can_outlive_invalidation","void_free_error_reporting","reallocation_and_stream_sync_cost"],
         "prediction_error":null
       }

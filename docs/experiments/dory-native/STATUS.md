@@ -1,6 +1,13 @@
 # Dory native development status
 
-Updated: 2026-11-28. Development branch: `feature/dory-native`.
+Updated: 2026-11-29. Development branch: `feature/dory-native`.
+
+Latest: retained lifecycle evidence mapped32files/81diagnostics,
+26tests/43subtests pass.24completed miss/resave paths,48reuse-protected
+records,9unjoined API misses;no persistent invalid window demonstrated.
+Durations/completion/realtraffic eligibility unknown. Defer M16backend
+implementation,G1unselected/NO_CHANGE;0newserving/GPU/timing. E139/E140,
+`prefix-lifecycle-eligibility.md`.
 
 Latest: prefix-retirement contract/CPUmodel passes21tests/43subtests:
 pending streams,stale/foreign proofs,partial/unknown cleanup,repeated

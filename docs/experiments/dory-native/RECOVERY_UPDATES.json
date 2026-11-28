@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-PREFIX-LIFECYCLE-ELIGIBILITY",
+      "path": "docs/experiments/dory-native/prefix-lifecycle-eligibility.md",
+      "sha256": "ae6a787c810ca330a6d2217657e8ca73889f13b580bbcbe6dd3b200cf0f1e013",
+      "lf_normalized_sha256": "ae6a787c810ca330a6d2217657e8ca73889f13b580bbcbe6dd3b200cf0f1e013",
+      "bytes": 8515,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PREFIX-LIFECYCLE-EVIDENCE-001",
+      "interpretation": "Bounded retained32file/81diagnostic map:24completed miss/resave paths,48reportedreuse protections,9unjoined APImisses. Both canceled extensions recover savedprefix. No persistent invalid interval/completion/realtraffic eligibility proof;defer backend/G1."
+    },
+    {
+      "id": "EVD-PREFIX-LIFECYCLE-ELIGIBILITY-RECEIPT",
+      "path": "docs/experiments/dory-native/prefix-lifecycle-eligibility-result.json",
+      "sha256": "cce0e4fce6233be6611baf6fa286069718f6d47e7fd0c2c0356ae8a09b38b14a",
+      "lf_normalized_sha256": "cce0e4fce6233be6611baf6fa286069718f6d47e7fd0c2c0356ae8a09b38b14a",
+      "bytes": 2747,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PREFIX-LIFECYCLE-EVIDENCE-001",
+      "interpretation": "26tests/43subtests;16private stderr hashes match published reports,source/order/association replay. Highreservation is not invalid owner proof;historical binary/current source equivalence not claimed.0newserving/native/GPU/timing/candidate,oldnegative receipts/claim intact,NO_CHANGE."
+    },
+    {
       "id": "EVD-PREFIX-RETIREMENT-CONTRACT",
       "path": "docs/experiments/dory-native/prefix-retirement-contract.json",
       "sha256": "5d4374cca9c5077c0b54765033b0663935123be07a4f9702e26ab4a2ff9f33da",

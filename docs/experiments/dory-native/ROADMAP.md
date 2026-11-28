@@ -94,6 +94,14 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+EXP-PREFIX-LIFECYCLE-EVIDENCE-001: bounded retained serving map32files/
+81diagnostics,26tests/43subtests. Both prefill cancels preserve/reuse old
+prefix;normal misses re-save in request order;API highwater not invalid
+owner proof. Persistent invalid eligibility unestablished,checkedrelease
+gap remains:defer M16backend implementation,no G1selected. Reopen only
+with owner/valid-transition/idle/completion evidence,not benchmark repeats
+or inferred traffic rates. NO_CHANGE;E139/E140.
+
 EXP-PREFIX-RETIREMENT-CONTRACT-001: bounded CPUcontract/model passes
 21tests/43subtests. Invalidation not completion,valid checkpoints never
 reclaimed;failed/unknown cleanup quarantines,no rollback/retry. Current

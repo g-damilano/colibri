@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-PREFIX-LIFECYCLE-EVIDENCE-001: read-only32file/81diagnostic mapping,
+16private stderr hashes replay published receipts.26tests/43subtests pass.
+No persistent invalid window demonstrated;request durations/generic hit%
+not ownership evidence. Both canceled extensions protected,API9misses
+unjoined. Eligibility unknown=>defer backend/G1;0newserving/native/GPU/
+timing,candidate or physicalsavings claim. E139/E140.
+
 EXP-PREFIX-RETIREMENT-CONTRACT-001: declared invalid-ring-only lifetime/
 eligibility/failure contract;CPUmodel21tests/43subtests pass.4stream-status,
 8partialrelease-position scenarios and16grow/shorten rounds;valid snapshots

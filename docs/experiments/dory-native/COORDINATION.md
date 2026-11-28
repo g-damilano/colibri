@@ -47,6 +47,12 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Retained lifecycle map complete32files/81diagnostics,26tests/43subtests.
+No engine/server contact or newnative/GPU/timing;oldnegative receipts/
+consumedclaim unchanged. M16eligibility+checkedrelease gates HOLD,
+backend implementation deferred,no newinstrumentation campaign queued.
+E139/E140;NO_CHANGE.
+
 Prefix-retirement CPU specification complete21tests/43subtests. No native
 probe/reclamation/GPU/timing code released. Current release-ACK interface
 and actual-lifecycle eligibility gates HOLD;next evidence mapping only.

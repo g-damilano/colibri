@@ -2,14 +2,15 @@
 
 ## Current queue
 
-NO_CHANGE remains deployment incumbent. Prefix-retention G0 is followed by
-CPU-tested retirement/eligibility contract (E136–E138),
-`prefix-retirement-contract.md`,21tests/43subtests. Pending users and
-failed/unknown cleanup block release;valid checkpoints preserved.
-Current void free lacks checked release acknowledgement and actual invalid
-window eligibility is unknown. Next map accessible lifecycle evidence
-before any backend implementation;G1unselected. No GPU/timing/physical
-VRAM claim,valid eviction or retry. Both CPU negatives/consumedclaim intact.
+NO_CHANGE remains deployment incumbent. Retained lifecycle mapping is now
+complete (E139/E140),`prefix-lifecycle-eligibility.md`,26tests/43subtests,
+32files/81diagnostics. No persistent invalid ownership window demonstrated:
+normal misses follow re-save,reported reuse protects checkpoints,API misses
+are unjoined. Actual duration/idle/completion/traffic evidence unknown.
+Defer M16backend implementation/G1;checkedrelease ACKgap also remains.
+Next re-rank other feasible frontier information;reopen only on new
+decision-relevant owner/transition/idle evidence,not more timing or synthetic
+hit-rate guesses. No new collection/telemetry campaign queued.
 
 ## Historical decision sequence (superseded by current queue)
 
