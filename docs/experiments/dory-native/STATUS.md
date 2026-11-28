@@ -44,6 +44,10 @@ ahead of the user's publication-first gate.
 
 ### Precision-matched GPU linear reference: numerical pass, memory limitation
 
+Initial implementation/evidence is published and remotely verified at
+`cab8b0ec7888bde44220773e2fbfbb917ae6ea52` (10 audited text blobs,
+690,432 bytes, no findings; `aadc967` preserved).
+
 New **test-only** `dory_profile --f32-linear` expands physical linear weights
 once into GPU F32 storage, retaining the original embedding storage/decoder.
 No model files, production kernels or installed artifacts change. Resident
@@ -107,6 +111,29 @@ optimization. No production default changes follow from these observations.
 Hardware/arithmetic bounds, constrained-VRAM scheduling, wider configuration
 and hardware gates, real agent latency, Linux/upstream gates and diminishing
 returns remain incomplete.
+
+Follow-up stage diagnostics (`gpu-linear-reference-memory-stages.json`) locate
+zero free VRAM **immediately after weight upload**, before any state/KV.
+An explicitly requested capacity-65 run reproduces it; smaller context is
+not a demonstrated remedy and no context fallback was added. These snapshots
+do not isolate allocator granularity, driver accounting or OS physical paging
+as the sole cause.
+
+The current test-only loader now rechecks remaining weight/state/headroom
+requirements **before every linear upload and after all weights**, rather
+than trusting the initial payload estimate. It also rejects zero-free-memory
+state, warmup or ROI results. The current original-checkpoint control
+**correctly refuses insufficient VRAM after allocation overhead** on this
+machine; it does not return the earlier pressure-affected timings as a new
+baseline. Both-cache tiny GPU controls pass with positive remaining headroom.
+`gpu-linear-reference-memory-guard.json`. Prior numerical/throughput evidence
+retains its original source hashes and is historical diagnostic evidence,
+not validation of unconstrained residency under the stricter loader.
+Focused regression now passes **14 tests / 32 subtests**, including a CPU-only
+CUDA-memory/upload mock for exact admission boundaries, query failure,
+refusal before upload, successful F32 expansion and fresh-slot ownership.
+The mock's initial tensor-type/const compile errors were corrected; the
+final harness and profiler both compile with warnings-as-errors.
 
 ### Qualified exact multi-row decoder
 

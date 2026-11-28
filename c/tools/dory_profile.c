@@ -114,6 +114,12 @@ int main(int argc, char **argv) {
            dory_f32_reference_upload(m,&reference))goto done;
     }
     if(dory_state_init(&state,m,context,8))goto done;
+    if(f32_reference && !coli_cuda_mem_info(m->cuda_device,&reference.free_after_state,&reference.total_device_bytes)) {
+        dory_fail(m,"F32 reference post-state memory query failed");goto done;
+    }
+    if(f32_reference && !reference.free_after_state) {
+        dory_fail(m,"F32 reference insufficient VRAM after state allocation; no fallback");goto done;
+    }
     if(logits_path && !(logits_file=fopen(logits_path,"wb"))) {
         dory_fail(m,"cannot open profiling logits output");goto done;
     }
@@ -124,6 +130,9 @@ int main(int argc, char **argv) {
     if(logits_file && !final_only && !dump_last && profile_write_logits(&state,logits_file))goto done;
     if(f32_reference && !coli_cuda_mem_info(m->cuda_device,&reference.free_after_warmup,&reference.total_device_bytes)) {
         dory_fail(m,"F32 reference warmup memory query failed");goto done;
+    }
+    if(f32_reference && !reference.free_after_warmup) {
+        dory_fail(m,"F32 reference insufficient VRAM after warmup; no fallback");goto done;
     }
 #ifdef _WIN32
     /* Standalone diagnostic plugin: absent from inference binaries and default
@@ -184,6 +193,9 @@ int main(int argc, char **argv) {
     if(f32_reference && !coli_cuda_mem_info(m->cuda_device,&reference.free_after_roi,&reference.total_device_bytes)) {
         dory_fail(m,"F32 reference ROI memory query failed");goto done;
     }
+    if(f32_reference && !reference.free_after_roi) {
+        dory_fail(m,"F32 reference insufficient VRAM after ROI; refusing baseline result");goto done;
+    }
     cc_stats(&chain_after);
     if(m->cuda_resident) {
         profile.calls=m->cuda_matvecs-matvecs_before;
@@ -233,12 +245,14 @@ int main(int argc, char **argv) {
            "\"reference_kv_bytes\":%zu,\"reference_state_bytes\":%zu,\"reference_reserve_bytes\":%zu,"
            "\"reference_required_bytes\":%zu,\"reference_free_before_bytes\":%zu,"
            "\"reference_total_device_bytes\":%zu,\"reference_free_after_warmup_bytes\":%zu,"
+           "\"reference_free_after_upload_bytes\":%zu,\"reference_free_after_state_bytes\":%zu,"
            "\"reference_free_after_roi_bytes\":%zu,"
            "\"warmup_id\":%d,\"token_start\":%d,\"token_step\":%d,\"logit_vectors_written\":%d}\n",
            prefill?"true":"false",prefill?total_s:0.,state.device?state.device->batch_rows:1,
            f32_reference?"true":"false",reference.linear_bytes,reference.embedding_bytes,
            reference.kv_bytes,reference.state_bytes,reference.reserve_bytes,reference.required_bytes,
-           reference.free_before,reference.total_device_bytes,reference.free_after_warmup,reference.free_after_roi,
+            reference.free_before,reference.total_device_bytes,reference.free_after_warmup,
+            reference.free_after_upload,reference.free_after_state,reference.free_after_roi,
            warmup_id,token_start,token_step,logits_file?((final_only || dump_last)?1:tokens+1):0);
     rc = 0;
 done:

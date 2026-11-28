@@ -7,7 +7,9 @@
 typedef struct {
     size_t linear_bytes, embedding_bytes, kv_bytes, state_bytes;
     size_t reserve_bytes, required_bytes, max_host_bytes;
-    size_t free_before, total_device_bytes, free_after_warmup, free_after_roi;
+    size_t free_before, total_device_bytes, free_after_upload, free_after_state;
+    size_t free_after_warmup, free_after_roi;
+    size_t uploaded_linear_bytes;
     int linear_tensors, batch_rows;
 } DoryF32Reference;
 
@@ -72,9 +74,20 @@ static int dory_f32_reference_plan(DoryModel *m,int context,int rows,DoryF32Refe
 }
 
 #ifdef COLI_CUDA
-static int dory_ref_upload_weight(DoryModel *m,DoryWeight *w,float *scratch) {
+static int dory_ref_check_remaining(DoryModel *m,DoryF32Reference *p) {
+    size_t available=0,total=0;
+    size_t outstanding=p->required_bytes-p->embedding_bytes-p->uploaded_linear_bytes;
+    if(!coli_cuda_mem_info(m->cuda_device,&available,&total))
+        return dory_fail(m,"F32 reference incremental memory query failed");
+    if(available<outstanding)
+        return dory_fail(m,"F32 reference insufficient VRAM after allocation overhead: need %zu free %zu; depth/context unchanged",
+                         outstanding,available);
+    return 0;
+}
+static int dory_ref_upload_weight(DoryModel *m,DoryWeight *w,float *scratch,DoryF32Reference *p) {
     if(!w->t)return 0;
     if(w->gpu)return dory_fail(m,"F32 reference requires fresh tensor slots");
+    if(dory_ref_check_remaining(m,p))return -1;
     int in=(int)w->t->ne[0],out=(int)w->t->ne[1],bad=0;
     int64_t rb=gq_row_bytes(w->t->type,in);
     if(rb<1)return dory_fail(m,"F32 reference invalid matrix stride");
@@ -83,6 +96,7 @@ static int dory_ref_upload_weight(DoryModel *m,DoryWeight *w,float *scratch) {
         bad|=gq_dequant_row(w->t->type,w->raw+(size_t)o*(size_t)rb,scratch+(size_t)o*in,in)!=0;
     if(bad || !coli_cuda_tensor_upload(&w->gpu,scratch,NULL,0,in,out,m->cuda_device))
         return dory_fail(m,"F32 reference matrix upload failed: %s; no fallback",w->t->name);
+    p->uploaded_linear_bytes+=(size_t)in*(size_t)out*4;
     return 0;
 }
 static int dory_f32_reference_upload(DoryModel *m,DoryF32Reference *p) {
@@ -97,13 +111,17 @@ static int dory_f32_reference_upload(DoryModel *m,DoryF32Reference *p) {
     if(m->embedding.gpu)return dory_fail(m,"F32 reference requires fresh embedding slot");
     float *scratch=(float *)malloc(p->max_host_bytes);
     if(!scratch)return dory_fail(m,"F32 reference host expansion allocation failed");
-    int failed=dory_device_weight(m,&m->embedding) || dory_ref_upload_weight(m,&m->output,scratch);
+    int failed=dory_device_weight(m,&m->embedding) || dory_ref_upload_weight(m,&m->output,scratch,p);
     for(int i=0;i<m->layers && !failed;i++) {
         DoryLayer *l=&m->layer[i];
         DoryWeight *ws[]={&l->q,&l->k,&l->v,&l->gate,&l->out,&l->up,&l->down};
-        for(int j=0;j<7 && !failed;j++)failed=dory_ref_upload_weight(m,ws[j],scratch)!=0;
+        for(int j=0;j<7 && !failed;j++)failed=dory_ref_upload_weight(m,ws[j],scratch,p)!=0;
     }
-    free(scratch);return failed?-1:0;
+    free(scratch);
+    if(!failed && !coli_cuda_mem_info(m->cuda_device,&p->free_after_upload,&p->total_device_bytes))
+        return dory_fail(m,"F32 reference post-upload memory query failed");
+    if(!failed && dory_ref_check_remaining(m,p))return -1;
+    return failed?-1:0;
 }
 #endif
 #endif
