@@ -89,6 +89,11 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+Serving CPU G0 now has tested boundary/prefix capture and actual-transport
+prompt/settings parity; see`serve-boundary-g0.md`. Native GPU behavior and
+HTTP latency remain unmeasured. Exclusive GPU ownership is not established,
+so next work is guarded private-controller wiring or CPU matrix/compiler G0.
+
 Current ranking and bounded experiment: **[FRONTIER_NEXT.md](FRONTIER_NEXT.md)**.
 Historical snapshot chronology remains in`RECOVERY_INDEX.json`.
 

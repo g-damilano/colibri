@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-SERVE-BOUNDARY-G0-TESTS",
+      "path": "docs/experiments/dory-native/serve-boundary-g0-tests.json",
+      "sha256": "604972a0b41ec196b0421f5ea4216d8bb4ecf6bb522ff22c62998080d2e581f0",
+      "lf_normalized_sha256": "61865b1ecb6b0f0a57a81cd76329a55ec54c870487b7b94bf53d824ae051924e",
+      "bytes": 1943,
+      "procedural_passed": true,
+      "experiment_id": "EXP-SERVE-BOUNDARY-001",
+      "interpretation": "59 CPU tests/67 subtests; actual Python handler/Engine with fake native child. No compute, real prefix, latency or performance proof."
+    },
+    {
+      "id": "EVD-SERVE-BOUNDARY-G0-SCOPE",
+      "path": "docs/experiments/dory-native/serve-boundary-g0.md",
+      "sha256": "38104112e525c77f1a4ec1b9171d54f028e0d25405225a85012b2ea62ecb3d08",
+      "lf_normalized_sha256": "38104112e525c77f1a4ec1b9171d54f028e0d25405225a85012b2ea62ecb3d08",
+      "bytes": 6425,
+      "procedural_passed": null,
+      "experiment_id": "EXP-SERVE-BOUNDARY-001",
+      "interpretation": "Matching and observer G0 scope, fixture failures and resource hold; no promotion or recipient campaign."
+    },
+    {
+      "id": "EVD-SERVE-BOUNDARY-G0-OWNERSHIP",
+      "path": "docs/experiments/dory-native/serve-boundary-ownership-g0.json",
+      "sha256": "891e82e9f205595f95a252c6553523ffdafaf00468184faa9786f00e19afd7d6",
+      "lf_normalized_sha256": "5d850728c656f39c6bf3433f9890e1090b980ae29603b45a847e0536c3ed6ca6",
+      "bytes": 570,
+      "procedural_passed": null,
+      "experiment_id": "EXP-SERVE-BOUNDARY-001",
+      "interpretation": "Current read-only ownership snapshot; installed idle but unrelated GPU server resident. Not a lease; measurement not admitted."
+    },
+    {
       "id": "EVD-FRONTIER-SCENARIOS",
       "path": "docs/experiments/dory-native/frontier-profile-scenarios.json",
       "sha256": "6725cbde38a4daabf1243df0037097890b879381779aa1cd210fd90816724d26",

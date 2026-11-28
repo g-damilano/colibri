@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Serving G0 now establishes matched byte-level native/HTTP preparation through
+actual Python transport, with fake native compute;59 tests/67 subtests pass.
+It establishes **no** HTTP cost fraction or latency benefit. Event/prefix
+observers reject incomplete accounting; current unrelated GPU residency keeps
+measurement deferred. Next is guarded worker/controller wiring, then exclusive
+resource admission, not a speculative transport optimization.
+
 The new CPU-only extraction in`frontier-profile-scenarios.json` resolves timing
 denominators: matrix occupies53.44% decode /67.55% prefill **traced ROI**, while
 74.99%/76.31% refers to kernel sums. Trace/untraced ratios1.1003/1.0240 prohibit

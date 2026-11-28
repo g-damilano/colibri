@@ -47,6 +47,12 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Serving CPU G0 observer/matching is complete (`serve-boundary-g0.md`).
+No benchmark dispatched. Read-only health is idle, but installed Dory and an
+unrelated llama-server still occupy GPU resources; exclusive handoff unknown.
+Do not stop unrelated work. Controller/worker preparation may proceed CPU-only;
+all live measurements retain explicit resource and restoration gates.
+
 Next residual plan: `FRONTIER_NEXT.md`. CPU-only profile extraction and its
 eight tests/seven subtests are complete; source/serving reviewers ran no GPU/API
 work. EXP-SERVE-BOUNDARY-001 is proposed, **not dispatched**. Packed-code liveness

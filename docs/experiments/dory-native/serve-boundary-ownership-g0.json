@@ -1,0 +1,14 @@
+{
+  "checked_utc": "2026-11-28T14:10:55.548798+00:00",
+  "scope": "Read-only admission snapshot; not a GPU lease or benchmark",
+  "installed_runtime_modified": false,
+  "gpu_measurement_admitted": false,
+  "installed_owner_verified": true,
+  "health": "ok",
+  "active": 0,
+  "queued": 0,
+  "gpu_query_succeeded": true,
+  "foreign_gpu_servers": 1,
+  "installed_gpu_engines": 1,
+  "hold_reason": "G0 observer only; no capped executor yet. Exclusive GPU ownership not established; normal installed runtime and unrelated GPU server must not be interrupted."
+}

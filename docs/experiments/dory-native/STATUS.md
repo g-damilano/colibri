@@ -29,6 +29,13 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+EXP-SERVE-BOUNDARY-001 CPU G0 passes **59 tests/67 subtests**:
+real HTTP handler/Engine transport with mocked child verifies identical
+short/long prompt bytes, effective environments and stop/length accounting.
+Timing, SSE and OS-stderr prefix observers have adverse controls.
+See`serve-boundary-g0.md`. Live read-only API check is healthy/idle, but an
+unrelated GPU server remains resident; no GPU measurement is admitted or run.
+
 CPU-only residual frontier extraction passes eight tests/seven subtests; no new
 GPU measurement or installed-runtime change. `FRONTIER_NEXT.md` ranks packed
 code liveness/Q6 load reuse against native/HTTP boundary measurement and

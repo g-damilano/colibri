@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-SERVE-BOUNDARY-001 CPU G0:59 tests/67 subtests pass; real-handler/real-Engine
+mocked-child wire and effective-environment parity established at short/long
+fixtures, stop/length endings. Boundary/prefix capture implemented and adverse
+controls pass. Two preparation fixture failures retained in receipt. No GPU
+or HTTP performance inference; current resource snapshot holds admission.
+See`serve-boundary-g0.md`; no new engine implementation selected.
+
 EXP-FRONTIER-001: existing-profile extraction only, zero new GPU runs.
 Eight focused tests/seven subtests pass for Amdahl arithmetic and receipt controls.
 Current rank/cost/stop rules are in`FRONTIER_NEXT.md`; evidence in
