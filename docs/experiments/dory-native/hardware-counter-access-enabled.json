@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "read_only": true,
+  "driver_policy_changed": false,
+  "sdk_abi": "CUPTI 13.2.23 Windows x64",
+  "device_index": 0,
+  "calls": [
+    {
+      "api": "cuptiProfilerInitialize",
+      "code": 0,
+      "result": "CUPTI_SUCCESS"
+    },
+    {
+      "api": "cuptiPmSamplingGetCounterAvailability(size)",
+      "code": 0,
+      "result": "CUPTI_SUCCESS"
+    },
+    {
+      "api": "cuptiPmSamplingGetCounterAvailability(image)",
+      "code": 0,
+      "result": "CUPTI_SUCCESS"
+    }
+  ],
+  "cuda_runtime": {
+    "set_device": 0,
+    "initialize_context": 0
+  },
+  "counter_availability_bytes": 9184,
+  "counter_availability_sha256": "e8784344c0cccf2cea2023407fa42fe43af135a6bf3c6770c5a31e98bacb3ee6",
+  "counter_permission_denied": false,
+  "cupti_dll_sha256": "aeb6d49275a63a12112c9fb0bf79e66e28ad6003f28b54bc1125e5a40426de4f"
+}

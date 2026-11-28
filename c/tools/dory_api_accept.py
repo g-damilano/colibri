@@ -21,6 +21,8 @@ def main():
     p.add_argument("--cuda", action="store_true")
     p.add_argument("--resident", action="store_true")
     p.add_argument("--batch",type=int,default=1)
+    p.add_argument("--prefix-reuse", action="store_true")
+    p.add_argument("--cache", choices=("per_loop", "last_loop"), default="per_loop")
     p.add_argument("--loops", type=int, choices=range(1,5), default=1)
     p.add_argument("--qualify-tools", action="store_true")
     args = p.parse_args()
@@ -34,7 +36,8 @@ def main():
     url = f"http://127.0.0.1:{port}"
     env = dict(os.environ, CTX="128", DORY_LOOPS=str(args.loops), GQ_EXACT="1",
                COLI_CUDA="1" if args.cuda else "0", PYTHONUTF8="1",
-               DORY_CUDA_RESIDENT="1" if args.resident else "0",DORY_PREFILL_BATCH=str(args.batch))
+               DORY_CUDA_RESIDENT="1" if args.resident else "0",DORY_PREFILL_BATCH=str(args.batch),
+               DORY_KV_CACHE=args.cache,DORY_PREFIX_REUSE="1" if args.prefix_reuse else "0")
     if args.qualify_tools:
         env.update(CTX="2048", DORY_LOOPS="4")
     # Avoid the Windows venv redirector PID: wait for the real server process.
@@ -101,6 +104,7 @@ def main():
                 assert completion["choices"][0]["text"].startswith(" Paris")
                 record = {"passed": not args.qualify_tools, "cuda": args.cuda, "health": health,
                           "resident": args.resident, "loops": 4 if args.qualify_tools else args.loops,
+                          "prefix_reuse_requested":args.prefix_reuse,"cache":args.cache,
                           "prefill_batch_capacity":args.batch,
                           "requested_exact_float_rows":os.environ.get("COLI_CUDA_BD_FLOAT_NR","4"),
                           "requested_exact_float_input":os.environ.get("COLI_CUDA_BD_FLOAT_X","shared"),

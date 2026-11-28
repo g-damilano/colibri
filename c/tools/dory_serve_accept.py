@@ -19,6 +19,8 @@ def main():
     parser.add_argument("--cuda", action="store_true")
     parser.add_argument("--resident", action="store_true")
     parser.add_argument("--batch",type=int,default=1)
+    parser.add_argument("--prefix-reuse", action="store_true")
+    parser.add_argument("--cache", choices=("per_loop", "last_loop"), default="per_loop")
     parser.add_argument("--loops", type=int, choices=range(5), default=1,
                         help="0 uses the checkpoint's stored default")
     parser.add_argument("--out", type=Path, required=True)
@@ -32,7 +34,8 @@ def main():
     assert family.id == "dory" and family.engine_artifact == "dory"
     env = dict(os.environ, CTX="128", DORY_LOOPS="1", GQ_EXACT="1",
                COLI_CUDA="1" if args.cuda else "0", DORY_CUDA_RESIDENT="1" if args.resident else "0",
-               DORY_PREFILL_BATCH=str(args.batch))
+                DORY_PREFILL_BATCH=str(args.batch), DORY_KV_CACHE=args.cache,
+                DORY_PREFIX_REUSE="1" if args.prefix_reuse else "0")
     if args.loops:
         env["DORY_LOOPS"] = str(args.loops)
     else:
@@ -73,6 +76,7 @@ def main():
         engine.close()
     record = {"passed": True, "family": family.id, "cuda": args.cuda,
               "resident": args.resident,
+              "prefix_reuse_requested": args.prefix_reuse, "cache": args.cache,
               "prefill_batch_capacity":args.batch,
               "requested_exact_float_rows":os.environ.get("COLI_CUDA_BD_FLOAT_NR","4"),
               "requested_exact_float_input":os.environ.get("COLI_CUDA_BD_FLOAT_X","shared"),

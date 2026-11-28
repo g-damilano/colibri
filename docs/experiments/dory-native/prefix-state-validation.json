@@ -1,0 +1,282 @@
+{
+  "passed": true,
+  "tests": "Exact replay, continuation/decode, extension versus fresh-state reference; short cases also cover isolation/invalidation/stale-logit guards",
+  "numerical_gates": {
+    "max_absolute_error": 0.001,
+    "max_rmse": 0.0001,
+    "min_cosine": 0.99999999,
+    "exact_top1": true
+  },
+  "sources": {
+    "c/dory.h": "99b3a04a22bc4a4b2d358b6e159deaff239f08095da785825084b28fd7502175",
+    "c/dory_prefix.h": "91c9c533d456b9d226f667e9d1ec684ff36bfc6bca277e2dc09c2fe957d6bf75",
+    "c/dory_serve.h": "e44f04401834d48fccfb78ed8f421bf1a502463c53822fbad739327d83879b24",
+    "c/tests/dory_prefix_harness.c": "19eabc369bf85c11d810060ede1a80b8b2f3c3c1e6b246b680c48d5e6fc56295"
+  },
+  "binaries": {
+    "prefix_cuda_final.exe": "9c05e71b46f2085ef0e01426414b34790690d42bef2e2a15a2351e6f040cf878",
+    "dory_final.exe": "68ff332dccb3890802e48267f65596731f05c5c05c29dcdab25c800770d7584d",
+    "coli_cuda.dll": "c7a3105cca7d93f004da4e04d15a564c77673adf4ac3ff24ff1744c1e8e664c1"
+  },
+  "fixtures": [
+    {
+      "fixture": "tiny-gpu",
+      "private_log_sha256": "ac7f760e9c2c9aabd35134754d2fff2c03e82a462e25ffb2125eb851670506dd",
+      "cases": [
+        {
+          "loops": 1,
+          "cache": "per_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 256,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 2,
+          "cache": "per_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 256,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 3,
+          "cache": "per_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 256,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 4,
+          "cache": "per_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 256,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 1,
+          "cache": "last_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 256,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 2,
+          "cache": "last_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 256,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 3,
+          "cache": "last_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 256,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 4,
+          "cache": "last_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 256,
+          "worst_abs_error": 0.0
+        }
+      ]
+    },
+    {
+      "fixture": "tiny-recurrent-gpu",
+      "private_log_sha256": "f502f18a4c488a9d39c2c555d7d2252fac08fc6f1a75930c85791200539d2a54",
+      "cases": [
+        {
+          "loops": 1,
+          "cache": "per_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 256,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 2,
+          "cache": "per_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 384,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 3,
+          "cache": "per_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 512,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 4,
+          "cache": "per_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 640,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 1,
+          "cache": "last_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 256,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 2,
+          "cache": "last_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 256,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 3,
+          "cache": "last_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 256,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 4,
+          "cache": "last_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 2,
+          "snapshot_bytes": 256,
+          "worst_abs_error": 0.0
+        }
+      ]
+    },
+    {
+      "fixture": "real-gpu",
+      "private_log_sha256": "711c9e6d0c830ca18626757ebf0d2a0bb45cb45edc7dcfaf5a837f2978e3c083",
+      "cases": [
+        {
+          "loops": 1,
+          "cache": "per_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 1024,
+          "snapshot_bytes": 0,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 2,
+          "cache": "per_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 1024,
+          "snapshot_bytes": 0,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 3,
+          "cache": "per_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 1024,
+          "snapshot_bytes": 0,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 4,
+          "cache": "per_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 1024,
+          "snapshot_bytes": 0,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 1,
+          "cache": "last_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 1024,
+          "snapshot_bytes": 0,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 2,
+          "cache": "last_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 1024,
+          "snapshot_bytes": 0,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 3,
+          "cache": "last_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 1024,
+          "snapshot_bytes": 0,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 4,
+          "cache": "last_loop",
+          "cuda": true,
+          "prompt": 5,
+          "window": 1024,
+          "snapshot_bytes": 0,
+          "worst_abs_error": 0.0
+        }
+      ]
+    },
+    {
+      "fixture": "real-long-window-resumed",
+      "private_log_sha256": "806ec5601c5b585afee22dbd8a1607edb2e41c2153bc56d177b5d317b9c5567d",
+      "cases": [
+        {
+          "loops": 4,
+          "cache": "per_loop",
+          "cuda": true,
+          "prompt": 1025,
+          "window": 1024,
+          "snapshot_bytes": 603979776,
+          "worst_abs_error": 0.0
+        },
+        {
+          "loops": 4,
+          "cache": "last_loop",
+          "cuda": true,
+          "prompt": 1025,
+          "window": 1024,
+          "snapshot_bytes": 226492416,
+          "worst_abs_error": 0.0
+        }
+      ]
+    }
+  ],
+  "retained_failure": "Earlier long-window run passed per_loop then lost the CUDA device during fresh-state last_loop prefill. Cause unproven. Interrupted post-policy rerun was not qualification. Clean resumed long-window run passes both modes."
+}

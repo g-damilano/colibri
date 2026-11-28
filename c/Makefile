@@ -860,7 +860,7 @@ all: colibri$(EXE)
 ifneq ($(EXE),)
 dory: dory$(EXE)
 endif
-DORY_HEADERS = dory.h dory_cuda_resident.h cuda_chain.h
+DORY_HEADERS = dory.h dory_cuda_resident.h dory_prefix.h cuda_chain.h
 dory$(EXE): dory.c $(DORY_HEADERS) $(CUDA_OBJ) .build-config
 	$(CC) $(CFLAGS) -ffp-contract=off $< $(CUDA_OBJ) -o $@ $(LDFLAGS)
 
@@ -881,6 +881,9 @@ tests/dory_resident_harness$(EXE): tests/dory_resident_harness.c $(DORY_HEADERS)
 	$(CC) $(CFLAGS) -ffp-contract=off $< $(CUDA_OBJ) -o $@ $(LDFLAGS)
 
 tests/dory_prefill_harness$(EXE): tests/dory_prefill_harness.c $(DORY_HEADERS) $(CUDA_OBJ) .build-config
+	$(CC) $(CFLAGS) -ffp-contract=off $< $(CUDA_OBJ) -o $@ $(LDFLAGS)
+
+tests/dory_prefix_harness$(EXE): tests/dory_prefix_harness.c $(DORY_HEADERS) $(CUDA_OBJ) .build-config
 	$(CC) $(CFLAGS) -ffp-contract=off $< $(CUDA_OBJ) -o $@ $(LDFLAGS)
 
 dory-check: dory$(EXE) tests/test_dory$(EXE) tests/dory_state_harness$(EXE) tests/test_dory_cuda_abi$(EXE)

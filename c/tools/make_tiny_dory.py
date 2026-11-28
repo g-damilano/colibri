@@ -11,15 +11,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tests.gguf_fixture import _encode_string, _encode_value
 
 
-def tiny_dory(path):
+def tiny_dory(path, pattern="S-*-S-", window=2):
     d, f, nh, nk, hd, vocab = 8, 16, 2, 1, 8, 32
-    pattern = "S-*-S-"
+    if len(pattern)!=6 or set(pattern)-set("S*-") or "S" not in pattern or "*" not in pattern or window<1:
+        raise ValueError("invalid tiny Dory pattern/window")
     meta = [(8, "general.architecture", "dory")]
     integers = {
         "block_count": 6, "embedding_length": d, "feed_forward_length": f,
         "attention.head_count": nh, "attention.head_count_kv": nk,
         "attention.key_length": hd, "attention.value_length": hd,
-        "rope.dimension_count": hd, "attention.sliding_window": 2,
+        "rope.dimension_count": hd, "attention.sliding_window": window,
         "context_length": 2048, "input_layer_count": 2,
         "recurrent_layer_count": 2, "output_layer_count": 2, "num_loops": 2,
     }

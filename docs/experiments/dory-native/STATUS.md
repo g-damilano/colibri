@@ -42,9 +42,120 @@ ahead of the user's publication-first gate.
 
 ## Current state
 
-### Hardware-counter access blocker (2026-11-28)
+### Prefix reuse qualification and counter authorization (2026-11-28)
 
-The next instruction-throughput/cache/DRAM measurement step is **blocked by
+Hardware-counter authorization is **resolved** following the user's NVIDIA App
+policy change. The read-only retry now returns `CUPTI_SUCCESS` for the counter
+availability image: 9,184 bytes, SHA-256
+`e8784344c0cccf2cea2023407fa42fe43af135a6bf3c6770c5a31e98bacb3ee6`.
+`hardware-counter-access-enabled.json`. No privilege elevation or security
+change was performed by the agent. The earlier denied probe is retained below
+as history, not a current user-action blocker.
+
+The checksum-pinned official Nsight Compute 2026.1.0.9 archive was extracted
+privately without an installer; CLI version is 2026.1.0.0 / build 37166530.
+`c/tools/dory_ncu_toolchain.py` records its URL and archive hash. Metric queries
+succeed; this GPU/toolchain names DRAM metrics `dram__bytes_op_read/write`,
+not the older `dram__bytes_read/write`. The explicit-filter counter runner
+uses strict application replay, no cache flushing or clock locking, dynamic
+pipeline boost, and no simultaneous CUPTI activity plugin. Actual collection
+now passes: **eight decode and eight prefill matrix launches**, each with eight
+strict application replay passes and unchanged final-logit checksums versus
+its trace-free baseline. `exact-matrix-counters-{decode,prefill}.json`.
+The filters select the first eight post-warmup serial matrices (skip 769 for
+this checkpoint/depth) or first eight `<4>` prefill matrices (skip 0, warmup uses
+`<1>`). These explicit experiment settings are not architecture defaults.
+Decode samples: 10.240–46.144 us, DRAM throughput 18.69–41.03%,
+SM throughput 35.12–68.59%, active-warps fraction 24.64–57.80%.
+Prefill samples: 22.592–193.696 us, DRAM 8.38–11.71%,
+SM 35.46–59.80%, active warps 16.51–31.78%, L2 hits 84.52–87.53%.
+This favors investigating decoder instructions/resource occupancy rather than
+assuming DRAM saturation. Selected launches do not establish whole-model
+traffic or a throughput ceiling. Original CUDA kernels remain unchanged.
+
+The first filter attempt matched no kernels because this Nsight version
+demangles template arguments as `<(int)1>`. The corrected run collected
+counters successfully; initial summarization then rejected the wide,
+European-localized raw CSV. The parser now handles both long/wide CSV with
+explicit number formatting, and the completed capture was re-parsed without
+repeating GPU collection. Counter-parser tests cover both formats and reject
+missing/non-finite/negative counters.
+
+Cross-request prefix reuse is implemented, **default off**
+(`DORY_PREFIX_REUSE=1` opts in). One state owns one committed full prompt;
+exact replay and extension can hit, truncation/divergence cannot. Global and
+CPU history KV stay in place; only overwritable resident sliding rings are
+snapshotted, plus prompt hidden/logits. Short snapshots use valid rows,
+allocations grow geometrically, and aliased `last_loop` slots copy once.
+The compatibility key compares model/state/weight identities, explicit metadata
+and floating-point bits, capacity and execution geometry. Loaded weights must
+remain immutable. Reset, tracing, compatibility mismatch and failed inference
+invalidate reuse; cancellation of an extension may retain its prior committed
+checkpoint. Headless prefill cannot save stale logits.
+
+`prefix-state-validation.json` records **26 passing GPU cases**: eight each
+for default tiny, recurrent-sliding tiny (window 2) and original-checkpoint
+short prompts, plus both original-checkpoint long-window cache modes.
+The clean resumed long-window run reports:
+
+```text
+PASS loops=4 cache=per_loop  cuda=1 prompt=1025 window=1024 snapshot_bytes=603979776 worst=0
+PASS loops=4 cache=last_loop cuda=1 prompt=1025 window=1024 snapshot_bytes=226492416 worst=0
+EXIT_CODE=0
+```
+
+Both exercise replay, extension and subsequent decode versus fresh state;
+short cases additionally cover isolation/invalidation and stale-logit guards.
+The earlier device loss in fresh-state `last_loop` prefill remains recorded
+with **unproven cause**. The restart-interrupted post-policy run was not a
+pass or failure. A resumed shell attempt also stopped on PowerShell's handling
+of ordinary native stderr under `ErrorActionPreference=Stop`; it was not an
+inference failure. The successful run uses Python subprocess capture and
+matches the final strict-build source manifest before execution.
+
+First real-protocol benchmark (`per_loop`, four loops, batch 8, three alternating
+fresh-process off/on groups, nine measured repeated requests per mode):
+median first-DATA TTFT **254.082 → 1.539 ms**, total **359.578 → 101.266 ms**,
+after-first-DATA **100.131 → 98.040 ms**, DATA interval **33.708 → 32.609 ms**.
+Exact output, diagnostic hits, divergent misses, cancellation and recovery
+pass. These are protocol DATA callback timings, not HTTP/network TTFT,
+tokenizer-level ITL or general agent latency. Asynchronous ring restoration
+can precede first DATA; total/decode costs must accompany the TTFT result.
+For `last_loop`: TTFT **631.920 → 1.028 ms**, total **734.003 → 106.319 ms**,
+after-first-DATA **101.636 → 101.896 ms**, DATA interval **34.046 → 34.050 ms**.
+Both mode results retain actual hit/miss/memory diagnostics and full controlled
+outputs in `prefix-protocol-{per-loop,last-loop}.json`.
+
+Prefix-enabled gateway cancellation, stop, EOS, replay and recovery pass in
+both cache modes. Prefix-enabled HTTP nonstreaming/SSE parity, replay, stop
+sequences and text completions pass in both modes; `per_loop` additionally
+passes actual HTTP tool execution and streamed tool-call checks.
+`prefix-{serve,api}-{per_loop,last_loop}.json`. Existing acceptance tools now
+expose explicit `--prefix-reuse` and `--cache` settings; no temporary API
+process is retained.
+An additional real-protocol test cancels a long checkpoint extension after
+ACCEPT but before any DATA, then verifies an actual hit on the prior committed
+prefix and exact recovered output, in both cache modes.
+`prefix-prefill-cancel-{per_loop,last_loop}.json`. This is separate from the
+three-group latency benchmark and is not pooled into its timing medians.
+
+Current focused Python regression: **11 passed, 2 skipped, 5 subtests passed**;
+counter-parser tests: **6 passed, 4 subtests passed**. An initial root-directory
+pytest invocation failed collection because `c` was not on the import path;
+the repository's `c` working-directory invocation passes. No installed engine,
+model registration, weights or authentication was modified.
+The broad pytest retry initially reports **10 failed, 2,909 passed, 922 skipped,
+8 errors**: child encoding mismatches, unavailable `cc`, and a generic launcher
+test's nonexistent model path. Fixing only the test environment (`PYTHONUTF8=1`,
+existing native compiler via `CC`/process-local PATH) and supplying a real
+metadata-only fixture for all launcher families resolves all previously
+failing/error modules: **43 passed, 71 subtests passed**. No model validation was
+weakened. A complete configured rerun is in progress; the initial broad run
+is not being claimed green. See `PREFIX.md` for reproduction and memory limits.
+
+### Historical hardware-counter access blocker (resolved above)
+
+At the earlier probe, instruction-throughput/cache/DRAM measurement was **blocked by
 NVIDIA driver permissions**, not by inference or SDK initialization.
 `c/tools/dory_counter_access.py` queries only counter availability through the
 existing private, checksum-verified CUPTI 13.2.23 SDK. It neither starts a

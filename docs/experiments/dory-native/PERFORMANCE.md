@@ -8,7 +8,13 @@ production objective. No production-performance completion or competitive
 throughput claim is made. Installed binaries/configuration are not being
 replaced during profiling.
 
-## Hardware-counter gate: user/admin permission required
+## Historical hardware-counter gate (now resolved)
+
+The user subsequently enabled access; successful authorization and actual
+counter collection are documented in
+[Cross-request prefix and hardware counters](#cross-request-prefix-and-hardware-counters-2026-11-28).
+The following retains the original blocked checkpoint, not a current request
+for permissions.
 
 Before downloading another profiler or claiming instruction/cache/DRAM
 metrics, the read-only `dory_counter_access.py` probe used the existing private
@@ -585,3 +591,43 @@ The runner records source/binary/checkpoint hashes and all four depth/cache
 cases. Extended repeated runs, equivalent reference comparisons, TTFT/ITL
 distributions, steady-state bandwidth/device-event profiles, hardware-informed
 bounds, long contexts and agent latency remain outstanding.
+## Cross-request prefix and hardware counters (2026-11-28)
+
+Opt-in `DORY_PREFIX_REUSE=1`; original packed weights, four recurrent loops,
+FP32 activations/KV, FP64 normalization/softmax sums and batch-8 prefill retained.
+Counter-free protocol measurements alternate three fresh-process feature-off/on
+groups, nine repeated requests per mode, with exact output and diagnostic
+hit/miss checks. One short controlled prompt and four output tokens:
+
+| Cache | First DATA off/on (ms) | Total off/on (ms) | After-first DATA off/on (ms) |
+|---|---:|---:|---:|
+| `per_loop` | 254.082 / 1.539 | 359.578 / 101.266 | 100.131 / 98.040 |
+| `last_loop` | 631.920 / 1.028 | 734.003 / 106.319 | 101.636 / 101.896 |
+
+Medians; not HTTP/network TTFT, tokenizer-level ITL, or a general agent
+benchmark. Snapshot restores remain asynchronous on the existing stream, so
+first DATA alone would hide deferred restore cost. Full timings and diagnostic
+memory counts: `prefix-protocol-{per-loop,last-loop}.json`.
+Long-window original-checkpoint state validation passes both modes with prompt
+1,025/window 1,024; ring snapshots cost 576 MiB / 216 MiB respectively.
+Global/history KV is retained in place, not duplicated.
+
+After the user's driver-policy authorization, actual Nsight Compute counters
+were collected for eight serial and eight prefill matrix launches. Strict
+application replay, eight passes, no clock locking/cache flushing or concurrent
+CUPTI activity plugin; every application's final-logit checksum matches its
+trace-free baseline. Selected launches only, not whole-model traffic:
+
+| Selected workload | Kernel time (us) | DRAM sustained elapsed (%) | SM throughput (%) | Active warps (%) | L2 hit (%) |
+|---|---:|---:|---:|---:|---:|
+| Serial `<1>` | 10.240–46.144 | 18.69–41.03 | 35.12–68.59 | 24.64–57.80 | 41.72–51.95 |
+| Batch-8 `<4>` | 22.592–193.696 | 8.38–11.71 | 35.46–59.80 | 16.51–31.78 | 84.52–87.53 |
+
+Eight serial matrices execute 3.20–22.47 million warp instructions each;
+prefill matrices 9.29–69.16 million. High prefill cache hit rates alongside
+low DRAM utilization do **not** support a simple bandwidth-saturation claim.
+Investigate exact decoder specialization/instruction cost and resource
+occupancy next, rather than retaining the already rejected row-reuse variants.
+`exact-matrix-counters-{decode,prefill}.json`; reproducible collector
+`c/tools/dory_ncu_run.py`. Uncontrolled clocks/caches can vary measurements;
+replay timings must not replace trace-free throughput validation.

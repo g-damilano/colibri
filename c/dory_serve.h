@@ -62,8 +62,9 @@ static int dory_serve(const char *dir, const char *context_text) {
     int context = 2048;
     if (context_text && dory_arg_int(context_text, 1, 1048576, &context)) context = -1;
     int slots = dory_env_int("KV_SLOTS", 1, 1, 1);
-    if (loops < 0 || threads < 0 || context < 0 || slots < 0) {
-        dory_fail(m, "invalid DORY_LOOPS/THREADS/CTX/KV_SLOTS"); goto done;
+    int prefix_reuse=dory_env_int("DORY_PREFIX_REUSE",0,0,1);
+    if (loops < 0 || threads < 0 || context < 0 || slots < 0 || prefix_reuse < 0) {
+        dory_fail(m, "invalid DORY_LOOPS/THREADS/CTX/KV_SLOTS/DORY_PREFIX_REUSE"); goto done;
     }
     if (snprintf(path, sizeof path, "%s/config.json", dir) >= (int)sizeof path) goto done;
     text = tk_read_file(path, NULL);
@@ -118,16 +119,27 @@ static int dory_serve(const char *dir, const char *context_text) {
             coli_serve_write_error(stdout, cmd.id, "prompt empty or exceeds Dory context");
             free(ids); coli_serve_command_dispose(&cmd); continue;
         }
-        dory_state_reset(&state);
+        int reused=0;
+        if(prefix_reuse)reused=dory_prefix_prepare(&state,ids,n);
+        else dory_state_reset(&state);
+        if(reused<0) {
+            coli_serve_write_error(stdout,cmd.id,m->err);
+            free(ids);coli_serve_command_dispose(&cmd);continue;
+        }
         m->err[0] = 0;
         int stopped = 0, failed = 0, count = 0, limited = 0;
         if (!coli_serve_write_accept(stdout, cmd.id, n)) { free(ids); coli_serve_command_dispose(&cmd); goto done; }
-        for (int i = 0; i < n;) {
+        for (int i = reused; i < n;) {
             if (dory_control(&wire, cmd.id, &eof)) { stopped = 1; break; }
             int rows=dory_prefill_chunk_size(&state,n-i);
             if (dory_prefill_logits(&state,ids+i,rows,i+rows==n)) { failed = 1; break; }
             i+=rows;
         }
+        if(prefix_reuse && !stopped && !failed && reused!=n && dory_prefix_save(&state,ids,n))
+            failed=1;
+        if(prefix_reuse)
+            fprintf(stderr,"[Dory prefix] prompt=%d reused=%d snapshot_bytes=%zu device_bytes=%zu\n",n,reused,
+                    state.prefix?state.prefix->snapshot_bytes:0,dory_prefix_device_bytes(&state));
         free(ids);
         double decode_start = dory_wall_seconds();
         while (!failed && !stopped && count < cmd.max_tokens) {
@@ -146,7 +158,7 @@ static int dory_serve(const char *dir, const char *context_text) {
             if (count >= cmd.max_tokens || state.position >= context) { limited = 1; break; }
             if (dory_forward(&state, token)) { failed = 1; break; }
         }
-        if (failed) coli_serve_write_error(stdout, cmd.id, m->err);
+        if (failed) {dory_prefix_invalidate(&state);coli_serve_write_error(stdout, cmd.id, m->err);}
         else {
             double elapsed = dory_wall_seconds() - decode_start;
             ColiServeDone stats = {.completion_tokens = count, .prompt_tokens = n,

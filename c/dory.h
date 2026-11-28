@@ -45,7 +45,8 @@ typedef struct {
 
 typedef struct {
     DoryModel *model;
-    int capacity, position, threads, row_width;
+    int capacity, position, threads, row_width, logits_position;
+    struct DoryPrefix *prefix;
     float **keys, **values;
     float *h, *input, *residual, *branch, *q, *k, *v, *gate, *up, *attn;
     float *scores, *rows, *logits;
@@ -290,8 +291,12 @@ static void dory_norm(float *x, int n) {
 #ifdef COLI_CUDA
 #include "dory_cuda_resident.h"
 #endif
+static void dory_prefix_free(DoryState *s);
+static void dory_prefix_invalidate(DoryState *s);
+static void dory_prefix_before_write(DoryState *s);
 
 static void dory_state_free(DoryState *s) {
+    dory_prefix_free(s);
 #ifdef COLI_CUDA
     dory_device_free(s);
 #endif
@@ -347,6 +352,8 @@ static int dory_state_init(DoryState *s, DoryModel *m, int capacity, int threads
 static void dory_state_reset(DoryState *s) {
     /* Entries after position are invisible; every new position is overwritten. */
     s->position = 0;
+    s->logits_position = 0;
+    dory_prefix_invalidate(s);
 }
 
 static size_t dory_state_kv_bytes(const DoryState *s) {
@@ -409,8 +416,14 @@ static int dory_forward_logits(DoryState *s, int token, int need_logits) {
     DoryModel *m = s->model;
     if (token < 0 || token >= m->vocab || s->position >= s->capacity)
         return dory_fail(m, "invalid token or context capacity exhausted");
+    dory_prefix_before_write(s);
 #ifdef COLI_CUDA
-    if (s->device) return dory_device_forward(s, token, need_logits);
+    if (s->device) {
+        int rc=dory_device_forward(s, token, need_logits);
+        if(!rc && need_logits)s->logits_position=s->position;
+        if(rc)dory_prefix_invalidate(s);
+        return rc;
+    }
 #endif
     const int d = m->d, q = m->nh * m->hd, k = m->nk * m->hd, pos = s->position;
     int64_t rb = gq_row_bytes(m->embedding.t->type, d);
@@ -491,6 +504,7 @@ static int dory_forward_logits(DoryState *s, int token, int need_logits) {
         }
     }
     s->position++;
+    if(need_logits)s->logits_position=s->position;
     return 0;
 }
 
@@ -514,11 +528,15 @@ static int dory_prefill_logits(DoryState *s,const int *tokens,int count,int need
         return dory_fail(s->model,"invalid prefill span");
     for(int i=0;i<count;i++)if(tokens[i]<0 || tokens[i]>=s->model->vocab)
         return dory_fail(s->model,"invalid prefill token");
+    dory_prefix_before_write(s);
     for(int i=0;i<count;) {
         int rows=dory_prefill_chunk_size(s,count-i);
 #ifdef COLI_CUDA
         if(s->device) {
-            if(dory_device_forward_rows(s,tokens+i,rows,need_logits && i+rows==count))return -1;
+            if(dory_device_forward_rows(s,tokens+i,rows,need_logits && i+rows==count)) {
+                dory_prefix_invalidate(s);return -1;
+            }
+            if(need_logits && i+rows==count)s->logits_position=s->position;
         } else
 #endif
         if(dory_forward_logits(s,tokens[i],need_logits && i+1==count))return -1;
@@ -529,5 +547,6 @@ static int dory_prefill_logits(DoryState *s,const int *tokens,int count,int need
 static int dory_prefill(DoryState *s,const int *tokens,int count) {
     return dory_prefill_logits(s,tokens,count,1);
 }
+#include "dory_prefix.h"
 
 #endif

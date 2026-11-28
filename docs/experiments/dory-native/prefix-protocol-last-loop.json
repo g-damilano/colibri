@@ -1,0 +1,1133 @@
+{
+  "passed": true,
+  "groups": [
+    {
+      "group": 0,
+      "enabled": false,
+      "ready_seconds": 1.4782360000001518,
+      "warmup": {
+        "ttft_seconds": 0.734046699999908,
+        "total_seconds": 0.8392105999998876,
+        "after_first_data_seconds": 0.10516389999997955,
+        "data_interval_seconds": [
+          0.03461360000005698,
+          0.035870200000090335,
+          0.034593099999938204
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 38.021,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "repeated": [
+        {
+          "ttft_seconds": 0.6374123000000509,
+          "total_seconds": 0.7374620999999024,
+          "after_first_data_seconds": 0.10004979999985153,
+          "data_interval_seconds": [
+            0.03462330000002112,
+            0.032445099999904414,
+            0.032903799999985495
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 39.903,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        },
+        {
+          "ttft_seconds": 0.6509277000000111,
+          "total_seconds": 0.7611842999999681,
+          "after_first_data_seconds": 0.11025659999995696,
+          "data_interval_seconds": [
+            0.03630240000006779,
+            0.03749599999991915,
+            0.0363575999999739
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 36.281,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        },
+        {
+          "ttft_seconds": 0.6393608999999287,
+          "total_seconds": 0.7428893000001153,
+          "after_first_data_seconds": 0.1035284000001866,
+          "data_interval_seconds": [
+            0.03422169999998914,
+            0.034327300000086325,
+            0.03488609999999426
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 38.641,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        }
+      ],
+      "different_prompt": {
+        "ttft_seconds": 0.705177699999922,
+        "total_seconds": 0.8087938999999551,
+        "after_first_data_seconds": 0.10361620000003313,
+        "data_interval_seconds": [
+          0.03481439999995928,
+          0.03445420000002741,
+          0.034267100000079154
+        ],
+        "text": "The capital of France",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 38.616,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 21,
+          "length_limited": true
+        }
+      },
+      "replay": {
+        "ttft_seconds": 0.6411921000001257,
+        "total_seconds": 0.7490738999999849,
+        "after_first_data_seconds": 0.10788179999985914,
+        "data_interval_seconds": [
+          0.03608680000002096,
+          0.035948599999983344,
+          0.035788700000011886
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 37.074,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "cancel": {
+        "ttft_seconds": 0.6248465999999553,
+        "total_seconds": 0.657939800000122,
+        "after_first_data_seconds": 0.03309320000016669,
+        "data_interval_seconds": [],
+        "text": "Hello",
+        "chunks": 1,
+        "stats": {
+          "cancelled": true
+        }
+      },
+      "recovered": {
+        "ttft_seconds": 0.6262275999999929,
+        "total_seconds": 0.7310213999999178,
+        "after_first_data_seconds": 0.10479379999992489,
+        "data_interval_seconds": [
+          0.03458320000004278,
+          0.03560179999999491,
+          0.03452249999986634
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 38.175,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "prefix_diagnostics": [],
+      "private_stderr_sha256": "165b59f2c4aa4cd9b528e862f6ab7e01ee91483c41a058eedff51b4cb7e82c0d"
+    },
+    {
+      "group": 0,
+      "enabled": true,
+      "ready_seconds": 1.388279399999874,
+      "warmup": {
+        "ttft_seconds": 0.6664619999999104,
+        "total_seconds": 0.7674425999998675,
+        "after_first_data_seconds": 0.10098059999995712,
+        "data_interval_seconds": [
+          0.03310820000001513,
+          0.03419140000005427,
+          0.033597999999983585
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 39.619,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "repeated": [
+        {
+          "ttft_seconds": 0.010690899999872272,
+          "total_seconds": 0.1125868999999966,
+          "after_first_data_seconds": 0.10189600000012433,
+          "data_interval_seconds": [
+            0.03459259999999631,
+            0.03407160000006115,
+            0.033145399999966685
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 39.296,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        },
+        {
+          "ttft_seconds": 0.0010279000000537053,
+          "total_seconds": 0.10147149999988869,
+          "after_first_data_seconds": 0.10044359999983499,
+          "data_interval_seconds": [
+            0.03323099999988699,
+            0.0334898000000976,
+            0.033663199999864446
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 39.855,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        },
+        {
+          "ttft_seconds": 0.0008166999998593383,
+          "total_seconds": 0.10161859999993794,
+          "after_first_data_seconds": 0.1008019000000786,
+          "data_interval_seconds": [
+            0.033774400000083915,
+            0.033831899999995585,
+            0.03310559999999896
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 39.74,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        }
+      ],
+      "different_prompt": {
+        "ttft_seconds": 0.6856676999998399,
+        "total_seconds": 0.7868171000000075,
+        "after_first_data_seconds": 0.10114940000016759,
+        "data_interval_seconds": [
+          0.033394200000202545,
+          0.033784399999831294,
+          0.03389190000007147
+        ],
+        "text": "The capital of France",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 39.553,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 21,
+          "length_limited": true
+        }
+      },
+      "replay": {
+        "ttft_seconds": 0.6220669000001635,
+        "total_seconds": 0.7227452000001904,
+        "after_first_data_seconds": 0.10067830000002687,
+        "data_interval_seconds": [
+          0.03302839999992102,
+          0.03443820000006781,
+          0.03312689999984286
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 39.739,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "cancel": {
+        "ttft_seconds": 0.001100700000051802,
+        "total_seconds": 0.03447849999997743,
+        "after_first_data_seconds": 0.03337779999992563,
+        "data_interval_seconds": [],
+        "text": "Hello",
+        "chunks": 1,
+        "stats": {
+          "cancelled": true
+        }
+      },
+      "recovered": {
+        "ttft_seconds": 0.0007742999998754385,
+        "total_seconds": 0.10276750000002721,
+        "after_first_data_seconds": 0.10199320000015177,
+        "data_interval_seconds": [
+          0.0340808000000834,
+          0.03394890000004125,
+          0.03388549999999668
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 39.27,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "prefix_diagnostics": [
+        {
+          "prompt": 19,
+          "reused": 0,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 4212736
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 4212736
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 4212736
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 4212736
+        },
+        {
+          "prompt": 21,
+          "reused": 0,
+          "snapshot_bytes": 4644864,
+          "device_bytes": 8415232
+        },
+        {
+          "prompt": 19,
+          "reused": 0,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 8415232
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 8415232
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 8415232
+        }
+      ],
+      "private_stderr_sha256": "65d0eb70731405b15fc9b1dd269393f75a83c7dec1ccc98b27ac509e96eeb4c4"
+    },
+    {
+      "group": 1,
+      "enabled": true,
+      "ready_seconds": 1.3724013999999443,
+      "warmup": {
+        "ttft_seconds": 0.6656058999999459,
+        "total_seconds": 0.7671373000000585,
+        "after_first_data_seconds": 0.10153140000011263,
+        "data_interval_seconds": [
+          0.033586300000024494,
+          0.03331299999990733,
+          0.034553800000139745
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 39.304,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "repeated": [
+        {
+          "ttft_seconds": 0.011036799999828872,
+          "total_seconds": 0.11243579999995745,
+          "after_first_data_seconds": 0.10139900000012858,
+          "data_interval_seconds": [
+            0.034049999999979264,
+            0.03353230000016083,
+            0.03374009999993177
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 39.455,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        },
+        {
+          "ttft_seconds": 0.0007809999999608408,
+          "total_seconds": 0.1028380999998717,
+          "after_first_data_seconds": 0.10205709999991086,
+          "data_interval_seconds": [
+            0.034229299999879004,
+            0.034405100000185485,
+            0.03333839999982047
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 39.253,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        },
+        {
+          "ttft_seconds": 0.0008859000001848472,
+          "total_seconds": 0.10224150000021837,
+          "after_first_data_seconds": 0.10135560000003352,
+          "data_interval_seconds": [
+            0.03331860000002962,
+            0.033611099999916405,
+            0.03435650000005808
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 39.519,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        }
+      ],
+      "different_prompt": {
+        "ttft_seconds": 0.6886473999998088,
+        "total_seconds": 0.7891698999999335,
+        "after_first_data_seconds": 0.10052250000012464,
+        "data_interval_seconds": [
+          0.0335023000000092,
+          0.03356359999997949,
+          0.033397600000171224
+        ],
+        "text": "The capital of France",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 39.66,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 21,
+          "length_limited": true
+        }
+      },
+      "replay": {
+        "ttft_seconds": 0.6199701000000459,
+        "total_seconds": 0.7218857999998818,
+        "after_first_data_seconds": 0.10191569999983585,
+        "data_interval_seconds": [
+          0.034128000000009706,
+          0.03423859999998058,
+          0.03347329999996873
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 39.242,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "cancel": {
+        "ttft_seconds": 0.0008159999999861611,
+        "total_seconds": 0.03507650000005924,
+        "after_first_data_seconds": 0.03426050000007308,
+        "data_interval_seconds": [],
+        "text": "Hello",
+        "chunks": 1,
+        "stats": {
+          "cancelled": true
+        }
+      },
+      "recovered": {
+        "ttft_seconds": 0.0008574999999382271,
+        "total_seconds": 0.10117910000008123,
+        "after_first_data_seconds": 0.10032160000014301,
+        "data_interval_seconds": [
+          0.033341000000064014,
+          0.03358739999998761,
+          0.0332988000000114
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 39.933,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "prefix_diagnostics": [
+        {
+          "prompt": 19,
+          "reused": 0,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 4212736
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 4212736
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 4212736
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 4212736
+        },
+        {
+          "prompt": 21,
+          "reused": 0,
+          "snapshot_bytes": 4644864,
+          "device_bytes": 8415232
+        },
+        {
+          "prompt": 19,
+          "reused": 0,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 8415232
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 8415232
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 8415232
+        }
+      ],
+      "private_stderr_sha256": "65d0eb70731405b15fc9b1dd269393f75a83c7dec1ccc98b27ac509e96eeb4c4"
+    },
+    {
+      "group": 1,
+      "enabled": false,
+      "ready_seconds": 1.3946267000001171,
+      "warmup": {
+        "ttft_seconds": 0.666746799999828,
+        "total_seconds": 0.7685412999999244,
+        "after_first_data_seconds": 0.10179450000009638,
+        "data_interval_seconds": [
+          0.03315459999998893,
+          0.03421539999999368,
+          0.03435230000013689
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 39.285,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "repeated": [
+        {
+          "ttft_seconds": 0.6218382999998084,
+          "total_seconds": 0.7227772999999615,
+          "after_first_data_seconds": 0.1009390000001531,
+          "data_interval_seconds": [
+            0.033672200000182784,
+            0.033753799999885814,
+            0.03344749999996566
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 39.633,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        },
+        {
+          "ttft_seconds": 0.6210751999999502,
+          "total_seconds": 0.7221982000000935,
+          "after_first_data_seconds": 0.10112300000014329,
+          "data_interval_seconds": [
+            0.03367100000014034,
+            0.03380359999982829,
+            0.0335586000001058
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 39.573,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        },
+        {
+          "ttft_seconds": 0.6472171000000344,
+          "total_seconds": 0.7510142999999516,
+          "after_first_data_seconds": 0.10379719999991721,
+          "data_interval_seconds": [
+            0.03413150000005771,
+            0.03467599999999038,
+            0.03489039999999477
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 38.547,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        }
+      ],
+      "different_prompt": {
+        "ttft_seconds": 0.709973699999864,
+        "total_seconds": 0.8128625999997894,
+        "after_first_data_seconds": 0.10288889999992534,
+        "data_interval_seconds": [
+          0.03390919999992548,
+          0.034366400000180874,
+          0.03454650000003312
+        ],
+        "text": "The capital of France",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 38.854,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 21,
+          "length_limited": true
+        }
+      },
+      "replay": {
+        "ttft_seconds": 0.6635674000001472,
+        "total_seconds": 0.769168400000126,
+        "after_first_data_seconds": 0.10560099999997874,
+        "data_interval_seconds": [
+          0.033833599999979924,
+          0.03562370000008741,
+          0.03605459999994309
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 37.805,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "cancel": {
+        "ttft_seconds": 0.661515799999961,
+        "total_seconds": 0.6968171999999413,
+        "after_first_data_seconds": 0.035301399999980276,
+        "data_interval_seconds": [],
+        "text": "Hello",
+        "chunks": 1,
+        "stats": {
+          "cancelled": true
+        }
+      },
+      "recovered": {
+        "ttft_seconds": 0.656733499999973,
+        "total_seconds": 0.7627215999998498,
+        "after_first_data_seconds": 0.1059880999998768,
+        "data_interval_seconds": [
+          0.03523199999995086,
+          0.033929799999896204,
+          0.03675459999999475
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 37.737,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "prefix_diagnostics": [],
+      "private_stderr_sha256": "165b59f2c4aa4cd9b528e862f6ab7e01ee91483c41a058eedff51b4cb7e82c0d"
+    },
+    {
+      "group": 2,
+      "enabled": false,
+      "ready_seconds": 1.4058909999998832,
+      "warmup": {
+        "ttft_seconds": 0.6790465999999924,
+        "total_seconds": 0.7839742000001024,
+        "after_first_data_seconds": 0.10492760000011003,
+        "data_interval_seconds": [
+          0.034526099999993676,
+          0.03540560000010373,
+          0.03490859999988061
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 38.117,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "repeated": [
+        {
+          "ttft_seconds": 0.6319198999999571,
+          "total_seconds": 0.7340033000000403,
+          "after_first_data_seconds": 0.1020834000000832,
+          "data_interval_seconds": [
+            0.033875100000159364,
+            0.03404609999984132,
+            0.03407080000010865
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 39.201,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        },
+        {
+          "ttft_seconds": 0.6249050999999781,
+          "total_seconds": 0.72654139999986,
+          "after_first_data_seconds": 0.10163629999988189,
+          "data_interval_seconds": [
+            0.03477359999988039,
+            0.033399200000076235,
+            0.03339970000001813
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 39.357,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        },
+        {
+          "ttft_seconds": 0.6231689999999617,
+          "total_seconds": 0.7248044000000391,
+          "after_first_data_seconds": 0.10163540000007742,
+          "data_interval_seconds": [
+            0.033926099999916914,
+            0.03356800000005933,
+            0.03406599999993887
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 39.326,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        }
+      ],
+      "different_prompt": {
+        "ttft_seconds": 0.6882676000000174,
+        "total_seconds": 0.7912885000000642,
+        "after_first_data_seconds": 0.10302090000004682,
+        "data_interval_seconds": [
+          0.03460850000010396,
+          0.034320900000011534,
+          0.033966399999826535
+        ],
+        "text": "The capital of France",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 38.842,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 21,
+          "length_limited": true
+        }
+      },
+      "replay": {
+        "ttft_seconds": 0.6248871000000236,
+        "total_seconds": 0.7267421000001377,
+        "after_first_data_seconds": 0.10185500000011416,
+        "data_interval_seconds": [
+          0.03372669999998834,
+          0.03344420000007631,
+          0.034595399999943766
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 39.277,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "cancel": {
+        "ttft_seconds": 0.6243096000000605,
+        "total_seconds": 0.658264200000076,
+        "after_first_data_seconds": 0.03395460000001549,
+        "data_interval_seconds": [],
+        "text": "Hello",
+        "chunks": 1,
+        "stats": {
+          "cancelled": true
+        }
+      },
+      "recovered": {
+        "ttft_seconds": 0.6243610999999873,
+        "total_seconds": 0.7272826000000805,
+        "after_first_data_seconds": 0.10292150000009315,
+        "data_interval_seconds": [
+          0.03436009999995804,
+          0.03353160000006028,
+          0.034953500000028725
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 38.876,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "prefix_diagnostics": [],
+      "private_stderr_sha256": "165b59f2c4aa4cd9b528e862f6ab7e01ee91483c41a058eedff51b4cb7e82c0d"
+    },
+    {
+      "group": 2,
+      "enabled": true,
+      "ready_seconds": 1.3929575999998178,
+      "warmup": {
+        "ttft_seconds": 0.6793705000000045,
+        "total_seconds": 0.783880599999975,
+        "after_first_data_seconds": 0.10451009999997041,
+        "data_interval_seconds": [
+          0.035890299999891795,
+          0.03379029999996419,
+          0.03475909999997384
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 38.281,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "repeated": [
+        {
+          "ttft_seconds": 0.010452400000076523,
+          "total_seconds": 0.11367259999997259,
+          "after_first_data_seconds": 0.10322019999989607,
+          "data_interval_seconds": [
+            0.03509639999992942,
+            0.033717900000056034,
+            0.03432879999991201
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 38.745,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        },
+        {
+          "ttft_seconds": 0.000972099999899001,
+          "total_seconds": 0.10784409999996569,
+          "after_first_data_seconds": 0.10687200000006669,
+          "data_interval_seconds": [
+            0.035772500000121,
+            0.03515429999993103,
+            0.03587440000001152
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 37.481,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        },
+        {
+          "ttft_seconds": 0.0010861999999178806,
+          "total_seconds": 0.10631889999990563,
+          "after_first_data_seconds": 0.10523269999998774,
+          "data_interval_seconds": [
+            0.03530010000008588,
+            0.035328700000036406,
+            0.03452900000002046
+          ],
+          "text": "Hello! How can",
+          "chunks": 4,
+          "stats": {
+            "completion_tokens": 4,
+            "tokens_per_second": 37.981,
+            "cache_hit_percent": 0.0,
+            "rss_gb": 4.0,
+            "prompt_tokens": 19,
+            "length_limited": true
+          }
+        }
+      ],
+      "different_prompt": {
+        "ttft_seconds": 0.6962888999998995,
+        "total_seconds": 0.7983088000000862,
+        "after_first_data_seconds": 0.10201990000018668,
+        "data_interval_seconds": [
+          0.03347800000005918,
+          0.034315900000137844,
+          0.034153799999785406
+        ],
+        "text": "The capital of France",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 39.224,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 21,
+          "length_limited": true
+        }
+      },
+      "replay": {
+        "ttft_seconds": 0.630235999999968,
+        "total_seconds": 0.7329016999999567,
+        "after_first_data_seconds": 0.10266569999998865,
+        "data_interval_seconds": [
+          0.03488979999997355,
+          0.03417510000008406,
+          0.03351839999982076
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 38.975,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "cancel": {
+        "ttft_seconds": 0.0009108000001560868,
+        "total_seconds": 0.03447020000021439,
+        "after_first_data_seconds": 0.033559400000058304,
+        "data_interval_seconds": [],
+        "text": "Hello",
+        "chunks": 1,
+        "stats": {
+          "cancelled": true
+        }
+      },
+      "recovered": {
+        "ttft_seconds": 0.0008256000000983477,
+        "total_seconds": 0.10255879999999706,
+        "after_first_data_seconds": 0.10173319999989872,
+        "data_interval_seconds": [
+          0.033536099999992075,
+          0.03316359999985252,
+          0.03496240000004036
+        ],
+        "text": "Hello! How can",
+        "chunks": 4,
+        "stats": {
+          "completion_tokens": 4,
+          "tokens_per_second": 39.367,
+          "cache_hit_percent": 0.0,
+          "rss_gb": 4.0,
+          "prompt_tokens": 19,
+          "length_limited": true
+        }
+      },
+      "prefix_diagnostics": [
+        {
+          "prompt": 19,
+          "reused": 0,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 4212736
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 4212736
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 4212736
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 4212736
+        },
+        {
+          "prompt": 21,
+          "reused": 0,
+          "snapshot_bytes": 4644864,
+          "device_bytes": 8415232
+        },
+        {
+          "prompt": 19,
+          "reused": 0,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 8415232
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 8415232
+        },
+        {
+          "prompt": 19,
+          "reused": 19,
+          "snapshot_bytes": 4202496,
+          "device_bytes": 8415232
+        }
+      ],
+      "private_stderr_sha256": "65d0eb70731405b15fc9b1dd269393f75a83c7dec1ccc98b27ac509e96eeb4c4"
+    }
+  ],
+  "loops": 4,
+  "cache": "last_loop",
+  "summary": {
+    "disabled": {
+      "requests": 9,
+      "median_ttft_ms": 631.9198999999571,
+      "median_total_ms": 734.0033000000403,
+      "median_after_first_data_ms": 101.63629999988189,
+      "median_data_interval_ms": 34.04609999984132
+    },
+    "enabled": {
+      "requests": 9,
+      "median_ttft_ms": 1.0279000000537053,
+      "median_total_ms": 106.31889999990563,
+      "median_after_first_data_ms": 101.89600000012433,
+      "median_data_interval_ms": 34.04999999997926
+    }
+  },
+  "engine_sha256": "68ff332dccb3890802e48267f65596731f05c5c05c29dcdab25c800770d7584d",
+  "backend_sha256": "c7a3105cca7d93f004da4e04d15a564c77673adf4ac3ff24ff1744c1e8e664c1",
+  "interpretation": "Real protocol first DATA callback and DATA-chunk intervals, not HTTP/network TTFT or a tokenizer-level ITL measurement. Prefix restored asynchronously; subsequent decode/total timings include queued restore work. Feature-off/on fresh-process groups alternate; only identical complete saved prefixes or extensions can hit. Not a general agent benchmark or hardware-counter metric."
+}

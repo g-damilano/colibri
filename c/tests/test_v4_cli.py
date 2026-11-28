@@ -125,9 +125,16 @@ class V4CliTest(unittest.TestCase):
         over a leftover SNAP in the parent environment."""
         from family_registry import family_ids
         for arch in [f for f in family_ids() if f != "glm"]:
-            args = argparse.Namespace(ngen=8, temp=None, ram=0, ctx=None, model="models/demo")
-            env = self.cli.env_for_engine(args, arch)
-            self.assertEqual(env.get("SNAP"), os.path.abspath(args.model), arch)
+            # Metadata-driven families (Dory) validate config.json while
+            # deriving their environment. Use a real metadata-only fixture,
+            # not a missing path that would require bypassing validation.
+            directory, root = self.make_model(arch)
+            try:
+                args = argparse.Namespace(ngen=8, temp=None, ram=0, ctx=None, model=str(root))
+                env = self.cli.env_for_engine(args, arch)
+                self.assertEqual(env.get("SNAP"), os.path.abspath(args.model), arch)
+            finally:
+                directory.cleanup()
         with mock.patch.dict(os.environ, {"SNAP": "/elsewhere"}):
             args = argparse.Namespace(ngen=8, temp=None, ram=0, ctx=None, model="models/demo")
             self.assertEqual(
