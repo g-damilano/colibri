@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "experiment_id": "EXP-SERVE-BOUNDARY-001",
+  "scope": "CPU latched monitor, controller wiring and regression tests; physical interval-evidence backend not qualified",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "tests/test_dory_boundary_monitor.py",
+    "tests/test_dory_boundary_controller.py",
+    "tests/test_dory_serving_boundary.py",
+    "tests/test_dory_gateway.py",
+    "tests/test_dory_experimental_install.py",
+    "tests/test_dory_frontier.py",
+    "tests/test_openai_server.py::BaseWireContractTest",
+    "tests/test_openai_server.py::SeedWireFrameTest",
+    "tests/test_openai_server.py::DispatcherTest",
+    "-q"
+  ],
+  "working_directory": "c",
+  "summary": "85 passed, 128 subtests passed in 3.96s",
+  "exit_code": 0,
+  "elapsed_seconds": 4.717557500000112,
+  "source_lf_sha256": {
+    "c/tools/dory_boundary_monitor.py": "296f477bf85cd441961d0c895dac9bd1054fd8bb36a890b5dd80633aa12f4870",
+    "c/tests/test_dory_boundary_monitor.py": "513b16f8d57fc2cd5a21024f0d4b1ec91905dce2cec9a13aeb89c1c9f327a61e",
+    "c/tools/dory_boundary_controller.py": "eb10fd1ec6445cbe1cbb5d189da7a88ddf70c00142ba50b7f8541b343d970739",
+    "c/tests/test_dory_boundary_controller.py": "299b826186417f3587a43faba8698664e06a19a7a334acfec5543a843360901a",
+    "c/tools/dory_serving_boundary.py": "a79d82cb821ce0b8d4ab7cdde922818a78bd3a3dcd99706289e6474adde6eadf",
+    "c/openai_server.py": "9cabfdaac97b8a644c7f314d1da486f700691f2334906efea9a0142a265887c1"
+  },
+  "stdout_sha256": "168a62c7a4af236588ba0bb501c1f145f33d58186b94fa6401ca162e2a7dd7dc",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "gpu_runs": 0,
+  "installed_mutations": 0,
+  "exclusive_grant_issued": false,
+  "live_measurement_admitted": false,
+  "stock_probe_complete_interval_coverage": false,
+  "bounds": {
+    "reader_threads": 1,
+    "read_seconds": 0.5,
+    "sample_age_seconds": 0.9,
+    "gap_seconds": 0.75,
+    "interval_seconds": 0.2,
+    "lifetime_seconds": 360,
+    "fence_seconds": 1,
+    "worker_roots": 8,
+    "nested_items": 512,
+    "nested_text_budget": 65536,
+    "violation_kinds": 33
+  },
+  "review_repairs": [
+    "Added final coverage fence through cleanup/restoration cutoff",
+    "Bounded nested data outside publication lock and nonblocking cached snapshots",
+    "Retired identities authorize only overlapping observations",
+    "Typed model and absence provenance; no snapshot-only interval claims",
+    "Registered exact worker roots before start gate and retained identity through cleanup",
+    "Permanent cache invalidation flag prevents old positive sample bypass under publication contention"
+  ]
+}

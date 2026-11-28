@@ -6,6 +6,15 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Monitor result:85 CPU tests/128 subtests pass, but **no latency effect**.
+Complete interval provenance and explicit owner coordination are independent
+hard gates; a recent idle cache cannot cover later cleanup. Controller now
+fences through a recorded cutoff. Physical probe TimeoutError at .75s budget
+and unknown WDDM interval coverage prevent live qualification. Do not infer
+current GPU inventory or idle state from the failed query. Prefer packed-code/
+compiler CPU G0 while source/lease prerequisites remain held; no relaxed
+timeout or repeated-residency campaign is selected.
+
 Serving controller CPU result adds safety/measurement infrastructure, not a
 latency effect:70 tests/102 subtests pass. Capped worker/session plumbing is
 implemented; remaining admission uncertainty is a qualified **latched** live

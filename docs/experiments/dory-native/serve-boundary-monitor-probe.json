@@ -1,0 +1,15 @@
+{
+  "checked_utc": "2026-11-28T14:50:50.150947+00:00",
+  "scope": "Single read-only probe; no grant and no complete interval-evidence provider",
+  "gpu_measurement_admitted": false,
+  "installed_runtime_modified": false,
+  "query_ok": false,
+  "error_type": "TimeoutError",
+  "elapsed_seconds": 0.8164190000024973,
+  "monitor_admits": false,
+  "latched_reasons": [
+    "source_error:TimeoutError",
+    "exclusive_grant_missing_invalid_or_expired"
+  ],
+  "hold_reason": "No external coordinated grant; WDDM snapshot probe cannot certify complete interval coverage. No stop/switch/inference."
+}

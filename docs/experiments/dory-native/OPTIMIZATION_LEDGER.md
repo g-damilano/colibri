@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-SERVE-BOUNDARY-001 monitor increment:85 CPU tests/128 subtests pass;
+stale/transient/cleanup latch, exact ownership registration and final evidence
+fence verified with CPU providers. Physical bounded probe fails TimeoutError,
+and WDDM snapshot coverage remains incomplete. This is a source/admission
+failure, **not** Dory correctness or performance regression. NO_CHANGE retained;
+no live screen or unrelated-process interruption. See`serve-boundary-monitor.md`.
+
 EXP-SERVE-BOUNDARY-001 controller increment:70 CPU tests/102 subtests pass.
 Eight attempted starts/16 timed requests/8 warmups,512 timed+256 warmup token
 caps;300s global deadline with separately bounded cleanup. No retry or live

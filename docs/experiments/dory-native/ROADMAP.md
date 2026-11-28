@@ -89,6 +89,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+Monitor state/controller hooks are CPU-tested (85 tests/128 subtests), but
+physical source/lease admission remains unresolved. See`serve-boundary-monitor.md`:
+bounded probe timeout and incomplete WDDM interval evidence are HOLD, not a
+performance result. Reopen only with qualified provider/exclusive window;
+otherwise prioritize packed-code/compiler CPU G0 rather than repeated probes.
+
 Controller/worker CPU plumbing now passes70 tests/102 subtests; see
 `serve-boundary-controller.md`. Serving next gate narrows to qualified latched
 activity/ownership monitor and exclusive lease before any native/HTTP GPU

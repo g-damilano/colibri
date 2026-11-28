@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-SERVE-BOUNDARY-MONITOR-CPU",
+      "path": "docs/experiments/dory-native/serve-boundary-monitor-cpu.json",
+      "sha256": "74932497e1a82d5ff86a6c746a3c6926a4b5e4dff457226556e03b8288eacf58",
+      "lf_normalized_sha256": "0c1cae8f1a7ce46993ef74301e31d54337757014c7cb1689efb6cc10a36b894e",
+      "bytes": 2725,
+      "procedural_passed": true,
+      "experiment_id": "EXP-SERVE-BOUNDARY-001",
+      "interpretation": "85 CPU tests/128 subtests; monitor/controller protocol qualification, not physical complete interval provider, exclusive grant or performance proof."
+    },
+    {
+      "id": "EVD-SERVE-BOUNDARY-MONITOR-SCOPE",
+      "path": "docs/experiments/dory-native/serve-boundary-monitor.md",
+      "sha256": "3b329684a089ebb81691393a5263499f200a36c92aa39972c60130967efde749",
+      "lf_normalized_sha256": "3b329684a089ebb81691393a5263499f200a36c92aa39972c60130967efde749",
+      "bytes": 7137,
+      "procedural_passed": null,
+      "experiment_id": "EXP-SERVE-BOUNDARY-001",
+      "interpretation": "Permanent latch/cutoff-fence scope and source/provenance frontier. Live HOLD; no GPU or recipient campaign."
+    },
+    {
+      "id": "EVD-SERVE-BOUNDARY-MONITOR-PROBE",
+      "path": "docs/experiments/dory-native/serve-boundary-monitor-probe.json",
+      "sha256": "de1463a9495b64fda8642609e0d5ea4b7caaf90c53758e932bffd228e8b5a11d",
+      "lf_normalized_sha256": "27fa98b746c65f971f7d43668568e8796e639cfde68e58fb5287226e9407b552",
+      "bytes": 608,
+      "procedural_passed": false,
+      "experiment_id": "EXP-SERVE-BOUNDARY-001",
+      "interpretation": "Bounded physical read-only probe TimeoutError; no current inventory/idle inference. Not Dory correctness or performance regression."
+    },
+    {
       "id": "EVD-SERVE-BOUNDARY-CONTROLLER-CPU",
       "path": "docs/experiments/dory-native/serve-boundary-controller-cpu.json",
       "sha256": "e4aa77760ce22fec89f196f93d49174b3ff8dd6a4af10e42788b0d0b708c9597",

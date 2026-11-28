@@ -46,6 +46,11 @@ class Lease:
     def verify_restored(self):
         self.calls.append("verify")
 
+    def finalize_coverage(self, cutoff, deadline):
+        if self.clock() >= deadline:
+            raise TimeoutError("fixture fence deadline")
+        self.fence_cutoff = cutoff
+
 
 def worker_result(spec):
     turns, prefix = [], []
@@ -191,18 +196,20 @@ class ControllerTests(unittest.TestCase):
                 self.assertTrue(receipt["lifecycle"]["restored"])
 
     def test_acquire_partial_failure_and_restore_failure_remain_failures(self):
-        for phase in ("acquire", "restore", "verify_restored"):
+        for phase in ("acquire", "restore", "verify_restored", "finalize_coverage"):
             with self.subTest(phase=phase):
                 self.output.unlink(missing_ok=True)
                 lease = Lease(self.clock)
-                setattr(lease, phase, lambda: (_ for _ in ()).throw(RuntimeError("synthetic " + phase)))
+                setattr(lease, phase, lambda *args: (_ for _ in ()).throw(RuntimeError("synthetic " + phase)))
                 with self.assertRaises(RuntimeError):
                     self.run_case(lease=lease)
                 receipt = json.loads(self.output.read_text())
                 self.assertFalse(receipt["passed"])
                 self.assertTrue(receipt["lifecycle"]["restore_attempted"])
-                if phase != "acquire":
+                if phase not in ("acquire", "finalize_coverage"):
                     self.assertIn("restore_failure", receipt["lifecycle"])
+                if phase == "finalize_coverage":
+                    self.assertTrue(receipt["lifecycle"]["restored"])
 
     def test_artifact_pins_drift_overwrite_and_zero_mutation_lease(self):
         pins = {name: row["sha256"] for name, row in self.seal.items()}
@@ -210,6 +217,11 @@ class ControllerTests(unittest.TestCase):
             controller.seal_files(self.paths, dict(pins, model="wrong"))
         with self.assertRaises(ValueError):
             controller.seal_files({}, {})
+        invalid_lease = Lease(self.clock)
+        invalid_lease.finalize_coverage = None
+        with self.assertRaises(ValueError):
+            self.run_case(lease=invalid_lease)
+        self.assertEqual(invalid_lease.calls, [])
         (self.folder / "original.gguf").write_bytes(b"changed")
         with self.assertRaises(ValueError):
             self.run_case()
@@ -300,14 +312,38 @@ class ControllerTests(unittest.TestCase):
                               "pathlib.Path(sys.argv[1]).write_text(json.dumps({'cpu_fixture':True}))\n"))
                 def spawn(command, **kwargs):
                     return original([sys.executable, "-c", program, command[-1], command[-2]], **kwargs)
-                with patch.object(controller.subprocess, "Popen", side_effect=spawn):
+                registrations = []
+                from tools.dory_boundary_monitor import WorkerRegistry
+                registry = WorkerRegistry()
+                def checkpoint():
+                    pass
+                def register(identity):
+                    registry.register(identity)
+                    registrations.append(("register", identity))
+                def release(identity, verified):
+                    self.assertTrue(verified)
+                    registry.release(identity)
+                    registrations.append(("release", identity, verified))
+                checkpoint.register_worker, checkpoint.release_worker = register, release
+                original_write = Path.write_text
+                def write_text(path, *args, **kwargs):
+                    if path.name == "start.private":
+                        self.assertTrue(registrations, "registration must precede native-spawn permission")
+                        self.assertTrue(registry.contains(registrations[0][1]))
+                    return original_write(path, *args, **kwargs)
+                with patch.object(controller.subprocess, "Popen", side_effect=spawn), (
+                        patch.object(Path, "write_text", new=write_text)):
                     if hang:
                         with self.assertRaises(TimeoutError):
-                            worker({}, time.monotonic() + 1, lambda: None)
+                            worker({}, time.monotonic() + 1, checkpoint)
                     else:
-                        row = worker({}, time.monotonic() + 10, lambda: None)
+                        row = worker({}, time.monotonic() + 10, checkpoint)
                         self.assertTrue(row["cpu_fixture"])
                         self.assertTrue(row["cleanup"]["verified"])
+                self.assertEqual(registrations[0][0], "register")
+                self.assertEqual(registrations[-1][0], "release")
+                self.assertEqual(registrations[0][1], registrations[-1][1])
+                self.assertTrue(registrations[-1][2])
                 if hang:
                     self.assertTrue(pidfile.exists(), "fixture must actually create a grandchild")
                     self.assertFalse(psutil.pid_exists(int(pidfile.read_text())))

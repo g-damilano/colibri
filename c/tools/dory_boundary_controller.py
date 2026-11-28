@@ -118,8 +118,24 @@ class PreserveRuntimeLease:
     No stop/reload/model-selection calls. If user state changes, report failure
     and preserve the newer choice instead of overwriting it to fake restoration.
     """
-    def __init__(self, sampler, clock=time.monotonic):
+    def __init__(self, sampler, clock=time.monotonic, ownership=None):
         self.sampler, self.clock, self.original = sampler, clock, None
+        self.ownership = ownership
+
+    def register_worker(self, identity):
+        if self.ownership is None:
+            raise ValueError("explicit monitor worker registry required")
+        self.ownership.register_worker(identity)
+
+    def release_worker(self, identity, verified):
+        if self.ownership is None:
+            raise ValueError("explicit monitor worker registry required")
+        self.ownership.release_worker(identity, verified)
+
+    def finalize_coverage(self, cutoff, deadline):
+        if self.ownership is None:
+            raise ValueError("explicit live-monitor finalization fence required")
+        self.ownership.fence(cutoff, deadline)
 
     def acquire(self):
         self.original = copy.deepcopy(self.sample())
@@ -252,6 +268,8 @@ def run_campaign(adapter, worker, seal, settings, contents, output, clock=time.m
         raise ValueError("refuse to overwrite campaign evidence")
     if set(contents) != {"short", "long"} or contents["short"] == contents["long"]:
         raise ValueError("two distinct workload histories required")
+    if not callable(getattr(adapter, "finalize_coverage", None)):
+        raise ValueError("qualified monitor finalization fence required before acquisition")
     if environment_contract(settings) != settings:
         raise ValueError("settings must be a canonical effective environment")
     if settings.get("COLI_DEBUG") != "0":
@@ -284,6 +302,11 @@ def run_campaign(adapter, worker, seal, settings, contents, output, clock=time.m
         sample = adapter.sample()
         require_idle(sample, baseline, now=clock())
         return sample
+
+    if callable(getattr(adapter, "register_worker", None)) and callable(
+            getattr(adapter, "release_worker", None)):
+        checkpoint.register_worker = adapter.register_worker
+        checkpoint.release_worker = adapter.release_worker
 
     try:
         with lifecycle(adapter, receipt["lifecycle"]):
@@ -318,7 +341,11 @@ def run_campaign(adapter, worker, seal, settings, contents, output, clock=time.m
                 if len(peers) == 2:
                     matched_pair(*peers)
                 save()
-        checkpoint()  # Latched monitor coverage must extend through cleanup/restoration.
+        cutoff = clock()
+        if not callable(getattr(adapter, "finalize_coverage", None)):
+            raise ValueError("monitor finalization fence missing")
+        adapter.finalize_coverage(cutoff, deadline)
+        checkpoint()  # Evidence must cover the recorded cleanup/restoration cutoff.
         if clock() >= deadline:
             raise TimeoutError("campaign deadline reached during finalization")
         receipt["passed"] = True
@@ -354,6 +381,7 @@ class ProcessWorker:
         config, result = root / "input.private.json", root / "output.private.json"
         config.write_text(json.dumps(spec), encoding="utf-8")
         owned, parent, job, result_doc = {}, None, None, None
+        registered_identity = None
         # Import before spawn so Windows job assignment is immediate.
         if sys.platform == "win32":
             from openai_server import _win_kill_on_close_job
@@ -376,6 +404,12 @@ class ProcessWorker:
                     job = _win_kill_on_close_job(process.pid)
                     if job is None:
                         raise ValueError("private worker Job ownership unavailable")
+                if not callable(getattr(checkpoint, "register_worker", None)) or not callable(
+                        getattr(checkpoint, "release_worker", None)):
+                    raise ValueError("monitor ownership registration is not wired")
+                registered_identity = dict(pid=parent.pid, created=parent.create_time(),
+                                           executable=str(Path(parent.exe()).resolve()))
+                checkpoint.register_worker(registered_identity)
                 gate.write_text(nonce, encoding="ascii")  # Worker cannot spawn an Engine before this.
                 while True:
                     remaining = deadline - self.clock()
@@ -428,6 +462,11 @@ class ProcessWorker:
                 if result_doc is not None:
                     result_doc["cleanup"] = dict(seconds=self.clock() - cleanup_started,
                                                 tracked_processes=len(owned), verified=not errors)
+                if registered_identity is not None:
+                    try:
+                        checkpoint.release_worker(registered_identity, not errors)
+                    except Exception as error:
+                        errors.append("worker registry release: " + type(error).__name__)
                 if errors:
                     raise ValueError("; ".join(errors))
 

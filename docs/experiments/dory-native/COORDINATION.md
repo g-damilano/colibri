@@ -47,6 +47,13 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Monitor/controller CPU adapter now passes85 tests/128 subtests
+(`serve-boundary-monitor.md`). No live work dispatched. Current bounded
+physical probe is incomplete (TimeoutError); do not reuse an old idle snapshot
+as a fresh lease. Stock WDDM source never asserts complete interval coverage.
+Serving reopens only for qualified provider plus explicit exclusive ownership;
+independent packed-code/compiler CPU G0 remains available.
+
 Capped private controller is CPU-tested (`serve-boundary-controller.md`):
 70 tests/102 subtests, including real CPU-only worker/grandchild cleanup.
 No live benchmark dispatched or installed state changed. Next serving owner

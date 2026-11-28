@@ -29,6 +29,13 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+Latched monitor/controller CPU qualification passes **85 tests/128 subtests**.
+Exact worker registration, permanent failure cache invalidation and final
+cleanup-cutoff coverage fencing are implemented/tested. See
+`serve-boundary-monitor.md`. The real read-only probe timed out at its bounded
+query gate; stock WDDM snapshots cannot establish complete interval coverage.
+No live campaign admitted, grant issued, GPU inference or installed mutation.
+
 Capped serving controller/worker CPU qualification now passes **70 tests/
 102 subtests**. Exact three-request native/HTTP wire parity, global caps,
 prefix correlation, artifact/settings rejection, lifecycle failures, interrupted
