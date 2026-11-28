@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "command": "python -m pytest tests -q",
+  "working_directory": "c",
+  "environment": {
+    "PYTHONUTF8": "1",
+    "CC": "existing private native MinGW GCC; bin prepended to process-local PATH"
+  },
+  "python_version": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+  "tests_passed": 3041,
+  "tests_skipped": 806,
+  "warnings": 477,
+  "subtests_passed": 4004,
+  "elapsed_seconds": 388.25,
+  "private_output_sha256": "c21966bf24cc5e3f98008a716bfe14be4fca5b46fe6d109042a8d0e58119b3c5",
+  "limitations": "Windows run; 806 skips remain. Warnings include existing deprecations, golden-dequant invalid operations, image size warning and SystemOne Windows socket-teardown thread exceptions. Not a Linux/CUDA upstream gate.",
+  "resolved_retry": "Initial root/import path, process encoding and missing cc failures retained in STATUS.md; metadata-driven launcher test now supplies a real metadata-only model fixture instead of bypassing validation."
+}

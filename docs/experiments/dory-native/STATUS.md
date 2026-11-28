@@ -42,6 +42,31 @@ ahead of the user's publication-first gate.
 
 ## Current state
 
+### Latest publication and active exact-decoder experiment
+
+Prefix implementation/evidence and counter measurements are published and
+local/remote equality is verified at
+`5eb76f323c43892d7dd117b4f0dfc347ac400c58`. The new-history audit passes:
+28 text blobs, 569,556 bytes, no heuristic findings; `aadc967` is still an
+ancestor. The commit uses the branch's established `OpenCode
+<opencode@localhost>` identity via command-local settings, not global user
+configuration.
+
+The next counter-motivated experiment constant-folds Q5_K/Q6_K format decoding
+in the existing exact float kernel (`COLI_CUDA_BD_FLOAT_STATIC=1`), without
+changing accumulation expressions, activation precision, row layout, packed
+weights or supported fallback formats. Default remains generic. The strict
+private CUDA build passes warnings-as-errors. The configured Python regression
+passes **3,041 tests / 4,004 subtests, 806 skipped, 477 warnings**, in 388.25 s;
+`prefix-python-regression.json`. No performance/numerical result is claimed for
+the CUDA candidate yet. Its first general-chain run under `GQ_EXACT=1` reports
+four failures (Q8 row gathering, two hyperconnection bit comparisons and final
+matmul count); baseline reproduction and a correctly configured general-suite
+run are in progress. These are not silently counted as passing gates.
+`c/tools/dory_float_static_run.py` compares unchanged baseline, fresh generic
+and specialized candidate modes against existing independent NVIDIA vectors,
+then rotates trace-free benchmark order. Reject or retain only after gates.
+
 ### Prefix reuse qualification and counter authorization (2026-11-28)
 
 Hardware-counter authorization is **resolved** following the user's NVIDIA App
@@ -150,8 +175,12 @@ test's nonexistent model path. Fixing only the test environment (`PYTHONUTF8=1`,
 existing native compiler via `CC`/process-local PATH) and supplying a real
 metadata-only fixture for all launcher families resolves all previously
 failing/error modules: **43 passed, 71 subtests passed**. No model validation was
-weakened. A complete configured rerun is in progress; the initial broad run
-is not being claimed green. See `PREFIX.md` for reproduction and memory limits.
+weakened. The complete configured rerun then passes **3,041 tests / 4,004
+subtests, 806 skipped, 477 warnings**, with no test failures/errors.
+`prefix-python-regression.json`. Warnings include Windows SystemOne socket
+teardown thread exceptions and remain visible; skips are not qualification.
+The initial broad run is retained, not retroactively claimed green.
+See `PREFIX.md` for reproduction and memory limits.
 
 ### Historical hardware-counter access blocker (resolved above)
 
