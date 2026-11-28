@@ -2,6 +2,14 @@
 
 ## Policy and evidence
 
+EXP-PACKED-COMPILER-G0-001: existing-DLL CPU audit passes6 tests/4 subtests and
+7,296 Q6 source reconstruction checks. Exact serial DLL/profile identity;
+historical NR4 full DLL differs but instruction encodings/resources match.
+Reject Q6 rolling-load implementation/G1/G2: compiler already reuses aligned
+neighbors. New conditional G0 is NR4 exact float-code conversion reuse, not
+generic register reduction. No implementation/build/GPU run/promotion.
+Artifacts and minimal compile discriminator:`packed-compiler-g0.md`.
+
 EXP-SERVE-BOUNDARY-001 monitor increment:85 CPU tests/128 subtests pass;
 stale/transient/cleanup latch, exact ownership registration and final evidence
 fence verified with CPU providers. Physical bounded probe fails TimeoutError,

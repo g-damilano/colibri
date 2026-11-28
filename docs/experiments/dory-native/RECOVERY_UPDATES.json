@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-PACKED-COMPILER-G0",
+      "path": "docs/experiments/dory-native/packed-compiler-g0.json",
+      "sha256": "0769c22c44d2fec0d8b4424938d35e485d14a8e2ac7d99ddd6953d5bdd7eb8f0",
+      "lf_normalized_sha256": "13bfba83abc02d2d2f3d5ae6379770b36d491f9722474a0e8b37d3d053650aa8",
+      "bytes": 16153,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PACKED-COMPILER-G0-001",
+      "interpretation": "Existing-image compiler/static profile audit only; Q6 reuse already implemented, NR4 conversion repetition found. No new build, GPU run or performance claim."
+    },
+    {
+      "id": "EVD-PACKED-COMPILER-G0-SCOPE",
+      "path": "docs/experiments/dory-native/packed-compiler-g0.md",
+      "sha256": "8bef9bd94b9f92b6b51cc7070e6bf1bec3faf3d97c8edcc5175bcbd23be2d2e6",
+      "lf_normalized_sha256": "8bef9bd94b9f92b6b51cc7070e6bf1bec3faf3d97c8edcc5175bcbd23be2d2e6",
+      "bytes": 8971,
+      "procedural_passed": null,
+      "experiment_id": "EXP-PACKED-COMPILER-G0-001",
+      "interpretation": "Scoped encoding/liveness interpretation, rejected Q6 candidate and conditional NR4 compile-only discriminator. No implementation/promotion."
+    },
+    {
+      "id": "EVD-PACKED-COMPILER-G0-TESTS",
+      "path": "docs/experiments/dory-native/packed-compiler-g0-tests.json",
+      "sha256": "6d80d6654b0c7c8ee8c6ef6355cce6e29469656ca31c194de1a4c0f640ebdeb4",
+      "lf_normalized_sha256": "1ff2e13176b3f17197bf19df7a54ec7a723031bbcae693f2eb3c147a05d25050",
+      "bytes": 1610,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PACKED-COMPILER-G0-001",
+      "interpretation": "6 CPU tests/4 subtests plus actual disassembly parser; earlier formatting/fixture failures retained. No assurance-round credit."
+    },
+    {
       "id": "EVD-SERVE-BOUNDARY-MONITOR-CPU",
       "path": "docs/experiments/dory-native/serve-boundary-monitor-cpu.json",
       "sha256": "74932497e1a82d5ff86a6c746a3c6926a4b5e4dff457226556e03b8288eacf58",

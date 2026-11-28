@@ -1,0 +1,492 @@
+{
+  "passed": true,
+  "experiment_id": "EXP-PACKED-COMPILER-G0-001",
+  "baseline": "05cef55a6859ba5ec9ad4d52e0e2523227a7c7ca",
+  "cpu_only": true,
+  "builds": 0,
+  "gpu_runs": 0,
+  "installed_mutations": 0,
+  "serial_backend_sha256": "1233173adb8c987526e8358b19b8b29b30f29c50bd54548b86ddabc40252f33c",
+  "prefill_backend_sha256": "e6c47289c210b64c3a9790c6636804b5db7b4e1e5ae0fd8efa6764a33595b527",
+  "parser_lf_sha256": "2501210c47f7280421ee51134c0055927af4d4d340e645a7fecf471fab956de7",
+  "cuda_bd_lf_sha256": "391731beefafe40b17684eee2c4eeff976b90ffff9ff3d7bf2048487d4a4794d",
+  "tools": {
+    "release": "13.2.2",
+    "metadata_sha256": "89d93e6de640d47eb43c63437fe1be426ed21dd58cc79933a29acbca33c6eeb8",
+    "components": [
+      {
+        "component": "cuda_cuobjdump",
+        "version": "13.2.86",
+        "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_cuobjdump/windows-x86_64/cuda_cuobjdump-windows-x86_64-13.2.86-archive.zip",
+        "sha256": "9e46774cb49be6c67b9b7dfae5c54888f033013ff0ac84751cbdfff799b071d9",
+        "bytes": 6190818
+      },
+      {
+        "component": "cuda_nvdisasm",
+        "version": "13.2.86",
+        "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_nvdisasm/windows-x86_64/cuda_nvdisasm-windows-x86_64-13.2.86-archive.zip",
+        "sha256": "544b89805e40a67dd6037b0985705519efadbdd61c7a225ce13c5cc94ec3f788",
+        "bytes": 4623653
+      }
+    ],
+    "tools": {
+      "nvdisasm.exe": "c94359c1682abcf51610020cc22bb6485a216da687e7b89201229ff6b522d44c",
+      "cuobjdump.exe": "fb19c775d1055f62734a444f08e1ef9c0108abdbe0c948501347f036dda1f714"
+    },
+    "system_install": false,
+    "driver_modified": false
+  },
+  "private_inputs_sha256": {
+    "matched-packed.sass.txt": "28fbced7691d49a7fd1d7ba0f08c17db4e218487df53a1ba892b0dd1a6798bfc",
+    "matched-packed.ptx.txt": "0431690516c8fe427e04c2a34f74a096820f5c4913189b5acbc18dbcebc53b25",
+    "matched-packed.resources.txt": "92c3c28602fcd4ae1b26b9c1575f88675b01677d911ce25c5b29dee28630fd71",
+    "matched-packed.liveness-encoding.txt": "86bb94f2c8a007a64dbfd0dd7eafac85b1eea2035fe8781c278416df5aec0f2d",
+    "historical-prefill.sass.txt": "432fd3bdea6b65505a49c2a1b2b2231924ef6c4878e4ae0d2198aaa227d67577",
+    "tool-manifest.json": "ac4808e2ef174eba79f889b2b4c36526237a931d572a53f5b938b608efbc100a"
+  },
+  "functions": [
+    {
+      "nr": 1,
+      "format": 113,
+      "symbol": "_Z18bd_gemv_f_packed_kILi1ELi113EEvPfPKfPKjS4_iiiiii",
+      "instruction_slots": 472,
+      "encoding_sha256": "349f083de51006ac97119c86e6f578d379591efed286bae27f682b22b608cac4",
+      "identical_translation_unit_copies": 2,
+      "matched_prefill_encoding_hashes": [],
+      "registers": 48,
+      "stack_bytes": 0,
+      "local_bytes": 0,
+      "nvdisasm_peak_live_gpr": 46,
+      "nvdisasm_annotated_slots": 460,
+      "nvdisasm_omitted_trailing_nops": 12,
+      "bound_liveness_slice_lf_sha256": "82c77223d20dbfbfad45e7596900eedf0d70a48d6d603cfd47cf73a05e0b9d69",
+      "bound_ptx_slice_lf_sha256": "5b59c3c323416cdd08b9a915acc9524f4bd67260e577366ca4a25062ed2fd122",
+      "conversion_opcodes": {
+        "I2F.RP": 1,
+        "I2FP.F32.U32": 26,
+        "I2F.U8": 8
+      },
+      "ptx": {
+        "total_u32_s32_conversions": 34,
+        "distinct_code_sources": 32,
+        "code_conversions": 32,
+        "uses_per_code": 1,
+        "textual_virtual_code_interval_peak": 32,
+        "limits": "PTX textual intervals, not physical-register or CFG liveness"
+      },
+      "q6_payload_streams": []
+    },
+    {
+      "nr": 1,
+      "format": 114,
+      "symbol": "_Z18bd_gemv_f_packed_kILi1ELi114EEvPfPKfPKjS4_iiiiii",
+      "instruction_slots": 536,
+      "encoding_sha256": "2106c85e95bd37b1c7c9d922b1b55c787be5f18f2249c5ba68c1905d6dec1238",
+      "identical_translation_unit_copies": 2,
+      "matched_prefill_encoding_hashes": [],
+      "registers": 46,
+      "stack_bytes": 0,
+      "local_bytes": 0,
+      "nvdisasm_peak_live_gpr": 43,
+      "nvdisasm_annotated_slots": 524,
+      "nvdisasm_omitted_trailing_nops": 12,
+      "bound_liveness_slice_lf_sha256": "09cd912ae9d6fad1c505a6c3dc15e3f855f6be05f058ed1c4667b46734712f9e",
+      "bound_ptx_slice_lf_sha256": "56abcd48fc07003200e3bd7b0dbf89150f95c406bff6518a4502e5e3db3ee203",
+      "conversion_opcodes": {
+        "I2F.RP": 1,
+        "I2FP.F32.S32": 32,
+        "I2F.S8": 2
+      },
+      "ptx": {
+        "total_u32_s32_conversions": 32,
+        "distinct_code_sources": 32,
+        "code_conversions": 32,
+        "uses_per_code": 1,
+        "textual_virtual_code_interval_peak": 5,
+        "limits": "PTX textual intervals, not physical-register or CFG liveness"
+      },
+      "q6_payload_streams": [
+        {
+          "descriptor": "UR10",
+          "base_register": "R12",
+          "loads": [
+            {
+              "pc": "0x900",
+              "offset": 20,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x910",
+              "offset": 24,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x940",
+              "offset": 16,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x960",
+              "offset": 0,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x970",
+              "offset": 12,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x980",
+              "offset": 4,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x990",
+              "offset": 8,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x9a0",
+              "offset": 28,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x9b0",
+              "offset": 32,
+              "predicate": "P1",
+              "predicate_version": 3
+            }
+          ],
+          "aligned_word_loads": 8,
+          "unaligned_word_loads": 9
+        },
+        {
+          "descriptor": "UR10",
+          "base_register": "R10",
+          "loads": [
+            {
+              "pc": "0x920",
+              "offset": 0,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x930",
+              "offset": 4,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x950",
+              "offset": 8,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x9c0",
+              "offset": 12,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x9d0",
+              "offset": 16,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x9e0",
+              "offset": 20,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x9f0",
+              "offset": 24,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0xa00",
+              "offset": 28,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0xa10",
+              "offset": 32,
+              "predicate": "P1",
+              "predicate_version": 3
+            }
+          ],
+          "aligned_word_loads": 8,
+          "unaligned_word_loads": 9
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "format": 113,
+      "symbol": "_Z18bd_gemv_f_packed_kILi4ELi113EEvPfPKfPKjS4_iiiiii",
+      "instruction_slots": 1088,
+      "encoding_sha256": "d0ac4eea512632c99e5e8ea094d2fde74e8bf9c1544d3aa9d3e8b9bb73792e93",
+      "identical_translation_unit_copies": 2,
+      "matched_prefill_encoding_hashes": [
+        "d0ac4eea512632c99e5e8ea094d2fde74e8bf9c1544d3aa9d3e8b9bb73792e93",
+        "d0ac4eea512632c99e5e8ea094d2fde74e8bf9c1544d3aa9d3e8b9bb73792e93"
+      ],
+      "registers": 76,
+      "stack_bytes": 0,
+      "local_bytes": 0,
+      "nvdisasm_peak_live_gpr": 74,
+      "nvdisasm_annotated_slots": 1073,
+      "nvdisasm_omitted_trailing_nops": 15,
+      "bound_liveness_slice_lf_sha256": "5e2571b38f5432463afcc56239dd4a6cf4e72a46cca84ef243c212f45043b40a",
+      "bound_ptx_slice_lf_sha256": "119ca90727f25f2149d60d5cd04b51e429b42bcbeae6472e2a6e08b42f2ecea3",
+      "conversion_opcodes": {
+        "I2F.RP": 1,
+        "I2FP.F32.U32": 130
+      },
+      "ptx": {
+        "total_u32_s32_conversions": 130,
+        "distinct_code_sources": 32,
+        "code_conversions": 128,
+        "uses_per_code": 4,
+        "textual_virtual_code_interval_peak": 32,
+        "limits": "PTX textual intervals, not physical-register or CFG liveness"
+      },
+      "q6_payload_streams": []
+    },
+    {
+      "nr": 4,
+      "format": 114,
+      "symbol": "_Z18bd_gemv_f_packed_kILi4ELi114EEvPfPKfPKjS4_iiiiii",
+      "instruction_slots": 1144,
+      "encoding_sha256": "5625583aa66ddb97e02b02c8f8fff2e263b327f865912e680d852d30106dbc99",
+      "identical_translation_unit_copies": 2,
+      "matched_prefill_encoding_hashes": [
+        "5625583aa66ddb97e02b02c8f8fff2e263b327f865912e680d852d30106dbc99",
+        "5625583aa66ddb97e02b02c8f8fff2e263b327f865912e680d852d30106dbc99"
+      ],
+      "registers": 79,
+      "stack_bytes": 0,
+      "local_bytes": 0,
+      "nvdisasm_peak_live_gpr": 76,
+      "nvdisasm_annotated_slots": 1132,
+      "nvdisasm_omitted_trailing_nops": 12,
+      "bound_liveness_slice_lf_sha256": "6153b800ad16b3cec73576c719df70160e554afe647613cbb45f49769f8c9865",
+      "bound_ptx_slice_lf_sha256": "ac1578dbe1ee34cc611e388eb8197b7e6d8fabd18620ee27deb38d5bd3b73260",
+      "conversion_opcodes": {
+        "I2F.RP": 1,
+        "I2F.S8": 2,
+        "I2FP.F32.S32": 128
+      },
+      "ptx": {
+        "total_u32_s32_conversions": 128,
+        "distinct_code_sources": 32,
+        "code_conversions": 128,
+        "uses_per_code": 4,
+        "textual_virtual_code_interval_peak": 32,
+        "limits": "PTX textual intervals, not physical-register or CFG liveness"
+      },
+      "q6_payload_streams": [
+        {
+          "descriptor": "UR8",
+          "base_register": "R6",
+          "loads": [
+            {
+              "pc": "0x920",
+              "offset": 16,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x940",
+              "offset": 20,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x960",
+              "offset": 12,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x980",
+              "offset": 0,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x9c0",
+              "offset": 4,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x9d0",
+              "offset": 8,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x9e0",
+              "offset": 24,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x9f0",
+              "offset": 28,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0xa00",
+              "offset": 32,
+              "predicate": "P2",
+              "predicate_version": 3
+            }
+          ],
+          "aligned_word_loads": 8,
+          "unaligned_word_loads": 9
+        },
+        {
+          "descriptor": "UR8",
+          "base_register": "R4",
+          "loads": [
+            {
+              "pc": "0x990",
+              "offset": 0,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x9a0",
+              "offset": 4,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0x9b0",
+              "offset": 8,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0xa10",
+              "offset": 12,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0xa20",
+              "offset": 16,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0xa50",
+              "offset": 20,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0xa70",
+              "offset": 24,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0xa80",
+              "offset": 28,
+              "predicate": null,
+              "predicate_version": 0
+            },
+            {
+              "pc": "0xa90",
+              "offset": 32,
+              "predicate": "P2",
+              "predicate_version": 3
+            }
+          ],
+          "aligned_word_loads": 8,
+          "unaligned_word_loads": 9
+        }
+      ]
+    }
+  ],
+  "q6_source_address_oracle": [
+    {
+      "input_width": 256,
+      "blocks": 1,
+      "row_bytes": 212,
+      "padding_bytes": 2,
+      "source_units": 8,
+      "reconstructed_word_checks": 128,
+      "maximum_read_byte": 211,
+      "row_bounds_passed": true
+    },
+    {
+      "input_width": 512,
+      "blocks": 2,
+      "row_bytes": 420,
+      "padding_bytes": 0,
+      "source_units": 16,
+      "reconstructed_word_checks": 256,
+      "maximum_read_byte": 419,
+      "row_bounds_passed": true
+    },
+    {
+      "input_width": 2560,
+      "blocks": 10,
+      "row_bytes": 2100,
+      "padding_bytes": 0,
+      "source_units": 80,
+      "reconstructed_word_checks": 1280,
+      "maximum_read_byte": 2099,
+      "row_bounds_passed": true
+    },
+    {
+      "input_width": 4096,
+      "blocks": 16,
+      "row_bytes": 3360,
+      "padding_bytes": 0,
+      "source_units": 128,
+      "reconstructed_word_checks": 2048,
+      "maximum_read_byte": 3359,
+      "row_bounds_passed": true
+    },
+    {
+      "input_width": 7168,
+      "blocks": 28,
+      "row_bytes": 5880,
+      "padding_bytes": 0,
+      "source_units": 224,
+      "reconstructed_word_checks": 3584,
+      "maximum_read_byte": 5879,
+      "row_bounds_passed": true
+    }
+  ],
+  "decisions": {
+    "q6_rolling_loads": "REJECT_ALREADY_OPTIMIZED_IN_SASS",
+    "source_wv32_liveness": "NOT_A_PHYSICAL_REGISTER_BUDGET",
+    "nr4_conversion_reuse": "NEW_COMPILE_ONLY_DISCRIMINATOR_NOT_IMPLEMENTED"
+  },
+  "limitations": [
+    "No dynamic instruction-count or throughput prediction from static counts",
+    "PTX is not allocated SASS; nvdisasm liveness is a static analysis",
+    "Matching NR4 encoding permits static resource evidence reuse, not full-DLL equivalence",
+    "Q6 stream recognizer is scoped to manually mapped sm_120 payload addresses, not generic CFG proof",
+    "NR4 static conversion counts assume four live rows; dispatch and tails can execute fewer"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "experiment_id": "EXP-PACKED-COMPILER-G0-001",
+  "scope": "CPU parser tests and existing-image disassembly analysis; no new implementation or compile",
+  "test_command": [
+    "python",
+    "-m",
+    "pytest",
+    "tests/test_dory_packed_compiler_audit.py",
+    "-q"
+  ],
+  "working_directory": "c",
+  "summary": "6 passed, 4 subtests passed in 0.20s",
+  "test_exit_code": 0,
+  "analysis_exit_code": 0,
+  "elapsed_seconds": 1.7327564999941387,
+  "source_lf_sha256": {
+    "c/tools/dory_packed_compiler_audit.py": "2501210c47f7280421ee51134c0055927af4d4d340e645a7fecf471fab956de7",
+    "c/tests/test_dory_packed_compiler_audit.py": "3f5a3f1625224e1d9fb38a1a7338f2ad62d1de9edfa2ee7fe21422039c4d47ff",
+    "c/cuda_bd.cuh": "391731beefafe40b17684eee2c4eeff976b90ffff9ff3d7bf2048487d4a4794d"
+  },
+  "stdout_sha256": {
+    "tests": "267300305a725d8906e8872a92d0fa77b07d4dd50bc30c996c26d66f7c2aeb51",
+    "analysis": "b0b29553b562d4088846ee7e2f968aa841055fe134e07b78a4cb63d7c43fc0af"
+  },
+  "gpu_runs": 0,
+  "builds": 0,
+  "installed_mutations": 0,
+  "earlier_preparation_failures": [
+    "Raw historical/current formatted SASS hashes differed; all 128-bit instruction encodings match. Not full-DLL equivalence.",
+    "First encoded-liveness binding rejected omitted padding; nvdisasm omits12/15 trailing NOPs. Repaired by exact executable-prefix comparison and NOP-only tail requirement.",
+    "One negative fixture changed operand text but kept synthetic encoding constant; fixed fixture to change an encoding word."
+  ],
+  "assurance_round_credit": false
+}

@@ -29,6 +29,13 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+Independent CPU packed compiler G0 now rejects Q6 rolling loads as **already
+optimized in actual SASS**. Four profile-matched specializations/resources and
+two identical copies each audited;6 tests/4 subtests plus7,296 source byte/
+padding checks pass. NR4 retains128 payload conversions from32 code values,
+generating a compile-only float-code-cache discriminator—not a measured gain.
+See`packed-compiler-g0.md`. Builds0/GPU runs0/installed changes0.
+
 Latched monitor/controller CPU qualification passes **85 tests/128 subtests**.
 Exact worker registration, permanent failure cache invalidation and final
 cleanup-cutoff coverage fencing are implemented/tested. See

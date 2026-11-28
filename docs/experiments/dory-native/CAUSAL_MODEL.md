@@ -6,6 +6,16 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Packed compiler evidence revises the frontier: PTX's apparent Q6 duplicate
+loads are eliminated in allocated SASS (9 unaligned words/stream). Reject
+H-Q6-ROLL before code/GPU expense. `wv[32]` is not32 removable physical
+registers; observed allocated/live counts and no spills do not prove spare
+capacity. A distinct NR4 conversion-reuse hypothesis survives:32 code sources
+become128 payload conversions at four live rows in both PTX/SASS. Next
+discriminator is compile-only at fixed arithmetic, testing whether caching
+exact float codes reduces allocated conversion work without resource loss.
+No new throughput inference; see`packed-compiler-g0.md`.
+
 Monitor result:85 CPU tests/128 subtests pass, but **no latency effect**.
 Complete interval provenance and explicit owner coordination are independent
 hard gates; a recent idle cache cannot cover later cleanup. Controller now

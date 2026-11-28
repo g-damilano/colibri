@@ -47,6 +47,13 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Packed compiler CPU G0 complete (`packed-compiler-g0.md`): Q6 rolling loads
+rejected before implementation; do not queue GPU work for them.
+Next independent CPU discriminator is NR4 exact float-code cache compilation,
+conditional on isolation and strict arithmetic/resource controls. No candidate
+implemented or built here. Serving source/lease HOLD and installed ownership
+are unchanged; no GPU measurement was dispatched.
+
 Monitor/controller CPU adapter now passes85 tests/128 subtests
 (`serve-boundary-monitor.md`). No live work dispatched. Current bounded
 physical probe is incomplete (TimeoutError); do not reuse an old idle snapshot

@@ -89,6 +89,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+Latest compiler audit (`packed-compiler-g0.md`) closes this Q6 rolling-load
+proposal: actual SASS already performs it. Source-only32-register-removal
+claims are unsupported. New distinct candidate is NR4 code-conversion reuse;
+the next allowed discriminator is CPU compile inspection, not GPU timing.
+Six tests/four subtests and7,296 address/reconstruction checks pass.
+
 Monitor state/controller hooks are CPU-tested (85 tests/128 subtests), but
 physical source/lease admission remains unresolved. See`serve-boundary-monitor.md`:
 bounded probe timeout and incomplete WDDM interval evidence are HOLD, not a
