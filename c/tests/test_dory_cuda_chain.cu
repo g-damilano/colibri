@@ -1,0 +1,99 @@
+/* Dory's optional chain ABI: device execution, offsets/strides, bounds and
+ * alias guards. The standalone kernel test covers broader shape arithmetic. */
+#include "../cuda_chain.h"
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <cstring>
+#include <limits>
+#include <vector>
+
+static int checks;
+static void ck(int value, const char *name) {
+    checks++;
+    if (!value) { std::fprintf(stderr, "FAIL %s\n", name); std::exit(1); }
+}
+static void norm(float *x, int n, float eps) {
+    double sum = 0;
+    for (int i = 0; i < n; i++) sum += (double)(x[i] * x[i]);
+    float r = 1.f / sqrtf((float)(sum / n) + eps / n), scale = 1.f / sqrtf((float)n);
+    for (int i = 0; i < n; i++) { x[i] *= r; x[i] *= scale; }
+}
+static int equal(const std::vector<float> &a, const std::vector<float> &b) {
+    return a.size() == b.size() && !std::memcmp(a.data(), b.data(), a.size() * sizeof(float));
+}
+int main(void) {
+    int device = 0;
+    ck(coli_cuda_init(&device, 1), "backend init");
+    ck(cc_init(device), "chain init");
+    ck(cc_dory_ready(), "Dory optional operations present");
+    for (int width : {7, 256, 2560, 16384}) {
+        const int rows = 3, stride = width + 5, ys = width + 7;
+        const size_t off = 3, yoff = 4;
+        std::vector<float> r(off + (size_t)rows * stride, -123.f), b = r;
+        std::vector<float> a((size_t)width + 2, .2f), y(yoff + (size_t)rows * ys, -123.f);
+        for (int row = 0; row < rows; row++) for (int col = 0; col < width; col++) {
+            r[off + (size_t)row * stride + col] = (float)(col % 17 - 8) / 19.f;
+            b[off + (size_t)row * stride + col] = (float)(col % 23 - 11) / 13.f;
+        }
+        CcBuf *rb = cc_buf(r.size() * sizeof(float), CC_DEV);
+        CcBuf *bb = cc_buf(b.size() * sizeof(float), CC_DEV);
+        CcBuf *ab = cc_buf(a.size() * sizeof(float), CC_DEV);
+        CcBuf *yb = cc_buf(y.size() * sizeof(float), CC_DEV);
+        ck(rb && bb && ab && yb, "buffers");
+        CcDoryNorm p = {rows, width, stride, ys, off, yoff, 1e-6f};
+        ck(!cc_dory_norm(rb, yb, &p), "outside frame refused");
+        ck(cc_begin() && cc_write(rb, 0, r.data(), r.size() * 4) &&
+           cc_write(bb, 0, b.data(), b.size() * 4) &&
+           cc_write(ab, 0, a.data(), a.size() * 4) &&
+           cc_write(yb, 0, y.data(), y.size() * 4), "upload");
+        CcDoryNorm bad = p;
+        bad.x_off = std::numeric_limits<size_t>::max();
+        ck(!cc_dory_norm(rb, yb, &bad), "overflowing offset refused");
+        bad = p; bad.rows = 0;
+        ck(!cc_dory_norm(rb, yb, &bad), "zero rows refused");
+        bad = p; bad.width = 0;
+        ck(!cc_dory_norm(rb, yb, &bad), "zero width refused");
+        bad = p; bad.x_stride = width - 1;
+        ck(!cc_dory_norm(rb, yb, &bad), "overlapping rows refused");
+        for (float eps : {0.f, -1.f, std::numeric_limits<float>::infinity(),
+                          std::numeric_limits<float>::quiet_NaN(),
+                          std::numeric_limits<float>::denorm_min()}) {
+            bad = p; bad.eps = eps;
+            ck(!cc_dory_norm(rb, yb, &bad), "invalid/underflow epsilon refused");
+        }
+        bad = p; bad.y_off = off + 1; bad.y_stride = stride;
+        ck(!cc_dory_norm(rb, rb, &bad), "shifted alias refused");
+        ck(!cc_dory_norm(nullptr, yb, &p) && !cc_dory_norm(rb, yb, nullptr), "null inputs refused");
+        ck(cc_dory_norm(rb, yb, &p) && cc_submit(1), "normalization issued");
+        std::vector<float> expected = y, actual = y;
+        for (int row = 0; row < rows; row++) {
+            std::memcpy(expected.data() + yoff + (size_t)row * ys,
+                        r.data() + off + (size_t)row * stride, (size_t)width * 4);
+            norm(expected.data() + yoff + (size_t)row * ys, width, p.eps);
+        }
+        ck(cc_read(yb, 0, actual.data(), actual.size() * 4) && equal(actual, expected),
+           "norm exact with distinct offsets and strides");
+        std::vector<float> rn = r, bn = b, want = r;
+        for (int row = 0; row < rows; row++) {
+            size_t base = off + (size_t)row * stride;
+            norm(rn.data() + base, width, p.eps); norm(bn.data() + base, width, p.eps);
+            for (int col = 0; col < width; col++)
+                want[base + col] = rn[base + col] + (bn[base + col] - rn[base + col]) * a[col + 1];
+            norm(want.data() + base, width, p.eps);
+        }
+        CcDoryResidual rp = {rows, width, stride, off, off, 1, off, p.eps};
+        ck(cc_begin(), "residual frame");
+        CcDoryResidual br = rp; br.y_off++;
+        ck(!cc_dory_residual(rb, bb, ab, rb, &br), "shifted residual alias refused");
+        br = rp; br.rows = 1; br.y_off = br.alpha_off;
+        ck(!cc_dory_residual(rb, bb, ab, ab, &br), "alpha output overlap refused");
+        ck(cc_dory_residual(rb, bb, ab, rb, &rp) && cc_submit(1), "fused residual issued");
+        ck(cc_read(rb, 0, r.data(), r.size() * 4) && equal(r, want), "fused residual exact in-place");
+        cc_free(rb); cc_free(bb); cc_free(ab); cc_free(yb);
+        std::printf("PASS Dory chain width=%d offsets/strides/alias/bounds/exactness\n", width);
+    }
+    cc_shutdown(); coli_cuda_shutdown();
+    std::printf("DORY_CHAIN checks=%d failures=0\n", checks);
+    return 0;
+}

@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "compilation_passed": true,
+  "warnings": 0,
+  "cuda_compiler": "13.2.86",
+  "host_compiler": "MSVC 19.44.35230",
+  "host_runtime": "shared /MD",
+  "target": "sm_120",
+  "warning_policy": "CUDA -Werror all-warnings; MSVC /W3 /WX",
+  "actual_gpu_execution": true,
+  "chain_checks_passed": 257,
+  "chain_checks_failed": 0,
+  "state_cases_passed": 8,
+  "numerical_cases_passed": 8,
+  "worst_nvidia_absolute_error": 0.0001049041748046875,
+  "installed_runtime_modified": false,
+  "artifacts": {
+    "coli_cuda.dll": "1b9c2b792d132b8bd413112586f244dd19ed61161acca2c6cfdb73e102824121",
+    "cudart64_13.dll": "47c6fc219d98fb4bd4e569ce56fb08795e28d89ec0ce1b44753ca0c072a6345c",
+    "cuda_chain_test.exe": "c11bd8b245fdfe7ba5961b955bb8862778d133fecf4b1e176c91eb91f686bc46",
+    "dory.exe": "9c62ebed3bb1b50ed0f762fe3f6b89e5960c436efb285137bc89f6dd836a3064",
+    "dory_state_cuda.exe": "51338120306b4a3c84f075090cf29a3614a58dc03784f7993f73a5db726ae4e4"
+  },
+  "private_chain_log_sha256": "6e1c4ea132732dceea11fc49c0583ba59a5200e27faf5488829afead6738f160",
+  "private_build_log_sha256": "1cfdcfa5db241d37a9e28dd91ca1453f310fbd8cb7672e4511a3759d5a8f5716",
+  "first_attempt": "fresh-cuda-chain-first-attempt.json",
+  "numerical_evidence": "fresh-cuda-numerical.json",
+  "state_evidence": "fresh-cuda-state.json"
+}

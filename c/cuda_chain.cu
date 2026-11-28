@@ -23,6 +23,10 @@
 #include <cstring>
 #include <atomic>
 #include <chrono>
+#include <cmath>
+#if !defined(__HIP__) && !defined(__HIP_PLATFORM_AMD__)
+#include "dory_cuda_kernels.cuh"
+#endif
 #ifndef _WIN32
 #include <unistd.h>   /* access: WSL2's /dev/dxg (cc_flush_on) */
 #endif
@@ -2371,6 +2375,48 @@ static int cc_norm(CcBuf *x, CcBuf *w, CcBuf *y, const CcNorm *p) {
     coli_launch(cc_norm_k, grid1((size_t)p->nseg, 1), 256, 0, c->stream, fp(x), fp(w), fpw(y), *p);
     return launched(c, "norm");
 }
+#if !defined(__HIP__) && !defined(__HIP_PLATFORM_AMD__)
+static int cc_dory_range(const CcBuf *b, int device, size_t off, int rows, int width, int stride) {
+    if (!b || b->dev != device || rows < 1 || width < 1 || stride < width) return 0;
+    size_t count = b->bytes / sizeof(float);
+    if (off > count || (size_t)width > count - off) return 0;
+    return (size_t)(rows - 1) <= (count - off - (size_t)width) / (size_t)stride;
+}
+static int cc_dory_overlap(size_t a, size_t an, size_t b, size_t bn) {
+    return a < b + bn && b < a + an;
+}
+static int cc_dory_norm_(CcBuf *x, CcBuf *y, const CcDoryNorm *p) {
+    CcCtx *c = live();
+    if (!c || !c->in_frame || !p || !std::isfinite(p->eps) || p->eps <= 0 ||
+        !cc_dory_range(x, c->device, p->x_off, p->rows, p->width, p->x_stride) ||
+        !cc_dory_range(y, c->device, p->y_off, p->rows, p->width, p->y_stride) ||
+        !(p->eps / (float)p->width > 0.f)) return 0;
+    size_t xn = (size_t)(p->rows - 1) * p->x_stride + p->width;
+    size_t yn = (size_t)(p->rows - 1) * p->y_stride + p->width;
+    if (x == y && cc_dory_overlap(p->x_off, xn, p->y_off, yn) &&
+        (p->x_off != p->y_off || p->x_stride != p->y_stride)) return 0;
+    g_st.ops++;
+    return cc_ok(c, dory_cuda_norm_launch(fp(x) + p->x_off, fpw(y) + p->y_off,
+                  p->rows, p->width, p->x_stride, p->y_stride, p->eps, c->stream), "dory_norm");
+}
+static int cc_dory_residual_(CcBuf *r, CcBuf *b, CcBuf *a, CcBuf *y, const CcDoryResidual *p) {
+    CcCtx *c = live();
+    if (!c || !c->in_frame || !p || !std::isfinite(p->eps) || p->eps <= 0 ||
+        !cc_dory_range(r, c->device, p->residual_off, p->rows, p->width, p->stride) ||
+        !cc_dory_range(b, c->device, p->branch_off, p->rows, p->width, p->stride) ||
+        !cc_dory_range(a, c->device, p->alpha_off, 1, p->width, p->width) ||
+        !cc_dory_range(y, c->device, p->y_off, p->rows, p->width, p->stride) ||
+        !(p->eps / (float)p->width > 0.f)) return 0;
+    size_t n = (size_t)(p->rows - 1) * p->stride + p->width;
+    if (y == a && cc_dory_overlap(p->y_off, n, p->alpha_off, p->width)) return 0;
+    if (y == r && p->y_off != p->residual_off && cc_dory_overlap(p->y_off, n, p->residual_off, n)) return 0;
+    if (y == b && p->y_off != p->branch_off && cc_dory_overlap(p->y_off, n, p->branch_off, n)) return 0;
+    g_st.ops++;
+    return cc_ok(c, dory_cuda_residual_launch(fp(r) + p->residual_off, fp(b) + p->branch_off,
+                  fp(a) + p->alpha_off, fpw(y) + p->y_off, p->rows, p->width, p->stride,
+                  p->eps, c->stream), "dory_residual");
+}
+#endif
 static int cc_rope(CcBuf *x, CcBuf *cs, const CcRope *p) {
     CcCtx *c = live();
     if (!c || !x || !cs || !p || p->nseg < 1 || p->half_ < 1 || p->per_row < 1) return 0;
@@ -3745,5 +3791,10 @@ static const ColiCudaChainOps g_cc_ops = {
     cc_sconv, cc_relattn, cc_ink2_mix, cc_ink2_clip, cc_ink2_dconv,
     cc_fetch_at, cc_fetch_wait_at, cc_fetch_done_at,
     cc_ink2_caps_,
+#if !defined(__HIP__) && !defined(__HIP_PLATFORM_AMD__)
+    cc_dory_norm_, cc_dory_residual_,
+#else
+    nullptr, nullptr,
+#endif
 };
 extern "C" const ColiCudaChainOps *coli_cuda_chain_ops(void) { return &g_cc_ops; }

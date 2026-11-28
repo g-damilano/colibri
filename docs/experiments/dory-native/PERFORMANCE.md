@@ -184,6 +184,11 @@ rejection without silently running a partially accelerated model.
 - Preallocate reusable state/scratch and device-owned scales; upload at model/
   state creation, not each token. Validate cancellation/reset/replay and error
   teardown before enabling prefix reuse or CUDA Graph replay.
+- The residual stream need not be copied before every layer: projections read
+  it without overwriting it, then the tested fused residual operation can
+  replace it in place once the branch is ready. Preserve only the recurrent
+  input snapshot required by reinjection; do not port the reference's scratch
+  copies mechanically.
 
 No full-GPU implementation is claimed in this design checkpoint.
 
@@ -202,6 +207,56 @@ a proven diagnosis**. A strict `/MD` shared-CRT build of both artifacts is now
 running, followed by the same unchanged chain assertions, eight Dory state
 cases and both-cache/depths-1–4 NVIDIA/CPU numerical checks. Installed backend
 and desktop configuration remain unchanged.
+
+### Resolution
+
+The shared `/MD` build passes **all 257 unchanged chain checks**, all eight
+Dory state cases and all eight NVIDIA/CPU numerical cases. The worst NVIDIA
+absolute error is **0.000104904175** (limit unchanged at 0.001); all original
+RMSE/cosine/top-1 gates pass. This isolates the static-CRT environment-copy
+failure from a device arithmetic defect. The original failed run remains
+available. Evidence: `fresh-cuda-build-shared-crt.json`,
+`fresh-cuda-numerical.json`, `fresh-cuda-state.json`.
+
+The fresh default CPU build also passes with zero warnings and strict upstream
+GLM TF **32/32**, greedy **20/20**:
+`optimisation-default-cpu-build.json`. Installed binaries are still untouched.
+
+## Dory-specific resident primitives (not yet engine-integrated)
+
+`dory_cuda_kernels.cuh` implements parameterised normalization and a fused
+residual/branch normalization → alpha interpolation → output normalization.
+Unlike generic chain RMSNorm, these use FP32 products/pointwise operations and
+FP64 reductions, preserving the existing Dory arithmetic contract. Explicit
+rounded operations prevent unintended multiply/add contraction. Epsilon and
+dimensions are supplied by the caller.
+
+Register tiles retain normalized inputs and mixed residuals across reductions
+through width 8192; unusually wide rows use a bounded-register reread/scratch
+fallback instead of an unbounded local array. Residual inputs are read twice
+to avoid retaining two additional wide vectors per thread; the mixed
+activation stays in registers on the tiled path. This is a resource tradeoff,
+not a claim of optimal bandwidth or occupancy before integrated profiling.
+
+Actual standalone device execution passes **162 cases with zero differing
+float bits** from independent host equations: normalization in place, fused
+residual out of place and in place; 18 widths from 1 through 16384 × row
+counts 1, 3, 32. Tests include non-power-of-two sizes, register/fallback
+boundaries, zero/tiny rows and untouched padding. The initial strict compile
+diagnosed unused one-element placeholders only in the fallback specialization;
+they are now explicitly marked intentional, not warning-suppressed.
+Evidence: `device-primitives.json`.
+
+Optional callbacks appended to the existing size-versioned CUDA chain table
+reuse its device buffers and stream. The host adapter validates buffer/device
+ownership, extents without overflowing products, nonoverlapping row strides,
+positive finite/non-underflow epsilon and safe alias layouts. Old DLLs and the
+currently unsupported HIP extension report the capability absent, rather than
+silently running a different norm. Existing operation offsets are unchanged.
+
+The extension build and independent offset/stride/bounds/alias device tests
+are active. No complete resident forward path, engine speedup or rollout is
+claimed at this checkpoint.
 
 ### Retained failed experiments
 

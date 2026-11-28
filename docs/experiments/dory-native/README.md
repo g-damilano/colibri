@@ -2,8 +2,15 @@
 
 This directory records bounded CPU/CUDA, state, API and tool qualification
 against the original NVIDIA Q5_K_M GGUF, with the limitations stated below.
-No installed Colibri files are changed.
+The qualification experiments do not change installed Colibri files.
+The later user-authorized, backed-up integration is documented separately in
+[`INSTALLED-INTEGRATION.md`](INSTALLED-INTEGRATION.md).
 The reference repository is read-only; build artifacts live outside it.
+
+Current work: [`STATUS.md`](STATUS.md) and
+[`PERFORMANCE.md`](PERFORMANCE.md) track the architecture-general GPU-resident
+optimisation effort. Fresh CUDA compilation/execution is now qualified; the
+complete resident inference path is **not yet implemented or qualified**.
 
 ## Gates (in order)
 

@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "source_commit": "16ab6fb1e1e1bb2b8488874c114c0670ef47c8f0",
+  "command": "make -C c portable dory EXTRA_CFLAGS=-Werror",
+  "exit_code": 0,
+  "warning_lines": [],
+  "artifacts": {
+    "colibri.exe": "6289653ac2322ea98190458682cc6be98f85e8f6d04b29f4314f61422de3cb3d",
+    "dory.exe": "714293b951569b013c573e3b7676884d5e6bde27dbc588d26be30a970e777931"
+  },
+  "private_log_sha256": "c5765573af9d2a1a009320ebea7ed3ee6aab0c8cf18193fec3d0a9faf987439d",
+  "glm_oracle": {
+    "passed": true,
+    "teacher_forcing_matched": 32,
+    "teacher_forcing_total": 32,
+    "teacher_forcing_allowed_mismatches": 2,
+    "teacher_forcing_actual_mismatches": 0,
+    "greedy_matched": 20,
+    "greedy_total": 20,
+    "strict": true,
+    "fixture": "reuse previously generated upstream GLM fixture; no default runtime dependencies added",
+    "private_tf_log_sha256": "b9b66144b2b833e965197f741cb051c92845fed3c517e9e85d6de658c6e742c9",
+    "private_greedy_log_sha256": "ce2eafa56762a436d59a7ce008047ff63381b0d9a419faa9e00bc87cfa244d5a"
+  }
+}

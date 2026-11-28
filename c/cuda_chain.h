@@ -107,6 +107,19 @@ typedef struct { int S, VH, KH, VD, Ktot, cv_off, cv_row, b_off, b_row, a_off, a
 #define CC_EW_HEADGATE 12   /* y = a * sigmoid(b[b_off + i / D]): a gate per head of D values, LFM3's (cc_lfm3_ready) */
 #define CC_EW_LOOPGATE 13   /* y = (1 - tanh(a)) * c + tanh(b) * e: Inkling-2-Mini's loop gate (cc_ink2_caps' CC_INK2_LOOPGATE) */
 typedef struct { int op, n, D, C, flags, e_row, y_off, a_off, b_off, c_off, e_off; float fc; } CcEw;
+/* Dory's exact-normalization contract: FP32 products/pointwise, FP64 sums.
+ * Offsets/strides are floats. Buffer bounds and overlapping layouts are checked
+ * before dispatch; no host/device round trip inside either operation. */
+typedef struct {
+    int rows, width, x_stride, y_stride;
+    size_t x_off, y_off;
+    float eps;
+} CcDoryNorm;
+typedef struct {
+    int rows, width, stride;
+    size_t residual_off, branch_off, alpha_off, y_off;
+    float eps;
+} CcDoryResidual;
 /* chain_qsa.comp (mode 0: nb block keys from b0; mode 1: S rows' selections) */
 typedef struct { int mode, ID, R, b0, half_, S, pos_base, budget, IQ, q_off, q_row, nbmax, sel_row; float eps;
                  int src_off, w_off, pk_off, nb; } CcQsa;
@@ -493,6 +506,10 @@ typedef struct ColiCudaChainOps {
     int  (*fetch_done_at)(int bank);
     /* ink2_caps: what the backend takes of Inkling-2-Mini's chain (CC_INK2_*) */
     int  (*ink2_caps)(void);
+    /* Optional Dory operations. A backend without both must be rejected for
+     * the resident Dory path, never silently use an incompatible RMSNorm. */
+    int  (*dory_norm)(CcBuf *x, CcBuf *y, const CcDoryNorm *p);
+    int  (*dory_residual)(CcBuf *r, CcBuf *b, CcBuf *a, CcBuf *y, const CcDoryResidual *p);
 } ColiCudaChainOps;
 #define CC_INK2_MOE      1   /* cc_moe's act 1, esc_off, planar 2 entries and NVFP4 (fmt 140) in a decode step's rows */
 #define CC_INK2_LOOPGATE 2   /* cc_ew's CC_EW_LOOPGATE */
@@ -511,6 +528,17 @@ static inline const ColiCudaChainOps *cc_ops(void) {
     return t;
 }
 static inline int cc_available(void) { return cc_ops() != NULL; }
+static inline int cc_dory_ready(void) {
+    const ColiCudaChainOps *t = cc_ops();
+    return t && t->size >= offsetof(ColiCudaChainOps, dory_residual) + sizeof t->dory_residual
+           && t->dory_norm && t->dory_residual;
+}
+static inline int cc_dory_norm(CcBuf *x, CcBuf *y, const CcDoryNorm *p) {
+    return cc_dory_ready() ? cc_ops()->dory_norm(x, y, p) : 0;
+}
+static inline int cc_dory_residual(CcBuf *r, CcBuf *b, CcBuf *a, CcBuf *y, const CcDoryResidual *p) {
+    return cc_dory_ready() ? cc_ops()->dory_residual(r, b, a, y, p) : 0;
+}
 static inline int  cc_init(int device) { const ColiCudaChainOps *t = cc_ops(); return t ? t->init(device) : 0; }
 static inline int  cc_ready(void) { const ColiCudaChainOps *t = cc_ops(); return t ? t->ready() : 0; }
 static inline int  cc_lost(void) { const ColiCudaChainOps *t = cc_ops(); return t ? t->lost() : 1; }

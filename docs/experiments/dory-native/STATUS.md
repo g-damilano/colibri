@@ -80,9 +80,11 @@ execution from the passing small tool task.
   hidden or called a serving success. Long prefill is not performance-ready.
 - Tool choices are prompt instructions, not grammar guarantees. The parser
   is not a complete JSON Schema validator.
-- Rebuilding CUDA kernel DLLs locally is blocked by missing MSVC C++ tools.
-  Qualified Windows runs use a private, hash-recorded copy of Colibri's
-  existing backend DLL; installed Colibri was not changed.
+- CUDA compilation blocker **resolved** with a private MSVC toolchain and
+  existing SDK: fresh CUDA 13.2.86 backend compiles warning-free, executes all
+  257 unchanged chain checks, eight Dory state cases and eight NVIDIA/CPU
+  numerical cases. Earlier gates used a hash-recorded existing DLL. The
+  optimisation work does not replace the installed desktop backend.
 - Temporary acceptance servers are stopped. Original GGUF SHA-256 remains
   `96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0`.
 
@@ -169,6 +171,27 @@ execution from the passing small tool task.
   a proven fix. Strict shared-CRT rebuild and unchanged chain tests now active;
   only if they pass will the queued state and NVIDIA/CPU numerical gates run.
   Do not bypass these failures or mark unexecuted downstream gates passing.
+- CRT diagnosis resolved: shared `/MD` backend and test pass **257/257 chain
+  checks**, all **8 Dory state** cases, and all **8 NVIDIA/CPU numerical**
+  cases (depths 1–4, both cache modes). Worst NVIDIA error
+  **0.000104904175**, below the unchanged 0.001 limit. Separate static CRT
+  environment copies caused the test-control failures; original failed
+  evidence remains intact. `fresh-cuda-build-shared-crt.json`,
+  `fresh-cuda-numerical.json`, `fresh-cuda-state.json`.
+- Fresh detached default CPU build at `16ab6fb1` PASS with zero warnings and
+  no optional GPU backend. Reused upstream GLM fixture passes strict TF
+  **32/32** and greedy **20/20**. `optimisation-default-cpu-build.json`.
+- Implemented Dory-specific GPU normalization and fused residual primitives:
+  FP32 products/pointwise, FP64 reductions, explicit rounded operations, no
+  reduced activation precision. Standalone actual-device tests PASS **162**
+  shape/row/in-place cases, **zero differing float bits** from the independent
+  host equation. Includes widths 1–16384, register-path boundaries, zero/tiny
+  rows and padding. `device-primitives.json`.
+- These primitives are **not wired into inference yet**. An optional,
+  size-versioned CUDA-chain extension is implemented with allocation-bound,
+  device, epsilon-underflow, stride and alias validation. Old DLLs/HIP reject
+  this optional capability. New extension build and existing/new chain
+  tests are active; do not claim them passing before results arrive.
 
 Active after publication:
 

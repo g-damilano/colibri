@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "cases": 162,
+  "widths": [
+    1,
+    7,
+    8,
+    32,
+    63,
+    64,
+    128,
+    256,
+    257,
+    1024,
+    1025,
+    2560,
+    4096,
+    4097,
+    7168,
+    8192,
+    8193,
+    16384
+  ],
+  "rows": [
+    1,
+    3,
+    32
+  ],
+  "operations": [
+    "norm-in-place",
+    "fused-residual",
+    "fused-residual-in-place"
+  ],
+  "max_absolute_error": 0.0,
+  "total_different_float_bits": 0,
+  "acceptance_absolute_error": 1e-07,
+  "fp32_products_and_pointwise": true,
+  "fp64_reductions": true,
+  "runtime_integrated": false,
+  "private_log_sha256": "af867f00a76e76b2b059e4bfd5907cef1d95332e6341d7cd1f339faad81423b4",
+  "source_sha256": {
+    "c\\dory_cuda_kernels.cuh": "459ec2ca99a3cb0415cc2b7ee1818a39c7e578f6a64785cf09c0715fd9fa6240",
+    "c\\tests\\test_dory_cuda_kernels.cu": "602463ab8348faf4eac07db9aa0decc06a43ec33f0b5fac17bac13eab000067e"
+  },
+  "binary_sha256": "e67b8b61b9f15878648411975b92d4249ac287b5f8782e9b0f2fccace112a310",
+  "cuda_compiler": "13.2.86",
+  "target": "sm_120",
+  "warning_policy": "CUDA -Werror all-warnings; MSVC /W3 /WX /fp:strict",
+  "initial_probe": "Strict compilation found unused one-element storage only in NV=0 fallback; explicitly marked intentional before successful device execution"
+}
