@@ -76,8 +76,31 @@ its 1.0032x timing ratio is noise, not a batching claim.
 
 Serving now calls the same span API, checking cancellation between configured
 chunks and omitting intermediate chunk output heads. Default batch capacity
-remains 1; the installed runtime is unchanged. Independent NVIDIA final-logit
-and real gateway/HTTP batch-8 qualification are separate active gates.
+remains 1; the installed runtime is unchanged.
+
+Independent NVIDIA final-logit qualification now **PASSES all 8 depth/cache
+cases**, at position 14 after an existing-prefix token and 14-token prompt
+continuation. Worst absolute error **0.00005137920379638672**, with all unchanged
+RMSE/cosine/exact-top-1 gates passing: `batched-prefill-nvidia.json`.
+Real four-loop batch-8 gateway and HTTP tests also **PASS**, including text,
+SSE agreement, replay, cancellation/recovery, stop/EOS and completions; temporary
+API cleanup succeeds: `batched-prefill-serving.json`.
+
+Additional tiny fixtures pass batch capacities **3 and 16**, and batch-8 with
+timing enabled (24 additional depth/cache cases). Five malformed/out-of-range
+batch settings are rejected before inference. CPU state/span cases (8), native
+parser (8), schema (4) and selected Python suites (34, 13 skipped) pass.
+`batched-prefill-followup.json` includes post-optimization profiling: alternating
+disabled/enabled batch-8 probes retain identical complete final logits;
+uninstrumented median **86.0558 prompt tok/s**, instrumented 77.5576. Diagnostic
+interval shares now attribute **67.8% to matrices and 23.7% to attention**.
+Instrumentation/headless collection waits still perturb these numbers; no
+kernel-active, measured DRAM or isolated launch-overhead claim is made.
+
+Next priorities remain exact multi-row matrix efficiency, attention/launch
+reduction, prefix reuse across requests, long-context/model/quantization coverage
+and equivalent external-reference/hardware bounds. The observed gains and
+remaining dominant intervals do **not** establish diminishing returns.
 
 The earlier resident-forward checkpoint and its numerical/API evidence below
 remain preserved. No installed runtime or model registration is changed.

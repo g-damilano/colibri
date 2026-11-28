@@ -79,8 +79,26 @@ The legacy profiler's ITL-named fields are explicitly labelled
 
 Serving uses the validated-span API with cancellation checks between configured
 chunks; default capacity is still 1 and installed binaries are untouched.
-Independent NVIDIA final-logit and real batch-8 serving acceptance remain
-separate gates. A reproducible telemetry wrapper is:
+Independent NVIDIA final-logit gates now pass all eight depth/cache cases at
+position 14 (initial prefix token plus 14 prompt tokens), worst error
+`0.00005137920379638672`, unchanged RMSE/cosine/exact-top-1 gates:
+`batched-prefill-nvidia.json`. Real four-loop batch-8 gateway/HTTP acceptance
+passes text/SSE/replay/cancellation/stop/EOS/completions including cleanup:
+`batched-prefill-serving.json`. Tiny capacity-3/capacity-16 and capacity-8 timed
+fixtures add 24 passing depth/cache cases, with malformed batch settings rejected.
+
+Post-optimization reprofile, three alternating disabled/enabled four-loop
+batch-8 runs over 64 positions: disabled median 86.0558 prompt tok/s, timed
+77.5576. Instrumented per-token stream intervals: matrices 8.6870 ms (67.76%),
+attention 3.0405 ms (23.72%), normalization 0.4325 ms (3.37%), residual 0.2850
+ms (2.22%), pointwise 0.2676 ms (2.09%), RoPE 0.0948 ms (0.74%).
+`batched-prefill-followup.json`. Entire final logits remain bitwise identical
+with timing enabled. These timings include submission gaps/event overhead;
+headless diagnostic collection also waits per chunk, unlike production.
+They identify remaining matrix and attention work but **do not** establish
+isolated launch overhead, physical bandwidth, or diminishing returns.
+
+A reproducible telemetry wrapper is:
 `dory_profile_run.py --resident --prefill --batch 8 --repeats 3` plus the usual
 engine/model/scratch/output arguments. `--device-timing` is diagnostic only.
 

@@ -12,7 +12,10 @@ Current work: [`STATUS.md`](STATUS.md) and
 optimisation effort. Fresh CUDA compilation/execution is now qualified; the
 opt-in serial resident inference path now passes tiny/original-checkpoint
 state and NVIDIA/CPU numerical gates. API/performance qualification and
-production readiness remain separate, outstanding gates.
+production readiness remain separate gates. Opt-in batched prefill now passes
+state, NVIDIA final-logit and serving gates while explicitly keeping last_loop
+token-major; measured short-prompt performance and limitations are in
+`batched-prefill-performance.json` and `PERFORMANCE.md`.
 
 ## Gates (in order)
 

@@ -1,0 +1,151 @@
+{
+  "passed": true,
+  "batch_capacity": 8,
+  "oracle": "Independent NVIDIA graph with original packed GGUF decoded to FP32 in RAM; complete final-logit vector at position 14",
+  "tokens": [
+    "2",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14"
+  ],
+  "cases": [
+    {
+      "loops": 1,
+      "cache": "per_loop",
+      "passed": true,
+      "row": {
+        "position": 14,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 5.137920379638672e-05,
+        "rmse": 9.691877912603679e-06,
+        "max_scaled_error": 3.9235864928250826e-05,
+        "cosine_similarity": 0.9999999999928508
+      }
+    },
+    {
+      "loops": 2,
+      "cache": "per_loop",
+      "passed": true,
+      "row": {
+        "position": 14,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 3.337860107421875e-05,
+        "rmse": 7.1063083476333815e-06,
+        "max_scaled_error": 3.189720837348936e-05,
+        "cosine_similarity": 0.9999999999965867
+      }
+    },
+    {
+      "loops": 3,
+      "cache": "per_loop",
+      "passed": true,
+      "row": {
+        "position": 14,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 3.3855438232421875e-05,
+        "rmse": 6.49841592946594e-06,
+        "max_scaled_error": 2.7159205633732717e-05,
+        "cosine_similarity": 0.999999999996843
+      }
+    },
+    {
+      "loops": 4,
+      "cache": "per_loop",
+      "passed": true,
+      "row": {
+        "position": 14,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 3.4809112548828125e-05,
+        "rmse": 7.197109874938372e-06,
+        "max_scaled_error": 2.5624969425881337e-05,
+        "cosine_similarity": 0.9999999999963645
+      }
+    },
+    {
+      "loops": 1,
+      "cache": "last_loop",
+      "passed": true,
+      "row": {
+        "position": 14,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 5.137920379638672e-05,
+        "rmse": 9.691877912603679e-06,
+        "max_scaled_error": 3.9235864928250826e-05,
+        "cosine_similarity": 0.9999999999928508
+      }
+    },
+    {
+      "loops": 2,
+      "cache": "last_loop",
+      "passed": true,
+      "row": {
+        "position": 14,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 4.38690185546875e-05,
+        "rmse": 8.938561558440848e-06,
+        "max_scaled_error": 3.3924164778782445e-05,
+        "cosine_similarity": 0.9999999999946706
+      }
+    },
+    {
+      "loops": 3,
+      "cache": "last_loop",
+      "passed": true,
+      "row": {
+        "position": 14,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 4.166364669799805e-05,
+        "rmse": 7.86750294047744e-06,
+        "max_scaled_error": 3.4404830482158166e-05,
+        "cosine_similarity": 0.9999999999953875
+      }
+    },
+    {
+      "loops": 4,
+      "cache": "last_loop",
+      "passed": true,
+      "row": {
+        "position": 14,
+        "native_top": 1063,
+        "reference_top": 1063,
+        "max_absolute_error": 4.1484832763671875e-05,
+        "rmse": 8.746606350973646e-06,
+        "max_scaled_error": 3.776458295215604e-05,
+        "cosine_similarity": 0.9999999999942274
+      }
+    }
+  ],
+  "source_sha256": {
+    "c/dory.h": "4c2ecd3c4f645d3d2bf170caa91095208d5edd654bef17bdf113ef033a1541ad",
+    "c/dory_cuda_resident.h": "af2317d7b20275620ee74aaf2effe3cb75a5cc85d1c32a846763181389e3db31",
+    "c/tests/dory_prefill_harness.c": "86ce8f1361e66db5a7d1548b0f7811dfaab4e1e4f6b42959e7a01842e61f0a96"
+  },
+  "harness_sha256": "9e8d5a815bb5ce54d98a8db96468f3d86d811a72e5bbd66a272fc4f292dfa64e",
+  "reference_sha256": "a90c17513062d415b0392875d4816ecf7df78691c572ed4e39293779d4ccd4a0",
+  "model_sha256": "96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0",
+  "limits": {
+    "max_error": 0.001,
+    "max_rmse": 0.0001,
+    "min_cosine": 0.99999999,
+    "top1_exact": true
+  },
+  "backend_sha256": "c7a3105cca7d93f004da4e04d15a564c77673adf4ac3ff24ff1744c1e8e664c1"
+}

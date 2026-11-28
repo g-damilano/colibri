@@ -1,0 +1,150 @@
+{
+  "passed": true,
+  "loops": 4,
+  "resident": true,
+  "prefill_batch_capacity": 8,
+  "gateway_cases": [
+    {
+      "name": "first",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 43.596,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "different_prompt",
+      "text": " Paris. The capital",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 43.751,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 5,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "replay",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 43.744,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "cancel",
+      "text": "Hello",
+      "chunks": 1,
+      "stats": {
+        "cancelled": true
+      }
+    },
+    {
+      "name": "after_cancel",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 43.2,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "stop",
+      "text": "Hello",
+      "stats": {
+        "completion_tokens": 1,
+        "tokens_per_second": 33.062,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 19,
+        "length_limited": false
+      }
+    },
+    {
+      "name": "eos",
+      "text": "OK",
+      "stats": {
+        "completion_tokens": 2,
+        "tokens_per_second": 66.61,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.01,
+        "prompt_tokens": 23,
+        "length_limited": false
+      }
+    }
+  ],
+  "http": {
+    "streamed_text": "Hello! How can",
+    "sse_chunks": 6,
+    "request_replay_exact": true,
+    "request_timings": [
+      {
+        "path": "/v1/chat/completions",
+        "seconds": 0.38811030000215396,
+        "stream": false
+      },
+      {
+        "path": "/v1/chat/completions",
+        "seconds": 0.3438217000220902,
+        "stream": true
+      },
+      {
+        "path": "/v1/chat/completions",
+        "seconds": 0.3405856000026688,
+        "stream": false
+      },
+      {
+        "path": "/v1/chat/completions",
+        "seconds": 0.30682629998773336,
+        "stream": false
+      },
+      {
+        "path": "/v1/completions",
+        "seconds": 0.18890089995693415,
+        "stream": false
+      }
+    ]
+  },
+  "non_streamed_text": "Hello! How can",
+  "stop_finish_reason": "stop",
+  "completion_text": " Paris. The capital",
+  "scope": "Text/API qualification, not a general autonomous-tool or coding-agent gate; cancellation/recovery exercised by gateway suite",
+  "engine_sha256": "6acf2a839f4d423c2d7903a03eb072094bdf8c72e53c3729f904ccac56e97b31",
+  "source_sha256": {
+    "c/dory.h": "4c2ecd3c4f645d3d2bf170caa91095208d5edd654bef17bdf113ef033a1541ad",
+    "c/dory_cuda_resident.h": "af2317d7b20275620ee74aaf2effe3cb75a5cc85d1c32a846763181389e3db31",
+    "c/dory_serve.h": "69d331546981b1e053c76dcb81ff35bed5f3b9ccc15251ecbc1461503010f7b8",
+    "c/tools/dory_serve_accept.py": "e85f631a63b6bafea9c919c26c30d5d6ed3973c62d0279a66db20ec960795dfb",
+    "c/tools/dory_api_accept.py": "84c0d1e282c9866d69303cbb21339398318115e5de557b92643b8341b5e79ec8"
+  },
+  "private_log_sha256": {
+    "dory-batched-serving-command.log": "fa4b833aa645336f3e345e84b11601d99569fa36c194e102369ea42e46833b69",
+    "dory-batched-http-command.log": "ee38f86383cbbb19860f181fc5f1ac329fc161cb2025bc2d446353837af5d124",
+    "dory-batched-http.log": "6159ed027bca552e73f6461f074d69517a51d5df12496e4069497d734ac997e1"
+  },
+  "regressions": {
+    "cpu_state_cases": 8,
+    "native_parser_tests": 8,
+    "schema_tests": 4,
+    "selected_python_tests": 34,
+    "selected_python_skips": 13,
+    "failures": 0
+  },
+  "installed_runtime_changed": false
+}
