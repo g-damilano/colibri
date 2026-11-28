@@ -1,0 +1,133 @@
+{
+  "passed": true,
+  "model_sha256": "96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0",
+  "backend_sha256": "7122c07e27ec2b1a20774cb72a029a2ff6ab4c27092adbe4c156b8b297ab1882",
+  "plan": {
+    "matrix_tensors": 290,
+    "linear_bytes": 14554234880,
+    "embedding_bytes": 671088640
+  },
+  "probe_limits": {
+    "bytes": 25165824,
+    "minimum": 8,
+    "maximum": 64
+  },
+  "probes": [
+    {
+      "storage": "packed",
+      "requested_bytes": 1802240,
+      "copies": 54,
+      "probe_samples": 13,
+      "measured": true,
+      "estimated_bytes_per_allocation": 2097152
+    },
+    {
+      "storage": "packed",
+      "requested_bytes": 2150400,
+      "copies": 18,
+      "probe_samples": 11,
+      "measured": true,
+      "estimated_bytes_per_allocation": 4194304
+    },
+    {
+      "storage": "packed",
+      "requested_bytes": 7208960,
+      "copies": 108,
+      "probe_samples": 8,
+      "measured": true,
+      "estimated_bytes_per_allocation": 8388608
+    },
+    {
+      "storage": "packed",
+      "requested_bytes": 12615680,
+      "copies": 90,
+      "probe_samples": 8,
+      "measured": true,
+      "estimated_bytes_per_allocation": 14680064
+    },
+    {
+      "storage": "packed",
+      "requested_bytes": 15052800,
+      "copies": 18,
+      "probe_samples": 8,
+      "measured": true,
+      "estimated_bytes_per_allocation": 16777216
+    },
+    {
+      "storage": "packed",
+      "requested_bytes": 671088640,
+      "copies": 2,
+      "probe_samples": 8,
+      "measured": true,
+      "estimated_bytes_per_allocation": 671088640
+    },
+    {
+      "storage": "f32_individual",
+      "requested_bytes": 10485760,
+      "copies": 72,
+      "probe_samples": 8,
+      "measured": true,
+      "estimated_bytes_per_allocation": 10485760
+    },
+    {
+      "storage": "f32_individual",
+      "requested_bytes": 41943040,
+      "copies": 108,
+      "probe_samples": 8,
+      "measured": true,
+      "estimated_bytes_per_allocation": 41943040
+    },
+    {
+      "storage": "f32_individual",
+      "requested_bytes": 73400320,
+      "copies": 108,
+      "probe_samples": 8,
+      "measured": true,
+      "estimated_bytes_per_allocation": 73400320
+    },
+    {
+      "storage": "f32_individual",
+      "requested_bytes": 671088640,
+      "copies": 1,
+      "probe_samples": 8,
+      "measured": true,
+      "estimated_bytes_per_allocation": 671088640
+    },
+    {
+      "storage": "f32_individual",
+      "requested_bytes": 1342177280,
+      "copies": 1,
+      "probe_samples": 8,
+      "measured": true,
+      "estimated_bytes_per_allocation": 1342177280
+    }
+  ],
+  "summaries": [
+    {
+      "storage": "packed",
+      "all_sizes_measured": true,
+      "logical_bytes": 3663134720,
+      "covered_estimated_bytes": 4060086272
+    },
+    {
+      "storage": "f32_individual",
+      "all_sizes_measured": true,
+      "logical_bytes": 15225323520,
+      "covered_estimated_bytes": 15225323520
+    }
+  ],
+  "arena": {
+    "requested_bytes": 14554234880,
+    "free_before_bytes": 15712911360,
+    "eligible_logical_budget": true,
+    "allocation_succeeded": true,
+    "free_live_bytes": 1158676480,
+    "memory_pressure": false,
+    "observed_charge_bytes": 14554234880,
+    "free_after_release_bytes": 15712911360
+  },
+  "limitations": "Read-only weight-index allocation diagnostic against a checksum-qualified model.\n\nUses the existing backend allocator probes and one temporary empty arena.\nNever expands, uploads, rewrites or copies model weights. Probe sums are\nestimates, not proof of simultaneous physical residency or a speed ceiling.\n Fresh process/module-init scenario, not full Dory state initialization. Allocator cache, rounding and other GPU users affect deltas. Transient probe admission uses logical sizes plus headroom; probe failure/pressure is not a performance result. No initialized weights or matrix execution occur.",
+  "initial_free_bytes": 15712911360,
+  "device_total_bytes": 17066360832,
+  "runner_sha256": "77868718168f5bcbe6562bf6416ed6df39af27e91d772bc20e3c2fc8cd6f6535"
+}

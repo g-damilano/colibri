@@ -201,6 +201,40 @@ ordinary `f32_gemm_k`, no `f32t_` kernel, and no dropped/error records.
 The previous native-F32 allocation controls retain their pre-guard source
 identity; new batched native-F32 callers must supply the strict startup flag.
 
+The precision-admission fix/evidence is published and remotely verified at
+`c726760c5bb6ca39c911ebde40de1414b79e929a`.
+Audit: **4 new text blobs / 104,916 bytes / no findings**; `aadc967` preserved.
+
+**Completed allocation diagnostic:** `dory_weight_footprint.py` checks the original
+model checksum, qualified backend checksum/allocator-source identity and
+tensor-index accounting against the validated native reference budget.
+It uses existing allocator probes with their limits derived from the pinned
+source, then one temporary empty F32-linear arena. No weight values are
+expanded/uploaded, no model files are copied/rewritten, and no matrix inference
+runs. Transient probes are skipped when the logical sample batch plus headroom
+does not fit. CPU storage/probe arithmetic tests pass **3 cases**.
+`weight-allocation-footprint.json` records completed queries for every size:
+packed logical weights **3,663,134,720 bytes**, estimated separate-allocation
+charge **4,060,086,272 bytes**; F32-linear/original-embedding logical and
+estimated charge both **15,225,323,520 bytes**. The native API may return a
+logical-size floor when a reliable delta cannot be observed; queried/measured
+fields are not proof that all underlying probe samples succeeded.
+
+A single **empty, uninitialized** F32-linear arena of **14,554,234,880 bytes**
+allocates with the same observed counter charge, leaving **1,158,676,480 free
+bytes**. Release restores **15,712,911,360 free bytes**. Independent probe sums
+and an uninitialized arena do **not** establish simultaneous physical
+residency, initialized-weight admission or throughput. In particular, these
+queries do not reproduce/explain the earlier zero-free-memory materialized
+reference; do not claim allocator rounding is its proven sole cause or weaken
+that reference's admission guard.
+
+The packed result identifies roughly **397 MB** estimated charging beyond
+weight payload. Next: test packed-weight arena reuse through the existing
+borrowed block-tensor API, measuring real uploaded storage, exact outputs,
+allocation lifetime, throughput and API/cache behavior before retaining it.
+The precision-matched F32 materialization issue remains open.
+
 ### Precision-matched GPU linear reference: numerical pass, memory limitation
 
 Initial implementation/evidence is published and remotely verified at
