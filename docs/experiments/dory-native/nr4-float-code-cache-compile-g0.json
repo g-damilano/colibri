@@ -1,0 +1,266 @@
+{
+  "passed": true,
+  "experiment_id": "EXP-NR4-FLOAT-CODES-G0-001",
+  "scope": "Compile-only isolated default-off variant; no numerical/GPU/performance qualification",
+  "worktree_base": "89ba9f3b15d647f812e0069cea49c3e7bdb11583",
+  "selector": {
+    "kind": "compile_macro",
+    "name": "COLI_CUDA_BD_NR4_FLOAT_CODES",
+    "default": 0
+  },
+  "build": {
+    "passed": true,
+    "scope": "Two same-source strict offline CUDA builds, macro0/default vs macro1; no executable or GPU initialization",
+    "source_header_sha256": "f321cd651f83c5fb66191c4cf2ff2c24feaa0b67cbcb8764f68ef6b47a34b5cb",
+    "builder_sha256": "c2387759e6540346b706e4afa87a3eebe6567c07e34ad2c9271f7f8295f98668",
+    "builds": [
+      {
+        "mode": 0,
+        "exit_code": 0,
+        "elapsed_seconds": 206.72271080000064,
+        "stdout_sha256": "466caeba956372bedbcc4a0c03d80fea50847e991e8300843da62adb83ae3d49",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend_sha256": "f975bf6c7f09d244f7deb36174cb9c96899232934ef7db1244e90e151db7bbb8"
+      },
+      {
+        "mode": 1,
+        "exit_code": 0,
+        "elapsed_seconds": 211.73993180000252,
+        "stdout_sha256": "8703621db620b444ad1feb02cbd7dc160563cd142931c26528bb764b6844cc2f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "backend_sha256": "47ef04c80ca89849c7f2982165d27d988a562743088fbbfbc715d3bf5f480f31"
+      }
+    ],
+    "gpu_runs": 0
+  },
+  "comparison": {
+    "passed": true,
+    "scope": "Offline compiled variants only; no GPU",
+    "modes": [
+      {
+        "mode": 0,
+        "functions": [
+          {
+            "nr": 1,
+            "format": 113,
+            "encoding_sha256": "349f083de51006ac97119c86e6f578d379591efed286bae27f682b22b608cac4",
+            "audited_baseline_encoding_identical": true,
+            "registers": 48,
+            "stack_bytes": 0,
+            "static_shared_bytes": 1024,
+            "local_bytes": 0,
+            "instruction_slots": 472,
+            "conversion_opcodes": {
+              "I2F.RP": 1,
+              "I2FP.F32.U32": 26,
+              "I2F.U8": 8
+            },
+            "local_instructions": 0
+          },
+          {
+            "nr": 1,
+            "format": 114,
+            "encoding_sha256": "2106c85e95bd37b1c7c9d922b1b55c787be5f18f2249c5ba68c1905d6dec1238",
+            "audited_baseline_encoding_identical": true,
+            "registers": 46,
+            "stack_bytes": 0,
+            "static_shared_bytes": 1024,
+            "local_bytes": 0,
+            "instruction_slots": 536,
+            "conversion_opcodes": {
+              "I2F.RP": 1,
+              "I2FP.F32.S32": 32,
+              "I2F.S8": 2
+            },
+            "local_instructions": 0
+          },
+          {
+            "nr": 4,
+            "format": 113,
+            "encoding_sha256": "d0ac4eea512632c99e5e8ea094d2fde74e8bf9c1544d3aa9d3e8b9bb73792e93",
+            "audited_baseline_encoding_identical": true,
+            "registers": 76,
+            "stack_bytes": 0,
+            "static_shared_bytes": 1024,
+            "local_bytes": 0,
+            "instruction_slots": 1088,
+            "conversion_opcodes": {
+              "I2F.RP": 1,
+              "I2FP.F32.U32": 130
+            },
+            "local_instructions": 0
+          },
+          {
+            "nr": 4,
+            "format": 114,
+            "encoding_sha256": "5625583aa66ddb97e02b02c8f8fff2e263b327f865912e680d852d30106dbc99",
+            "audited_baseline_encoding_identical": true,
+            "registers": 79,
+            "stack_bytes": 0,
+            "static_shared_bytes": 1024,
+            "local_bytes": 0,
+            "instruction_slots": 1144,
+            "conversion_opcodes": {
+              "I2F.RP": 1,
+              "I2F.S8": 2,
+              "I2FP.F32.S32": 128
+            },
+            "local_instructions": 0
+          }
+        ]
+      },
+      {
+        "mode": 1,
+        "functions": [
+          {
+            "nr": 1,
+            "format": 113,
+            "encoding_sha256": "349f083de51006ac97119c86e6f578d379591efed286bae27f682b22b608cac4",
+            "audited_baseline_encoding_identical": true,
+            "registers": 48,
+            "stack_bytes": 0,
+            "static_shared_bytes": 1024,
+            "local_bytes": 0,
+            "instruction_slots": 472,
+            "conversion_opcodes": {
+              "I2F.RP": 1,
+              "I2FP.F32.U32": 26,
+              "I2F.U8": 8
+            },
+            "local_instructions": 0
+          },
+          {
+            "nr": 1,
+            "format": 114,
+            "encoding_sha256": "2106c85e95bd37b1c7c9d922b1b55c787be5f18f2249c5ba68c1905d6dec1238",
+            "audited_baseline_encoding_identical": true,
+            "registers": 46,
+            "stack_bytes": 0,
+            "static_shared_bytes": 1024,
+            "local_bytes": 0,
+            "instruction_slots": 536,
+            "conversion_opcodes": {
+              "I2F.RP": 1,
+              "I2FP.F32.S32": 32,
+              "I2F.S8": 2
+            },
+            "local_instructions": 0
+          },
+          {
+            "nr": 4,
+            "format": 113,
+            "encoding_sha256": "d9c95ed23a42334f9f30855afad4458261b9c6d8a4ec2f2419c655ba7e56097f",
+            "audited_baseline_encoding_identical": false,
+            "registers": 78,
+            "stack_bytes": 0,
+            "static_shared_bytes": 1024,
+            "local_bytes": 0,
+            "instruction_slots": 984,
+            "conversion_opcodes": {
+              "I2F.RP": 1,
+              "I2FP.F32.U32": 26,
+              "I2F.U8": 8
+            },
+            "local_instructions": 0
+          },
+          {
+            "nr": 4,
+            "format": 114,
+            "encoding_sha256": "c2185a32efeba0670ae53fd4b97e652ada9ebcf7a6e9d2747cc4c22c477eba54",
+            "audited_baseline_encoding_identical": false,
+            "registers": 80,
+            "stack_bytes": 0,
+            "static_shared_bytes": 1024,
+            "local_bytes": 0,
+            "instruction_slots": 1032,
+            "conversion_opcodes": {
+              "I2F.RP": 1,
+              "I2F.S8": 2,
+              "I2FP.F32.S32": 32
+            },
+            "local_instructions": 0
+          }
+        ]
+      }
+    ]
+  },
+  "archive_sha256": "39a56f2897e729660eb7001c8f03dc0675ccc5d9887f96328ebce5c003b27f05",
+  "source_header_sha256": "f321cd651f83c5fb66191c4cf2ff2c24feaa0b67cbcb8764f68ef6b47a34b5cb",
+  "occupancy_header_sha256": "d3b5f86efc740d2c71c67cc5cd4ac4528e62e1ef117f54e2881759949685e19b",
+  "occupancy_cases": [
+    {
+      "kernel_id": "0",
+      "dynamic_shared": 46144.0,
+      "baseline_feasible_ctas": 2.0,
+      "candidate_feasible_ctas": 2.0,
+      "basis": "same80 allocated registers/thread and identical shared/block footprint"
+    },
+    {
+      "kernel_id": "1",
+      "dynamic_shared": 46144.0,
+      "baseline_feasible_ctas": 2.0,
+      "candidate_feasible_ctas": 2.0,
+      "basis": "same80 allocated registers/thread and identical shared/block footprint"
+    },
+    {
+      "kernel_id": "2",
+      "dynamic_shared": 46144.0,
+      "baseline_feasible_ctas": 2.0,
+      "candidate_feasible_ctas": 2.0,
+      "basis": "same80 allocated registers/thread and identical shared/block footprint"
+    },
+    {
+      "kernel_id": "3",
+      "dynamic_shared": 46144.0,
+      "baseline_feasible_ctas": 2.0,
+      "candidate_feasible_ctas": 2.0,
+      "basis": "same80 allocated registers/thread and identical shared/block footprint"
+    },
+    {
+      "kernel_id": "4",
+      "dynamic_shared": 73792.0,
+      "baseline_feasible_ctas": 1.0,
+      "candidate_feasible_ctas": 1.0,
+      "basis": "same80 allocated registers/thread and identical shared/block footprint"
+    },
+    {
+      "kernel_id": "5",
+      "dynamic_shared": 46144.0,
+      "baseline_feasible_ctas": 2.0,
+      "candidate_feasible_ctas": 2.0,
+      "basis": "same80 allocated registers/thread and identical shared/block footprint"
+    },
+    {
+      "kernel_id": "6",
+      "dynamic_shared": 46144.0,
+      "baseline_feasible_ctas": 2.0,
+      "candidate_feasible_ctas": 2.0,
+      "basis": "same80 allocated registers/thread and identical shared/block footprint"
+    },
+    {
+      "kernel_id": "7",
+      "dynamic_shared": 96816.0,
+      "baseline_feasible_ctas": 1.0,
+      "candidate_feasible_ctas": 1.0,
+      "basis": "same80 allocated registers/thread and identical shared/block footprint"
+    }
+  ],
+  "adverse_footprint_cases": 30,
+  "exact_cast_integer_cases": 96,
+  "source_dot_expressions_unchanged": true,
+  "default_off_all_four_encoding_identity": true,
+  "nr1_both_modes_encoding_identity": true,
+  "gpu_runs": 0,
+  "installed_candidate_deployed": false,
+  "decision": "G0_PASS_FOR_FOCUSED_G1_PROPOSAL_ONLY_GPU_ADMISSION_STILL_HOLD",
+  "limits": "Static conversion reduction and occupancy footprint equality are not a speedup or numerical proof; shared limits from existing matched NCU profiles, not a new device query.",
+  "disassembly_sha256": {
+    "mode0/sass.txt": "28fbced7691d49a7fd1d7ba0f08c17db4e218487df53a1ba892b0dd1a6798bfc",
+    "mode0/resources.txt": "92c3c28602fcd4ae1b26b9c1575f88675b01677d911ce25c5b29dee28630fd71",
+    "mode1/sass.txt": "5c92be63832bb6a6ac07776c05955b48f5ea7f1dc779aac7f334b9aa043550e9",
+    "mode1/resources.txt": "8995158018d48ab8123b77bb1a45f22114a779d3df7452b473f98bc2e35612aa"
+  },
+  "audit_parser_lf_sha256": "2501210c47f7280421ee51134c0055927af4d4d340e645a7fecf471fab956de7",
+  "tool_provenance": "Reuse packed-compiler-g0.json tools13.2.86; same private cuobjdump executable",
+  "allocated_register_rule": "CUDA13.2.86 cuda_occupancy.h major12:256-register granularity per32-thread warp; round registers/thread up to8. Baseline76/79->80 matches recorded NCU allocated values."
+}

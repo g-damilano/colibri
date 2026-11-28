@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-FLOAT-CODES-COMPILE-G0",
+      "path": "docs/experiments/dory-native/nr4-float-code-cache-compile-g0.json",
+      "sha256": "c678c9a24f6962b127595d22cb002d6da45fcd28d26e3fd24c317eaf30f93e6c",
+      "lf_normalized_sha256": "5da45a2bfb1524f87b6ad213da97910c2116f5b609223ca4eb4e388a95fc68c4",
+      "bytes": 10069,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-G0-001",
+      "interpretation": "Two strict offline builds and allocated-code/resource comparisons. No numerical/GPU/performance qualification or candidate deployment."
+    },
+    {
+      "id": "EVD-NR4-FLOAT-CODES-COMPILE-SCOPE",
+      "path": "docs/experiments/dory-native/nr4-float-code-cache-compile-g0.md",
+      "sha256": "9222fd6e05f49a2c57d2b9e564ea09f894efa3cff786375a24449ad7ed8a3b5d",
+      "lf_normalized_sha256": "9222fd6e05f49a2c57d2b9e564ea09f894efa3cff786375a24449ad7ed8a3b5d",
+      "bytes": 3476,
+      "procedural_passed": null,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-G0-001",
+      "interpretation": "Isolated default-off compile result; retain only for focused G1 proposal, resource admission still required."
+    },
+    {
+      "id": "EVD-NR4-FLOAT-CODES-COMPILE-PATCH",
+      "path": "docs/experiments/dory-native/nr4-float-code-cache-compile-only.patch",
+      "sha256": "39a56f2897e729660eb7001c8f03dc0675ccc5d9887f96328ebce5c003b27f05",
+      "lf_normalized_sha256": "39a56f2897e729660eb7001c8f03dc0675ccc5d9887f96328ebce5c003b27f05",
+      "bytes": 3302,
+      "procedural_passed": null,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-G0-001",
+      "interpretation": "Exact isolated tested header delta, reverse-application checked. Not promoted into main CUDA source."
+    },
+    {
       "id": "EVD-DORY-CONSOLE-FIX-SCOPE",
       "path": "docs/experiments/dory-native/dory-console-window-fix.md",
       "sha256": "2a3ee4116f419861f7d25549010b484abe1b0029c04ea661753e958616ed7fb8",

@@ -94,6 +94,11 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+NR4 exact float-code cache now passes the isolated compile discriminator:
+128→32 casts, unchanged allocated80/shared occupancy footprint and NR1/default
+encoding controls. See`nr4-float-code-cache-compile-g0.md`; candidate not
+installed/GPU-qualified. Next is conditional focused G1, not immediate timing.
+
 Latest compiler audit (`packed-compiler-g0.md`) closes this Q6 rolling-load
 proposal: actual SASS already performs it. Source-only32-register-removal
 claims are unsupported. New distinct candidate is NR4 code-conversion reuse;

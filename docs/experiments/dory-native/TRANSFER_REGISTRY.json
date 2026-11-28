@@ -72,7 +72,10 @@
     {"id":"E35","path":"docs/experiments/dory-native/packed-compiler-g0-tests.json","kind":"CPU_audit_tests","scope":"6 tests/4 subtests; generated-code binding and7296 source reconstruction checks; no performance acceptance"},
     {"id":"E36","path":"docs/experiments/dory-native/dory-console-window-tests.json","kind":"Windows_launch_regression","scope":"45 tests/55 subtests; Dory-only no-window flags, pipes and existing dispatch/profile controls"},
     {"id":"E37","path":"docs/experiments/dory-native/dory-console-window-installed.json","kind":"installed_gateway_CPU_console_smoke","scope":"Real installed launch/dispatcher plus CPU stand-in: HWND0/protocol/exit0/rollback; no model load"},
-    {"id":"E38","path":"docs/experiments/dory-native/dory-console-window-fix.md","kind":"installed_lifecycle_repair","scope":"User-reported Dory-load console; one installed source file, no shortcut/native/weights change"}
+    {"id":"E38","path":"docs/experiments/dory-native/dory-console-window-fix.md","kind":"installed_lifecycle_repair","scope":"User-reported Dory-load console; one installed source file, no shortcut/native/weights change"},
+    {"id":"E39","path":"docs/experiments/dory-native/nr4-float-code-cache-compile-g0.json","kind":"isolated_compile_discriminator","scope":"Two strict builds;128->32 NR4 casts, allocated80/no spills/unchanged footprints; no GPU or performance proof"},
+    {"id":"E40","path":"docs/experiments/dory-native/nr4-float-code-cache-compile-g0.md","kind":"compile_scope_and_G1_frontier","scope":"Default-off isolated candidate; bitwise G1 pending resource admission"},
+    {"id":"E41","path":"docs/experiments/dory-native/nr4-float-code-cache-compile-only.patch","kind":"exact_isolated_source_archive","scope":"Compile-only macro0/default reference and macro1 candidate; reverse-apply check passes; not main CUDA source"}
   ],
   "recipient_maps": [
     {
@@ -310,15 +313,15 @@
        "id":"M14","name":"NR4 exact float-code conversion reuse","layer":"shared_backend_format_and_dispatch_conditional","owner":"parent matrix/compiler G0",
        "sources":[{"path":"c/cuda_bd.cuh","symbols":["bdf_decode_packed","bd_gemv_f_body","bd_gemv_f_launch"]},{"path":"c/tools/dory_packed_compiler_audit.py","symbols":["q6_streams","ptx_conversions","bound_liveness"]}],
        "commit_anchor":"05cef55a6859ba5ec9ad4d52e0e2523227a7c7ca",
-       "status":"generated_hypothesis_not_implemented_compile_only_discriminator_next",
+       "status":"isolated_default_off_compile_G0_passed_GPU_G1_pending",
        "dependencies":["actual packed113/114 multirow dispatch","unchanged signed code values and exact FP32 casts","original FP grouping/contraction/scales/unit/reduction","same compiler/ISA and resource feasibility"],
        "interactions":["NR4 template can execute fewer live rows","register allocation versus dynamic shared-memory occupancy","no decode gain predicted for NR1","compiler may rematerialize cached casts"],
-       "evidence":["E33","E34","E35"],
-       "local_observation":"NR4 PTX32 code sources converted4times; allocated SASS confirms128 payload conversions. Zero stack/local, registers76/79; no candidate or throughput measurement.",
+       "evidence":["E33","E34","E35","E39","E40","E41"],
+       "local_observation":"Compile candidate reduces NR4 payload casts128->32; raw registers78/80 but allocated80 unchanged, no spills/shared/CTA footprint loss. Default-off and enabledNR1 encoding controls pass. No GPU/parity/speedup proof.",
        "conditional_prior":{"direction":"unknown; less conversion work plausible but register/scheduling regression possible","range":"no numerical gain range assigned","interaction":"static96 duplicate conversions only at4live rows, not whole-model dynamic saving"},
        "reuse":"Inspect actual recipient allocated code before search; share only exact-code conversion recipe where geometry/formats/dispatch match.",
        "adaptation":"Do not apply to NR1, dense heads, other quantization equations or quantized activations by analogy. Keep recipient campaigns deferred.",
-       "minimal_matched_test_plan":"Isolated CPU compile-only variant caching unscaled float codes. Stop if SASS conversions unchanged/rematerialized, spills or feasible-occupancy loss; inspect nr2/3/4/tails and preserve NR1. Focused bitwise GPU G1 only after separate resource admission.",
+       "minimal_matched_test_plan":"Compile discriminator complete; retain isolated candidate. Focused actual-DLL bitwise G1 formats113/114,nr2/3/4,S2-8/tails/alignment/ranges before full-model parity and any G2. GPU idle ownership admission still required.",
        "negative_transfer_flags":["PTX_not_allocated_SASS","NR1_no_reuse","format_or_arithmetic_mismatch","live_float_cache_resource_cost","static_not_dynamic_count"],
        "prediction_error":null
      }

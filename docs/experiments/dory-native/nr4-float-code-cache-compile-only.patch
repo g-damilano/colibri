@@ -1,0 +1,50 @@
+diff --git a/c/cuda_bd.cuh b/c/cuda_bd.cuh
+index ac318ee0..77f9bff0 100644
+--- a/c/cuda_bd.cuh
++++ b/c/cuda_bd.cuh
+@@ -1622,6 +1622,20 @@ __device__ __forceinline__ void bdf_decode_packed(const bd_u32 *__restrict__ W,
+     }
+ }
+ 
++/* Compile-only experiment. No runtime selector or production default change.
++ * Cache the exact unscaled integer->FP32 cast, never dequantized weights. */
++#ifndef COLI_CUDA_BD_NR4_FLOAT_CODES
++#define COLI_CUDA_BD_NR4_FLOAT_CODES 0
++#endif
++#if COLI_CUDA_BD_NR4_FLOAT_CODES != 0 && COLI_CUDA_BD_NR4_FLOAT_CODES != 1
++#error COLI_CUDA_BD_NR4_FLOAT_CODES_must_be_0_or_1
++#endif
++template <bool CACHE>
++__device__ __forceinline__ float bdf_float_code(const int *codes, const float *cached, int index) {
++    if constexpr (CACHE) return cached[index];
++    else return (float)codes[index];
++}
++
+ /* The float form for every block type (bdf_decode): x as floats in shared memory (float4s
+  * with gx4's padding), a warp a row, a 32-weight unit a lane, decoded once for the nr rows. */
+ __host__ __device__ inline size_t bd_gemv_f_smem(int I, int nr) { return (size_t)nr * (size_t)(bd_x4(I / 4) + 1) * 16; }
+@@ -1671,6 +1685,13 @@ __device__ __forceinline__ void bd_gemv_f_body(float *__restrict__ y, const floa
+             int wv[32]; float sA, mA, sB, mB;
+             if (PACKED) bdf_decode_packed<FMT - 100>(Wr, (bd_u32)u, wv, sA, mA, sB, mB);
+             else bdf_decode(fmt, Wr, (bd_u32)u, tab, wv, sA, mA, sB, mB);
++            constexpr bool cache_codes = COLI_CUDA_BD_NR4_FLOAT_CODES && PACKED && NR > 1 &&
++                                         (FMT == 113 || FMT == 114);
++            float cached_codes[cache_codes ? 32 : 1];
++            if constexpr (cache_codes) {
++                #pragma unroll
++                for (int j = 0; j < 32; j++) cached_codes[j] = (float)wv[j];
++            }
+             #pragma unroll
+             for (int r = 0; r < NR; r++) if (r < nrow) {
+                 const float4 *xr = bd_smf + r * XR;
+@@ -1678,8 +1699,8 @@ __device__ __forceinline__ void bd_gemv_f_body(float *__restrict__ y, const floa
+                 #pragma unroll
+                 for (int j4 = 0; j4 < 4; j4++) {
+                     float4 p = xr[bd_x4(8 * u + j4)], q = xr[bd_x4(8 * u + 4 + j4)];
+-                    a += (float)wv[4 * j4] * p.x + (float)wv[4 * j4 + 1] * p.y + (float)wv[4 * j4 + 2] * p.z + (float)wv[4 * j4 + 3] * p.w;
+-                    b += (float)wv[16 + 4 * j4] * q.x + (float)wv[16 + 4 * j4 + 1] * q.y + (float)wv[16 + 4 * j4 + 2] * q.z + (float)wv[16 + 4 * j4 + 3] * q.w;
++                    a += bdf_float_code<cache_codes>(wv, cached_codes, 4 * j4) * p.x + bdf_float_code<cache_codes>(wv, cached_codes, 4 * j4 + 1) * p.y + bdf_float_code<cache_codes>(wv, cached_codes, 4 * j4 + 2) * p.z + bdf_float_code<cache_codes>(wv, cached_codes, 4 * j4 + 3) * p.w;
++                    b += bdf_float_code<cache_codes>(wv, cached_codes, 16 + 4 * j4) * q.x + bdf_float_code<cache_codes>(wv, cached_codes, 16 + 4 * j4 + 1) * q.y + bdf_float_code<cache_codes>(wv, cached_codes, 16 + 4 * j4 + 2) * q.z + bdf_float_code<cache_codes>(wv, cached_codes, 16 + 4 * j4 + 3) * q.w;
+                     xa += p.x + p.y + p.z + p.w; xb += q.x + q.y + q.z + q.w;
+                 }
+                 acc[r] += sA * a - mA * xa + sB * b - mB * xb;

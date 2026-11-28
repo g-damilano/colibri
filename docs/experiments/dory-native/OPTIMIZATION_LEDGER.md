@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-NR4-FLOAT-CODES-G0-001: two same-source strict CPU builds pass. Cache32
+unscaled exact casts for multirow packed113/114 only, compile-default off.
+Allocated casts128→32, no spills, registers stay allocated80, shared and
+occupancy footprints unchanged. NR1/default-off encoding controls pass.
+Candidate archived/isolated, pending separate bitwise G1 and resource admission;
+not installed. See`nr4-float-code-cache-compile-g0.json`.
+
 FIX-DORY-CONSOLE-001: user-triggered Windows lifecycle repair, not performance
 optimization. Visible terminal traced to native Dory child, not shortcut.
 Family-scoped CREATE_NO_WINDOW installed after preservation;45 tests/55

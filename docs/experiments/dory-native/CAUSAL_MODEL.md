@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+NR4 conversion-cache compile discriminator now passes: payload conversions
+128→32 survive SASS allocation, raw registers76→78/79→80 but both remain in
+allocated80 bins; no spills or shared/feasible-CTA footprint loss. Default-off
+all four and enabled NR1 encodings match the audited baseline. Retain isolated
+candidate for G1 proposal, not performance acceptance; no GPU/installation.
+See`nr4-float-code-cache-compile-g0.md`.
+
 Installed Dory-load terminal issue is distinct from model latency: the native
 console-subsystem child lacked CREATE_NO_WINDOW. Shortcut was already hidden.
 Family-scoped launch repair passes45 tests/55 subtests and real CPU console/

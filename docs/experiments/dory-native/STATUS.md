@@ -36,6 +36,11 @@ stand-in confirms console HWND0, working protocol and clean exit.
 One source file backed up/patched; shortcut/native DLL/weights unchanged.
 No app restart or model load forced. See`dory-console-window-fix.md`.
 
+The parallel NR4 compile-only discriminator also passes: two strict builds,
+payload casts128→32, allocated-register/shared footprint unchanged, no spills;
+default-off and NR1 encoding controls pass. Candidate remains isolated and
+not installed/GPU-qualified. See`nr4-float-code-cache-compile-g0.md`.
+
 Independent CPU packed compiler G0 now rejects Q6 rolling loads as **already
 optimized in actual SASS**. Four profile-matched specializations/resources and
 two identical copies each audited;6 tests/4 subtests plus7,296 source byte/
