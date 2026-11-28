@@ -1,0 +1,56 @@
+diff --git a/c/cuda_bd.cuh b/c/cuda_bd.cuh
+index 63c02997..8cb67b6c 100644
+--- a/c/cuda_bd.cuh
++++ b/c/cuda_bd.cuh
+@@ -1897,6 +1897,16 @@ static int bd_gemv_f_launch(float *y, const float *x, const bd_u32 *W, const bd_
+                             size_t smem_max, cudaStream_t st) {
+     int nr = S < BD_GEMV_NR ? S : BD_GEMV_NR;
+     while (nr > 1 && bd_gemv_f_smem(I, nr) > smem_max) nr--;
++    /* Experimental resource-aware row sharing. Only the already-specialized
++     * Q5_K/Q6_K float path participates; serial arithmetic and other formats
++     * remain untouched. Halving the available per-block budget is a heuristic,
++     * not a claim of measured occupancy or a different activation precision. */
++    static const bool share_half = []() {
++        const char *v = getenv("COLI_CUDA_BD_FLOAT_SHARE_HALF");
++        return v && !strcmp(v, "1");
++    }();
++    if (share_half && (fmt == 113 || fmt == 114))
++        while (nr > 1 && bd_gemv_f_smem(I, nr) > smem_max / 2) nr--;
+     size_t sm = bd_gemv_f_smem(I, nr);
+     if (sm > smem_max) return 0;
+     int bx = (O + 7) / 8;
+@@ -1910,6 +1920,10 @@ static int bd_gemv_f_launch(float *y, const float *x, const bd_u32 *W, const bd_
+         const char *v = getenv("COLI_CUDA_BD_FLOAT_STATIC");
+         return !v || strcmp(v, "0");
+     }();
++    if (fixed && share_half && nr == 2 && fmt == 113)
++        return bd_gemv_f_fixed_launch<2, 113>(y, x, W, tab, I, O, rowWords, S, nr, g, sm, smem_max, st);
++    if (fixed && share_half && nr == 2 && fmt == 114)
++        return bd_gemv_f_fixed_launch<2, 114>(y, x, W, tab, I, O, rowWords, S, nr, g, sm, smem_max, st);
+     if (fixed && nr > 1 && fmt == 113)
+         return bd_gemv_f_fixed_launch<BD_GEMV_NR, 113>(y, x, W, tab, I, O, rowWords, S, nr, g, sm, smem_max, st);
+     if (fixed && nr > 1 && fmt == 114)
+diff --git a/c/tools/dory_float_static_run.py b/c/tools/dory_float_static_run.py
+index 53494ab2..bef4a244 100644
+--- a/c/tools/dory_float_static_run.py
++++ b/c/tools/dory_float_static_run.py
+@@ -37,7 +37,8 @@ def main():
+     p.add_argument("--candidate-default", action="store_true",
+                    help="Qualify the candidate with the selected control unset")
+     p.add_argument("--selector", choices=("COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS",
+-                                         "COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA"),
++                                         "COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA",
++                                         "COLI_CUDA_BD_FLOAT_SHARE_HALF"),
+                    default="COLI_CUDA_BD_FLOAT_STATIC")
+     p.add_argument("--candidate-value", choices=("1", "decode", "prefill"), default="1")
+     args = p.parse_args()
+@@ -70,7 +71,8 @@ def main():
+         for key in ("DORY_ACTIVITY_DLL", "DORY_ACTIVITY_OUT",
+                     "COLI_CUDA_BD_FLOAT_NR", "COLI_CUDA_BD_FLOAT_X",
+                      "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS",
+-                     "COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA"):
++                      "COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA",
++                      "COLI_CUDA_BD_FLOAT_SHARE_HALF"):
+             env.pop(key, None)
+         if config[3] is not None:
+             env[args.selector] = args.candidate_value if config[3] else "0"

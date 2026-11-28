@@ -65,11 +65,12 @@ static int profile_write_logits(DoryState *s,FILE *file) {
 
 int main(int argc, char **argv) {
     if (argc < 6) {
-        fprintf(stderr, "usage: dory_profile MODEL.gguf LOOPS CACHE CONTEXT TOKENS [--final-logits|--prefill] [--f32-linear] [--warmup-id N --token-start N --token-step N] [--logits-out FILE|--last-logits-out FILE]\n");
+        fprintf(stderr, "usage: dory_profile MODEL.gguf LOOPS CACHE CONTEXT TOKENS [--final-logits|--prefill] [--f32-linear] [--prime-tokens N] [--warmup-id N --token-start N --token-step N] [--logits-out FILE|--last-logits-out FILE]\n");
         return 2;
     }
     int loops = atoi(argv[2]), context = atoi(argv[4]), tokens = atoi(argv[5]);
     int final_only=0,prefill=0,f32_reference=0,warmup_id=1,token_start=42,token_step=17,dump_last=0;
+    int prime_tokens=0;
     const char *logits_path=NULL;
     for(int i=6;i<argc;i++) {
         if(!strcmp(argv[i],"--prefill") && !final_only)prefill=final_only=1;
@@ -80,15 +81,17 @@ int main(int argc, char **argv) {
             logits_path=argv[++i];dump_last=1;
         }
         else if((!strcmp(argv[i],"--warmup-id") || !strcmp(argv[i],"--token-start") ||
-                 !strcmp(argv[i],"--token-step")) && i+1<argc) {
+                  !strcmp(argv[i],"--token-step") || !strcmp(argv[i],"--prime-tokens")) && i+1<argc) {
             const char *key=argv[i++];char *end=NULL;long n=strtol(argv[i],&end,10);
             if(!*argv[i] || *end || n<0 || n>INT_MAX)return 2;
             if(!strcmp(key,"--warmup-id"))warmup_id=(int)n;
             else if(!strcmp(key,"--token-start"))token_start=(int)n;
+            else if(!strcmp(key,"--prime-tokens"))prime_tokens=(int)n;
             else token_step=(int)n;
         } else return 2;
     }
-    if (loops < 1 || loops > 4 || tokens < 1 || context < tokens + 1) return 2;
+    if (loops < 1 || loops > 4 || tokens < 1 || context < 1 || tokens >= context ||
+        prime_tokens > context - tokens - 1) return 2;
     DoryModel *m = (DoryModel *)calloc(1, sizeof *m);
     DoryState state = {0};
     int *prompt=NULL;
@@ -128,6 +131,19 @@ int main(int argc, char **argv) {
     if (dory_forward(&state, warmup_id)) goto done;
     double cold_forward_seconds = profile_now() - start;
     if(logits_file && !final_only && !dump_last && profile_write_logits(&state,logits_file))goto done;
+    /* Untimed teacher-forced history enables short/long decode screening with
+     * the same executable. No prefix-cache shortcut or context reduction. */
+    double prime_seconds=0;
+    if(prime_tokens) {
+        prompt=(int *)malloc((size_t)prime_tokens*sizeof(int));
+        if(!prompt)goto done;
+        for(int i=0;i<prime_tokens;i++)
+            prompt[i]=(int)(((int64_t)token_start+(int64_t)token_step*i)%m->vocab);
+        start=profile_now();
+        if(dory_prefill(&state,prompt,prime_tokens))goto done;
+        prime_seconds=profile_now()-start;
+        free(prompt);prompt=NULL;
+    }
     if(f32_reference && !coli_cuda_mem_info(m->cuda_device,&reference.free_after_warmup,&reference.total_device_bytes)) {
         dory_fail(m,"F32 reference warmup memory query failed");goto done;
     }
@@ -165,13 +181,13 @@ int main(int argc, char **argv) {
     if(prefill) {
         prompt=(int *)malloc((size_t)tokens*sizeof(int));
         if(!prompt)goto done;
-        for(int i=0;i<tokens;i++)prompt[i]=(int)(((int64_t)token_start+(int64_t)token_step*i)%m->vocab);
+        for(int i=0;i<tokens;i++)prompt[i]=(int)(((int64_t)token_start+(int64_t)token_step*(prime_tokens+(int64_t)i))%m->vocab);
     }
     double min_s = 1e30, max_s = 0, total_s = 0;
     for (int i = 0; i < tokens; i++) {
         /* Teacher-forced synthetic fixture, exactly the same token sequence
          * for every implementation: one warmup token then 42,59,76,... */
-        int token = (int)(((int64_t)token_start+(int64_t)token_step*i)%m->vocab);
+        int token = (int)(((int64_t)token_start+(int64_t)token_step*(prime_tokens+(int64_t)i))%m->vocab);
         start = profile_now();
         if (prefill ? dory_prefill(&state,prompt,tokens) :
             dory_forward_logits(&state, token, !final_only || i == tokens - 1)) goto done;
@@ -249,7 +265,8 @@ int main(int argc, char **argv) {
             "\"reference_free_after_roi_bytes\":%zu,"
             "\"gpu_weight_arena\":%s,\"gpu_weight_arena_bytes\":%zu,"
             "\"gpu_tensor_accounting\":\"%s\","
-           "\"warmup_id\":%d,\"token_start\":%d,\"token_step\":%d,\"logit_vectors_written\":%d}\n",
+            "\"prime_tokens\":%d,\"prime_seconds\":%.9g,\"roi_start_position\":%d,"
+            "\"warmup_id\":%d,\"token_start\":%d,\"token_step\":%d,\"logit_vectors_written\":%d}\n",
            prefill?"true":"false",prefill?total_s:0.,state.device?state.device->batch_rows:1,
            f32_reference?"true":"false",reference.linear_bytes,reference.embedding_bytes,
            reference.kv_bytes,reference.state_bytes,reference.reserve_bytes,reference.required_bytes,
@@ -257,7 +274,8 @@ int main(int argc, char **argv) {
             reference.free_after_upload,reference.free_after_state,reference.free_after_roi,
             m->cuda_weight_arena_ready?"true":"false",m->cuda_weight_arena_bytes,
             m->cuda_weight_arena_ready?"model-borrowed-views":"backend-owned-counters",
-           warmup_id,token_start,token_step,logits_file?((final_only || dump_last)?1:tokens+1):0);
+            prime_tokens,prime_seconds,prime_tokens+1,
+            warmup_id,token_start,token_step,logits_file?((final_only || dump_last)?1:tokens+1):0);
     rc = 0;
 done:
 #ifdef _WIN32

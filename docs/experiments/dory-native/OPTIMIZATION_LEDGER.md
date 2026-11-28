@@ -1,0 +1,128 @@
+# Reference-led Dory convergence ledger
+
+## Policy and evidence
+
+Strategy revised 2026-11-28: optimize verified end-to-end improvement per unit
+of engineering time. No additional kernel development until the initial
+reference-source review is complete. Local Inkling and external recurrent
+sources are being inspected independently; GPU experiments remain serial.
+The already-started shared-memory row-sharing experiment is grandfathered as
+an unfinished screening run, not automatic admission to broader qualification.
+
+Strict reference: original packed weights, FP32 activations/KV, FP64
+normalization/softmax sums and the validated pointwise gate formulas;
+unchanged recurrence, depth, context,
+cache, API and tools. No activation requantization, TF32 truncation, FP16/BF16
+substitution or altered sampling distribution silently enters this regime.
+
+Preservation grades:
+
+- **B**: bitwise arithmetic/output preservation established by exact vectors.
+- **N**: changed ordering/algorithm, must meet full numerical tolerance and
+  exact top-1 gates; same declared precision and architecture.
+- **S**: sampling-distribution preservation requires separate seed/RNG and
+  distribution qualification; deterministic top-1 alone is insufficient.
+- **T**: task-level or reduced-precision equivalence only; excluded from
+  strict promotion under current requirements.
+
+Grade is a qualification result, not an implementation author's assertion.
+Source claims, local results, hypotheses and unavailable references must be
+visibly distinguished.
+Source audit clarifies that `dory_point_kernel` uses FP32 `expf` and explicit
+FP32 operations, matching the retained pointwise reference. Prior shorthand
+"FP64 gates" is not a description of that source; this strategy introduces
+no numerical change.
+
+## Progressive admission
+
+| Gate | Required evidence | Stop rule |
+|---|---|---|
+| G0 | Actual source/benchmark mechanism; Dory/hardware/arithmetic applicability; affected time fraction; cost and risks | Reject precision/semantic incompatibility or negligible achievable benefit |
+| G1 | Minimal isolated opt-in implementation; focused edge cases and complete-vector numerical checks | Any correctness failure blocks timing/promotion |
+| G2 | Small rotating control/candidate screen at short **and** long contexts; trace-free end-to-end timing | Clear slowdown or benefit below useful resolution: archive and stop, no API/full-suite campaign |
+| G3 | Expanded shapes/depth/cache/quantization and numerical coverage only for promising candidates | Reject unstable/narrow gains unless an explicit workload selector has value |
+| G4 | Integrate retained arena/fusion/prefix paths; actual-kernel and storage verification | Interaction regressions block promotion |
+| G5 | Comprehensive configured regression, APIs/tools/cancellation and artifact audit | Commit/push/default promotion only for validated scope |
+
+Start G2 with paired rotating order and few repetitions; add repetitions only
+when uncertainty could change retain/reject. Reuse completed gates when
+source, binaries, dependencies, selectors and workload identities establish
+applicability. Reuse never means claiming stale host binaries tested new inline
+model code. Preserve atomic complete-pair checkpoints on long runs.
+
+Do not sum overlapping CPU/runtime/driver/GPU intervals. Counters collected
+under replay are diagnostics, not production throughput. Include TTFT/ITL and
+agent-path time when the mechanism affects those paths.
+
+## Amdahl and Pareto rules
+
+Matrix kernels account for ~84% of traced decode active-kernel time. A 2×
+matrix-only improvement would yield at most ~1.72× **active-kernel** speedup
+under that decomposition, not automatically end-to-end. Full elimination of a
+2% active-kernel component buys at most ~2.04% active-kernel speedup. Current
+non-kernel traced ROI includes copies, host work, waits and tracing effects;
+it is not a CUDA Graph speedup budget.
+
+Rank by source-supported probability of useful end-to-end gain × affected
+fraction, discounted by implementation/qualification cost and risk. Prefer
+Pareto improvements; keep useful VRAM reductions separate from throughput.
+After repeated parameter-tuning failures, move to a different algorithm or
+execution strategy rather than sweeping adjacent constants indefinitely.
+
+## Candidate pool — source-reviewed, admission remains provisional
+
+| Priority | Mechanism | Evidence/applicability | Preservation / cost | Admission |
+|---|---|---|---|---|
+| 1 | Group independent projections / exact epilogue fusion | vLLM Dory groups QKV and gate/up; ExactLoop reports 6–12% throughput from grouping in a different arithmetic/hardware regime; Dory gate/scale grouping differs | B/N; medium | G0/G1 worktree: quantify matrix/input-load/launch savings; no assumed GLU equivalence |
+| 2 | Exact packed decode/load reuse and tiled FP32 SIMT prefill rather than repeated GEMV | Matrix dominates; llama.cpp switches K-quant GEMV/GEMM by shape, but its Q8 activation arithmetic is not portable verbatim | B/N; medium–high | G0/G1 worktree: inspect packed field/load duplication; bounded staging distinct from rejected global input/global row tuning |
+| 3 | Cached CUDA Graph execution with device parameters | llama.cpp graph capture/update/instantiate/replay code inspected; launches remain numerous | B; medium–high | G0: measure update/capture amortization; preserve dynamic token/position/KV wrap |
+| 4 | Device-side sampling / last-logit residency | Avoid vocabulary download/CPU scan where measured; 4 MiB D2H over eight tokens is not itself dominant | B/S; medium | G0: inspect Inkling sampler; preserve penalties, tools, RNG/distribution and API logprobs |
+| 5 | Depth-aware cache/prefix and loop scheduling | Shared weights and virtual-depth KV already supported; CDB full-depth throughput 95–99% of reference, no demonstrated singleton benefit | B/N; variable | Recurrent G0: separate singleton full-target speculation from concurrency/early-exit scheduling; do not reduce depth |
+| 6 | New long-context exact attention design | Existing unrestricted fusion decisively failed; FlashAttention IO/split mechanisms exist | N; high | Defer absent larger measured long-context fraction and materially different design |
+| Excluded | Q8 activations, FP16/BF16/TF32 shortcuts, NVFP4 requantization | Established fast kernels change current arithmetic/weights | T | G0 reject under present precision contract |
+| Research only | Multi-component tensor-core FP32 emulation | CUTLASS BF16x9 example is SM100a, not an SM120 drop-in; 3×TF32 discards a product | N/unsupported; high | Establish full representation/rounding/hardware/cost feasibility first |
+
+No candidate's expected gain is a measured local result. Current source review
+raises grouping above another global tile/row parameter sweep. Further pinned
+recurrent-source and feasibility findings may change the order.
+
+## Experiment decisions
+
+| Workstream | Verified outcome | Decision / next admission |
+|---|---|---|
+| GPU residency, batched prefill, bounded KV, prefix reuse | Published correctness/API/performance evidence in `STATUS.md` | Retained; do not rediscover |
+| Q5_K/Q6_K multi-row format specialization | +9.37% historical prefill; serial unchanged | Retained selectable strict reference |
+| Activation-sum cache | Numerical pass but decode/prefill −15.0%/−5.9% | Closed/rejected; do not repeat |
+| Global row-count tuning | Earlier row variants and resource data published | Closed as global tuning; conditional trial requires distinct G0 |
+| Unrestricted attention fusion | Prefill −10.90%/−45.57% at 256/1,025 positions | Closed/rejected |
+| Bounded short attention fusion | +6.70% decode/+11.05% batch-8 prefill in qualified historical comparison | Retained with original GPU path selectable |
+| Packed arena | +396,361,728 free VRAM bytes with uploaded original weights; throughput effectively unchanged | Retained opt-in memory improvement; stop throughput tuning here |
+| Expanded F32 reference | Numerical qualification; full unconstrained residency remains unqualified | Diagnostic, not hardware ceiling; avoid repeated pressure timings |
+| Resource-aware half-shared row sharing | Strict build, 16 NVIDIA cases and invariant benchmark vectors pass; same-build prefill 93.2492→84.8132 tok/s (−9.05%), decode 31.3749→31.5752 (+0.64%, inconclusive) | Rejected/closed at initial screening. No long-context/API/full-suite expansion. Archived patch and JSON, restored source equal to baseline |
+| Packed-word integer decoding | CPU comparison: 4,194,304 integer codes and 524,288 scale/min bit patterns pass; Q5_K/Q6_K fixed geometry and word-field reuse only | Isolated strict CUDA build and minimal G1/G2 short/long screen admitted; not retained/promoted |
+
+## Reference map
+
+- `reference-kernel-findings.md`: llama.cpp packed kernels/graphs, CUTLASS and
+  FlashAttention code, hardware/arithmetic incompatibilities and failures.
+- `reference-recurrent-findings.md`: NVIDIA Dory PR identities/source,
+  ExactLoop, Continuous Depth Batching, vllm-rlt and precision/benchmark caveats.
+- Local Inkling source investigation: resident-chain gains already in Dory;
+  old BF16 and quantized-activation paths are not strict replacements.
+- `COORDINATION.md`: common baseline, worktree ownership, dependency and GPU queue.
+
+## Efficient long-context decode measurement
+
+The existing profiler now accepts `--prime-tokens N`: untimed teacher-forced
+history using the configured prefill/cache path, then timed continuation at
+absolute position `N+1`. Primer cost and ROI position are reported separately.
+It does not skip layers, reuse a prefix checkpoint, truncate context or
+include setup in the steady-state denominator. Default N=0 preserves the
+prior workload. This small harness extension avoids building another engine
+to screen graph/grouped decode at long history.
+
+`profile-primer-focused-validation.json`: strict host build, six actual-GPU
+BF16 fixture controls across both cache modes and N=0/2/9, complete final
+vectors bitwise equal to serial teacher forcing, plus four invalid bounds.
+These focused harness controls are not full-checkpoint kernel qualification.
+- `STATUS.md`: authoritative completed results, exact revisions and limitations.

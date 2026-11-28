@@ -4,6 +4,49 @@ Updated: 2026-11-28. Development branch: `feature/dory-native`.
 Fork: https://github.com/g-damilano/colibri
 Upstream: https://github.com/JustVugg/colibri (PR target: `dev`).
 
+## Active strategy: reference-led parallel convergence
+
+Current validated shared baseline:
+`6b2aa2fb291ac47f486240e76bf2cf6378d6e8af`, pushed and exact remote
+equality verified. This increment's audit passes **7 text blobs / 156,838
+bytes / no findings**.
+
+Per revised user direction, `OPTIMIZATION_LEDGER.md` now ranks source-backed
+candidates and defines progressive G0–G5 admission, exactness grades,
+Amdahl/Pareto rules, early rejection and evidence reuse. `COORDINATION.md`
+assigns six dimensions across isolated matrix, graph/fusion and sampling
+worktrees, disjoint recurrent/cache investigation and parent memory/integration
+ownership. GPU benchmarking remains parent-only and serialized.
+
+Inspected actual local Inkling resident execution and external llama.cpp
+packed kernels/graphs, CUTLASS and FlashAttention source, with source-reported
+failures and numerical/hardware exclusions recorded in
+`reference-inkling-findings.md` and `reference-kernel-findings.md`.
+The recurrent reference review verifies NVIDIA Dory PR identities and covers
+Ouro/Huginn/Nanbeige, ExactLoop and CDB; pinned-source strengthening continues.
+External reported speedups are not claimed for strict local Dory.
+
+Initial priorities: exact grouped projections, packed load/decode reuse and
+bounded staged FP32 tiling; graphs and sampling remain complementary tracks.
+Early-exit/concurrency scheduling is not a fixed-full-depth singleton
+optimization. Already-retained residency/fusion/arena/prefix mechanisms and
+decisively rejected global row/input/sum-cache trials are not rediscovered.
+The half-shared row-sharing build/screen already running at the strategy
+change completed: strict CUDA build and 16 NVIDIA numerical cases pass,
+with identical complete benchmark-vector hashes. Same-build prefill falls
+**93.2492→84.8132 tok/s (−9.05%)**, decode changes
+**31.3749→31.5752 (+0.64%, inconclusive)**. Rejected at screening without
+long-context/API/full-regression expansion. The archived patch is
+`exact-float-share-half-rejected.patch`; `exact-float-share-half-v1.json`
+retains observations. `git diff --exit-code` verifies both production kernel
+and temporary runner change are restored to the retained baseline. No
+optimization is retained from this trial.
+
+Precision wording correction from source review: normalization/softmax sums
+are FP64; the retained `dory_point_kernel` gates use FP32 `expf` and explicit
+FP32 operations. Preserve the validated actual formulas. This clarification
+does not alter kernels, weights or numerical policy.
+
 ## Publication: authorization resolved and first push verified
 
 GitHub CLI authorization now includes `workflow`. The complete unchanged
