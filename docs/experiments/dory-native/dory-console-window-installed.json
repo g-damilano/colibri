@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "scope": "Installed real gateway launch + CPU console-subsystem protocol stand-in",
+  "child_console_hwnd": 0,
+  "creationflags": "0x8000200",
+  "protocol_output_matched": true,
+  "child_exit_code": 0,
+  "installed_gateway_lf_sha256": "b62e3a2d35df850fbe4db24711a09c4e1f39fc4f4ef259b6154437822ad89663",
+  "rollback_dry_run_passed": true,
+  "installed_source_files_changed": 1,
+  "shortcut_changed": false,
+  "gpu_runs": 0,
+  "model_weights_loaded": false,
+  "runtime_restarted": false,
+  "api_was_stopped_before_deployment": true,
+  "optimized_dll_sha256": "1233173adb8c987526e8358b19b8b29b30f29c50bd54548b86ddabc40252f33c"
+}

@@ -29,6 +29,13 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+User-reported Dory-load console window fixed in the installed gateway.
+Windows Dory alone now uses CREATE_NO_WINDOW while preserving process groups/
+pipes.45 tests/55 subtests pass; the installed real gateway plus a CPU console
+stand-in confirms console HWND0, working protocol and clean exit.
+One source file backed up/patched; shortcut/native DLL/weights unchanged.
+No app restart or model load forced. See`dory-console-window-fix.md`.
+
 Independent CPU packed compiler G0 now rejects Q6 rolling loads as **already
 optimized in actual SASS**. Four profile-matched specializations/resources and
 two identical copies each audited;6 tests/4 subtests plus7,296 source byte/

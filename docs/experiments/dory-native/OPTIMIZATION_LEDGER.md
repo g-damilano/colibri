@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+FIX-DORY-CONSOLE-001: user-triggered Windows lifecycle repair, not performance
+optimization. Visible terminal traced to native Dory child, not shortcut.
+Family-scoped CREATE_NO_WINDOW installed after preservation;45 tests/55
+subtests and real installed gateway/CPU-console protocol stand-in pass.
+No model/GPU inference or restart. See`dory-console-window-fix.md`.
+
 EXP-PACKED-COMPILER-G0-001: existing-DLL CPU audit passes6 tests/4 subtests and
 7,296 Q6 source reconstruction checks. Exact serial DLL/profile identity;
 historical NR4 full DLL differs but instruction encodings/resources match.

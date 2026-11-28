@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Installed Dory-load terminal issue is distinct from model latency: the native
+console-subsystem child lacked CREATE_NO_WINDOW. Shortcut was already hidden.
+Family-scoped launch repair passes45 tests/55 subtests and real CPU console/
+protocol verification, with installed native DLL unchanged. No inference-speed
+claim or benchmark admission follows; see`dory-console-window-fix.md`.
+
 Packed compiler evidence revises the frontier: PTX's apparent Q6 duplicate
 loads are eliminated in allocated SASS (9 unaligned words/stream). Reject
 H-Q6-ROLL before code/GPU expense. `wv[32]` is not32 removable physical

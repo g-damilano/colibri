@@ -7811,6 +7811,11 @@ class Engine:
         # not reach the engine — the C runtime's default would kill it
         # before its stdin-EOF teardown (atexit -> HEAT_FILE save) can run.
         spawn_flags = subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == "win32" else 0
+        if sys.platform == "win32" and arch == "dory":
+            # The native Dory executable is a console-subsystem program. A
+            # desktop/detached API parent otherwise opens a Terminal window on
+            # model load. Its protocol uses pipes, not an interactive console.
+            spawn_flags |= subprocess.CREATE_NO_WINDOW
         self.process = subprocess.Popen(
             [str(executable), str(resolved_cap)], env=child_env,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0,

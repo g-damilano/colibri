@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-DORY-CONSOLE-FIX-SCOPE",
+      "path": "docs/experiments/dory-native/dory-console-window-fix.md",
+      "sha256": "2a3ee4116f419861f7d25549010b484abe1b0029c04ea661753e958616ed7fb8",
+      "lf_normalized_sha256": "2a3ee4116f419861f7d25549010b484abe1b0029c04ea661753e958616ed7fb8",
+      "bytes": 2693,
+      "procedural_passed": null,
+      "experiment_id": "FIX-DORY-CONSOLE-001",
+      "interpretation": "User-authorized installed Windows lifecycle repair; one source file, no shortcut/native/model changes."
+    },
+    {
+      "id": "EVD-DORY-CONSOLE-FIX-TESTS",
+      "path": "docs/experiments/dory-native/dory-console-window-tests.json",
+      "sha256": "906a343b2c0a9da07a3d6d8b6f3b9f22593c45dc4fdd418d17287061367320dc",
+      "lf_normalized_sha256": "4d835d050dd41caae33a032ae5376008513e5db4da1aa4c0a20250470cf3408b",
+      "bytes": 1005,
+      "procedural_passed": true,
+      "experiment_id": "FIX-DORY-CONSOLE-001",
+      "interpretation": "45 tests/55 subtests; Dory-only Windows creation flags and dispatch/profile regressions. No GPU."
+    },
+    {
+      "id": "EVD-DORY-CONSOLE-FIX-INSTALLED",
+      "path": "docs/experiments/dory-native/dory-console-window-installed.json",
+      "sha256": "860c649d403ed4867d3d89ee94d8f835f46e941886f18f30fa64284c275f317a",
+      "lf_normalized_sha256": "04ffaf8878d9759316a31abf5dd9433ab186fe55ac0117394ace1ae3abd4f19f",
+      "bytes": 665,
+      "procedural_passed": true,
+      "experiment_id": "FIX-DORY-CONSOLE-001",
+      "interpretation": "Installed real gateway launches CPU console stand-in without a console; protocol/exit/rollback pass. No live Dory reload or performance proof."
+    },
+    {
       "id": "EVD-PACKED-COMPILER-G0",
       "path": "docs/experiments/dory-native/packed-compiler-g0.json",
       "sha256": "0769c22c44d2fec0d8b4424938d35e485d14a8e2ac7d99ddd6953d5bdd7eb8f0",

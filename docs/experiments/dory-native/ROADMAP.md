@@ -2,6 +2,11 @@
 
 ## Governing scope
 
+Later user-requested installed repair:`dory-console-window-fix.md`.
+Only Windows Dory's process creation now suppresses its console, with45 tests/
+55 subtests and a real installed-gateway CPU stand-in check. Native artifacts,
+weights and shortcut unchanged; no model reload or throughput claim.
+
 **Latest post-snapshot result:** QNS integrated G1 passes; small initial G2
 remains exploratory and does not justify promotion. NO_CHANGE retained,
 G3–G5 deferred. See`q-norm-scale-integrated-decision.md` for monitor failure

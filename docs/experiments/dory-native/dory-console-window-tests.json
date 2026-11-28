@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "experiment_id": "FIX-DORY-CONSOLE-001",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "tests/test_dory_no_console.py",
+    "tests/test_dory_serving_boundary.py",
+    "tests/test_dory_experimental_install.py",
+    "tests/test_openai_server.py::DispatcherTest",
+    "-q"
+  ],
+  "working_directory": "c",
+  "summary": "45 passed, 55 subtests passed in 1.24s",
+  "exit_code": 0,
+  "elapsed_seconds": 2.091090499998245,
+  "source_lf_sha256": {
+    "c/openai_server.py": "b62e3a2d35df850fbe4db24711a09c4e1f39fc4f4ef259b6154437822ad89663",
+    "c/tests/test_dory_no_console.py": "c688300f0d8e41ed66e9891635f0164e603bfe6b70cd989c9e82423c64c7e5af"
+  },
+  "stdout_sha256": "c06dfc99780842fa6ddfc688bf9339f6e31f8f5376c81abf8afda10b39037229",
+  "gpu_runs": 0,
+  "earlier_cpu_verifier_failure": "First stand-in wrote plain READY instead of binary sentinel; owned verifier/children terminated, fixture corrected, bounded rerun passed. No Dory model loaded."
+}

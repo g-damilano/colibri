@@ -69,7 +69,10 @@
     {"id":"E32","path":"docs/experiments/dory-native/serve-boundary-monitor-probe.json","kind":"failed_bounded_read_only_probe","scope":"TimeoutError at .75s query gate; elapsed about.816s including overhead. Not GPU latency or current inventory proof"},
     {"id":"E33","path":"docs/experiments/dory-native/packed-compiler-g0.json","kind":"matched_existing_image_compiler_audit","scope":"Actual serial DLL and historical NR4 encoding/resource identity; Q6 reuse already in SASS; NR4 repeated conversion; no build/GPU"},
     {"id":"E34","path":"docs/experiments/dory-native/packed-compiler-g0.md","kind":"compiler_decision_and_conditional_plan","scope":"Reject rolling loads, qualify liveness claim, propose compile-only exact conversion cache with row/resource adverse cases"},
-    {"id":"E35","path":"docs/experiments/dory-native/packed-compiler-g0-tests.json","kind":"CPU_audit_tests","scope":"6 tests/4 subtests; generated-code binding and7296 source reconstruction checks; no performance acceptance"}
+    {"id":"E35","path":"docs/experiments/dory-native/packed-compiler-g0-tests.json","kind":"CPU_audit_tests","scope":"6 tests/4 subtests; generated-code binding and7296 source reconstruction checks; no performance acceptance"},
+    {"id":"E36","path":"docs/experiments/dory-native/dory-console-window-tests.json","kind":"Windows_launch_regression","scope":"45 tests/55 subtests; Dory-only no-window flags, pipes and existing dispatch/profile controls"},
+    {"id":"E37","path":"docs/experiments/dory-native/dory-console-window-installed.json","kind":"installed_gateway_CPU_console_smoke","scope":"Real installed launch/dispatcher plus CPU stand-in: HWND0/protocol/exit0/rollback; no model load"},
+    {"id":"E38","path":"docs/experiments/dory-native/dory-console-window-fix.md","kind":"installed_lifecycle_repair","scope":"User-reported Dory-load console; one installed source file, no shortcut/native/weights change"}
   ],
   "recipient_maps": [
     {

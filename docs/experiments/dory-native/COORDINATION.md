@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+User-facing console repair applied to the installed gateway; no model reload
+or GPU work performed. API was stopped and left so. The native optimized DLL
+is unchanged. NR4 compile-only work remains isolated; its outputs are not
+installed or GPU-admitted by this lifecycle fix.
+
 Packed compiler CPU G0 complete (`packed-compiler-g0.md`): Q6 rolling loads
 rejected before implementation; do not queue GPU work for them.
 Next independent CPU discriminator is NR4 exact float-code cache compilation,
