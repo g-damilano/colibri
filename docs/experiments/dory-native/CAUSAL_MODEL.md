@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+NR4 device-output qualification now has CPU-tested full-buffer finite/bitwise
+and identity/dispatch failure gates, but callable CPU stand-ins do not
+establish device correctness. Native float-path routine is prepared, not
+executed; ownership/provider and linked-code identity remain separate gates.
+See`nr4-g1-runner.md`. No gain/prediction-error update.
+
 NR4 fixture preparation covers width-driven shared-budget transitions as well
 as synthetic caps: runtime nr2/3 still templateNR4; tails keep parent resources.
 CPU byte/dispatch checks pass128 cases, not device output parity.

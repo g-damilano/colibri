@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-G1-RUNNER-TESTS",
+      "path": "docs/experiments/dory-native/nr4-g1-runner-tests.json",
+      "sha256": "236415bc5c44b42bf4d5be522aa9aee2e3116fb8a772cb218c435bcf0d1e5a26",
+      "lf_normalized_sha256": "1355b7c62eb77f946067c9d88f98ed3237fb1b98f586c342a387f7b5efcc3d2d",
+      "bytes": 793,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-G1-RUNNER-PREP-001",
+      "interpretation": "24 tests/41 subtests, CPU identity/dispatch/finite/bitwise and admission/integrity failure injection; not device G1."
+    },
+    {
+      "id": "EVD-NR4-G1-WORKER-COMPILE",
+      "path": "docs/experiments/dory-native/nr4-g1-worker-compile.json",
+      "sha256": "e1afb4ea48b8d7d7aca40305d5ce8c770f051cdeb9856d94b66dd30cfd1c4cb8",
+      "lf_normalized_sha256": "950e0f641806067b62a4053bc5557b988624e0cf7a3f049f2e48d8f7e256e6bf",
+      "bytes": 1873,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-G1-RUNNER-PREP-001",
+      "interpretation": "Both strict SM120 object builds pass against isolated candidate header; no linking/loading/execution, no linked-kernel identity or device proof."
+    },
+    {
+      "id": "EVD-NR4-G1-RUNNER-SCOPE",
+      "path": "docs/experiments/dory-native/nr4-g1-runner.md",
+      "sha256": "c46a0887f16acadeab60e2ca49a0c498f61520e547231eb8a3dd8bdfaaaf96a7",
+      "lf_normalized_sha256": "c46a0887f16acadeab60e2ca49a0c498f61520e547231eb8a3dd8bdfaaaf96a7",
+      "bytes": 5734,
+      "procedural_passed": null,
+      "experiment_id": "EXP-NR4-FLOAT-CODES-G1-RUNNER-PREP-001",
+      "interpretation": "Prepared runner and native routine; GPU paths unconditionally HOLD pending ownership/interval provider, process adapter and linked-code identity."
+    },
+    {
       "id": "EVD-NR4-G1-FIXTURES-CPU",
       "path": "docs/experiments/dory-native/nr4-g1-fixtures-cpu.json",
       "sha256": "594cca415363def20f32d4afe6bae5b25a2cd51b0aa0736086d9728898327ffa",

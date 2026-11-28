@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "scope": "CPU-only orchestration, output comparison, admission/integrity failure injection and fixture/parser tests; not device G1",
+  "command": "python -m pytest tests/test_dory_nr4_g1_runner.py tests/test_dory_nr4_g1_fixtures.py tests/test_dory_packed_compiler_audit.py -q",
+  "summary": "24 passed, 41 subtests passed in 25.40s",
+  "exit_code": 0,
+  "source_lf_sha256": {
+    "c/tools/dory_nr4_g1_runner.py": "2c4929719aa040a085ee4e19d6b17bb166ac3a47cc9b38cbefc456640af4f664",
+    "c/tests/test_dory_nr4_g1_runner.py": "b4d428a817ee855de6ade07f0a8a6612573fc426bd7af3132d8e63d3e6ebef4c",
+    "c/tests/dory_nr4_g1_worker.cu": "05f082a07402d1eb863f326b34c5e6846838298641aa5b894cc204e322ba1e2e"
+  },
+  "gpu_runs": 0,
+  "device_correctness": "UNQUALIFIED"
+}

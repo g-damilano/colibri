@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "Compile-only worker object validation; no link/load/execution/CUDA context",
+  "gpu_runs": 0,
+  "source_lf_sha256": "05f082a07402d1eb863f326b34c5e6846838298641aa5b894cc204e322ba1e2e",
+  "isolated_header_sha256": "f321cd651f83c5fb66191c4cf2ff2c24feaa0b67cbcb8764f68ef6b47a34b5cb",
+  "build_script_sha256": "225239cec8bf4d9bf9a96d5862378e5daf29bae82a42e7c7df621741fa0bd89c",
+  "earlier_preparation_failure": "v1 cmd quoting rejected MSVC setup before compiler launch; corrected explicit batch wrapper; not a kernel failure",
+  "builds": [
+    {
+      "mode": 0,
+      "exit_code": 0,
+      "elapsed_seconds": 117.96499610000319,
+      "stdout_sha256": "dd31ec1eebbac5db89b8d1100d11c04bf5fb815a90d11798333bd733e93a9162",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object_sha256": "de043a38453e28ca568b2303d01533cda86c68ab260551eaf247b8b5d9344e72"
+    },
+    {
+      "mode": 1,
+      "exit_code": 0,
+      "elapsed_seconds": 121.55962549999822,
+      "stdout_sha256": "4b37c3b079d59610e97fbbc65ce70eedc9e4375cd3d67764de65481cbf5f3ae9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object_sha256": "1ef4011749c3b5892da4eeeff3230cb68230ffc0c6f89e2dbdade86214ae8d2d"
+    }
+  ],
+  "backend_source_lf_sha256": "117d975de7a6aa52034921daf0d3b0beb61d7093dd076670f52bf82c2b00020a",
+  "nvcc_sha256": "af8e36313284de7861f056d0a1f88aaecef8f32ce5689d175e12ae2c2389e72b",
+  "compile_recipe": "nvcc --use-local-env -O3 -std=c++17 -ftz=false -arch=sm_120 -Werror all-warnings -Xcompiler=-W3,/WX,/MD -DCOLI_CUDA_BUILDING_DLL -DCOLI_CUDA_BD_NR4_FLOAT_CODES={0|1} -DDORY_NR4_BACKEND=<quoted verified isolated backend_cuda.cu> -c c/tests/dory_nr4_g1_worker.cu -o <private mode.obj>",
+  "linked": false,
+  "executed": false
+}

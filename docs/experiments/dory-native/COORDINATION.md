@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+NR4 runner has no enabled GPU path: CLI admission and native executable main
+unconditionally refuse device execution pending provider/process/code-identity
+integration. CPU adapter tests and offline object compilation are not GPU
+ownership grants. No installed model reload/termination is authorized here.
+
 NR4 CPU fixtures prepared/verified; exact corpus and future runner/admission
 contract in`nr4-g1-fixtures-plan.md`. No runner/GPU execution implemented.
 Device G1 remains HOLD pending owner-authorized exclusive idle ownership;

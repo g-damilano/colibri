@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-NR4-FLOAT-CODES-G1-RUNNER-PREP-001: CPU identity-bound orchestration and
+complete-buffer finite/bitwise comparison implemented; failure injection
+covers admission, integrity, dispatch, synchronization and signed-zero/
+nonfinite/partial outputs. Native direct float routine prepared; main and
+Python device paths remain HOLD. Not a device G1 pass or runtime promotion.
+
 EXP-NR4-FLOAT-CODES-G1-PREP-001: CPU fixture-only increment.128 deterministic
 cases,124 expected launches/four rejects; formats113/114,S1–8,nr1–4,tails,
 Q6 odd/even alignment and adverse finite inputs.12 tests/19 subtests pass.

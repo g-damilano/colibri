@@ -94,6 +94,11 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+NR4 runner prep:`nr4-g1-runner.md`. CPU identity/dispatch/finite/bitwise gates
+implemented, native float routine prepared, no device execution.
+Next: qualified owner/interval provider + reviewed process adapter/linked-code
+identity; then focused device G1. Retain installed NO_CHANGE.
+
 NR4 G1 preparation complete:128 CPU fixtures, byte/dispatch/manifest tests
 pass; see`nr4-g1-fixtures-plan.md`. Next discriminator is reviewed device
 fixture runner + authorized ownership, then complete-buffer bitwise G1.
