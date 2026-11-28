@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+CPU-only tokenizer prep complete:24untimed native tokenizer starts,no model/
+GPUinference.34file bindings/6vectors/native+HF/22capacity checks pass.
+Future CPUreference-control plan disabled pending native clock/Jobtests;
+no candidate timing or GPUqueue change. NR4route remains deferred.
+
 No GPUwork queued from re-rank. CPUlifecycle G0passed27tests/66subtests;
 cold-init staging outsidewarmrequest path,deprioritized. Select baseline-only
 CPUtokenization identity/cost observation,no cache implementation or candidate

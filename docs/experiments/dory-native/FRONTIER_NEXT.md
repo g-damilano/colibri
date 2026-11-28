@@ -1,5 +1,10 @@
 # Residual frontier: next minimum discriminators
 
+Selected CPUtokenizer baseline preparation now passes untimed native/HF IDs
+and capacities:`cpu-tokenization-preparation.md`. Future controls bind actual
+22/1047token inputs;next native QPCrecorder CPUqualification,not a cache patch
+or measurement run. No NR4route reopening or cross-scope control reuse.
+
 Current re-rank after NR4reference noise:
 `frontier-rerank-lifecycle-g0.md`. NO_CHANGEretained;selected next feasible
 information test is baseline-only CPUtokenization,not another GPUcandidate.

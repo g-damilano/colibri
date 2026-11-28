@@ -35,6 +35,8 @@
     }
   },
   "evidence": [
+    {"id":"E113","path":"docs/experiments/dory-native/cpu-tokenization-preparation.md","kind":"actual_CPU_tokenizer_preparation_and_control_declaration","scope":"Qualified serving JSON/build/renderedinputs/complete native+HFIDs;CPUreference plan sealed/notrun,no cache or timing"},
+    {"id":"E114","path":"docs/experiments/dory-native/cpu-tokenization-preparation-result.json","kind":"untimed_CPU_tokenizer_artifact_and_vector_receipt","scope":"21tests/65subtests;34files/6vectors/1167IDs/22capacity guards;actual22/1047screen tokens;0GPU/performance credit"},
     {"id":"E111","path":"docs/experiments/dory-native/frontier-rerank-lifecycle-g0.md","kind":"feasibility_rerank_and_next_CPU_discriminator","scope":"NO_CHANGEincumbent;217scale waits preREADY only;baseline CPUtokenization selected,reference controls required before candidate timing"},
     {"id":"E112","path":"docs/experiments/dory-native/lifecycle-g0-result.json","kind":"CPU_initializer_scope_and_async_lifetime_witness","scope":"27tests/66subtests;217buffers/4505600syntheticbytes,naive reuse corrupts216,immutable slices pass;not actual CUDA/arithmetic/performance"},
     {"id":"E108","path":"docs/experiments/dory-native/nr4-rr-noise-result.json","kind":"actual_reference_only_noise_discriminator","scope":"4workers/48RRquartets/34warmup spans retained;all4fail2%max/1%median,19maxviolations;4finitebitwise outputs,57476launchreports/0candidate"},
@@ -398,17 +400,17 @@
       },
       {
         "id":"M15","name":"CPU request preparation phase attribution","layer":"shared_tokenizer_observer_with_Dory_scope_adapter","owner":"parent CPU-only G0",
-        "sources":[{"path":"c/dory_serve.h","symbols":["dory_serve"]},{"path":"c/tok.h","symbols":["tok_encode"]},{"path":"c/tests/dory_tokenize_harness.c","symbols":["main"]},{"path":"c/tools/dory_lifecycle_g0.py","symbols":["scale_plan","source_contract","DeferredCopies","lifetime_discriminator"]}],
+        "sources":[{"path":"c/dory_serve.h","symbols":["dory_serve"]},{"path":"c/tok.h","symbols":["tok_encode"]},{"path":"c/tests/dory_tokenize_harness.c","symbols":["main"]},{"path":"c/tools/dory_lifecycle_g0.py","symbols":["scale_plan","source_contract","DeferredCopies","lifetime_discriminator"]},{"path":"c/tools/dory_tokenizer_baseline.py","symbols":["cases","control_plan","prepare","run_leaf","bootstrap"]},{"path":"c/tests/dory_tokenizer_capacity.c","symbols":["main"]}],
         "commit_anchor":"c3b91d4994297d7cd15e05359b108da9ae0b1acb",
-        "status":"CPU_scope_G0_passed_baseline_tokenization_discriminator_selected_no_candidate",
+        "status":"untimed_native_HF_tokenizer_vectors_passed_reference_CPU_controls_declared_not_run",
         "dependencies":["exact rendered UTF8/tokenizer/build macro identity","complete native token IDs and capacity semantics","independently qualified CPU reference controls before candidate timing","actual repeat eligibility unknown"],
         "interactions":["prefix reuse is checked after encoding","NFC/special tokens/BPE boundary semantics","state initialization before READY is not warm preparation","no GPU inference required for tokenizer baseline"],
-        "evidence":["E111","E112"],
-        "local_observation":"Source places one state init before READY and tok_encode before prefix matching.217scale uploads/220init waits reproduced from metadata/history. Adversarial CPUbyte model corrupts216buffers under naive reuse,immutable staging passes4505600bytes. No actual scale arithmetic,CUDArun,tokenization timing or implementation.",
+        "evidence":["E111","E112","E113","E114"],
+        "local_observation":"Source init beforeREADY,encode beforeprefixmatching. Untimed actual serving tokenizer/build/rendered inputs bind34files;6complete native/reversed-repeat/HFvectors match1167IDs,22capacity guards pass. Actual screen22/1047tokens. CPUcontrol plan declared/notrun;no cache or tokenization timing. Prior217upload-lifetime witness remains CPUmodel only.",
         "conditional_prior":{"direction":"unknown including negligible preparation cost","range":"no gain estimate or repeat-rate assumption","interaction":"component latency cannot be projected into decode throughput or HTTP TTFT without matched fractions"},
         "reuse":"Lifecycle/metric separation and exact token-ID observer;not a memoization implementation.",
         "adaptation":"Recipient render/template/tokenizer/NFC/mutable state/capacity must be mapped;no copied Dory timing thresholds as measured effects.",
-        "minimal_matched_test_plan":"EXP-CPU-TOKENIZE-BASELINE-001:reuse native CPUtokenizer harness,bind actual tokenizer/rendered bytes/options,untimed complete IDs first,then predeclare and qualify independent reference-only controls before component/candidate timing.2msusefulness policy scoped to tested histories;no cache patch or model inference.",
+        "minimal_matched_test_plan":"E113-E114untimed actual JSON/source/build/rendered22/1047token vectors pass native+HF/22capacity guards. Next native QPCrecorder/control/Jobfailure CPUqualification against sealed plan+34file receipt;then independent reference-only controls before component/candidate interpretation.2msusefulness policy scoped;no cache patch or model inference.",
         "negative_transfer_flags":["unknown_repeat_eligibility","UTF8_not_token_prefix","BPE_boundary_changes","tokenizer_or_NFC_mismatch","cold_init_not_warm_TTFT","CPU_mock_not_CUDA_proof"],
         "prediction_error":null
       }

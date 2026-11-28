@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-CPU-TOKENIZE-PREPARATION-INTERPRETATION",
+      "path": "docs/experiments/dory-native/cpu-tokenization-preparation.md",
+      "sha256": "d357ca114f74f690ac1af76535549406fb892502ff35941aa61c3596dc06f758",
+      "lf_normalized_sha256": "d357ca114f74f690ac1af76535549406fb892502ff35941aa61c3596dc06f758",
+      "bytes": 8899,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-BASELINE-001",
+      "interpretation": "Actual qualified serving tokenizer/source/build/rendered bytes and complete native+HFIDs matched untimed. Fixed independent CPUreference controls declared/notrun;native QPCrecorder still unqualified. No cache implementation or timing."
+    },
+    {
+      "id": "EVD-CPU-TOKENIZE-PREPARATION-RECEIPT",
+      "path": "docs/experiments/dory-native/cpu-tokenization-preparation-result.json",
+      "sha256": "c0ea8a39132eb75940189fe0bd5ab06b78be2f6c5e243f96d0fdfcad2a314a69",
+      "lf_normalized_sha256": "c0ea8a39132eb75940189fe0bd5ab06b78be2f6c5e243f96d0fdfcad2a314a69",
+      "bytes": 5917,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-BASELINE-001",
+      "interpretation": "21tests/65subtests;34files/6vectors/1167IDs/22capacity checks/24untimed native starts. Actual22/1047screen tokens and sealed8224maxencode control plan;old metadata/preprocessor failures retained.0GPU/tokenization timings/gain."
+    },
+    {
       "id": "EVD-DORY-FRONTIER-RERANK-LIFECYCLE-G0",
       "path": "docs/experiments/dory-native/frontier-rerank-lifecycle-g0.md",
       "sha256": "e526982799bf68ab64a29d3972ada32d51cd66842752e58a51847e9301b69953",

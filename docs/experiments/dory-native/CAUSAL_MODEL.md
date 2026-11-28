@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+H-CPU-TOKENIZE now has untimed identity-matched baseline vectors:actual
+serving tokenizer c807fb1d(not earlier748dddee staging copy),TOK_NFCoff,
+rendered screen22/1047tokens. All6vectors/1167IDs agree native/reversedrepeat/
+independent HF;22capacity guards pass. Cost/usefulness/repeateligibility remain
+unknown. CPUcontrols predeclared,not qualified orrun;no cache/effect inference.
+
 Scope discriminator:H-INIT-STAGING could remove216explicit initwaits only,
 not warm request work. Adversarial deferred copies corrupt216/217buffers
 under naive scratchreuse;immutable slices preserve4505600syntheticbytes.

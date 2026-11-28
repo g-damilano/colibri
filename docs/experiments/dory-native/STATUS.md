@@ -2,6 +2,12 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
+Latest CPU tokenizer preparation passes21tests/65subtests. Actual serving
+tokenizer/build/rendered bytes bound;6complete vectors(1167IDs) match native
+repeat and independent HFreference,22capacity checks pass. Screen counts22/
+1047tokens. CPUreference controls predeclared/notrun;no timings/cache/GPUchange.
+See`cpu-tokenization-preparation.md`.
+
 Latest CPU re-rank/G0:`frontier-rerank-lifecycle-g0.md`;27tests/66subtests.
 Init-upload waits are pre-READY,not warm-serving work. Deprioritize that
 implementation;next baseline-only CPUtokenization discriminator,with qualified

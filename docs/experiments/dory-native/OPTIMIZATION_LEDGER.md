@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-CPU-TOKENIZE-BASELINE-001:untimed prep21CPUtests/65subtests;34files bind
+qualified tokenizer/compiler/macros/exes/renderedinputs/IDs.6native/HFvectors
+match1167IDs;22capacity guards pass. Earlierpreprocessor missingFOB64failure
+retained/repaired;no tokenizer or performance retry. Fixed CPUreference plan
+8224maxencodes/4workers declared/notrun;native recorder still unqualified.
+
 EXP-DORY-LIFECYCLE-G0-001:27CPUtests/66subtests;217scale buffers/4505600bytes
 and220initwaits match retained history. InitoutsideREADY/requestloop;zero
 warmwaits removable. Naive source reuse corrupts216buffers;immutable staging

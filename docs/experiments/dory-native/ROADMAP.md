@@ -94,6 +94,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+EXP-CPU-TOKENIZE-BASELINE-001 untimed prep passes:21tests/65subtests,34bound
+files,6complete native/HFvectors and22capacity checks. Actual22/1047token
+screening prompts;do not reuse historical34/1314labels. Independent CPUcontrol
+plan sealed but disabled;next native QPCrecorder/Job/failure CPUqualification.
+No candidate/cache/timings/GPU work. See`cpu-tokenization-preparation.md`.
+
 Feasibility re-rank:`frontier-rerank-lifecycle-g0.md`;27CPUtests/66subtests.
 217scale waits occur before READY,not warm requests;naive fenceelision fails
 216buffers,immutable byte staging passes but adds3.797MiB scale-phase host
