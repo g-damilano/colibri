@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Live controller CPUqualification complete54tests/159subtests,synthetic
+counters/encoder only. No canonical real claim,realimage unexecuted;
+single reference diagnostic awaits separate explicit release.55-file seal+
+5source overlay verified,0GPU/candidate/default changes. E130/E131.
+
 Dual-counter recorder CPUqualification complete with synthetic APIs/
 encoder+actual Job handling,46tests/154subtests. Realimage neverlaunched;
 55-file seal complete. No live campaign activation or tokenizer timing/

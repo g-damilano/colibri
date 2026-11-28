@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-TOKENIZER-LIVE-CONTROLLER",
+      "path": "docs/experiments/dory-native/tokenizer-live-controller.md",
+      "sha256": "026ba15b5f5d41dd8a25ce1e90a21e9c57366373922c71ae8c821e9eec464fb9",
+      "lf_normalized_sha256": "026ba15b5f5d41dd8a25ce1e90a21e9c57366373922c71ae8c821e9eec464fb9",
+      "bytes": 7810,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-LIVE-CONTROLLER-001",
+      "interpretation": "Default-deny live diagnostic controller CPUqualified with mocked/synthetic campaigns and actual synthetic-image Job failures.55file pin+5source overlay,atomic campaign/worker claims,fixed budgets/first-failure retention. No real release or G2credit."
+    },
+    {
+      "id": "EVD-TOKENIZER-LIVE-CONTROLLER-RECEIPT",
+      "path": "docs/experiments/dory-native/tokenizer-live-controller-result.json",
+      "sha256": "4d4de8899ae10f7309f261b3e38ea39eb3ffb7becd88e80995c24447e6161cbd",
+      "lf_normalized_sha256": "4d4de8899ae10f7309f261b3e38ea39eb3ffb7becd88e80995c24447e6161cbd",
+      "bytes": 2335,
+      "procedural_passed": true,
+      "experiment_id": "EXP-CPU-TOKENIZE-LIVE-CONTROLLER-001",
+      "interpretation": "54tests/159subtests;published qualification/source loader and pinned55file commands verify. Canonical real claim absent,image unexecuted,oldnoise unchanged;0tokenizer timings/candidate/GPU/performance credit. Separate single reference diagnostic next."
+    },
+    {
       "id": "EVD-TOKENIZER-DUAL-COUNTER-CPU",
       "path": "docs/experiments/dory-native/tokenizer-dual-counter-qualification.md",
       "sha256": "15a00731c5902a45c711ef5a99b7c8151ede9ae23ad71067ff006a5c3b36b569",

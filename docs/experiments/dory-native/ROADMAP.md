@@ -94,6 +94,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+EXP-CPU-TOKENIZE-LIVE-CONTROLLER-001: default-deny live controller passes
+54tests/159subtests against pinned55files and qualified5source overlay.
+Single-use claims/fail-stop/retention/budgets qualified with synthetic images,
+no real release. Next separately authorize sole sealed reference diagnostic;
+first failure stops,no retries/candidate block/G2credit. E130/E131.
+
 EXP-CPU-TOKENIZE-DUAL-CPU-001: sealed reference-only native recorder/
 synthetic Job protocol CPUqualification passes46tests/154subtests.
 Real QPC/thread-cycle image built/offline inspected,unexecuted;55-file seal.

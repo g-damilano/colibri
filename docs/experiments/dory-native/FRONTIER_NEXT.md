@@ -1,5 +1,12 @@
 # Residual frontier: next minimum discriminators
 
+Current: default-deny live controller CPUqualified54tests/159subtests,
+pinned55files+5source overlay,atomic one-use campaign/worker guards.
+Next separately release only the sole sealed reference wall/cycle diagnostic
+if still decision-relevant;canonical claim absent. Stop/retain first failure,
+no retry/candidate block;even completed diagnostic remains NOT_G2.
+E130/E131, `tokenizer-live-controller.md`.
+
 Current: dual-counter native/protocol CPUqualification passes46tests/
 154subtests;realimage unrun,55-file seal. Reassess single reference-only
 diagnostic value and separately activate/CPUqualify its live controller

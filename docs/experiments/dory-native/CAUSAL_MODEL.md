@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+H-WALL-CYCLE-DISSOCIATION now has CPUqualified live control fencing,
+not live observations:54tests/159subtests,canonical build-derived single
+claim and per-worker native-start guards,55-file pin/5source overlay.
+Old7.498%noise cause still unknown,realimage unrun. A future completed
+diagnostic cannot qualify G2 or infer scheduler cause. E130/E131.
+
 H-WALL-CYCLE-DISSOCIATION instrumentation now exists: native recorder/
 frame/gate logic and synthetic Job failures CPUqualified46tests/154subtests.
 This tests counter-channel handling,not actual cycle behavior or cause.

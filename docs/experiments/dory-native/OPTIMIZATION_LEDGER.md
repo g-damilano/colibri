@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-CPU-TOKENIZE-LIVE-CONTROLLER-001: CPU pass54tests/159subtests,
+default-deny/single-use55file release controller+5source overlay;simulated
+campaigns and synthetic-image actual Job faults qualified. Canonical claim
+absent,0real diagnostic/timing/GPU/production changes. Fixed2080encodes/
+75s caps and failure cancellation preserved;NO_CHANGE/G2deferred. E130/E131.
+
 EXP-CPU-TOKENIZE-DUAL-CPU-001: native reference-only recorder and synthetic
 Job path CPUqualification pass46tests/154subtests;counter/ID/guard/timer/
 noise/deadline/assignment/drift/descendant/log/cleanup failures covered.

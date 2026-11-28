@@ -2,6 +2,12 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
+Latest: default-deny live diagnostic controller CPUqualification passes
+54tests/159subtests. Pinned55-file seal+5source overlay,atomic single-use
+campaign/worker claims,first-failure cancellation and fixed budgets tested.
+Canonical real claim absent;no diagnostic/timing released. Next separate
+single reference diagnostic only,not G2. E130/E131, `tokenizer-live-controller.md`.
+
 Latest: dual-counter native/protocol CPUqualification passes46tests/
 154subtests with synthetic clocks+encoder and actual Job failures. Real
 image built/import-checked,NOTexecuted;55-file seal retained. Live release
