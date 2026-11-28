@@ -63,6 +63,58 @@ build/minimal full-vector and paired 64/1,025-position screens are running.
 Grouped projections passed G0 and are in isolated G1 implementation, with
 no GPU job admitted yet. No new throughput gain or convergence claim.
 
+### Packed-word decoder: G1–G4 pass, default-off pending G5
+
+Source-led specialization now removes runtime block-geometry division and
+extracts four integer codes per loaded word while retaining original packed
+bytes, scale/min arithmetic, FP32 dot tree and FP64 reductions. CPU checks cover
+4,194,304 codes and 524,288 scale/min bits. Three-backend full-vector G1 is
+bitwise equal. Two paired G2 repetitions improve batch-8 prefill
+**94.2461→123.6238 tok/s (+31.17%)** at64 and
+**75.4610→92.4320 (+22.49%)** at1,025 positions.
+
+A seeded four-corner decoder×batch (8/32) design at both contexts preserves
+all final hashes. Decoder effect is **+25–34%**; batch32 adds **14–19%**;
+observed interaction is small relative to main effects. Held-out depth2/
+256-position confirmation gives **149.6014→191.9678 tok/s** at batch8,
+or **223.6968** at batch32, with invariant hashes. Sixteen independent
+NVIDIA comparisons and prefill/reset/continuation/cache controls pass at
+batches8/32, depths1–4, both caches. Keep batch8 default: larger batches'
+cancellation/agent tradeoff is not promoted from this screen.
+
+G4 combines packed decoding with arena storage and default bounded attention:
+both-cache HTTP/SSE/tools, cancellation/replay, eight short/two wrapped prefix
+cases and actual-kernel collection pass. Selected-launch counter refresh
+matches eight original grids: instruction counts are **52.16–59.75%** of
+the prior path; registers/thread **80→76 (Q5_K), 80→79 (Q6_K)**. Selected
+time sum is **67.61%** of the earlier counter collection. These separate replay
+collections are diagnostics, not rotating throughput or whole-model bandwidth.
+Remaining matrix active-time share is about **85.1% decode / 76.8% prefill**.
+
+Evidence: `matrix-packed-{g2-screen,batch-doe,g3-validation,g4-acceptance,
+prefill-counters}.json`, plus detailed G4 child summaries. Main source matches
+the tested candidate's canonical Git blob; only mixed line endings differ in
+raw bytes and both hashes/normalized equality are recorded. The integrated
+prototype remains **default off**, selected by
+`COLI_CUDA_BD_FLOAT_PACKED=1`; G5/default promotion is pending.
+
+### Independent CPU sampling screen
+
+Actual shared sampler/full-sort oracle passes **1612/1612 draws**. Synthetic
+V=131072 screening measures `top_p=1` broad/peaked CPU sampling around12ms,
+while greedy is0.017–0.040ms and peaked `top_p=.9` about0.45ms. An isolated
+exact stable-radix sort preserves probability/ID order, original FP32 exp,
+serial FP64 mass/CDF, RNG draw count/state and supported distributions.
+
+The first parent timing invocation selected the historical baseline executable
+at both flag levels; it is explicitly invalid in
+`sampling-radix-g2-screen.json`, not a candidate failure or gain.
+Corrected same-candidate-binary balanced screening and independent qsort oracle
+show broad/peaked top_p1 **12.46/13.13→1.32/1.42ms (~89% lower)**, broad
+top_p.9 **2.13→0.63ms**, and unchanged greedy. These are CPU-only synthetic
+measurements, **not actual-agent or D2H improvements**. Startup-cache thread
+safety, real native serving and G3/G5 remain pending; do not promote yet.
+
 ## Publication: authorization resolved and first push verified
 
 GitHub CLI authorization now includes `workflow`. The complete unchanged

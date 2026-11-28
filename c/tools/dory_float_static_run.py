@@ -37,7 +37,8 @@ def main():
     p.add_argument("--candidate-default", action="store_true",
                    help="Qualify the candidate with the selected control unset")
     p.add_argument("--selector", choices=("COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS",
-                                         "COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA"),
+                                         "COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA",
+                                         "COLI_CUDA_BD_FLOAT_PACKED"),
                    default="COLI_CUDA_BD_FLOAT_STATIC")
     p.add_argument("--candidate-value", choices=("1", "decode", "prefill"), default="1")
     args = p.parse_args()
@@ -70,7 +71,8 @@ def main():
         for key in ("DORY_ACTIVITY_DLL", "DORY_ACTIVITY_OUT",
                     "COLI_CUDA_BD_FLOAT_NR", "COLI_CUDA_BD_FLOAT_X",
                      "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS",
-                     "COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA"):
+                     "COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA",
+                     "COLI_CUDA_BD_FLOAT_PACKED"):
             env.pop(key, None)
         if config[3] is not None:
             env[args.selector] = args.candidate_value if config[3] else "0"

@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "tasks": [
+    {
+      "name": "serve-per_loop",
+      "exit_code": 0,
+      "private_stdout_sha256": "1a816c990fbb2de7864aa48e7b1d9820f565201a638f6d919c8ee6caffe38d2d",
+      "private_stderr_sha256": "34c2ef41efe2c3cfef3c99f8b74e063bd9b2b9668015cf9f55f06a01bad5e149",
+      "evidence": "matrix-packed-g4-acceptance-serve-per_loop.json"
+    },
+    {
+      "name": "api-per_loop",
+      "exit_code": 0,
+      "private_stdout_sha256": "d01fc50fec49cf26ad285f072bd5937d37fd58431d03cdbab46c08649fea236b",
+      "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "matrix-packed-g4-acceptance-api-per_loop.json"
+    },
+    {
+      "name": "serve-last_loop",
+      "exit_code": 0,
+      "private_stdout_sha256": "1d32e213dc4246cf44ef88f4994f84e897ca4d629308b3938db897f23a7f0924",
+      "private_stderr_sha256": "75cd4bbd8add5ad199f06623e49e841e2dac75a69be5ecbe8ebd824eb7bb22f0",
+      "evidence": "matrix-packed-g4-acceptance-serve-last_loop.json"
+    },
+    {
+      "name": "api-last_loop",
+      "exit_code": 0,
+      "private_stdout_sha256": "41aa269b88c781dfbe8b6318c99247f0a72cc88ebda557cdffaa696a0f8a0c10",
+      "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "matrix-packed-g4-acceptance-api-last_loop.json"
+    },
+    {
+      "name": "prefix-short",
+      "exit_code": 0,
+      "private_stdout_sha256": "c6ed46d124857d3d7c86a0dca461841d898b365e18ad6fda4dc4671aadbddd7f",
+      "private_stderr_sha256": "fea53907788462fd06c0ac280d5dddc9527bd0d6cd3a2aa4c52c12b4f7a40a06",
+      "prefix_cases_passed": 8
+    },
+    {
+      "name": "prefix-wrapped",
+      "exit_code": 0,
+      "private_stdout_sha256": "806ec5601c5b585afee22dbd8a1607edb2e41c2153bc56d177b5d317b9c5567d",
+      "private_stderr_sha256": "cbf9a3c3259babc0d59255a7f2790d9f0bcf79e30aca7806469da1493a61966b",
+      "prefix_cases_passed": 2
+    },
+    {
+      "name": "actual-kernels",
+      "exit_code": 0,
+      "private_stdout_sha256": "2f08c01aa5cef98914ac94a88eaac295f77f9a7e2bdc6b2d2ca5d69b694c1724",
+      "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "matrix-packed-g4-acceptance-cupti.json"
+    }
+  ],
+  "attention_fused_selection": "default",
+  "weight_arena_selection": "1",
+  "packed_decode_selection": "1",
+  "artifact_sha256": {
+    "coli_cuda.dll": "e6c47289c210b64c3a9790c6636804b5db7b4e1e5ae0fd8efa6764a33595b527",
+    "dory_final.exe": "41a42477a1035fac0533c00218814d9df8bf9330213a874548a16abb69bf7590",
+    "prefix_cuda_final.exe": "8b351193a2148e9716280193fa2bd4d6285d22ae708a00bc488dd84722b161c5",
+    "dory_activity_profile.exe": "0ba2960d721f93a654a8f9e010abeb62ff7c8820e047f8c1ebc0cca24fb14257"
+  },
+  "method": "Serial child processes, reused API/serve/prefix/CUPTI gates; no simultaneous GPU benchmark. Private test server processes are temporary and owned by their acceptance programs.",
+  "runner_sha256": "0e1583af2921a8889ba5b735aba10181dae2c270b489d357fcc50d8b5926dbc8"
+}

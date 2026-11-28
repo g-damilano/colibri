@@ -13,7 +13,8 @@ import dory_backend_accept as runner
 
 
 class BackendAcceptance(unittest.TestCase):
-    def execute(self, fail=False, missing_prefix=False, selection="1", arena_selection="default"):
+    def execute(self, fail=False, missing_prefix=False, selection="1", arena_selection="default",
+                packed_selection="default"):
         with tempfile.TemporaryDirectory(prefix="dory-backend-mock-") as tmp:
             tmp = Path(tmp)
             for name in ("coli_cuda.dll", "dory_final.exe", "prefix_cuda_final.exe",
@@ -23,7 +24,8 @@ class BackendAcceptance(unittest.TestCase):
             args = ["accept", "--engine-dir", str(tmp), "--model", str(tmp / "model"),
                     "--snapshot", str(tmp / "snapshot"), "--collector", str(tmp / "collector"),
                     "--scratch", str(tmp / "private"), "--out", str(tmp / "result.json"),
-                    "--attention-fused", selection, "--weight-arena", arena_selection]
+                    "--attention-fused", selection, "--weight-arena", arena_selection,
+                    "--packed-decode", packed_selection]
 
             def run(command, **kwargs):
                 calls.append(command)
@@ -35,6 +37,10 @@ class BackendAcceptance(unittest.TestCase):
                     self.assertNotIn("DORY_CUDA_WEIGHT_ARENA", kwargs["env"])
                 else:
                     self.assertEqual(kwargs["env"]["DORY_CUDA_WEIGHT_ARENA"], arena_selection)
+                if packed_selection == "default":
+                    self.assertNotIn("COLI_CUDA_BD_FLOAT_PACKED", kwargs["env"])
+                else:
+                    self.assertEqual(kwargs["env"]["COLI_CUDA_BD_FLOAT_PACKED"], packed_selection)
                 self.assertNotIn("DORY_ACTIVITY_DLL", kwargs["env"])
                 text = ""
                 if "--out" in command:
@@ -76,7 +82,8 @@ class BackendAcceptance(unittest.TestCase):
         self.assertEqual(len(calls), 5)
 
     def test_default_gate_unsets_inherited_override(self):
-        with patch.dict(os.environ, {"COLI_CUDA_DORY_ATTN_FUSED": "1", "DORY_CUDA_WEIGHT_ARENA": "1"}):
+        with patch.dict(os.environ, {"COLI_CUDA_DORY_ATTN_FUSED": "1", "DORY_CUDA_WEIGHT_ARENA": "1",
+                                     "COLI_CUDA_BD_FLOAT_PACKED": "1"}):
             result, calls = self.execute(selection="default")
         self.assertTrue(result["passed"])
         self.assertEqual(result["attention_fused_selection"], "default")
@@ -89,3 +96,10 @@ class BackendAcceptance(unittest.TestCase):
         self.assertEqual(result["weight_arena_selection"], "1")
         command = calls[-1]
         self.assertEqual(command[command.index("--weight-arena") + 1], "1")
+
+    def test_packed_decoder_selection_forwarded(self):
+        result, calls = self.execute(packed_selection="1")
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["packed_decode_selection"], "1")
+        command = calls[-1]
+        self.assertEqual(command[command.index("--packed-decode") + 1], "1")

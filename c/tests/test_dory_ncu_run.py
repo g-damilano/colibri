@@ -27,14 +27,17 @@ class CounterSummary(unittest.TestCase):
     def test_storage_attention_selectors_clear_inheritance_and_validate(self):
         with patch.dict(os.environ, {"DORY_CUDA_WEIGHT_ARENA": "1",
                                      "COLI_CUDA_DORY_ATTN_FUSED": "0",
+                                     "COLI_CUDA_BD_FLOAT_PACKED": "1",
                                      "COLI_CUDA_F32T": "1"}):
             env = profiling_environment()
             self.assertNotIn("DORY_CUDA_WEIGHT_ARENA", env)
             self.assertNotIn("COLI_CUDA_DORY_ATTN_FUSED", env)
+            self.assertNotIn("COLI_CUDA_BD_FLOAT_PACKED", env)
             self.assertEqual(env["COLI_CUDA_F32T"], "0")
-            selected = profiling_environment(weight_arena="1", attention_fused="0")
+            selected = profiling_environment(weight_arena="1", attention_fused="0", packed_decode="1")
             self.assertEqual(selected["DORY_CUDA_WEIGHT_ARENA"], "1")
             self.assertEqual(selected["COLI_CUDA_DORY_ATTN_FUSED"], "0")
+            self.assertEqual(selected["COLI_CUDA_BD_FLOAT_PACKED"], "1")
             with self.assertRaises(ValueError):
                 profiling_environment(weight_arena="bad")
 

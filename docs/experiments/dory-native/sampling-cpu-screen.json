@@ -1,0 +1,170 @@
+{
+  "passed": true,
+  "scope": "CPU-only actual shared sampler, synthetic vectors; GPU queue idle, no D2H/HTTP/agent inference measurement",
+  "cases": [
+    {
+      "name": "oracle",
+      "exit_code": 0,
+      "wall_seconds": 8.649782899999991,
+      "executable_sha256": "9b7dacdd91868d9d109a6029f28766e95fa148c825b93f1edab041f73cc3cb13",
+      "stdout_sha256": "c529520f24e9cd07c5b5343dff6a396fa3087eb5d7478af317c2f16ebf147d41"
+    },
+    {
+      "name": "timing",
+      "exit_code": 0,
+      "wall_seconds": 0.5129407999993418,
+      "executable_sha256": "4206866c76b96582835eab322a21ba1f482fd66bf7c10092fad217f258d38c12",
+      "stdout_sha256": "8597cae4a94f93073872145f09b220b4d7ecec7cccd6d288164bcace11181c95",
+      "measurement": {
+        "schema": 1,
+        "workload": "synthetic_cpu_sampler_only",
+        "compiler": "16.2.0",
+        "vocab": 131072,
+        "repetition_cap": 9,
+        "adaptive_target_ms": 20,
+        "adaptive_min_samples_up_to_cap": 3,
+        "clock": "QueryPerformanceCounter",
+        "warmups_per_case": 1,
+        "rand_max": 32767,
+        "rng_instrumentation": "one counter increment per sampler rand call",
+        "percentile_method": "nearest_rank",
+        "cases": [
+          {
+            "shape": "flat_tied",
+            "temperature": 0.0,
+            "top_p": 0.9,
+            "samples": 9,
+            "rng_draws": 0,
+            "oracle_and_rng_passed": true,
+            "token_checksum_fnv1a64": "943cf28841434e75",
+            "min_ms": 0.016599999,
+            "p50_ms": 0.0167,
+            "p95_ms": 0.0167,
+            "max_ms": 0.0167,
+            "mean_ms": 0.016677778
+          },
+          {
+            "shape": "flat_tied",
+            "temperature": 0.7,
+            "top_p": 0.9,
+            "samples": 6,
+            "rng_draws": 6,
+            "oracle_and_rng_passed": true,
+            "token_checksum_fnv1a64": "17ebf8fec01cd108",
+            "min_ms": 3.2827,
+            "p50_ms": 3.325900001,
+            "p95_ms": 3.453400001,
+            "max_ms": 3.453400001,
+            "mean_ms": 3.3583
+          },
+          {
+            "shape": "flat_tied",
+            "temperature": 0.7,
+            "top_p": 1.0,
+            "samples": 7,
+            "rng_draws": 7,
+            "oracle_and_rng_passed": true,
+            "token_checksum_fnv1a64": "232d06bd98521cdc",
+            "min_ms": 2.869599997,
+            "p50_ms": 2.914000001,
+            "p95_ms": 2.970399997,
+            "max_ms": 2.970399997,
+            "mean_ms": 2.914214285
+          },
+          {
+            "shape": "peaked",
+            "temperature": 0.0,
+            "top_p": 0.9,
+            "samples": 9,
+            "rng_draws": 0,
+            "oracle_and_rng_passed": true,
+            "token_checksum_fnv1a64": "3634a92e5a08b6e8",
+            "min_ms": 0.016599999,
+            "p50_ms": 0.0167,
+            "p95_ms": 0.0167,
+            "max_ms": 0.0167,
+            "mean_ms": 0.016688889
+          },
+          {
+            "shape": "peaked",
+            "temperature": 0.7,
+            "top_p": 0.9,
+            "samples": 9,
+            "rng_draws": 9,
+            "oracle_and_rng_passed": true,
+            "token_checksum_fnv1a64": "93216294e657e402",
+            "min_ms": 0.4391,
+            "p50_ms": 0.4534,
+            "p95_ms": 0.469999999,
+            "max_ms": 0.469999999,
+            "mean_ms": 0.454777778
+          },
+          {
+            "shape": "peaked",
+            "temperature": 0.7,
+            "top_p": 1.0,
+            "samples": 3,
+            "rng_draws": 3,
+            "oracle_and_rng_passed": true,
+            "token_checksum_fnv1a64": "32a6e4152276caa0",
+            "min_ms": 12.318100002,
+            "p50_ms": 12.339699999,
+            "p95_ms": 12.404900001,
+            "max_ms": 12.404900001,
+            "mean_ms": 12.354233334
+          },
+          {
+            "shape": "broad",
+            "temperature": 0.0,
+            "top_p": 0.9,
+            "samples": 9,
+            "rng_draws": 0,
+            "oracle_and_rng_passed": true,
+            "token_checksum_fnv1a64": "707c9e8910111178",
+            "min_ms": 0.040399998,
+            "p50_ms": 0.040499999,
+            "p95_ms": 0.0406,
+            "max_ms": 0.0406,
+            "mean_ms": 0.040477778
+          },
+          {
+            "shape": "broad",
+            "temperature": 0.7,
+            "top_p": 0.9,
+            "samples": 9,
+            "rng_draws": 9,
+            "oracle_and_rng_passed": true,
+            "token_checksum_fnv1a64": "6d36e636078b20bf",
+            "min_ms": 2.023100002,
+            "p50_ms": 2.038500003,
+            "p95_ms": 2.070899998,
+            "max_ms": 2.070899998,
+            "mean_ms": 2.041144444
+          },
+          {
+            "shape": "broad",
+            "temperature": 0.7,
+            "top_p": 1.0,
+            "samples": 3,
+            "rng_draws": 3,
+            "oracle_and_rng_passed": true,
+            "token_checksum_fnv1a64": "a8ccc9484ceb8c8e",
+            "min_ms": 12.0307,
+            "p50_ms": 12.0871,
+            "p95_ms": 12.129999999,
+            "max_ms": 12.129999999,
+            "mean_ms": 12.0826
+          }
+        ],
+        "passed": true,
+        "limits": "synthetic; no model, D2H, API, or agent latency"
+      }
+    }
+  ],
+  "source_sha256": {
+    "c/tools/dory_agent_path_sampling.c": "a45d253c37353c8f0a1a881df690b5b47319b23edaae67d35026263b116b3943",
+    "c/qwen36_sample.h": "8d6ce245aedbe5e218a2890f6398723b5e631833ebd406791b1733dd537f8153",
+    "c/argmax_first.h": "db1da59ddda5ff1d41cbdd522135247a058145f75c6b90a9c0701f58e87a942d",
+    "c/tests/test_qwen36_sample.c": "2bccb90d21244222234810628d2f6f90563743306c7ca3912d9de200d2b09451"
+  }
+}

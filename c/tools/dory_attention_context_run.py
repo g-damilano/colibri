@@ -31,7 +31,8 @@ def main():
     parser.add_argument("--repeats", type=int, default=4)
     parser.add_argument("--resume", action="store_true",
                         help="Validate saved artifacts and resume complete-pair checkpoints only")
-    parser.add_argument("--selector", choices=("COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA"),
+    parser.add_argument("--selector", choices=("COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA",
+                                              "COLI_CUDA_BD_FLOAT_PACKED"),
                         default="COLI_CUDA_DORY_ATTN_FUSED")
     args = parser.parse_args()
     lengths = list(dict.fromkeys(int(x) for x in args.tokens.split(",")))
@@ -100,7 +101,8 @@ def main():
                            COLI_CUDA_F32T="0")
                 for knob in ("DORY_ACTIVITY_DLL", "DORY_ACTIVITY_OUT",
                              "COLI_CUDA_BD_FLOAT_STATIC", "COLI_CUDA_BD_FLOAT_SUMS",
-                             "COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA"):
+                             "COLI_CUDA_DORY_ATTN_FUSED", "DORY_CUDA_WEIGHT_ARENA",
+                             "COLI_CUDA_BD_FLOAT_PACKED"):
                     env.pop(knob, None)
                 env[args.selector] = "1" if name == "candidate" else "0"
                 command = [str(engine.resolve()), str(args.model.resolve()), "4", "per_loop",

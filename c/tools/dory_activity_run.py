@@ -13,6 +13,13 @@ def digest(path):
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
+def verify_packed_activity(activity, prefill, selection):
+    if prefill and selection != "default":
+        active = any("bd_gemv_f_packed_k" in k["name"] for k in activity["top_kernels"])
+        if active != (selection == "1"):
+            raise ValueError("requested packed decoder kernel not active")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--engine", type=Path, required=True)
@@ -24,6 +31,7 @@ def main():
     p.add_argument("--attention-fused", choices=("default", "0", "1"), default="default",
                    help="Explicit Dory attention selector; default unsets the control")
     p.add_argument("--weight-arena", choices=("default", "0", "1"), default="default")
+    p.add_argument("--packed-decode", choices=("default", "0", "1"), default="default")
     args = p.parse_args()
     if args.repeats < 1:
         p.error("repeats must be positive")
@@ -44,6 +52,9 @@ def main():
                 env.pop("DORY_CUDA_WEIGHT_ARENA", None)
                 if args.weight_arena != "default":
                     env["DORY_CUDA_WEIGHT_ARENA"] = args.weight_arena
+                env.pop("COLI_CUDA_BD_FLOAT_PACKED", None)
+                if args.packed_decode != "default":
+                    env["COLI_CUDA_BD_FLOAT_PACKED"] = args.packed_decode
                 trace = args.scratch / (name+".jsonl")
                 if traced:
                     env.update(DORY_ACTIVITY_DLL=str(args.collector.resolve()), DORY_ACTIVITY_OUT=str(trace.resolve()))
@@ -59,6 +70,7 @@ def main():
                 case = {"prefill": prefill, "repeat": repeat, "traced": traced, "qpc": qpc}
                 if traced:
                     case["activity"] = analyze(trace)
+                    verify_packed_activity(case["activity"], prefill, args.packed_decode)
                     case["private_trace_sha256"] = digest(trace)
                 cases.append(case)
                 pair.append(case)
@@ -85,6 +97,7 @@ def main():
         "passed": True, "cases": cases, "summary": summaries,
         "attention_fused_selection": args.attention_fused,
         "weight_arena_selection": args.weight_arena,
+        "packed_decode_selection": args.packed_decode,
         "engine_sha256": digest(args.engine), "collector_sha256": digest(args.collector),
         "backend_sha256": digest(args.engine.parent/"coli_cuda.dll"),
         "model_sha256": digest(args.model), "complete_logits_preserved_bitwise": True,

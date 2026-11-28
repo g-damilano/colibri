@@ -1582,10 +1582,50 @@ __global__ static void __launch_bounds__(256) bd_gemv_rows_i8_k(float *__restric
     }
 }
 
+/* Experimental fixed-geometry K decoder. Only integer extraction changes: each word
+ * supplies four consecutive codes; scales/mins and the float dot stay unchanged.
+ * Q6_K blocks alternate 0/2-byte alignment, hence bd_ldu rather than aligned loads. */
+template <int T>
+__device__ __forceinline__ void bdf_decode_packed(const bd_u32 *__restrict__ W, bd_u32 u, int *wv,
+                                                float &sA, float &mA, float &sB, float &mB) {
+    bd_u32 g = u & 7u, off = (u >> 3) * (T == 13 ? 176u : 210u);
+    mA = mB = 0.f;
+    bd_u32 ql, qh, ls, hs;
+    if (T == 13) {
+        float d = bd_f16at(W, off), dmin = bd_f16at(W, off + 2u);
+        bd_u32 sc = off + 4u, s, m;
+        if (g < 4u) { s = bd_u8at(W, sc + g) & 63u; m = bd_u8at(W, sc + g + 4u) & 63u; }
+        else {
+            bd_u32 sm = bd_u8at(W, sc + g + 4u);
+            s = (sm & 15u) | ((bd_u8at(W, sc + g - 4u) >> 2) & 48u);
+            m = (sm >> 4) | ((bd_u8at(W, sc + g) >> 2) & 48u);
+        }
+        sA = sB = d * (float)s; mA = mB = dmin * (float)m;
+        ql = off + 48u + (g >> 1) * 32u; qh = off + 16u;
+        ls = (g & 1u) * 4u; hs = g;
+    } else {   /* T == 14 */
+        float d = bd_f16at(W, off + 208u);
+        bd_u32 sc = bd_u16at(W, off + 192u + 2u * g);
+        sA = d * (float)(signed char)sc; sB = d * (float)(signed char)(sc >> 8);
+        ql = off + (g >> 2) * 64u + (g & 1u) * 32u;
+        qh = off + 128u + (g >> 2) * 32u;
+        ls = ((g >> 1) & 1u) * 4u; hs = (g & 3u) * 2u;
+    }
+    #pragma unroll
+    for (bd_u32 k = 0u; k < 8u; k++) {
+        bd_u32 lo = (bd_ldu(W, ql + 4u * k) >> ls) & 0x0f0f0f0fu;
+        bd_u32 hi = (bd_ldu(W, qh + 4u * k) >> hs) & (T == 13 ? 0x01010101u : 0x03030303u);
+        bd_u32 codes = lo | (hi << 4);
+        #pragma unroll
+        for (bd_u32 j = 0u; j < 4u; j++)
+            wv[4u * k + j] = (int)((codes >> (8u * j)) & 255u) - (T == 13 ? 0 : 32);
+    }
+}
+
 /* The float form for every block type (bdf_decode): x as floats in shared memory (float4s
  * with gx4's padding), a warp a row, a 32-weight unit a lane, decoded once for the nr rows. */
 __host__ __device__ inline size_t bd_gemv_f_smem(int I, int nr) { return (size_t)nr * (size_t)(bd_x4(I / 4) + 1) * 16; }
-template <int NR, int FMT>
+template <int NR, int FMT, bool PACKED = false>
 __device__ __forceinline__ void bd_gemv_f_body(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
         const bd_u32 *__restrict__ tab, int format, int I, int O, int rowWords, int S, int nr) {
     const int fmt = FMT ? FMT : format;
@@ -1629,7 +1669,8 @@ __device__ __forceinline__ void bd_gemv_f_body(float *__restrict__ y, const floa
                 continue;
             }
             int wv[32]; float sA, mA, sB, mB;
-            bdf_decode(fmt, Wr, (bd_u32)u, tab, wv, sA, mA, sB, mB);
+            if (PACKED) bdf_decode_packed<FMT - 100>(Wr, (bd_u32)u, wv, sA, mA, sB, mB);
+            else bdf_decode(fmt, Wr, (bd_u32)u, tab, wv, sA, mA, sB, mB);
             #pragma unroll
             for (int r = 0; r < NR; r++) if (r < nrow) {
                 const float4 *xr = bd_smf + r * XR;
@@ -1662,6 +1703,11 @@ template <int NR, int FMT>
 __global__ static void __launch_bounds__(256) bd_gemv_f_fixed_k(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
         const bd_u32 *__restrict__ tab, int fmt, int I, int O, int rowWords, int S, int nr) {
     bd_gemv_f_body<NR, FMT>(y, x, W, tab, fmt, I, O, rowWords, S, nr);
+}
+template <int NR, int FMT>
+__global__ static void __launch_bounds__(256) bd_gemv_f_packed_k(float *__restrict__ y, const float *__restrict__ x, const bd_u32 *__restrict__ W,
+        const bd_u32 *__restrict__ tab, int fmt, int I, int O, int rowWords, int S, int nr) {
+    bd_gemv_f_body<NR, FMT, true>(y, x, W, tab, fmt, I, O, rowWords, S, nr);
 }
 
 /* BF16 rows (fmt 130) for a decode step's or a verify's rows: a warp a row, each lane eight weights
@@ -1885,12 +1931,17 @@ static int bd_gemv_rows_i8_launch(float *y, const float *x, const bd_u32 *W, con
     coli_launch(bd_gemv_rows_i8_k<T>, dim3((unsigned)bx), 256, sm, st, y, x, W, tab, ids, I, O, rowWords, n, lpr);
     return 1;
 }
-template <int NR, int FMT>
+template <int NR, int FMT, bool PACKED = false>
 static int bd_gemv_f_fixed_launch(float *y, const float *x, const bd_u32 *W, const bd_u32 *tab, int I, int O, int rowWords, int S,
                                 int nr, dim3 g, size_t sm, size_t smem_max, cudaStream_t st) {
     static unsigned raised;
-    bd_smem_raise((const void *)bd_gemv_f_fixed_k<NR, FMT>, sm, smem_max, &raised);
-    coli_launch(bd_gemv_f_fixed_k<NR, FMT>, g, 256, sm, st, y, x, W, tab, FMT, I, O, rowWords, S, nr);
+    if (PACKED) {
+        bd_smem_raise((const void *)bd_gemv_f_packed_k<NR, FMT>, sm, smem_max, &raised);
+        coli_launch(bd_gemv_f_packed_k<NR, FMT>, g, 256, sm, st, y, x, W, tab, FMT, I, O, rowWords, S, nr);
+    } else {
+        bd_smem_raise((const void *)bd_gemv_f_fixed_k<NR, FMT>, sm, smem_max, &raised);
+        coli_launch(bd_gemv_f_fixed_k<NR, FMT>, g, 256, sm, st, y, x, W, tab, FMT, I, O, rowWords, S, nr);
+    }
     return 1;
 }
 static int bd_gemv_f_launch(float *y, const float *x, const bd_u32 *W, const bd_u32 *tab, int fmt, int I, int O, int rowWords, int S,
@@ -1910,6 +1961,14 @@ static int bd_gemv_f_launch(float *y, const float *x, const bd_u32 *W, const bd_
         const char *v = getenv("COLI_CUDA_BD_FLOAT_STATIC");
         return !v || strcmp(v, "0");
     }();
+    static const bool packed = []() {
+        const char *v = getenv("COLI_CUDA_BD_FLOAT_PACKED");
+        return v && !strcmp(v, "1");
+    }();
+    if (fixed && packed && nr > 1 && fmt == 113)
+        return bd_gemv_f_fixed_launch<BD_GEMV_NR, 113, true>(y, x, W, tab, I, O, rowWords, S, nr, g, sm, smem_max, st);
+    if (fixed && packed && nr > 1 && fmt == 114)
+        return bd_gemv_f_fixed_launch<BD_GEMV_NR, 114, true>(y, x, W, tab, I, O, rowWords, S, nr, g, sm, smem_max, st);
     if (fixed && nr > 1 && fmt == 113)
         return bd_gemv_f_fixed_launch<BD_GEMV_NR, 113>(y, x, W, tab, I, O, rowWords, S, nr, g, sm, smem_max, st);
     if (fixed && nr > 1 && fmt == 114)

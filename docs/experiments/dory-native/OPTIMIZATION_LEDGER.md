@@ -105,7 +105,9 @@ recurrent-source and feasibility findings may change the order.
 | Packed arena | +396,361,728 free VRAM bytes with uploaded original weights; throughput effectively unchanged | Retained opt-in memory improvement; stop throughput tuning here |
 | Expanded F32 reference | Numerical qualification; full unconstrained residency remains unqualified | Diagnostic, not hardware ceiling; avoid repeated pressure timings |
 | Resource-aware half-shared row sharing | Strict build, 16 NVIDIA cases and invariant benchmark vectors pass; same-build prefill 93.2492→84.8132 tok/s (−9.05%), decode 31.3749→31.5752 (+0.64%, inconclusive) | Rejected/closed at initial screening. No long-context/API/full-suite expansion. Archived patch and JSON, restored source equal to baseline |
-| Packed-word integer decoding | CPU comparison: 4,194,304 integer codes and 524,288 scale/min bit patterns pass; Q5_K/Q6_K fixed geometry and word-field reuse only | Isolated strict CUDA build and minimal G1/G2 short/long screen admitted; not retained/promoted |
+| Packed-word integer decoding | CPU code/scale bits pass; G2 +31.17% short/+22.49% long, bitwise vectors; G3 sixteen NVIDIA cases and held-out depth2/256 pass; G4 arena/API/prefix/actual-kernel integration passes | Integrated default-off prototype; G5 pending, no default promotion |
+| Decoder × batch DoE | Four corners at64/1025, full hashes invariant; decoder +25–34%, batch32 adds14–19%; small observed interaction; held-out149.60→191.97tok/s b8 or223.70 b32 | Qualify decoder first; keep batch8 default and batch32 configurable until cancellation/agent tradeoff covered |
+| Exact CPU radix sorting | Independent1612-draw oracle and sort/RNG checks; corrected same-binary CPU screen reduces broad/peaked top_p1 sorting path~89%, greedy unchanged | G3 hardening/integration pending; no real-agent claim; reject device rewrite as first step |
 
 ## Reference map
 
@@ -131,4 +133,17 @@ to screen graph/grouped decode at long history.
 BF16 fixture controls across both cache modes and N=0/2/9, complete final
 vectors bitwise equal to serial teacher forcing, plus four invalid bounds.
 These focused harness controls are not full-checkpoint kernel qualification.
+
+Packed decoder artifact/source identity: integrated Git blob
+`ae56c89e5ce6d08d07085b2128097197b34f1e8b` matches the tested candidate.
+On-disk SHA differs because patch application normalized mixed CRLF/LF;
+`matrix-packed-g3-validation.json` records both raw hashes and verifies
+newline-normalized source equality. No arithmetic change is hidden by that
+normalization.
+
+Sampling diagnostics preserve a parent artifact-selection failure:
+`sampling-radix-g2-screen.json` ran the historical baseline probe at both
+flag levels and is explicitly invalid, not a failed radix algorithm.
+`sampling-radix-g2-corrected.json` pins the correct candidate executable,
+uses same-binary off/on and the independent original-equation qsort oracle.
 - `STATUS.md`: authoritative completed results, exact revisions and limitations.

@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "family": "dory",
+  "cuda": true,
+  "resident": true,
+  "prefix_reuse_requested": true,
+  "cache": "per_loop",
+  "prefill_batch_capacity": 8,
+  "requested_exact_float_rows": "4",
+  "requested_exact_float_input": "shared",
+  "loops_override": 4,
+  "engine_sha256": "41a42477a1035fac0533c00218814d9df8bf9330213a874548a16abb69bf7590",
+  "cases": [
+    {
+      "name": "first",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 41.461,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.0,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "different_prompt",
+      "text": " Paris. The capital",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 42.954,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.0,
+        "prompt_tokens": 5,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "replay",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 41.818,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.0,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "cancel",
+      "text": "Hello",
+      "chunks": 1,
+      "stats": {
+        "cancelled": true
+      }
+    },
+    {
+      "name": "after_cancel",
+      "text": "Hello! How can",
+      "chunks": 4,
+      "stats": {
+        "completion_tokens": 4,
+        "tokens_per_second": 41.455,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.0,
+        "prompt_tokens": 19,
+        "length_limited": true
+      }
+    },
+    {
+      "name": "stop",
+      "text": "Hello",
+      "stats": {
+        "completion_tokens": 1,
+        "tokens_per_second": 31.214,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.0,
+        "prompt_tokens": 19,
+        "length_limited": false
+      }
+    },
+    {
+      "name": "eos",
+      "text": "OK",
+      "stats": {
+        "completion_tokens": 2,
+        "tokens_per_second": 61.333,
+        "cache_hit_percent": 0.0,
+        "rss_gb": 4.0,
+        "prompt_tokens": 23,
+        "length_limited": false
+      }
+    }
+  ]
+}
