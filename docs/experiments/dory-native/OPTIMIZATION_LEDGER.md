@@ -2,6 +2,12 @@
 
 ## Policy and evidence
 
+EXP-NR4-RR-CONDITIONING-LIVE-001:NOISE_UNRESOLVED;4reference-only workers/
+48quartets retained,19>2%violations,all4median>1%.57476reportedlaunches,
+0candidate modules/launches.4outputs equal retainedreference10240FP32 total.
+1.346871s timed+0.225061s warmup event spans,not totalGPUcost. Raw replay and
+3public CPUtests/4subtests pass. Defer timing route/no warmup search or retries.
+
 EXP-NR4-RR-WORKER-CPU-001:separate reference-only worker/adapter implemented,
 61CPUtests/96subtests pass. Warning-clean host PE built/notrun,17boundfiles/
 4schedules verified.0GPUruns/no conditioning benefit/performance credit.

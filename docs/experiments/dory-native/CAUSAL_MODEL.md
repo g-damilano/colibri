@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Live H-NOISE-CONDITIONING sufficiency prediction fails:both4096warmup blocks
+and both64blocks noisy,max4.807/5.288/7.274/6.372%,med1.214/1.685/3.002/1.600%.
+Early/late median drift stays<5%,so coarse drift alone misses local variation.
+Paired median-noise differences oppose predicted improvement;descriptive only,
+no causal warmup-harm/thermal/desktop attribution.0candidate timing/NR4effect.
+Defer this N1eager/rotating route;NO_CHANGE retained;see`nr4-rr-noise-live.md`.
+
 Reference-only diagnostic implementation/containment uncertainty narrowed:
 actual source with CPUstubs,parity-before-warmup/guard/bounds/Jobtimeout
 passes61tests/96subtests. No live observations;conditioning mechanism still

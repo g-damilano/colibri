@@ -94,6 +94,12 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+Reference-only diagnostic completed:NOISE_UNRESOLVED. All4short/sustained
+blocks fail2%maximum/1%median gates;48quartets retained,19maxviolations.
+Defer fixed N1desktop eager/rotating route,cancel warmup-only search/candidate
+timing. Reopen only for distinct predeclared control design/qualified conditions,
+not retries. See`nr4-rr-noise-live.md`;no NR4effect or promotion.
+
 Separate reference-only native worker/recorder/retained-parity/Job path now
 CPUqualified61tests/96subtests;17file identity prepared,real-driver PE built
 but not executed. See`nr4-rr-worker.md`. Next one sealed reference-only

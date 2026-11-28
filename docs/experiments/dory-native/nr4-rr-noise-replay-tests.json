@@ -1,0 +1,20 @@
+{
+  "experiment_id": "EXP-NR4-RR-CONDITIONING-LIVE-001",
+  "passed": true,
+  "scope": "CPU-only replay of published live event observations;not timing qualification",
+  "command": "python -m pytest tests/test_dory_nr4_rr_noise_result.py -q",
+  "summary": "3 passed, 4 subtests passed in 0.14s",
+  "source_lf_sha256": {
+    "c/tests/test_dory_nr4_rr_noise_result.py": "acc4ae861d596f8a167133aaff826a40b73e848e4a4582ccb38519f890e1ac43"
+  },
+  "result_lf_sha256": "c29e7c21631f1361efb05a24aae8dd88f4485e73588f502fc9594bb93ed48719",
+  "published_event_quartets_replayed": 48,
+  "published_warmup_chunks_retained": 34,
+  "quartets_exceeding_fixed_2percent_gate": 19,
+  "all_four_blocks_fail_maximum_and_median_noise_gates": true,
+  "raw_private_native_record_and_output_replay": "Separately performed;all4normalize results and full analyze_campaign match unchanged raw receipt;17file identities/outputs/cleanup verified",
+  "GPU_runs_for_replay": 0,
+  "candidate_timing_allowed": false,
+  "performance_qualified": false,
+  "promotion": false
+}

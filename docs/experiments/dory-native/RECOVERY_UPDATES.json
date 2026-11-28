@@ -5,6 +5,36 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-RR-CONDITIONING-LIVE-ACTUAL",
+      "path": "docs/experiments/dory-native/nr4-rr-noise-result.json",
+      "sha256": "c29e7c21631f1361efb05a24aae8dd88f4485e73588f502fc9594bb93ed48719",
+      "lf_normalized_sha256": "c29e7c21631f1361efb05a24aae8dd88f4485e73588f502fc9594bb93ed48719",
+      "bytes": 10006,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-RR-CONDITIONING-LIVE-001",
+      "interpretation": "NOISE_UNRESOLVED:4reference-only workers/48quartets/34warmup spans retained;all4fail fixed2%maximum/1%median,19maxviolations.4outputs equal retainedreference;57476reportedlaunches,0candidate/performance credit."
+    },
+    {
+      "id": "EVD-NR4-RR-CONDITIONING-LIVE-INTERPRETATION",
+      "path": "docs/experiments/dory-native/nr4-rr-noise-live.md",
+      "sha256": "6c426fbba2991df78d83530c33a84cad214abea337827100ae210673b84c48db",
+      "lf_normalized_sha256": "6c426fbba2991df78d83530c33a84cad214abea337827100ae210673b84c48db",
+      "bytes": 7669,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-RR-CONDITIONING-LIVE-001",
+      "interpretation": "64vs4096conditioning sufficiency unsupported;both sustained replicates noisy,paired median differences oppose improvement. No causal warmup-harm/desktop/thermal attribution. Defer route,cancel warmup search/candidate screens;NO_CHANGE."
+    },
+    {
+      "id": "EVD-NR4-RR-CONDITIONING-LIVE-CPU-REPLAY",
+      "path": "docs/experiments/dory-native/nr4-rr-noise-replay-tests.json",
+      "sha256": "e0e2f4ebcf6de30be47c18a533c4ed7612ce892c640df19e75fc0ea975faa162",
+      "lf_normalized_sha256": "e0e2f4ebcf6de30be47c18a533c4ed7612ce892c640df19e75fc0ea975faa162",
+      "bytes": 1039,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-RR-CONDITIONING-LIVE-001",
+      "interpretation": "3CPUtests/4subtests replay all48published event quartets/accounting. Full raw4worker/output/identity replay and cleanup separately verified;no extra native/GPU targets or accepted gain."
+    },
+    {
       "id": "EVD-NR4-RR-WORKER-CPU-INTERPRETATION",
       "path": "docs/experiments/dory-native/nr4-rr-worker.md",
       "sha256": "663c31796a5c3a42bb5c336a0a7e03f446b62c91f18c45158c8b60aab2c63b5c",

@@ -47,6 +47,11 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Reference-only campaign CLOSED_NOISE_UNRESOLVED:4starts/48quartets retained,
+all4noiseblocks fail;hard checks/cleanup pass,postrunworker scanempty.
+0candidate launches/no retries/no unowned stop. No warmup-only/candidate
+timing queued. Separate originalG2failure remains final. See`nr4-rr-noise-live.md`.
+
 Separate RRworker CPUqualified61tests/96subtests;real driver PE notrun.
 No live launch queued/executed this increment. Identity17files/4schedules
 prepared;requires explicit reference-only release with unchanged2%gate.

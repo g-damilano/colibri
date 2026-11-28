@@ -2,16 +2,21 @@
 
 Updated: 2026-11-28. Development branch: `feature/dory-native`.
 
-Latest:`nr4-rr-worker.md`;separate reference-only worker/adapter CPUqualified
-61tests/96subtests. Warning-clean driver-linked host PE built/NOT executed;
-17file identity/four schedules verified. No new GPUrun,conditioning result or
-candidate timing. Fixed2%gate/failedG2/installedNO_CHANGE retained.
+Latest live reference-only diagnostic:**NOISE_UNRESOLVED**,4workers/48quartets
+retained,all4fail fixed2%maximum/1%median gates.64vs4096warmup does not qualify
+controls.0candidate launches;4outputs bitwise match retained reference.
+Replay3CPUtests/4subtests passes;no retry/threshold change/installed mutation.
+Defer this N1desktop eager/rotating timing route;see`nr4-rr-noise-live.md`.
 
-Latest CPU-only increment:`nr4-rr-noise-protocol.md`;35tests/48subtests pass.
+Prior CPU qualification:`nr4-rr-worker.md`;separate reference-only worker/
+adapter passed61tests/96subtests. Host PE was then built but unexecuted;
+17file identity/four schedules verified. Its live result is now recorded above.
+
+Historical CPU-only design:`nr4-rr-noise-protocol.md`;35tests/48subtests passed.
 Distinct reference-only64/4096warmup diagnostic designed;2%gate unchanged.
-No new GPU runs,no candidate timing reopened,native diagnostic not yet built.
+At that point no new GPUrun/native implementation;superseded above.
 
-**Latest:**user approved desktop-coexistence G2policy. Implemented/CPU-tested
+Prior G2screen:user approved desktop-coexistence policy. Implemented/CPU-tested
 paired driver worker57tests/69subtests;one live N1control passed large-O parity
 but stopped on fourth RRquartet(-4.025% apparent effect,2%limit). INVALID_NOISE,
 not candidate regression;0candidate timed launches/no retry. Strict admission/
