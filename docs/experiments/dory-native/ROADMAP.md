@@ -94,6 +94,14 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+Residual88profile pairs completed;reuse all128manifest observations rather
+than rerun. Numerical fixture frontier closes in declared desktop-tolerant
+scope only. Next gate is a qualified G2 measurement/admission contract,
+representative multirow benchmark+NR1controls and predeclared noise/replication
+rules (`nr4-profile-residual.md`). No timing acceptance under unchanged strict
+exclusion without qualified source or reviewed policy revision;no ETW rerun,
+integration/default promotion or convergence claim.
+
 Remaining cap/width family completed in bounded6generation campaign:
 24newpairs pass, reuse16priorcases, all32listed boundaries now observed.
 Next numerical frontier is exactly88untested regular-profile launchable pairs,

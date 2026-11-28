@@ -47,6 +47,12 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+Exact88residual campaign completed176starts/22bounded generations,40cases
+reused without launch;all128corpus cases now accounted for. No retry/weights/
+installed change/unowned stop/timing. Jobs/files cleaned;no owned native
+process found. Do not automatically launch performance:measurement-contract
+choice still unresolved under strict timing policy.
+
 Current request's bounded remaining-boundary execution completed:6generations/
 48attempts, no retry, later generations after prior pass/cleanup/identity.
 44launchreports/4rejects;Jobs/files cleaned, no owned native process found.

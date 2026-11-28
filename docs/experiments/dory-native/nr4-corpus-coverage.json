@@ -1,0 +1,71 @@
+{
+  "experiment_id": "EXP-NR4-PROFILE-RESIDUAL-001",
+  "passed": true,
+  "scope": "CPU replay/coverage consolidation of retained desktop-tolerant device observations;no new GPU runs",
+  "manifest_sha256": "c20511c96c727c109097d5f352f124bf7f1edcc3326ba92d67daac5e278751e3",
+  "case_id_set": "Exactly NR4-G1-000 through NR4-G1-127 inclusive,each once",
+  "source_results": [
+    {
+      "path": "docs/experiments/dory-native/nr4-desktop-screen-result.json",
+      "lf_sha256": "bf8829807e6d3cadc17817e68e4a808743e2df993904c761b98f0963f35e785e",
+      "raw_private_sha256": "18089e1c36a5d0d430a27bc918a3b4d63b3120b6a5392e87ab955666d630173a",
+      "manifest_pairs": 4, "numerical_pairs": 4, "rejection_pairs": 0,
+      "starts": 8, "generations": 1, "compared_bytes": 444
+    },
+    {
+      "path": "docs/experiments/dory-native/nr4-desktop-stage-a-result.json",
+      "lf_sha256": "69de0e8724eab77e259718f261b3c373f2532bd5a3bfb902b9a5556ed7ebeca0",
+      "raw_private_sha256": "e1f6f27074f2088a519d45bf127cc12f44fce1ef0ff1a97c8f40ac9bf08a3472",
+      "manifest_pairs": 4, "numerical_pairs": 4, "rejection_pairs": 0,
+      "starts": 8, "generations": 1, "compared_bytes": 760
+    },
+    {
+      "path": "docs/experiments/dory-native/nr4-desktop-boundary-result.json",
+      "lf_sha256": "07b389a8f49874acdf2c433950d2c4d34ba38b5a5d7765db8fb174a8e8d75432",
+      "raw_private_sha256": "aea6e710453c25ac2315322f1c721e3e33a012b6aa96dc62da62cf686b5d61d7",
+      "manifest_pairs": 8, "numerical_pairs": 6, "rejection_pairs": 2,
+      "starts": 16, "generations": 2, "compared_bytes": 1728
+    },
+    {
+      "path": "docs/experiments/dory-native/nr4-remaining-boundaries-result.json",
+      "lf_sha256": "82a1f3d749f0277d880b505531cf00c02de671f2b51e3c5baf8cbb3a123bc54f",
+      "raw_private_sha256": "a31e4cd036ae33b3466d7700d3d69edf0561fbf8c04548203b0227b5ac97b196",
+      "manifest_pairs": 24, "numerical_pairs": 22, "rejection_pairs": 2,
+      "starts": 48, "generations": 6, "compared_bytes": 6336
+    },
+    {
+      "path": "docs/experiments/dory-native/nr4-profile-residual-result.json",
+      "lf_sha256": "1e6bbfa45226cdb1855d71d2c2f4c5637a513877a5c0b68247eb28e1cdbb6886",
+      "raw_private_sha256": "af4e38376557f6a68434a0bea5f62b841db60f9430ffb6c6427a11119cea8014",
+      "manifest_pairs": 88, "numerical_pairs": 88, "rejection_pairs": 0,
+      "starts": 176, "generations": 22, "compared_bytes": 9740
+    }
+  ],
+  "verification": {
+    "all128manifest_ids_observed_exactly_once": true,
+    "reference_and_candidate_present_each_case": true,
+    "all124numerical_pairs_replayed_finite_bitwise_equal": true,
+    "all4expected_rejection_pairs_have_no_output": true,
+    "all256native_target_records_bound_to_artifacts_inputs_and_expected_dispatch": true,
+    "new_GPU_runs_for_consolidation": 0
+  },
+  "manifest_pairs": 128,
+  "numerical_pairs": 124,
+  "expected_rejection_pairs": 4,
+  "native_starts": 256,
+  "generations": 32,
+  "host_reported_launches": 248,
+  "no_launch_rejected_targets": 8,
+  "compared_values": 4752,
+  "compared_bytes": 19008,
+  "classes_across_compared_reference_buffers": {"positive_zero":1070,"negative_zero":0,"subnormal":56,"normal":3626},
+  "zero_norm_pairs": 24,
+  "zero_norm_cosine": null,
+  "remaining_manifest_pairs": 0,
+  "sampling_scope": "Deterministic finite synthetic corpus,including repeated cap input blocks;not independent random samples or all possible inputs",
+  "strict_admission_qualified": false,
+  "full_model_G1_qualified": false,
+  "performance_qualified": false,
+  "integration_or_default_qualified": false,
+  "promotion": false
+}

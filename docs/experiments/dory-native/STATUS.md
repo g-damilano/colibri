@@ -29,6 +29,13 @@ convergence or a general autonomous-agent qualification.
 
 ## Latest verified increment
 
+**Original128-case fixture corpus complete:**last88pairs pass176targets/
+22generations;CPU63tests/228subtests. Consolidated exact coverage:124finite
+bitwise numerical pairs/4expectedrejects,4752FP32/19008bytes,zero remaining.
+This is desktop-tolerant fixture parity,not full-model/strictG1 or performance.
+Installed unchanged. G2 needs qualified measurement contract;see
+`nr4-profile-residual.md` and`nr4-corpus-coverage.json`.
+
 **Remaining listed boundaries pass:**6generations/48targets,44launchreports/
 4expected no-output rejects;22finite buffer pairs bitwise equal1584FP32.
 CPU58tests/95subtests;new kernel identities match. Combined40manifestpairs

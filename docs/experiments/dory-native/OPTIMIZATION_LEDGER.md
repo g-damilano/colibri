@@ -2,6 +2,13 @@
 
 ## Policy and evidence
 
+EXP-NR4-PROFILE-RESIDUAL-001:88new finite paired buffers equal2435FP32/9740bytes,
+176exits0/22generations;CPU63tests/228subtests. Reused40cases,CPU replay proves
+all128IDs exactly once:124numerical/4reject,4752FP32/19008bytes. Focused
+desktop-corpus comparison complete;no full-model/strictG1/G2/default credit.
+Performance protocol requirements and unresolved admission choice recorded;
+no timing run or accepted gain. See`nr4-profile-residual.md`.
+
 EXP-NR4-REMAINING-BOUNDARIES-001:24newpairs/48targets complete in6bounded
 generations;22finite buffer pairs equal1584FP32/6336bytes,2expected reject
 pairs absent output. Predicted intermediate caps/width boundaries matched.

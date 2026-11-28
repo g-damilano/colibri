@@ -1,0 +1,17 @@
+{
+  "experiment_id": "EXP-NR4-PROFILE-RESIDUAL-001",
+  "passed": true,
+  "scope": "CPU-only exact residual selection/native partition/22generation failure tests plus earlier strict/transport regressions",
+  "command": "python -m pytest tests/test_dory_nr4_profile_residual.py tests/test_dory_nr4_remaining_boundaries.py tests/test_dory_nr4_desktop_boundary.py tests/test_dory_nr4_desktop_stage_a.py tests/test_dory_nr4_desktop_screen.py tests/test_dory_nr4_g1_process.py tests/test_dory_nr4_g1_admission.py tests/test_dory_nr4_g1_runner.py tests/test_dory_nr4_request.py -q",
+  "summary": "63 passed, 228 subtests passed in 52.60s",
+  "source_lf_sha256": {
+    "c/tests/dory_nr4_desktop_profile_worker.cu": "7316ae3815d2ad1f9937d883e4fb528fdf83701723cf0d72cb9411b33c2bcd1d",
+    "c/tools/dory_nr4_profile_residual.py": "83abfd2b4e6318c6722d039846018ff6ab89cc5872ce87f28caeaf31979233d8",
+    "c/tests/test_dory_nr4_profile_residual.py": "2c6d5235bd738a7dbf194d06cd7900262563a8dcf29d9e7d7c93b204ec937796"
+  },
+  "native_guard_scope": "Actual main text compiled against CPU-only CUDA stubs;all128cases partition into88allowed/40excluded,plus malformed/wrong UUID/cap/device cases",
+  "campaign_simulation_scope": "22generations/176simulated attempts;failure at3/89/175 and expiry after first generation prevent later work;exact case-order hash and9740byte plan",
+  "gpu_runs_in_tests": 0,
+  "strict_admission_qualified": false,
+  "performance_qualified": false
+}

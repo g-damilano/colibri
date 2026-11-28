@@ -5,6 +5,56 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-NR4-PROFILE-RESIDUAL-SCOPE",
+      "path": "docs/experiments/dory-native/nr4-profile-residual-plan.json",
+      "sha256": "b26fed10b8582e153345d2ed97e28bcca5a140e1d6e2bd4334b179431519fe62",
+      "lf_normalized_sha256": "b26fed10b8582e153345d2ed97e28bcca5a140e1d6e2bd4334b179431519fe62",
+      "bytes": 2721,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-PROFILE-RESIDUAL-001",
+      "interpretation": "Current explicit88pair execution scope;22eight-start generations/max176targets,40completed cases excluded. Desktop correctness only,not timing/integration."
+    },
+    {
+      "id": "EVD-NR4-PROFILE-RESIDUAL-INTERPRETATION",
+      "path": "docs/experiments/dory-native/nr4-profile-residual.md",
+      "sha256": "fd88030e7cd3ea85805089220a4b362c027b8e059ecd650e86d60acf3d13e4aa",
+      "lf_normalized_sha256": "fd88030e7cd3ea85805089220a4b362c027b8e059ecd650e86d60acf3d13e4aa",
+      "bytes": 7319,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-PROFILE-RESIDUAL-001",
+      "interpretation": "Original deterministic fixture comparison complete;no full-model/strictG1/performance/default qualification. G2 control/noise/artifact requirements and unresolved measurement-policy choice documented."
+    },
+    {
+      "id": "EVD-NR4-PROFILE-RESIDUAL-CPU",
+      "path": "docs/experiments/dory-native/nr4-profile-residual-tests.json",
+      "sha256": "6b5d9345a869b981fdad6810e9b130efab859d0976bb4296e102ec0656575d84",
+      "lf_normalized_sha256": "6b5d9345a869b981fdad6810e9b130efab859d0976bb4296e102ec0656575d84",
+      "bytes": 1460,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-PROFILE-RESIDUAL-001",
+      "interpretation": "63CPUtests/228subtests:all128native guards partition88residual/40done,22generation exact selection/fail-stop and unchanged strict/transport regressions."
+    },
+    {
+      "id": "EVD-NR4-PROFILE-RESIDUAL-ACTUAL",
+      "path": "docs/experiments/dory-native/nr4-profile-residual-result.json",
+      "sha256": "1e6bbfa45226cdb1855d71d2c2f4c5637a513877a5c0b68247eb28e1cdbb6886",
+      "lf_normalized_sha256": "1e6bbfa45226cdb1855d71d2c2f4c5637a513877a5c0b68247eb28e1cdbb6886",
+      "bytes": 6907,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-PROFILE-RESIDUAL-001",
+      "interpretation": "176exits0/88finite pairs bitwise equal2435FP32/9740bytes,42subnormal outputs/22zero-norm pairs;new source/PE/kernel/input/raw outputs bound. No timings/retry/installed mutation."
+    },
+    {
+      "id": "EVD-NR4-COMPLETE-CORPUS-COVERAGE",
+      "path": "docs/experiments/dory-native/nr4-corpus-coverage.json",
+      "sha256": "32e417afc48aa2e6b7ac7c46ee230235455416de529ed736e5961c050b0cf3f2",
+      "lf_normalized_sha256": "32e417afc48aa2e6b7ac7c46ee230235455416de529ed736e5961c050b0cf3f2",
+      "bytes": 3583,
+      "procedural_passed": true,
+      "experiment_id": "EXP-NR4-PROFILE-RESIDUAL-001",
+      "interpretation": "CPU replay of retained5campaign receipts/outputs proves128IDs exactly once,124finitebitwise/4no-outputrejects,4752FP32/19008bytes. No additional GPU runs or independent-replication credit."
+    },
+    {
       "id": "EVD-NR4-REMAINING-BOUNDARY-SCOPE",
       "path": "docs/experiments/dory-native/nr4-remaining-boundaries-plan.json",
       "sha256": "152dd7bc02f5e8dfa843a006aff2548309ab1e981a2a7adf3a08aa60393905dc",

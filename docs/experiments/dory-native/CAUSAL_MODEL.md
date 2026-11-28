@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+Full deterministic corpus now matches prediction:124finite bitwise pairs/
+4expected rejects,exactly128IDs once across5campaigns. This narrows focused
+numerical/dispatch uncertainty,not performance.56subnormal outputs observed;
+none negative-zero,24zero-norm pairs (cosine null). Caps reuse inputs,so
+4752compared values are not independent random evidence. G2 qualified timing
+contract/controls,full-model and integration uncertainty remain.
+
 Remaining threshold predictions observed:both-format NR1→2/NR2→3 one-byte
 caps and all listed width4→3→2→1→reject transitions at99KiB. I22272 fits
 NR1shared100240;I22528 requires101392>101376 and rejects.22new numerical
