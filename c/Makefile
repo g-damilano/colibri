@@ -856,12 +856,15 @@ endif
 
 all: colibri$(EXE)
 
-.PHONY: dory dory-check
+.PHONY: dory dory-check dory-profile
 ifneq ($(EXE),)
 dory: dory$(EXE)
 endif
 dory$(EXE): dory.c $(CUDA_OBJ) .build-config
 	$(CC) $(CFLAGS) -ffp-contract=off $< $(CUDA_OBJ) -o $@ $(LDFLAGS)
+
+dory-profile: tools/dory_profile.c dory.h $(CUDA_OBJ) .build-config
+	$(CC) $(CFLAGS) -ffp-contract=off -I. $< $(CUDA_OBJ) -o dory_profile$(EXE) $(LDFLAGS)
 
 tests/test_dory$(EXE): tests/test_dory.c
 	$(CC) $(NOCUDA_CFLAGS) -ffp-contract=off $< -o $@ $(NOCUDA_LDFLAGS)

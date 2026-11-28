@@ -1,0 +1,36 @@
+{
+  "channel": "https://aka.ms/vs/17/release/channel",
+  "manifest_url": "https://download.visualstudio.microsoft.com/download/pr/95995f57-8355-4ff5-8d90-a7e1669fb3b3/da49c304df0fff4e75c20849171840a06840e845ce814104d709dfb5cd461668/VisualStudio.vsman",
+  "manifest_sha256": "d1d8109899558618035724949673f69f8c1b5704f542a2e76f31d87e425d5710",
+  "licence": "https://go.microsoft.com/fwlink/?LinkId=2179911",
+  "tool_family": "microsoft.vc.14.44.17.14",
+  "existing_sdk_version": "10.0.28000.0",
+  "system_install": false,
+  "payloads": [
+    {
+      "package": "Microsoft.VC.14.44.17.14.Tools.HostX64.TargetX64.base",
+      "url": "https://download.visualstudio.microsoft.com/download/pr/68398668-2749-47a9-a7be-0f777acfa4bf/fb0eb9097fcac86ae264917fa543aecb6ab88c6656f29d912de56bfde802c541/Microsoft.VC.14.44.17.14.Tools.HostX64.TargetX64.base.vsix",
+      "sha256": "fb0eb9097fcac86ae264917fa543aecb6ab88c6656f29d912de56bfde802c541",
+      "filename": "Microsoft.VC.14.44.17.14.Tools.HostX64.TargetX64.base.vsix"
+    },
+    {
+      "package": "Microsoft.VC.14.44.17.14.Tools.HostX64.TargetX64.Res.base",
+      "url": "https://download.visualstudio.microsoft.com/download/pr/68398668-2749-47a9-a7be-0f777acfa4bf/aa79883c5534acad5f506f66a6e4f40c0a1f89b6867c3733d82583c34d7f0b30/Microsoft.VC.14.44.17.14.Tools.HostX64.TargetX64.Res.base.enu.vsix",
+      "sha256": "aa79883c5534acad5f506f66a6e4f40c0a1f89b6867c3733d82583c34d7f0b30",
+      "filename": "Microsoft.VC.14.44.17.14.Tools.HostX64.TargetX64.Res.base.enu.vsix"
+    },
+    {
+      "package": "Microsoft.VC.14.44.17.14.CRT.Headers.base",
+      "url": "https://download.visualstudio.microsoft.com/download/pr/c610cd8c-801b-44b8-a80a-82cc382aeb43/852382a9aa73502b7849c1bcadfb603ba7175c4e8b60e6aba03c7de711d4ece5/Microsoft.VC.14.44.17.14.CRT.Headers.base.vsix",
+      "sha256": "852382a9aa73502b7849c1bcadfb603ba7175c4e8b60e6aba03c7de711d4ece5",
+      "filename": "Microsoft.VC.14.44.17.14.CRT.Headers.base.vsix"
+    },
+    {
+      "package": "Microsoft.VC.14.44.17.14.CRT.x64.Desktop.base",
+      "url": "https://download.visualstudio.microsoft.com/download/pr/67cf767c-5e71-47c2-a54a-cd5631e28942/f01f701a7bcd9587a340898c851424f6a52bb913a70c185ff0d5bf0288c5831a/Microsoft.VC.14.44.17.14.CRT.x64.Desktop.base.vsix",
+      "sha256": "f01f701a7bcd9587a340898c851424f6a52bb913a70c185ff0d5bf0288c5831a",
+      "filename": "Microsoft.VC.14.44.17.14.CRT.x64.Desktop.base.vsix"
+    }
+  ],
+  "compiler_version": "14.44.35207"
+}

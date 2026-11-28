@@ -120,6 +120,29 @@ execution from the passing small tool task.
 
 ## Reproduction and next priorities
 
+### Active: architecture-general production-performance objective
+
+- User requested continued production-grade optimisation after desktop access.
+  The installed experimental runtime is preserved unchanged as the correctness
+  reference. The objective is **not met**; no diminishing-returns claim.
+- Added a separate profiling executable and reproducible runner. Four QPC
+  baseline cases PASS: loops 1/4 × per_loop/last_loop, 32 warm forwards each.
+  Four-loop per_loop: **12.72 tok/s**, **78.59 ms/token**, **769 matrix API
+  calls/token**, ~**22.16 MB activation round trips/token**, **85.48%** of
+  observed forward time inside synchronous matrix calls. These are not CUDA
+  event/kernel timings or measured DRAM bandwidth. Full methodology and
+  failed probes: `PERFORMANCE.md`, structured `performance-baseline.json`.
+- Missing MSVC compiler assembled in a temporary tree from official,
+  checksum-verified packages, reusing the installed SDK. No installers or
+  global environment changes. First NVCC attempt reached MSVC but hit legacy
+  layout detection; functional setup adapters added, fresh backend build
+  active. Actual new CUDA kernel execution remains unverified.
+- Highest-impact next implementation: reuse the existing CUDA chain and
+  packed matrix primitives to keep activations/attention/KV on the device.
+  Also audit four-loop hard limits, full-context sliding KV allocations,
+  redundant prefill output heads and batched-prefill recurrence semantics.
+  Do not substitute one-loop speed or reduced precision for four-loop parity.
+
 Active after publication:
 
 - Fresh detached validation worktree at `cc140f8`, outside the development

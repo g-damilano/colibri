@@ -1,0 +1,113 @@
+/* Read-only profiling harness for the validated token-at-a-time implementation.
+ * Build separately; never changes the installed engine or GPU backend. */
+#ifndef COLI_CUDA
+#error "dory-profile requires CUDA=1, or CUDA_DLL=1 on Windows"
+#endif
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <omp.h>
+#ifdef _WIN32
+#include <windows.h>
+#endif
+#include "backend_cuda.h"
+
+typedef struct {
+    uint64_t calls, upload_bytes, download_bytes, matrix_bytes;
+    double seconds;
+} MatvecProfile;
+static MatvecProfile profile;
+static double profile_now(void) {
+#ifdef _WIN32
+    static LARGE_INTEGER frequency;
+    LARGE_INTEGER counter;
+    if (!frequency.QuadPart) QueryPerformanceFrequency(&frequency);
+    QueryPerformanceCounter(&counter);
+    return (double)counter.QuadPart / (double)frequency.QuadPart;
+#else
+    return omp_get_wtime();
+#endif
+}
+
+static int measured_matmul(ColiCudaTensor **tensor, float *y, const float *x,
+                          const void *w, const float *scales, int fmt,
+                          int S, int I, int O, int device, int gs) {
+    double start = profile_now();
+    int ok = coli_cuda_matmul(tensor, y, x, w, scales, fmt, S, I, O, device, gs);
+    profile.seconds += profile_now() - start;
+    profile.calls++;
+    profile.upload_bytes += (uint64_t)S * I * sizeof(float);
+    profile.download_bytes += (uint64_t)S * O * sizeof(float);
+    return ok;
+}
+
+#define coli_cuda_matmul measured_matmul
+#include "dory.h"
+#undef coli_cuda_matmul
+
+static uint64_t forward_matrix_bytes(const DoryModel *m) {
+    uint64_t bytes = m->output.t->nbytes;
+    for (int v = 0; v < m->virtual_layers; v++) {
+        const DoryLayer *l = &m->layer[dory_physical(m, v)];
+        const DoryWeight *ws[] = {&l->q, &l->k, &l->v, &l->gate, &l->out, &l->up, &l->down};
+        for (int j = 0; j < 7; j++) if (ws[j]->t) bytes += ws[j]->t->nbytes;
+    }
+    return bytes;
+}
+
+int main(int argc, char **argv) {
+    if (argc != 6) {
+        fprintf(stderr, "usage: dory_profile MODEL.gguf LOOPS CACHE CONTEXT TOKENS\n");
+        return 2;
+    }
+    int loops = atoi(argv[2]), context = atoi(argv[4]), tokens = atoi(argv[5]);
+    if (loops < 1 || loops > 4 || tokens < 1 || context < tokens + 1) return 2;
+    DoryModel *m = (DoryModel *)calloc(1, sizeof *m);
+    DoryState state = {0};
+    int rc = 1;
+    if (!m) return 1;
+    double start = profile_now();
+    if (dory_model_load(m, argv[1], loops, argv[3]) ||
+            dory_cuda_enable(m, 0) || dory_state_init(&state, m, context, 8)) goto done;
+    double load_seconds = profile_now() - start;
+    start = profile_now();
+    if (dory_forward(&state, 1)) goto done;
+    double cold_forward_seconds = profile_now() - start;
+    size_t tensor_count = 0, tensor_bytes = 0;
+    coli_cuda_stats(0, &tensor_count, &tensor_bytes);
+    profile = (MatvecProfile){0};
+    double min_s = 1e30, max_s = 0, total_s = 0;
+    for (int i = 0; i < tokens; i++) {
+        /* Teacher-forced synthetic fixture, exactly the same token sequence
+         * for every implementation: one warmup token then 42,59,76,... */
+        int token = (42 + 17 * i) % m->vocab;
+        start = profile_now();
+        if (dory_forward(&state, token)) goto done;
+        double elapsed = profile_now() - start;
+        total_s += elapsed;
+        if (elapsed < min_s) min_s = elapsed;
+        if (elapsed > max_s) max_s = elapsed;
+    }
+    printf("{\"loops\":%d,\"cache\":\"%s\",\"context\":%d,\"tokens\":%d,"
+           "\"warmup_tokens\":1,\"load_seconds\":%.9g,\"cold_forward_seconds\":%.9g,"
+           "\"forward_seconds\":%.9g,\"tokens_per_second\":%.9g,"
+           "\"mean_inter_token_ms\":%.9g,\"min_inter_token_ms\":%.9g,\"max_inter_token_ms\":%.9g,"
+           "\"matvec_seconds\":%.9g,\"non_matvec_seconds\":%.9g,\"matvec_calls\":%llu,"
+           "\"activation_h2d_bytes\":%llu,\"activation_d2h_bytes\":%llu,"
+           "\"logical_matrix_bytes_per_token\":%llu,\"gpu_tensor_count\":%zu,"
+           "\"gpu_tensor_bytes\":%zu,\"host_kv_bytes\":%zu,\"output_projection_calls\":%d,"
+           "\"final_logit0\":%.9g}\n",
+           m->loops, argv[3], context, tokens, load_seconds, cold_forward_seconds,
+           total_s, tokens / total_s, total_s * 1000 / tokens, min_s * 1000, max_s * 1000,
+           profile.seconds, total_s - profile.seconds, (unsigned long long)profile.calls,
+           (unsigned long long)profile.upload_bytes, (unsigned long long)profile.download_bytes,
+           (unsigned long long)forward_matrix_bytes(m), tensor_count, tensor_bytes,
+           dory_state_kv_bytes(&state), tokens, state.logits[0]);
+    rc = 0;
+done:
+    if (rc) fprintf(stderr, "dory_profile: %s\n", m->err);
+    dory_state_free(&state);
+    dory_model_free(m);
+    free(m);
+    return rc;
+}
