@@ -34,6 +34,34 @@ int main(void) {
     assert(!dory_ref_upload_weight(m,&w,scratch,&p) && uploads==1 && p.uploaded_linear_bytes==32);
     assert(!memcmp(source,scratch,sizeof source));
     assert(dory_ref_upload_weight(m,&w,scratch,&p) && uploads==1);
+    /* Native-F32 precision admission does not depend on a particular GPU's
+     * current GEMM dispatch threshold; serial/last-loop schedules stay valid. */
+    m->layers=1;m->layer[0].q.t=&tensor;
+#ifdef _WIN32
+    assert(!_putenv("COLI_CUDA_F32T=1"));
+#else
+    assert(!setenv("COLI_CUDA_F32T","1",1));
+#endif
+    assert(!dory_device_precision_guard(m,1));
+    assert(dory_device_precision_guard(m,8));
+    assert(dory_device_precision_guard(m,16));
+    m->last_loop=1;assert(!dory_device_precision_guard(m,64));m->last_loop=0;
+#ifdef _WIN32
+    assert(!_putenv("COLI_CUDA_F32T=0"));
+#else
+    assert(!setenv("COLI_CUDA_F32T","0",1));
+#endif
+    assert(!dory_device_precision_guard(m,64));
+#ifdef _WIN32
+    assert(!_putenv("COLI_CUDA_F32T="));
+#else
+    assert(!unsetenv("COLI_CUDA_F32T"));
+#endif
+    assert(dory_device_precision_guard(m,16));
+    tensor.type=GQ_Q6_K;
+    assert(!dory_device_precision_guard(m,64));
+    tensor.type=GQ_F32;m->layer[0].q.t=NULL;m->output.t=&tensor;
+    assert(!dory_device_precision_guard(m,64));
     free(m);puts("PASS incremental admission boundaries/query failure/no premature upload/fresh slots; no GPU allocations");
     return 0;
 }

@@ -1,0 +1,216 @@
+{
+  "passed": true,
+  "strict_host_builds_passed": 3,
+  "cases": [
+    {
+      "name": "reject-None",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "name": "reject-1",
+      "passed": true,
+      "exit_code": 1
+    },
+    {
+      "name": "strict-tiny",
+      "passed": true
+    },
+    {
+      "name": "serial-exemption",
+      "passed": true
+    },
+    {
+      "name": "last-loop-exemption",
+      "passed": true
+    },
+    {
+      "name": "packed-unaffected",
+      "passed": true
+    },
+    {
+      "name": "numerical-8",
+      "passed": true,
+      "numerical_cases": 8
+    },
+    {
+      "name": "numerical-16",
+      "passed": true,
+      "numerical_cases": 8
+    }
+  ],
+  "source_sha256": {
+    "c/dory_cuda_resident.h": "c4b08a551a70b6cd345e2130525306311ecc49cddec14ae5c0adfabe6a2b3c48",
+    "c/tests/dory_f32_guard_harness.c": "add6ea35f6ffff714afb499ce4dcf41c790a426ab1e4813a9d97bfdbd3562569"
+  },
+  "backend_sha256": "7122c07e27ec2b1a20774cb72a029a2ff6ab4c27092adbe4c156b8b297ab1882",
+  "limits": "Conservative native-F32 batched precision startup contract; no CPU fallback/automatic row reduction. Serial and last_loop schedules are exempt; final output/embedding alone do not require batched strict mode. Existing packed checkpoint unaffected. No new throughput claim.",
+  "numerical_cases_passed": 16,
+  "activity": {
+    "passed": true,
+    "roi_ms": 6.3491,
+    "kernel_count": 228,
+    "kernel_active_union_ms": 0.615712,
+    "kernel_duration_sum_ms": 0.615712,
+    "kernel_active_fraction_of_roi": 0.0969762643524279,
+    "roi_without_traced_kernel_ms": 5.733388,
+    "runtime_api_count": 861,
+    "runtime_api_union_ms": 6.1223,
+    "runtime_launch_count": 228,
+    "runtime_launch_union_ms": 4.1425,
+    "runtime_launch_median_us": 5.95,
+    "driver_api_count": 60,
+    "driver_api_union_ms": 0.0113,
+    "memcpy_bytes": 128,
+    "memcpy_active_union_ms": 0.001024,
+    "kernel_groups": {
+      "attention": {
+        "count": 84,
+        "active_sum_ms": 0.349632,
+        "percent_kernel_duration_sum": 56.784990385115115
+      },
+      "copy": {
+        "count": 2,
+        "active_sum_ms": 0.00192,
+        "percent_kernel_duration_sum": 0.3118341042565355
+      },
+      "embedding": {
+        "count": 14,
+        "active_sum_ms": 0.015743,
+        "percent_kernel_duration_sum": 2.556877241307624
+      },
+      "matrix": {
+        "count": 49,
+        "active_sum_ms": 0.11747,
+        "percent_kernel_duration_sum": 19.0787251182371
+      },
+      "normalization": {
+        "count": 32,
+        "active_sum_ms": 0.055424,
+        "percent_kernel_duration_sum": 9.001611142871992
+      },
+      "pointwise": {
+        "count": 23,
+        "active_sum_ms": 0.021953,
+        "percent_kernel_duration_sum": 3.5654656722623566
+      },
+      "residual": {
+        "count": 12,
+        "active_sum_ms": 0.042305,
+        "percent_kernel_duration_sum": 6.870907177381633
+      },
+      "rope": {
+        "count": 12,
+        "active_sum_ms": 0.011265,
+        "percent_kernel_duration_sum": 1.829589158567642
+      }
+    },
+    "top_kernels": [
+      {
+        "name": "_Z27dory_attention_fused_kernelPKfS0_S0_PfS1_S1_S1_15CcDoryAttentionii",
+        "count": 84,
+        "active_sum_ms": 0.349632,
+        "median_us": 3.776,
+        "max_registers_per_thread": 40,
+        "max_dynamic_shared_bytes": 92,
+        "max_local_bytes_per_thread": 0
+      },
+      {
+        "name": "_Z10f32_gemm_kILi16EEvPfPKfS2_iii",
+        "count": 24,
+        "active_sum_ms": 0.062368,
+        "median_us": 2.592,
+        "max_registers_per_thread": 63,
+        "max_dynamic_shared_bytes": 0,
+        "max_local_bytes_per_thread": 0
+      },
+      {
+        "name": "_Z21dory_cuda_norm_kernelILi1EEvPKfPfiiif",
+        "count": 32,
+        "active_sum_ms": 0.055424,
+        "median_us": 1.728,
+        "max_registers_per_thread": 27,
+        "max_dynamic_shared_bytes": 0,
+        "max_local_bytes_per_thread": 0
+      },
+      {
+        "name": "_Z9f32_few_kPfPKfS1_ii",
+        "count": 24,
+        "active_sum_ms": 0.053758,
+        "median_us": 2.24,
+        "max_registers_per_thread": 40,
+        "max_dynamic_shared_bytes": 0,
+        "max_local_bytes_per_thread": 0
+      },
+      {
+        "name": "_Z25dory_cuda_residual_kernelILi1EEvPKfS1_S1_Pfiif",
+        "count": 12,
+        "active_sum_ms": 0.042305,
+        "median_us": 3.52,
+        "max_registers_per_thread": 38,
+        "max_dynamic_shared_bytes": 0,
+        "max_local_bytes_per_thread": 0
+      },
+      {
+        "name": "_Z17dory_point_kernelPfPKfS1_S1_S1_11CcDoryPoint",
+        "count": 19,
+        "active_sum_ms": 0.018529,
+        "median_us": 0.928,
+        "max_registers_per_thread": 17,
+        "max_dynamic_shared_bytes": 0,
+        "max_local_bytes_per_thread": 0
+      },
+      {
+        "name": "_Z16dory_embedding_kPKjS0_Pfii",
+        "count": 14,
+        "active_sum_ms": 0.015743,
+        "median_us": 1.088,
+        "max_registers_per_thread": 40,
+        "max_dynamic_shared_bytes": 0,
+        "max_local_bytes_per_thread": 0
+      },
+      {
+        "name": "_Z9cc_rope_kPfPKf6CcRope",
+        "count": 12,
+        "active_sum_ms": 0.011265,
+        "median_us": 0.928,
+        "max_registers_per_thread": 22,
+        "max_dynamic_shared_bytes": 0,
+        "max_local_bytes_per_thread": 0
+      },
+      {
+        "name": "_Z7cc_ew_kPfPKfS1_S1_S1_4CcEw",
+        "count": 4,
+        "active_sum_ms": 0.003424,
+        "median_us": 0.864,
+        "max_registers_per_thread": 30,
+        "max_dynamic_shared_bytes": 0,
+        "max_local_bytes_per_thread": 0
+      },
+      {
+        "name": "_Z9cc_copy_kPfPKfx",
+        "count": 2,
+        "active_sum_ms": 0.00192,
+        "median_us": 0.96,
+        "max_registers_per_thread": 40,
+        "max_dynamic_shared_bytes": 0,
+        "max_local_bytes_per_thread": 0
+      },
+      {
+        "name": "_Z12quant_matmulPfPKfPKvS1_iiiiyii",
+        "count": 1,
+        "active_sum_ms": 0.001344,
+        "median_us": 1.344,
+        "max_registers_per_thread": 48,
+        "max_dynamic_shared_bytes": 0,
+        "max_local_bytes_per_thread": 0
+      }
+    ],
+    "dropped_records": 0,
+    "collector_errors": 0,
+    "limitations": "Traced-process kernel execution intervals, not device-wide utilization or DRAM bandwidth. Runtime API time includes nested driver work/backpressure and tracer overhead; driver/runtime and CPU/GPU intervals overlap and must not be added. Non-kernel ROI includes transfers, host scheduling/waits and trace effects, not exclusively launch cost. Trace-free runs are required for throughput claims."
+  },
+  "private_trace_sha256": "2148aa6c7781a5d8b609adbaf183d7477e832bf0036e2f967af57eb75fdee5c0",
+  "strict_f32_gemm_observed": true,
+  "tf32_gemm_observed": false
+}

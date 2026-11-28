@@ -36,6 +36,22 @@ static int dory_device_weight(DoryModel *m, DoryWeight *w) {
     int fmt=w->t->type==GQ_F32 ? 0 : 100+w->t->type;
     return coli_cuda_tensor_upload(&w->gpu,w->raw,NULL,fmt,(int)w->t->ne[0],(int)w->t->ne[1],m->cuda_device) ? 0 : -1;
 }
+/* Precision is a startup contract, not a dependency on the backend's current
+ * small-row/tensor-core threshold. Last-loop execution is always serial;
+ * embedding reads and the final output projection are not batched GEMMs. */
+static int dory_device_precision_guard(DoryModel *m,int rows) {
+    if(rows<=1 || m->last_loop)return 0;
+    const char *strict=getenv("COLI_CUDA_F32T");
+    if(strict && !strcmp(strict,"0"))return 0;
+    for(int p=0;p<m->layers;p++) {
+        const DoryLayer *l=&m->layer[p];
+        const DoryWeight *w[]={&l->q,&l->k,&l->v,&l->gate,&l->out,&l->up,&l->down};
+        for(int j=0;j<7;j++)
+            if(w[j]->t && w[j]->t->type==GQ_F32)
+                return dory_fail(m,"batched native-F32 resident matrices require startup COLI_CUDA_F32T=0; no fallback");
+    }
+    return 0;
+}
 static int dory_device_init(DoryState *s) {
     DoryModel *m=s->model;
     if (m->virtual_layers > DORY_MAX_LAYERS*4 || (size_t)s->capacity*m->hd > INT_MAX ||
@@ -59,6 +75,7 @@ static int dory_device_init(DoryState *s) {
         if(g->batch_rows>s->capacity)g->batch_rows=s->capacity;
     }
     int rows=g->batch_rows;
+    if(dory_device_precision_guard(m,rows))return -1;
     if(g->timing && !cc_dory_timing_config(m->virtual_layers*(rows+24)+32))
         return dory_fail(m,"resident CUDA timing event pool unavailable");
     int q=m->nh*m->hd,k=m->nk*m->hd,wide=m->f>q?m->f:q;

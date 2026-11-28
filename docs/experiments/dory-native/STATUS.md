@@ -172,6 +172,35 @@ already enforces that flag; native-F32 Dory configurations need an explicit
 supported-precision check rather than silent reliance on a global default.
 This does not affect the validated packed checkpoint's linear formats.
 
+Allocation tooling/evidence is published and remotely verified at
+`249f60f1bac03c13cc581d718d57a5231d35d95c`.
+Audit: **4 new text blobs / 327,434 bytes / no findings**; `aadc967` preserved.
+
+### Native-F32 batched precision admission (qualified)
+
+The resident host now explicitly requires startup **`COLI_CUDA_F32T=0`** when
+a batched per-loop schedule contains native-F32 layer matrices. This is a
+conservative precision contract even for small batches, not dependence on a
+particular backend's current tensor-core threshold or device generation.
+Missing/enabled flags cause an explicit error before state buffers/weights
+are uploaded; there is no CPU fallback, row clamp or precision reduction.
+Serial schedules, always-serial `last_loop`, embedding reads and the final
+single-row output projection are exempt. Packed layer formats are unaffected.
+The flag must be set at process startup; runtime mutation of backend math
+environment variables is not a supported way to change cached math modes.
+
+CPU admission mocks cover missing/enabled/strict flags, serial/last-loop,
+packed and output-only exceptions. Focused regression passes **32 tests /
+40 subtests**. Three strict host builds pass. Both missing/enabled TF32
+negative controls reject explicitly; strict F32, serial, last-loop and the
+packed checkpoint positive controls pass. **16 tiny serial-versus-prefill
+numerical cases** at batches 8/16 pass across depths 1–4/both caches, including
+reset, existing-prefix and subsequent decode. Actual GPU traces show
+ordinary `f32_gemm_k`, no `f32t_` kernel, and no dropped/error records.
+`native-f32-precision-policy.json`. No new throughput claim is made.
+The previous native-F32 allocation controls retain their pre-guard source
+identity; new batched native-F32 callers must supply the strict startup flag.
+
 ### Precision-matched GPU linear reference: numerical pass, memory limitation
 
 Initial implementation/evidence is published and remotely verified at
