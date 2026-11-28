@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "experiment_id": "EXP-INSTALLED-UPDATE-001",
+  "source_revision": "f84e14b1631d27cf5c9b20cd0fb7cdcf2fc97bbb",
+  "native_source_revision": "1af3c5d520790325569f32a3d5819bd95fb7194b",
+  "replacement_files": [
+    "c/coli",
+    "c/openai_server.py",
+    "ui/models.py",
+    "c/ui/models.py"
+  ],
+  "new_runtime_files": [
+    {
+      "path": "c/dory-optimized/coli_cuda.dll",
+      "sha256": "1233173adb8c987526e8358b19b8b29b30f29c50bd54548b86ddabc40252f33c"
+    },
+    {
+      "path": "c/dory-optimized/cudart64_13.dll",
+      "sha256": "47c6fc219d98fb4bd4e569ce56fb08795e28d89ec0ce1b44753ca0c072a6345c"
+    },
+    {
+      "path": "c/dory-optimized/dory.exe",
+      "sha256": "2ead317112ab5bcfe0e02419536e282bd5afb136267f0fd9e08bcfb8caaafe74"
+    },
+    {
+      "path": "c/dory-optimized/profile.json",
+      "sha256": "fb8e5c272c624771f0202939495cfce15c784914d31932b5d0f451748c110963"
+    }
+  ],
+  "root_reference_engine_and_shared_backend_unchanged": true,
+  "weights_copied": false,
+  "installed_inference_verified": true,
+  "rollback": "Private hash-guarded backup and rollback script",
+  "ui_repair": {
+    "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
+    "focused_tests_passed": 53,
+    "full_regression": "passed",
+    "tests_passed": 3104,
+    "subtests_passed": 4057,
+    "qualification": "Qualified experimental installation; no global kernel-default promotion"
+  },
+  "protected_state_hashes_unchanged_at_deployment": 61,
+  "rollback_dry_run_passed": true,
+  "original_shared_cuda_backend_replaced": false
+}

@@ -4,6 +4,29 @@ Updated: 2026-11-28. Development branch: `feature/dory-native`.
 Fork: https://github.com/g-damilano/colibri
 Upstream: https://github.com/JustVugg/colibri (PR target: `dev`).
 
+## User-authorized installed advancement update
+
+The existing experimental desktop now uses a dedicated `c/dory-optimized`
+runtime for Dory, with the retained qualified flags enabled model-locally.
+Original Dory/CPU reference engines, shared other-model CUDA backend,
+authentication, setup, registrations and weights are preserved. No global
+matrix-selector promotion or unqualified QNS/grouped implementation is shipped.
+
+Actual installed desktop checks pass GPU/CPU reloads, SSE identity,
+cancellation/recovery, existing Qwen compatibility and full four-loop Dory
+CUDA inference. Actual process executable, loaded DLL hash and retained
+profile environment are verified; the final active profile is loops4/GPU
+on the same existing API/UI ports. A native `--no-ui` model-switch failure is
+preserved, reproduced with three failing controls, minimally repaired and
+reverified. Fresh repaired G5 at`6e39487b` passes**3104 tests/4057 subtests**,
+806 skips/478 warnings in402.13s, tracked sources unchanged.
+
+Installed source readback and the original GGUF SHA match; rollback dry-run
+passes with four source/four runtime files, no weights or user configuration
+removed. See `INSTALLED-INTEGRATION.md` and`installed-advancements-*` receipts.
+This completes the requested local update, not architecture-general performance
+convergence or a general autonomous-agent qualification.
+
 ## Latest verified increment
 
 Remote `aa77b3557c1c7b5f3b4b23efa8c5bc09d998db05` equality is explicitly

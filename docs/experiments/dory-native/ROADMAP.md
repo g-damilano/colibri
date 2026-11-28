@@ -2,6 +2,15 @@
 
 ## Governing scope
 
+**Subsequent authorized deployment:** the user requested application of retained
+advances to the existing experimental install. `installed-advancements-*`
+receipts record the dedicated Dory runtime, original-file preservation,
+native desktop failure/repair and successful installed/regression checks.
+This is a later event than the recovered baseline below; it is not a transfer
+campaign, a global kernel-default promotion or a convergence claim.
+`RECOVERY_UPDATES.json` adds content-hashed post-snapshot receipts without
+rewriting the frozen historical inventory or granting assurance-round credit.
+
 This is a recovery and decision map, **not a new qualification or convergence
 claim**. `RECOVERY_INDEX.json` separates a content-hashed chronological artifact
 inventory from causal experiment families. Its coverage receipts define the

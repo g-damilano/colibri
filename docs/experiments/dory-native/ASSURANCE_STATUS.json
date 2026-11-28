@@ -11,6 +11,15 @@
   "workload_manifest": "WORKLOAD_MANIFEST.json (parent-owned)",
   "experiment_ids": ["EXP-PACKED-DEFAULT-001", "EXP-QNS-001", "EXP-INSTALLED-UPDATE-001"],
   "overall_result": "UNKNOWN",
+  "operational_installation": {
+    "decision": "PASS_SCOPE_BOUND",
+    "experiment_id": "EXP-INSTALLED-UPDATE-001",
+    "native_source": "1af3c5d520790325569f32a3d5819bd95fb7194b",
+    "ui_repair_source": "6e39487b9ff9c7c5b811b4298b944c81955da520",
+    "evidence": ["installed-advancements-verification.json", "installed-advancements-repaired-g5-regression.json"],
+    "not_a_general_assurance_or_convergence_claim": true,
+    "clean_round_credits": 0
+  },
   "all_engine_gates_mapped": false,
   "all_gate_pass_fail_supported": false,
   "canonical_external_grammar": {"status": "UNKNOWN", "binding": null},

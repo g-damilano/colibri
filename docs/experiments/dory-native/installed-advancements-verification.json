@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "experiment_id": "EXP-INSTALLED-UPDATE-001",
+  "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
+  "gateway_source_revision": "f84e14b1631d27cf5c9b20cd0fb7cdcf2fc97bbb",
+  "ui_bootstrap_readiness_waited": true,
+  "checks": [
+    "desktop_discovery",
+    "desktop_switch",
+    "cuda_inference",
+    "streaming",
+    "cancellation_and_recovery",
+    "desktop_switch",
+    "cpu_reload_inference",
+    "desktop_switch",
+    "existing_qwen_inference",
+    "desktop_switch",
+    "four_loop_reload_inference",
+    "desktop_switch",
+    "cuda_final_reload"
+  ],
+  "current_model": "dory-4b-q5_k_m-loops4",
+  "current_tier": "gpu",
+  "actual_optimized_executable_verified": true,
+  "actual_loaded_backend_verified": true,
+  "actual_retained_profile_environment_verified": true,
+  "original_reference_and_other_model_backend_unchanged": true,
+  "configuration_authentication_registration_preserved": true,
+  "runtime_updated_noncritical_state_files": [
+    "machine.json",
+    "serve.log.prev"
+  ],
+  "four_loop_response_sha256": "a1a4068de1b2460ac91099611f3d76167d924d1d6a1c7e76d1d5fb0f4ae0e51f",
+  "same_existing_api_port": 8001,
+  "same_existing_desktop_ui_port": 18790,
+  "credentials_or_generated_text_published": false,
+  "existing_qwen_check_scope": "Compatibility regression only, not a transfer campaign or optimization measurement",
+  "limitations": "Installed functional verification; no new timed throughput claim or general agent-capability expansion",
+  "installed_source_sha256": {
+    "c/coli": "f6befa17f74b7058e8ecd5863a48981f6bd162ebbc75e8c592ba772527023119",
+    "c/openai_server.py": "dd4a18c85128f772151bb22d47c3cd1c9bad1ca0c68d0ac8fcaea682b3fc693a",
+    "ui/models.py": "0d9a36d4ae0b0fd0b56edb2cc5e9f934e867d116b110fb16dc6bceef52930a88",
+    "c/ui/models.py": "0d9a36d4ae0b0fd0b56edb2cc5e9f934e867d116b110fb16dc6bceef52930a88"
+  },
+  "original_gguf_sha256": "96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0",
+  "original_weights_preserved": true
+}

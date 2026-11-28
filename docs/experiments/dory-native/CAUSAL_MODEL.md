@@ -256,6 +256,16 @@ changes. Residual packed-layer traffic and host/kernel boundaries remain open.
 
 ## Admission and cancellation rules
 
+**Installed lifecycle update:** native-desktop launch is a distinct workload
+block from temporary API harnesses. It exposed `web --no-ui` being replayed as
+invalid `serve --no-ui`. Stop installed-switch qualification on that hard
+failure; retain unaffected native numerical proof. Three negative controls
+reproduce the earliest cause; remove the UI-only flag, rerun focused UI tests,
+fresh full regression and actual desktop GPU/CPU/SSE/cancellation/reload checks.
+All now pass. This is lifecycle repair, not an inference throughput gain.
+The user-authorized installed profile enables already-retained explicit flags,
+not unqualified candidates. Its live GPU ownership defers private timing work.
+
 Every completion updates this table, rankings and queue **before** another
 batch is selected. The four-cell design is conditional, not a standing grid.
 Response surfaces require a stable dispatcher regime; Bayesian optimization

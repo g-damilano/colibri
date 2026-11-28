@@ -4,10 +4,16 @@
   "baseline_id": "B-DORY-1AF",
   "source_revision": "1af3c5d520790325569f32a3d5819bd95fb7194b",
   "current_publication_revision": "ab96adbff95aadfbdae20989ae599dfa5038c948",
-  "source_relation": "Published revisions after 1af3c5d5 through ab96adbf changed evidence/documentation only; experimental production deltas remain isolated.",
+  "source_relation": "The frozen native source remains 1af3c5d5. Later f84e14b1 adds isolated-runtime launcher/profile routing; 6e39487b repairs native-desktop UI command conversion. The native numerical kernels are unchanged.",
+  "qualified_installed_components": {
+    "native": "1af3c5d520790325569f32a3d5819bd95fb7194b",
+    "launcher_gateway": "f84e14b1631d27cf5c9b20cd0fb7cdcf2fc97bbb",
+    "ui_repair": "6e39487b9ff9c7c5b811b4298b944c81955da520",
+    "evidence": "installed-advancements-verification.json"
+  },
   "owner": "parent",
   "incumbent": {
-    "installed_runtime": "Colibri v2.2.0 remains untouched",
+    "installed_runtime": "Colibri v2.2.0 has the explicitly authorized, rollback-protected Dory overlay. Original reference engines/shared backend and user configuration remain preserved.",
     "historical_reference": "aadc967 remains an ancestor; its evidence is preserved",
     "model_sha256": "96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0",
     "model": "Original NVIDIA Dory Q5_K_M GGUF; no copied or modified weights"
@@ -50,7 +56,7 @@
       "runtime": "Existing qualified 1af3c5d5 native server/backend with explicit retained flags, not the unpromoted selector-default or QNS candidates.",
       "strategy": "Dedicated c/dory-optimized runtime; model-local opt-in profile; keep root Dory reference and other-model CUDA DLL unchanged.",
       "preservation": "Backup changed launcher/gateway files; preserve setup/authentication/history/registrations and original weights; verify rollback and installed inference.",
-      "status": "Focused routing/gateway tests pass; full regression and installation verification pending."
+      "status": "Installed and verified. Repaired full regression passes 3104 tests/4057 subtests; actual desktop GPU/CPU/SSE/cancellation/reload checks pass; original GGUF and source readback match."
     },
     {
       "id": "EXP-PACKED-DEFAULT-001",

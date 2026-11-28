@@ -1,5 +1,53 @@
 # In-place desktop integration (experimental)
 
+## Current qualified advancement overlay — 2026-11-28
+
+At the user's explicit request, the existing installation now selects
+`c/dory-optimized/dory.exe` for Dory. Its private adjacent CUDA/runtime DLLs
+do **not** replace the shared backend used by other models. The original
+root `dory.exe` and shared CUDA DLL remain unchanged.
+
+The `qualified-v1` model-local profile enables the retained resident execution,
+batch-8 causal prefill, bounded attention/KV, prefix reuse, original-weight
+arena, packed prefill/serial decoding and exact radix sampler. Explicit
+operator overrides still win. Depth, context, cache mode, authentication,
+registrations and API capabilities are not changed by this profile. The old
+startup banner is not a dispatch oracle; actual child settings and loaded
+backend identity were checked.
+
+Actual native desktop/API tests pass GPU/CPU reloads, streaming equivalence,
+disconnect cancellation/recovery, unchanged Qwen compatibility and four-loop
+Dory inference. The final selected model is **four-loop Dory on CUDA**.
+The same API port8001, desktop UI port18790 and existing shortcut are used.
+No additional permanent server was installed.
+
+The native desktop's `--no-ui` option exposed a model-switch conversion bug.
+Three adversarial controls reproduced it; the minimal UI repair strips only
+UI-only arguments and preserves model/context/GPU/port/authentication options.
+Fresh repaired regression passes **3104 tests/4057 subtests**,806 skips/
+478 warnings. Source revision`6e39487b`; native artifacts remain the qualified
+`1af3c5d5` build. Rejected grouping, unqualified Q-norm/scale and unpromoted
+global selector defaults are **not** deployed.
+
+Receipts: `installed-advancements-{deployment,verification,
+repaired-g5-regression,first-attempt,ui-repair-tests}.json`.
+The original GGUF hash is reverified as
+`96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0`.
+All61 protected hashes matched at installation; normal subsequent machine
+metadata/log rotation is reported separately, not mistaken for a configuration
+or model change.
+
+Rollback is in the private backup folder
+`dory-advancements-20261128T125222Z` under Local Colibri's `backups`.
+Close Colibri, then run that folder's `rollback-dory-advancements.py` first
+without arguments (verified dry-run), and with `--apply` only to revert.
+It restores four source files and removes only four recorded runtime files;
+changed or additional user files cause refusal. Model weights/configuration
+are never removed. The initial-integration rollback below is historical;
+use this newer checkpoint for the advancement overlay.
+
+## Initial integration record
+
 The development runtime can be overlaid on the existing Colibri installation;
 it does not require another installation or a permanent inference server.
 The desktop's normal model switch restarts its existing API on the same port.
@@ -18,17 +66,18 @@ then confirm the restart and open Chat.
 | 4 (checkpoint default, slower) | `dory-4b-q5_k_m-loops4` |
 
 All profiles link the same unmodified official NVIDIA GGUF. Their registration
-metadata—not the weights—stores the depth. CUDA offloads matrices; attention,
-normalization and FP32 KV remain on the CPU. The CUDA-capable engine also has a
-CPU path; an independently built CPU-only executable is retained alongside it.
+metadata—not the weights—stores the depth. The initial engine offloaded only
+matrices; the current qualified profile above keeps execution and FP32 KV on
+the GPU. The CUDA-capable engine retains a CPU path, and an independently built
+CPU-only reference executable remains alongside the original engine.
 The existing GPU/CPU switch interface selects the path; the test runner also
 exercises the normal `/models/use` route with `tier: "gpu"` / `"ram"`.
 
 Desktop switches to Dory start with **2048 context tokens** and `per_loop`
 cache. Thinking is **off by default for Dory only**, with a separate opt-in
 under **Add → Reasoning** / Settings. Other models retain their existing
-thinking preference. Keep prompts and outputs short initially. Serial
-token-at-a-time prefill and extra recurrent loops can be very slow.
+thinking preference. The current qualified profile batches per_loop prefill
+causally; last_loop remains serial and every selected recurrent loop is retained.
 
 The native engine also accepts `DORY_LOOPS=1..4`, `DORY_KV_CACHE=per_loop` or
 `last_loop`, and `CTX` up to the registered maximum of 32768. Those are
@@ -89,10 +138,10 @@ The Dory integration does not change OpenBot's existing provider registrations.
 - Selected integration regressions: 247 tests ran, 12 skipped on Windows, no
   failures; separate model-specific JavaScript preference test passed.
 - `installed-opencode-text.json`: actual installed API client result.
-- Earlier numerical/build gates remain recorded in `STATUS.md`; default
-  NVIDIA activation-quantized reference parity, fully GPU-resident execution,
-  Linux CUDA contribution gates and general autonomous-agent reliability are
-  **not** qualified.
+- Earlier numerical/build gates remain recorded in `STATUS.md`. Resident
+  execution is now qualified within its recorded scope; NVIDIA's default
+  activation-quantized arithmetic, Linux/upstream gates and general autonomous
+  agent reliability are not thereby qualified.
 
 Windows desktop switching uses optional `psutil` from the already available
 Python runtime. This adds no dependency to the default CPU executable.

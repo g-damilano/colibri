@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "experiment_id": "EXP-QNS-001",
+  "build_exit_code": 0,
+  "seconds": 194.128456800001,
+  "tasks": [
+    {
+      "name": "abi-build",
+      "exit_code": 0,
+      "private_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "abi-current",
+      "exit_code": 0,
+      "private_stdout_sha256": "fe647e53591b9101eb587c5722716a1147b668932b0153d4b3d37caa6d4d0153",
+      "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "abi-null",
+      "exit_code": 0,
+      "private_stdout_sha256": "a9628a1a351dda13763023a8248e360311c99f05116e3c06599ff96052815e89",
+      "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "profiler-build",
+      "exit_code": 0,
+      "private_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "prefill-build",
+      "exit_code": 0,
+      "private_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "Isolated Q norm-scale integration build/CPU ABI only; GPU qualification is separately queued; main and installed production unchanged.",
+  "artifact_sha256": {
+    "coli_cuda.dll": "de139b721589aac3afb3519281abdad652a150597aeb79887fec4f549bb172dd",
+    "cudart64_13.dll": "47c6fc219d98fb4bd4e569ce56fb08795e28d89ec0ce1b44753ca0c072a6345c",
+    "dory_prefill_harness.exe": "ebd25e0c92f0d6dab449c97bb6c966719b2b2b0f9581889561da9a23029673d1",
+    "dory_profile.exe": "f350ecd074544a4760ac1d827f72f8db82f4e3ff11f54e41b98e611baf82dbd7",
+    "qns_abi.exe": "10de5473fdaf1749ce025d15c01643f8a48a111656277b17a8d4fe316dccb9ea",
+    "test_dory_q_norm_scale_chain.exe": "e612d6c24c1aa35a2d8f14bfce85e7f78c451d5441e2024d1499338121514aff"
+  },
+  "source_sha256": {
+    "c/cuda_chain.cu": "a086de7126afad6f93f7eeac09634d39808232d27fa60e271229aa1c67b374ea",
+    "c/cuda_chain.h": "a5c5abd486e84face9f2724fd785b794d5bae42bda03c9acb1adc8fb8bdddd7b",
+    "c/dory_cuda_resident.h": "2b447b532dd81d202e157544f6a499a40e0afeae8fdd4668b6e1b74bd475b96e",
+    "c/dory_cuda_q_norm_scale.cuh": "e0927e60b7b2d446301acfe2213cd2eb18f42d68953bfb6d11214fff15a736cb"
+  }
+}

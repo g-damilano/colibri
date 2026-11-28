@@ -115,6 +115,8 @@ recurrent-source and feasibility findings may change the order.
 | Serial packed-word extension | Bitwise G1; G2 +26.49% short/+19.12% long; eight NVIDIA cases; held-out depth2/both caches~+39%; native factorial, combined G4 and frozen G5 pass | Retain default-off; actual-default promotion separate; reprofiled matrix share~75% short decode |
 | Grouped projections | Strict build/CPU ABI/12-case GPU parity pass,40 registers/zero frame; G2 short−6.64%/long−5.38%, all four paired contrasts negative despite384 fewer ops/token | Reject current implementation at G2; cancel matched-format attribution, packed integration and G3–G5; no generic claim that grouping never helps |
 | Serial packed counters / residual head | Eight aligned launches: instruction ratios0.311–0.370, replay time-sum ratio0.524, registers64→48/46; BF16 head94.18% DRAM/8.23% SM,~4% short decode time | Work-elimination mechanism supported; deprioritize arithmetic-only head tuning. Packed-layer geometry/traffic and fixed norm/point boundaries remain open |
+| User-authorized experimental deployment | Dedicated Dory runtime enables retained flags; actual executable/DLL/environment verified; GPU/CPU/SSE/cancellation/Qwen compatibility and loops4 pass; repaired G5 3104 tests/4057 subtests | Applied to existing desktop with original engines/shared DLL/configuration preserved and rollback checked. No QNS/grouped/global-default candidate deployed; no new throughput claim |
+| Native desktop switch repair | Installed test exposes web --no-ui becoming invalid serve --no-ui; three adverse controls fail before repair, pass after | Minimal UI-only option filtering; fresh full regression and installed rerun pass. Lifecycle fix, not kernel speedup or assurance streak credit |
 
 ## Reference map
 

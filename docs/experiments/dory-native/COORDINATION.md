@@ -47,6 +47,16 @@ sampling benchmarks also wait for the timed GPU queue to avoid host interference
 
 ## Shared GPU queue
 
+**Current ownership:** the user-authorized installed experimental desktop is
+active with four-loop Dory on CUDA after successful installed verification.
+Do not overlap private GPU benchmarks with that user-facing runtime.
+QNS actual-DLL/full-model G1 and further default-selector qualification remain
+queued, not deployed. Pause/restart the normal API only with an idle/ownership
+check and preservation of the user's work. CPU source research remains separate.
+The QNS integrated backend and refreshed host are already strictly built;
+CPU current/null/old-table ABI mocks pass (`q-norm-scale-integration-build.json`).
+Reuse those identified artifacts rather than rebuilding before actual-DLL G1.
+
 Only parent may dispatch GPU work. At most one benchmark/counter/server
 acceptance process family may occupy the GPU. Child proposals are queue
 requests, not authorization to execute. Source research and CPU-only analysis

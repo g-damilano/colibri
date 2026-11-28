@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "command": "python -m pytest tests -q",
+  "working_directory": "c",
+  "python_version": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+  "elapsed_seconds": 393.2664681999995,
+  "environment": {
+    "PYTHONUTF8": "1",
+    "CC": "supplied existing compiler; bin prepended to process-local PATH",
+    "cleared_in_child": [
+      "GQ_EXACT",
+      "DORY_CUDA_RESIDENT",
+      "DORY_ACTIVITY_DLL",
+      "DORY_ACTIVITY_OUT",
+      "COLI_CUDA_DORY_ATTN_FUSED",
+      "DORY_CUDA_WEIGHT_ARENA",
+      "COLI_CUDA_F32T",
+      "COLI_CUDA_BD_FLOAT_STATIC",
+      "COLI_CUDA_BD_FLOAT_SUMS",
+      "COLI_CUDA_BD_FLOAT_PACKED",
+      "COLI_CUDA_BD_FLOAT_PACKED_DECODE",
+      "DORY_CPU_SAMPLE_RADIX"
+    ]
+  },
+  "private_stdout_sha256": "c7895cab607719b318ba3ab9a9364df24e59e83949804857c87c8516ad0cc968",
+  "private_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runner_sha256": "72ba1388ceae7ec4f1ac4902aaa5f78b48358c4ac896f6a101f9eb8f1aa34b92",
+  "limitations": "Configured Windows Python regression; skips/warnings remain explicit. Native CUDA, independent logits, HTTP/cache and upstream/Linux gates are separate.",
+  "tests_passed": 3103,
+  "tests_skipped": 806,
+  "warnings": 476,
+  "subtests_passed": 4054,
+  "experiment_id": "EXP-INSTALLED-UPDATE-001",
+  "source_revision": "f84e14b1631d27cf5c9b20cd0fb7cdcf2fc97bbb",
+  "source_tree": "00494fc0f8e89516b9d6470b282fdc8bc4dfedc2",
+  "tracked_source_unchanged": true
+}

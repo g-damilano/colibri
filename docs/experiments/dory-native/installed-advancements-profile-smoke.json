@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "experiment_id": "EXP-INSTALLED-UPDATE-001",
+  "scope": "Pre-deployment qualified profile smoke only; not installed inference or timed throughput.",
+  "checks": [
+    "actual child has all retained profile settings and unchanged depth/context",
+    "actual loaded CUDA DLL has qualified identity"
+  ],
+  "source_revision": "f84e14b1631d27cf5c9b20cd0fb7cdcf2fc97bbb",
+  "backend_sha256": "1233173adb8c987526e8358b19b8b29b30f29c50bd54548b86ddabc40252f33c",
+  "turns": [
+    {
+      "case": "greedy",
+      "text_sha256": "a1a4068de1b2460ac91099611f3d76167d924d1d6a1c7e76d1d5fb0f4ae0e51f",
+      "completion_tokens": 4,
+      "prompt_tokens": 20
+    },
+    {
+      "case": "full_sort",
+      "text_sha256": "a1a4068de1b2460ac91099611f3d76167d924d1d6a1c7e76d1d5fb0f4ae0e51f",
+      "completion_tokens": 4,
+      "prompt_tokens": 20
+    }
+  ]
+}

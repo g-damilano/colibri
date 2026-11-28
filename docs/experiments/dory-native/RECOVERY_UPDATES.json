@@ -1,0 +1,214 @@
+{
+  "schema": "dory-recovery-incremental-journal/v1",
+  "frozen_recovery_index": "RECOVERY_INDEX.json",
+  "scope": "Receipts created after the ab96adbf recovery snapshot; original coverage inventory and chronology are not rewritten.",
+  "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
+  "evidence": [
+    {
+      "id": "EVD-8b566749568f",
+      "path": "docs/experiments/dory-native/installed-advancements-deployment.json",
+      "sha256": "bd2ceaa9c2b1dcfdedf0610951d7cd438e8a8d1842b06570306a8fb43b1944bd",
+      "bytes": 1601,
+      "procedural_passed": true,
+      "experiment_id": "EXP-INSTALLED-UPDATE-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "de99920a9a6d2ff2ed0179d0152878f35dc6551da4b8137e2794cf05b4d8db36"
+    },
+    {
+      "id": "EVD-22d7624f8154",
+      "path": "docs/experiments/dory-native/installed-advancements-first-attempt.json",
+      "sha256": "57887c80f79305b7289c4bc81e8fb8441cf9d03f1b2f3338dbabf24d894d8879",
+      "bytes": 814,
+      "procedural_passed": false,
+      "experiment_id": "EXP-INSTALLED-UPDATE-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "57887c80f79305b7289c4bc81e8fb8441cf9d03f1b2f3338dbabf24d894d8879"
+    },
+    {
+      "id": "EVD-1d51687ed9c7",
+      "path": "docs/experiments/dory-native/installed-advancements-focused-tests.json",
+      "sha256": "2ace138c76a492b94738e8dbaa49d3ceb660bf06ab0b093388062e892c004a35",
+      "bytes": 1327,
+      "procedural_passed": true,
+      "experiment_id": "EXP-INSTALLED-UPDATE-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "2ace138c76a492b94738e8dbaa49d3ceb660bf06ab0b093388062e892c004a35"
+    },
+    {
+      "id": "EVD-a809cd210625",
+      "path": "docs/experiments/dory-native/installed-advancements-g5-regression.json",
+      "sha256": "acbb9a776cbf50c057b3d004ba4798edf1275a819b9a8d9f363167ed9218fa16",
+      "bytes": 1581,
+      "procedural_passed": true,
+      "experiment_id": "EXP-INSTALLED-UPDATE-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "7b3cd3421d859b8fb69130aab182001c0d94ba121513e80011bdf62ec55afaae"
+    },
+    {
+      "id": "EVD-29ccf3761652",
+      "path": "docs/experiments/dory-native/installed-advancements-profile-smoke.json",
+      "sha256": "eb1789e7f7cba77dad9008e643efdf88be93adbffe9b67866c64997c054723f6",
+      "bytes": 887,
+      "procedural_passed": true,
+      "experiment_id": "EXP-INSTALLED-UPDATE-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "821ac5dbe5c04171d869be2131f913c23839200522d954b0d3f51305185c8802"
+    },
+    {
+      "id": "EVD-43bf31b9992f",
+      "path": "docs/experiments/dory-native/installed-advancements-repaired-g5-regression.json",
+      "sha256": "45887e9a5c244674422329156f549cd10b0952e31100dc9c3d21cc19ea5e1ef7",
+      "bytes": 1582,
+      "procedural_passed": true,
+      "experiment_id": "EXP-INSTALLED-UPDATE-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "07bff0d796c76536f7efc4a8b7b0806aeb4d8b2b4c396bcdaa7b7c097dfb732d"
+    },
+    {
+      "id": "EVD-dd428ce49fd3",
+      "path": "docs/experiments/dory-native/installed-advancements-ui-repair-tests.json",
+      "sha256": "70f7fae9797c94385d131d71a6cb9342cb31561f9020645bfe9562dfa2f4e21c",
+      "bytes": 1024,
+      "procedural_passed": true,
+      "experiment_id": "EXP-INSTALLED-UPDATE-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "70f7fae9797c94385d131d71a6cb9342cb31561f9020645bfe9562dfa2f4e21c"
+    },
+    {
+      "id": "EVD-847c6fc93cd3",
+      "path": "docs/experiments/dory-native/installed-advancements-verification.json",
+      "sha256": "82c26352929e907ad9b8fc8e0d713c240179faac89b01915f8f0af051dad299e",
+      "bytes": 2060,
+      "procedural_passed": true,
+      "experiment_id": "EXP-INSTALLED-UPDATE-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "96dd4cc13ab1b021d3753c94aca1d73b32bbced7efea076e579580e7dffeaa5e"
+    },
+    {
+      "id": "EVD-e586839eed4e",
+      "path": "docs/experiments/dory-native/packed-default-dispatch-controls.json",
+      "sha256": "b44a9ae6976ea0ada6dcd06ca276ebf93f805d8c9465f1ebb5849f5c71ed5041",
+      "bytes": 425,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PACKED-DEFAULT-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "114e670d1080500b811f320bb70da705069cce09044b9e3629cc2321b39173ee"
+    },
+    {
+      "id": "EVD-2aacb8bd76f4",
+      "path": "docs/experiments/dory-native/packed-default-g1-validation.json",
+      "sha256": "fc356d213f57c19b9d6de031043eb5fa5ae70ac157b640876fc9613a7eb0ad45",
+      "bytes": 12564,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PACKED-DEFAULT-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "0a46b0a179e7c5d91f9a11dd692c045f3430f70e179a39ce09a89ed86dbb7cd8"
+    },
+    {
+      "id": "EVD-b6357e58238c",
+      "path": "docs/experiments/dory-native/packed-default-g4-acceptance-api-last_loop.json",
+      "sha256": "654c57d43ad8235a571af861b814686edc711486a02c40b18820a8bee11fc753",
+      "bytes": 4112,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PACKED-DEFAULT-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "f3051835076cafc052ea769715e8a8a83cd3aa243c275731cc7420acebdee299"
+    },
+    {
+      "id": "EVD-02c892d73419",
+      "path": "docs/experiments/dory-native/packed-default-g4-acceptance-api-per_loop.json",
+      "sha256": "46975174c6cbc455723df7061269e5d954193511ed4ce76de251918f71f44ffb",
+      "bytes": 10472,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PACKED-DEFAULT-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "c6f7967774ad7cedd5e1fccc4ccb9c2ac0932986b0ad6353f7e09ad6ec82dc47"
+    },
+    {
+      "id": "EVD-d492916a935a",
+      "path": "docs/experiments/dory-native/packed-default-g4-acceptance-cupti.json",
+      "sha256": "c63b784b3a4ee68e8a1bbac6ed26cff3d9830c8989acea0ba3acc2d2fb38856f",
+      "bytes": 77717,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PACKED-DEFAULT-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "28a5ab818ed0c0405d4293e69fff1638d3843b12bdc35a489351a77374e19558"
+    },
+    {
+      "id": "EVD-3b1055854479",
+      "path": "docs/experiments/dory-native/packed-default-g4-acceptance-serve-last_loop.json",
+      "sha256": "5d685f8a87ffff7edf24398b3077e2ca4b2a2a90b1614d75d9bb86ec729414a6",
+      "bytes": 2353,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PACKED-DEFAULT-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "cb7e760718dc848b89f93a5c115f20f7a99779d99b196b4afab47f84663ca15e"
+    },
+    {
+      "id": "EVD-f1853c5cce05",
+      "path": "docs/experiments/dory-native/packed-default-g4-acceptance-serve-per_loop.json",
+      "sha256": "c2501885d46f9526a24a266b915dff985a928d694db732ec8776c3f76f682879",
+      "bytes": 2352,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PACKED-DEFAULT-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "8bcceef115b795936ff384d3ba2530e2b2f7fb0b951a0b4d030f2f9675f5f570"
+    },
+    {
+      "id": "EVD-07f8c50a567e",
+      "path": "docs/experiments/dory-native/packed-default-g4-acceptance.json",
+      "sha256": "128c61d8c74508568b481fd5507baf6514bded32721d347e959bdf5637fb2c1a",
+      "bytes": 3225,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PACKED-DEFAULT-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "ea82c4c17255c2e76ad5c0cdc77f7b3f13ca56424e7b2425acba61c1a5f5c0aa"
+    },
+    {
+      "id": "EVD-b3f39279dee8",
+      "path": "docs/experiments/dory-native/packed-default-reference-cupti.json",
+      "sha256": "2b500b7af1dfeaf41338f7e4828b7492c45587b970a8117dfb5abd6534ca0903",
+      "bytes": 27442,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PACKED-DEFAULT-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "66754d26a93b27475fe9220caf274ca0d992b4618e64b981586747d1dd47cb9b"
+    },
+    {
+      "id": "EVD-1e3ca543ceec",
+      "path": "docs/experiments/dory-native/q-norm-scale-integration-build.json",
+      "sha256": "1bd3848d3572984868b1d2acff788bfa0586b47f4e54139966b1df06a0641508",
+      "bytes": 2636,
+      "procedural_passed": true,
+      "experiment_id": "EXP-QNS-001",
+      "interpretation": "Scope-bound receipt only; do not infer performance acceptance, promotion, independent replication or convergence from passed=true.",
+      "lf_normalized_sha256": "7ad0b554905fd99d64b7296d1ca10ff0b4dda0ba7ccfc96379b9c5311e303c60"
+    }
+  ],
+  "experiment_updates": [
+    {
+      "id": "EXP-INSTALLED-UPDATE-001",
+      "baseline": "B-DORY-1AF",
+      "bottleneck": "User-facing installed stack still used the early runtime; native desktop launch had an uncovered switch-argument edge case.",
+      "hypothesis": "Model-local retained flags and a dedicated backend can deliver the already-qualified path without changing other models.",
+      "prediction": "Expect verified native mechanisms to activate; no new installed throughput range was preregistered.",
+      "design": "Native/source identity guards, configuration backup, selector/profile controls, fresh full regression, real GPU/CPU/SSE/cancel/reload compatibility checks.",
+      "observation": "Retained path activated; initial installed switching failed on --no-ui. Three adverse controls reproduced it. Minimal repair, full 3104-test/4057-subtest regression and installed rerun pass.",
+      "uncertainty": "No new timed installed throughput claim or broad agent/hardware qualification; 806 configured skips remain.",
+      "decision": "Apply qualified experimental overlay; keep original engines/shared DLL and hash-guarded rollback.",
+      "revised_mechanism": "Temporary API harness success did not cover native desktop web --no-ui bootstrap conversion. Model-local environment and dedicated DLLs avoid cross-model flag/backend changes.",
+      "next_action": "Preserve the live user runtime. Resume independent CPU research; defer private GPU timing until a safe idle/ownership handoff. QNS and global defaults remain unpromoted.",
+      "requirements": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R9"
+      ]
+    }
+  ],
+  "closure": "BOUNDED; installation task verified, broader convergence and assurance closure not claimed.",
+  "streak_credit": 0,
+  "hash_domains": "sha256 identifies on-disk Windows snapshot bytes; lf_normalized_sha256 supports line-ending-independent text readback. Neither substitutes for compiled-binary identity."
+}
