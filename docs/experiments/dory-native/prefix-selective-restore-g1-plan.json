@@ -1,0 +1,88 @@
+{
+  "experiment_id": "EXP-PREFIX-SELECTIVE-RESTORE-G1-PLAN-001",
+  "baseline_revision": "e6775d3d95b0cf43098766c5df62ca4c78123430",
+  "execution_enabled": false,
+  "G1_selected": false,
+  "candidate_timing_allowed": false,
+  "scope": "Prepared isolated correctness-only plan;not authorization or a native test receipt",
+  "native_variant": {
+    "COLI_CUDA_PDL": "0",
+    "graphs": "off",
+    "owner": "exclusive",
+    "stream": "same nonblocking compute stream for writes/save/restore/consumers",
+    "effective_mode_evidence": "Fresh process pins env before static selector initialization;host launch receipt required;reject unexpected extended PDL launches",
+    "PDL1": "excluded;no inference of safe visibility from missing explicit predecessor trigger",
+    "reference": "unchanged full restore,not a weakened oracle",
+    "candidate": "isolated selective-copy helper only if subsequently selected"
+  },
+  "artifact_gates": [
+    "Fresh artifact pair hashes,source diff and actual loaded module identities",
+    "Original weights/tokenizer/config/precision and context preserved in each paired block",
+    "No installed runtime,driver,power,clock or desktop changes",
+    "Same serial device lease/admission for both paths;no unowned processes interrupted",
+    "Readiness-only or allocation-only evidence is not initialized-memory eligibility",
+    "Fail before native start if harness,fault injection,cleanup or comparison qualification missing"
+  ],
+  "synthetic_blocks": {
+    "cache": ["per_loop", "last_loop"],
+    "copy_k": ["0", "1"],
+    "fused_attention": ["0", "1"],
+    "batch_rows": {"per_loop": [1, 8], "last_loop": [1]},
+    "lifecycle_cases_per_block": 6,
+    "geometry": "Seed full K/V with distinct raw FP32 words per head/slot/row;real head pitch and deliberate smaller ring geometry are synthetic only",
+    "logits": "Complete seeded host logits parity here is not full-model numerical parity"
+  },
+  "coverage": {
+    "batching": "1/8 per_loop,serial last_loop;all heads and aliased slots",
+    "repeated_restore": "pending save->write->restore->next write;clean repeated prepare;zero/one/two spans",
+    "resave": "extension hit->new valid checkpoint while earlier queue users exist;old/new snapshot pitch capture",
+    "resize": "growth forces existing checked finish;shadow buffers not released/reused early",
+    "cancellation": "before DATA after headless chunks,after DATA,exact/extension recovery",
+    "partial_enqueue_failure": "preflight rejection;hidden/K/V region/submit fail positions;never retry failed state",
+    "deferred_failure": "late stream/read failure latches device+invalidates prefix;quarantine even if host metadata published"
+  },
+  "synthetic_lifecycle_cases": [
+    "short_saved_prefix_no_overlap_and_hidden_restore",
+    "first_wrap_one_and_two_span_layout",
+    "fullturn_and_multipleturn_restore_all",
+    "pending_repeated_restore_and_cancel_at_chunk_boundary",
+    "extension_resave_and_resize_with_pending_shadow_readers",
+    "preflight_partial_submit_and_late_faults"
+  ],
+  "max_synthetic_cases": 72,
+  "max_fault_positions_per_fault_case": 8,
+  "max_private_process_starts": 4,
+  "max_campaign_seconds": 600,
+  "actual_model_cases": [
+    "per_loop_batch8_short_exact_repeat",
+    "per_loop_batch8_near_ring_boundary",
+    "per_loop_batch8_extension_resave_resize",
+    "per_loop_batch8_cancel_headless_then_recover",
+    "last_loop_serial_short_exact_repeat",
+    "last_loop_serial_near_ring_boundary",
+    "last_loop_serial_extension_resave_resize",
+    "last_loop_serial_cancel_then_recover"
+  ],
+  "max_actual_model_cases": 8,
+  "actual_model_context": 2048,
+  "max_actual_model_forward_tokens": 16384,
+  "actual_model_bound_semantics": "Count total reference+candidate token-rows,including prefill,extensions,recovery and failed partial work;stop at cap,no case expansion/retry",
+  "multiple_turn_semantics": "Synthetic native geometry only;do not shrink real model window or enlarge actual-model context to manufacture this case",
+  "compare": {
+    "complete_buffers_bitwise": true,
+    "buffers": ["all_live_K", "all_live_V", "all_saved_K", "all_saved_V", "device_hidden", "host_hidden", "complete_logits"],
+    "metadata": ["position", "logits_position", "prefix_key", "prefix_valid", "prefix_dirty", "rows", "allocated_bytes", "tokens", "failed_latches"],
+    "moments": ["after_successful_completion_at_checkpoint", "after_restore_completion", "after_next_forward_completion", "after_resave", "after_cancel_recovery"],
+    "absolute_error_max": 0.001,
+    "RMSE_max": 0.0001,
+    "cosine_min": 0.99999999,
+    "exact_top1": true,
+    "zero_norm_cosine": "undefined_not_pass",
+    "failure_buffers": "Do not read inaccessible/failed-device memory as a success receipt;check refusal/quarantine and owned cleanup evidence",
+    "no_new_waits_in_pending_sequence": "Do not synchronize between operations intended to test pending ordering;compare after the defined observation boundary"
+  },
+  "stop": "First artifact/admission/dispatch/byte/numerical/failure/cleanup/deadline/budget discrepancy stops later cases;retain all failures;no retry,gate relaxation or success by exclusion",
+  "controls": "Correctness oracle is the unchanged full restore;timing reference controls remain separately mandatory before any later candidate performance screen.Closed timing designs stay closed.",
+  "promotion": false,
+  "recipient_campaigns": "deferred"
+}

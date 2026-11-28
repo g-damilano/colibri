@@ -6,6 +6,13 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+E145/E146:matched installed-hash image attention PTX/SASS has0dependencywaits;
+copy kernels have1each(ACQBULK). No explicit launch_dependents in retainedPTX
+does not establish visibility:CUDA13.2requires secondary synchronization or
+equivalent proof even after implicit trigger. Native G1plan thus PDL0-only,
+PDL1excluded;installed effective mode unobserved,no runtime defect claim.
+58tests/90subtests,offline artifact evidence only,no new gain.
+
 E144 clarifies E143 committed position as accepted enqueue extent on headless
 paths,not GPUretirement. Correct subset requires FIFO snapshot/write/restore/
 nextforward dependencies;reordered queue is adverse counterexample.

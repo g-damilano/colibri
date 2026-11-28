@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+E145/E146 resolve retained-image dependency evidence and seal PDL0-only
+correctness plan,not native execution. Four attention kernels lack waits;
+implicit predecessor trigger does not prove PDLvisibility per CUDA13.2.
+PDL1excluded/installed effective mode UNKNOWN. Next qualify sealed harness,
+actual loaded pair,ordinary-launch receipt,error seams and device/memory
+admission before G1selection.58tests/90subtests;no timing/retry/deploymentchange.
+
 E144 advances M18 writer/ordering proof:source map+disabled span/failure
 contract complete,53tests/83subtests combined,24paired queue scenarios/
 96rounds. Headless enqueue position is not retirement;copy descriptors are

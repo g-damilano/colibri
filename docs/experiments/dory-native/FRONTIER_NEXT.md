@@ -120,6 +120,13 @@ allocations. Neither establishes a uniform bandwidth or occupancy bottleneck.
 
 ## Pareto ranking: gain potential versus information/lifecycle cost
 
+E145/E146 M18 exact-image audit+disabled native G1plan complete,
+`prefix-restore-launch-audit.md`. Prospective variant PDL0 on both paths;
+PDL1visibility proof insufficient,installed mode unobserved. Next qualify
+harness/pairing/ordinary-launch evidence/fault seams/admission before G1
+selection. Do not repeat CPUinterval checks or closedtiming designs.
+58tests/90subtests;0GPU/timing/serving,NO_CHANGE.
+
 E144/M18 writer/stream/layout/failure mapping now complete,
 `prefix-selective-restore-contract.md`,53tests/83subtests combined.
 Next resolve exact launch/dependency variant and bound native correctness-only

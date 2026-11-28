@@ -5,6 +5,26 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-PREFIX-RESTORE-LAUNCH-AUDIT",
+      "path": "docs/experiments/dory-native/prefix-restore-launch-audit.md",
+      "sha256": "d72f19b8377d7bd6f8156c7d7ecec9e55950ec6bbb600ea9f8e9265e19a8eaba",
+      "lf_normalized_sha256": "d72f19b8377d7bd6f8156c7d7ecec9e55950ec6bbb600ea9f8e9265e19a8eaba",
+      "bytes": 9650,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PREFIX-RESTORE-LAUNCH-AUDIT-001",
+      "interpretation": "E145 exact installed-hash retained DLL/PTX+new SASS,7kernels/15bindings. Attention dependency waits absent,copy waits ACQBULK;implicit trigger not visibility proof per CUDA13.2. PDL1not admitted,installed mode UNKNOWN,no observed runtime corruption.2offline tool/parser failures retained,v3reuses successful v2SASS.58tests/90subtests,0backendloads/builds/GPU/timing/serving;NO_CHANGE."
+    },
+    {
+      "id": "EVD-PREFIX-SELECTIVE-RESTORE-G1-PLAN",
+      "path": "docs/experiments/dory-native/prefix-selective-restore-g1-plan.json",
+      "sha256": "a7d7712983d66d5a9974c056efafc694350b513094793290c5e615d6cf5ba076",
+      "lf_normalized_sha256": "a7d7712983d66d5a9974c056efafc694350b513094793290c5e615d6cf5ba076",
+      "bytes": 5419,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PREFIX-SELECTIVE-RESTORE-G1-PLAN-001",
+      "interpretation": "E146 disabled native correctness-only PDL0 plan,not G1receipt:72synthetic/8actualmodel cases,16384total paired tokenrows,4starts/600seconds. FullK/V/hidden/logits+metadata and fault/cleanup gates. Harness/admission unqualified,G1unselected;no timing without valid independent controls,closed designs/recipient campaigns stay closed."
+    },
+    {
       "id": "EVD-PREFIX-RESTORE-CONTRACT",
       "path": "docs/experiments/dory-native/prefix-selective-restore-contract.md",
       "sha256": "4cc36b97c9064cfd6cb01fd3cc8cfeeaea10e5b66e301db3497b9a2d76604da3",

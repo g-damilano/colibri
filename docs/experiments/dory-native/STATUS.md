@@ -2,6 +2,13 @@
 
 Updated: 2026-11-29. Development branch: `feature/dory-native`.
 
+E145/E146 M18 offline matched-image audit:4attention kernels have no dependency
+waits,3copy kernels have PTXwait/SASSACQBULK. PDL1visibility proof insufficient;
+installed effective mode UNKNOWN,no runtime failure observed. Disabled native
+G1plan pins both paths PDL0,72synthetic/8actualmodel cases,strict budgets.
+58tests/90subtests combined;offline tooling failures retained.0backendloads/
+GPU/timing/serving;NO_CHANGE. `prefix-restore-launch-audit.md`.
+
 E144/M18 selective-restore writer/stream/layout/failure contract mapped:
 headless position is accepted enqueue extent,not retirement.24paired FIFO
 scenarios/96rounds and adverse failure/ordering tests;53tests/83subtests
