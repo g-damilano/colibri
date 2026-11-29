@@ -2,6 +2,13 @@
 
 Updated: 2026-11-29. Development branch: `feature/dory-native`.
 
+E150/M18 separate leaf/parent/ownedJob recorder CPU-qualified with4actual
+fixtures:clean,exit7,retained descendants,timeout.76tests/123subtests.
+Historical compilercause remains UNKNOWN;no compiler retry. Disabled paired
+entry-point topology fits4starts/72synthetic/8actual cases,requires native
+router/new reviewed identity contract;old pins/plan unchanged. G1HOLD/
+NO_CHANGE. `restore-process-diagnostic.md`.
+
 E149/M18 isolated CUDA attempt produced object but exit/Job-cleanup gate
 failed;not qualified build. Offline7kernel encodings equal qualified image,
 no compensatory acceptance. Separate-role controller needs8starts vs sealed4.

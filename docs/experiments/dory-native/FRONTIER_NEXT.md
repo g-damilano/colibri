@@ -120,6 +120,13 @@ allocations. Neither establishes a uniform bandwidth or occupancy bottleneck.
 
 ## Pareto ranking: gain potential versus information/lifecycle cost
 
+E150/M18 process recorder now separately observes leaf/parent/Job state on
+4CPU fixtures;76tests/123subtests. Next compile-only sealed adapter (no
+compiler retry yet) and native paired-role router/entrypoint identity review.
+Disabled common-image topology fits4starts without changing E146;old
+single-role design remains inadmissible. NO_CHANGE,no GPU/timing.
+`restore-process-diagnostic.md`.
+
 E149 latest M18:CUDA object production is not build acceptance;exit/Job gate
 failed,7encoding matches diagnostic only.73tests/116subtests. Next separate
 exitcode/ownedJob accounting before compiler retry,and resolve8-vs4 separate

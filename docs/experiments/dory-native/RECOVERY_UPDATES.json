@@ -5,6 +5,16 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-RESTORE-PROCESS-DIAGNOSTIC",
+      "path": "docs/experiments/dory-native/restore-process-diagnostic.md",
+      "sha256": "d0d702d8228b4d5f2dd54ca22f0c60ddc0efcb5e12d25cb75a16cb283efe0dc2",
+      "lf_normalized_sha256": "d0d702d8228b4d5f2dd54ca22f0c60ddc0efcb5e12d25cb75a16cb283efe0dc2",
+      "bytes": 7092,
+      "procedural_passed": true,
+      "experiment_id": "EXP-RESTORE-PROCESS-DIAGNOSTIC-001",
+      "interpretation": "E150/M18 CPU recorder separates leaf/bootstrap exits and ownedJob counts:4actual fixtures clean passes,exit7/residual descendants/timeout rejected with verified cleanup.76tests/123subtests. Disabled paired-entry topology fits4starts/72synthetic/8actual cases,but native router/new identity contract unqualified;old pins/plan unchanged. Historical compiler cause UNKNOWN,0compiler retries/GPU/timing,NO_CHANGE;prior failures/claims intact."
+    },
+    {
       "id": "EVD-PREFIX-RESTORE-CUDA-OBJECT-REVIEW",
       "path": "docs/experiments/dory-native/prefix-restore-cuda-object-review.md",
       "sha256": "ed0c525493bcf12fa6f0f499587cb690e5aa4d7a590ed5b9a4d8d5b2db2fc826",

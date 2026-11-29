@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+E150 shows leaf0/parent0 can coexist with residual Job members;leaf7 can
+coexist with parent0. Separate counters prevent either being hidden by one
+generic failure. Cleanup can succeed while operation gate remains negative.
+Four-worker common-image paired-entry topology resolves start arithmetic only,
+not native role routing/provenance. Compilercause remains unknown,no rerun/gain.
+
 E149 distinguishes artifact production from qualified build:object exists and
 7device encodings match,but combined exit/Job gate failed. Cause UNKNOWN until
 separate counters recorded;no speculation/compensatory success. Single-role

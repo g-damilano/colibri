@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+E150 separate process statuses qualified on4CPU fixtures,76tests/123subtests.
+No compiler retry or retroactive cause inference. Four-worker paired-entry
+proposal structurally fits unchanged cap,but router/identity contract not
+native-qualified and old plan/pins unchanged. Next sealed compile-only recorder
+adapter + paired-role router qualification before instrumented reference/
+device admission/G1. NO_CHANGE/no candidate timing.
+
 E149 CUDA object produced but process gate failed;seven selected kernel
 encodings match only as offline diagnostic.73tests/116subtests. Native build/
 pairing/admission HOLD;separate role design8starts exceeds sealed4. Before

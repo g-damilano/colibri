@@ -35,6 +35,7 @@
     }
   },
   "evidence": [
+    {"id":"E150","path":"docs/experiments/dory-native/restore-process-diagnostic.md","kind":"CPU_owned_process_recorder_and_disabled_four_worker_topology","scope":"4actual CPUfixtures separate leaf/parent/Job status;76tests/123subtests. Clean pass,exit7/residual/timeout rejected with cleanup. Disabled paired-entry design4starts/72synthetic/8actual cases;native router/identity unqualified,old pins/plan unchanged,0compiler retries/GPU/timing"},
     {"id":"E149","path":"docs/experiments/dory-native/prefix-restore-cuda-object-review.md","kind":"failed_CUDA_object_build_gate_and_offline_device_code_diagnostic","scope":"Object produced,combined exit/Job gate failed;7selected encodings equal qualified image,not build acceptance.73tests/116subtests;3failure stages preserved. Separate-role8starts conflicts sealed4;native pairing/admission HOLD,0backendloads/GPU/timing"},
     {"id":"E148","path":"docs/experiments/dory-native/prefix-restore-native-hooks.md","kind":"isolated_native_hook_source_seal_and_CPU_fake_API_build","scope":"108CPU assertions,14launch events,8status seams,3cleanup failure stages;68tests/116subtests combined. Private PDL0/checkedfree overlays uncompiled as CUDA;newimage rejected by oldpin,pairing/provenance/admission HOLD,G1unselected"},
     {"id":"E147","path":"docs/experiments/dory-native/prefix-restore-preflight-qualification.md","kind":"partial_disabled_harness_preflight_CPU_qualification","scope":"66tests/116subtests,18bindings. Pair/launch/fault/cleanup/initialized-lease receipt semantics checked;positive fixtures do not prove provenance or release.6missing native evidence classes=>HOLD,native harness NOTqualified/G1unselected,0native/GPU/timing"},
@@ -531,19 +532,20 @@
           {"path":"c/tools/dory_restore_hooks_build.py","symbols":["overlays","run"]},
           {"path":"c/tools/dory_restore_cuda_compile.py","symbols":["snapshot","stage_sources","command","run"]},
           {"path":"c/tools/dory_restore_cuda_failed_inspect.py","symbols":["disposition","run"]},
+          {"path":"c/tools/dory_restore_process_diagnostic.py","symbols":["gate","child","run_fixture","four_worker_proposal","qualify"]},
           {"path":"c/cuda_chain.cu","symbols":["cc_begin","cc_submit","cc_finish","cc_read","cc_copy_regions"]},
           {"path":"c/backend_gpu_compat.h","symbols":["coli_launch","COLI_PDL_WAIT"]}
         ],
         "commit_anchor":"998b5edd8e568c125f84832c6abfc8da46337a98",
-        "status":"CUDA_object_produced_process_gate_failed_code_parity_diagnostic_controller_budget_pairing_HOLD",
+        "status":"CPU_separate_exit_Job_recorder_pass_four_worker_topology_proposed_native_router_pairing_HOLD",
         "dependencies":["valid identity-matched exclusively owned checkpoint","committed position covers every scheduled ring write","same physical modulo and snapshot head pitch","native stream ordering/error proof before candidate admission"],
         "interactions":["last_loop alias writers","multirow prefill position advancement","partial failure/cancel/repeated restore","hidden/logits must still restore","two-span region overhead","snapshot/reservation unchanged"],
-        "evidence":["E139","E140","E143","E144","E145","E146","E147","E148","E149"],
-        "local_observation":"E149 compile produced CUDAobject but combined exit/Job gate failed.7selected device encodings match only as diagnostic.73tests/116subtests;staging/compile/PTXcap failures preserved. Separate-role8starts exceeds sealed4. No qualified build/native run/pairing/admission or gain.",
+        "evidence":["E139","E140","E143","E144","E145","E146","E147","E148","E149","E150"],
+        "local_observation":"E150 separate leaf/parent/Job recorder passes4CPU fixtures,76tests/123subtests. Historical compile cause still unknown,no retry. Disabled common-image paired-entry topology fits4starts/72synthetic/8actual cases;native router/identity contract unresolved,old pins unchanged. No qualified native build/run/admission or gain.",
         "conditional_prior":{"direction":"possibly less valid-hit ring restore work,not reclamation or assumed latency gain","range":"workload frequency/latency effect unknown","interaction":"synchronization/region overhead and stream ownership remain;after fullturn no byte reduction"},
         "reuse":"Circular write-set/saved-row intersection and whole-buffer counterexamples,not an eviction or implemented copy optimization.",
         "adaptation":"Prove recipient saved physical layout,all writers,position publication,aliasing and stream/event lifetime;never transplant Dory byte totals.",
-        "minimal_matched_test_plan":"E149 failed compile gate preserved despite object/code parity. Before compiler retry capture exitcode/residualownedJob counters separately;do not guess cause. Resolve instrumented reference/controller8vs4budget conflict before linking/native selection. OldDLLpin and E146 disabled budgets unchanged;raw hooks not trusted receipts. PDL1excluded,no timing without valid controls;recipient campaigns deferred.",
+        "minimal_matched_test_plan":"E150 CPU recorder separated/qualified;next sealed compile-only adapter before retry. Proposed4worker paired-entry design needs implemented native router and reviewed common-image entrypoint identity contract before linking/G1. Keep fullreference oracle and E146 limits,oldpins unchanged. No positive fixtures as provenance,PDL1excluded,no timing without valid controls;recipients deferred.",
         "negative_transfer_flags":["position_may_miss_pending_or_failed_writes","snapshot_layout_mismatch","async_restore_ordering","hidden_restore_not_optional","copy_counts_not_latency","not_reclamation","fullturn_no_reduction"],
         "prediction_error":null
       }
