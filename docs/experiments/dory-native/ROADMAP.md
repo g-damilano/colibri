@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+E149 CUDA object produced but process gate failed;seven selected kernel
+encodings match only as offline diagnostic.73tests/116subtests. Native build/
+pairing/admission HOLD;separate role design8starts exceeds sealed4. Before
+another compile capture exit+ownedJob counts separately;resolve reviewed
+instrumented reference/controller cap without silent budget increase.
+NO_CHANGE/G1unselected/no timing.
+
 E148 implements/seals isolated PDL0 native hooks+checked-cleanup overlays.
 108CPU assertions/68tests+116subtests pass,not CUDAqualification. Newbackend
 hash cannot satisfy oldDLLpin:next review instrumented paired-reference/

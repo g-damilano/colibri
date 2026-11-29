@@ -2,6 +2,14 @@
 
 Updated: 2026-11-29. Development branch: `feature/dory-native`.
 
+E149/M18 isolated CUDA attempt produced object but exit/Job-cleanup gate
+failed;not qualified build. Offline7kernel encodings equal qualified image,
+no compensatory acceptance. Separate-role controller needs8starts vs sealed4.
+73tests/116subtests;staging/compile/PTX-bound failures preserved. Next separate
+exit/Job diagnostics before compiler retry;resolve controller/pairing before
+native G1.0backendloads/GPU/timing,NO_CHANGE.
+`prefix-restore-cuda-object-review.md`.
+
 E148/M18 native hook header+private backend overlays implemented/sealed;
 108CPU fake-API checks,14launch events,8status seams,3cleanup failure stages.
 68tests/116subtests combined. CUDAoverlays NOTcompiled/executed;newimage would

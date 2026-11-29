@@ -5,6 +5,16 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-PREFIX-RESTORE-CUDA-OBJECT-REVIEW",
+      "path": "docs/experiments/dory-native/prefix-restore-cuda-object-review.md",
+      "sha256": "ed0c525493bcf12fa6f0f499587cb690e5aa4d7a590ed5b9a4d8d5b2db2fc826",
+      "lf_normalized_sha256": "ed0c525493bcf12fa6f0f499587cb690e5aa4d7a590ed5b9a4d8d5b2db2fc826",
+      "bytes": 7218,
+      "procedural_passed": true,
+      "experiment_id": "EXP-PREFIX-RESTORE-CUDA-OBJECT-001",
+      "interpretation": "E149/M18 object produced but combined compiler-exit/ownedJob gate failed;cause not separated. Offline7device encodings equal qualified image,not compensatory build success.73tests/116subtests,28diagnostic bindings;staging/compile/PTXcap failures retained. Separate-role8starts conflicts sealed4;next discriminating exit/Job recorder+controller design review before retry/link/G1.0backendloads/GPU/timing,NO_CHANGE."
+    },
+    {
       "id": "EVD-PREFIX-RESTORE-NATIVE-HOOKS",
       "path": "docs/experiments/dory-native/prefix-restore-native-hooks.md",
       "sha256": "dcb9e1a00b1255de347134cb3d32b998cf458a1a1aa41ab73530ba05182eceec",

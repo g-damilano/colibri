@@ -120,6 +120,12 @@ allocations. Neither establishes a uniform bandwidth or occupancy bottleneck.
 
 ## Pareto ranking: gain potential versus information/lifecycle cost
 
+E149 latest M18:CUDA object production is not build acceptance;exit/Job gate
+failed,7encoding matches diagnostic only.73tests/116subtests. Next separate
+exitcode/ownedJob accounting before compiler retry,and resolve8-vs4 separate
+role process conflict/instrumented reference seal before link/G1/admission.
+No GPU/timing selected;NO_CHANGE. `prefix-restore-cuda-object-review.md`.
+
 E148/M18 isolated native hook source+backend overlays sealed/CPU-exercised:
 108assertions,68tests/116subtests. CUDAbuild/integration still HOLD.
 Next settle instrumented paired-reference seal/controller envelope/process

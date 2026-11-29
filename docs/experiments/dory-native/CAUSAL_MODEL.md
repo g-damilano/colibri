@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+E149 distinguishes artifact production from qualified build:object exists and
+7device encodings match,but combined exit/Job gate failed. Cause UNKNOWN until
+separate counters recorded;no speculation/compensatory success. Single-role
+hook+four fixed flag settings implies8separate workers versus sealed4 cap;
+controller redesign/review required,not silent expansion. No CUDAexecution.
+
 E148 advances from receipt schemas to native hook code:ordinary-only launch
 wrappers,status seams and checked set/sync/free shortcircuit.108CPU assertions
 pass but CUDAexecution unobserved. Instrumentation changes backend identity,
