@@ -5387,6 +5387,13 @@ _CPU_LAST = {}
 _GPU_LAST = {"t": 0.0, "v": None}
 
 
+def _hidden_console():
+    """creationflags for a console child of this server. The desktop app starts
+    the server with CREATE_NO_WINDOW, so a console program such as nvidia-smi
+    would otherwise open a console window of its own on every poll."""
+    return getattr(subprocess, "CREATE_NO_WINDOW", 0) if sys.platform == "win32" else 0
+
+
 def _gpu_stats():
     """The NVIDIA cards as nvidia-smi sees them (use, memory, temperature, power), at most once a
     second: the monitors (the TUI's, the chat page's) poll /health every second or two. None when
@@ -5403,7 +5410,8 @@ def _gpu_stats():
     try:
         r = subprocess.run([smi, "--query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu,"
                             "power.draw,power.limit", "--format=csv,noheader,nounits"],
-                           capture_output=True, text=True, timeout=2)
+                           capture_output=True, text=True, timeout=2,
+                           creationflags=_hidden_console())
         rows = []
         for line in r.stdout.strip().splitlines():
             f = [x.strip() for x in line.split(",")]

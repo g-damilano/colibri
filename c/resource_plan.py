@@ -24,6 +24,13 @@ from family_registry import (expert_contributions, planner_geometry,
 GB = 1_000_000_000
 EXPERT_RE = re.compile(r"(?:model\.)?layers\.(\d+)\.(?:mlp|ffn)\.experts\.(\d+)\.")
 
+
+def _hidden_console():
+    """creationflags for a console probe started by a server that has none (the
+    desktop app starts it with CREATE_NO_WINDOW). Without this the probe opens
+    a console window of its own, seen as a popup on model load."""
+    return getattr(subprocess, "CREATE_NO_WINDOW", 0) if sys.platform == "win32" else 0
+
 # Cgroup and procfs inputs are tiny kernel-maintained text files. Bound every
 # read anyway: the planner may run in a container with a synthetic or partially
 # mounted cgroup tree, and admission must never turn an unexpected file into an
@@ -2829,7 +2836,8 @@ def _discover_nvidia_gpus():
                          "index,name,memory.total,memory.free"):
         command = ["nvidia-smi", f"--query-gpu={fields_asked}", "--format=csv,noheader,nounits"]
         try:
-            result = subprocess.run(command, text=True, capture_output=True, check=True, timeout=5)
+            result = subprocess.run(command, text=True, capture_output=True, check=True, timeout=5,
+                                    creationflags=_hidden_console())
             break
         except subprocess.CalledProcessError:
             continue
@@ -2988,7 +2996,7 @@ def _discover_amd_gpus_windows():
         return []
     try:
         result = subprocess.run([str(hipinfo)], text=True, capture_output=True,
-                                check=True, timeout=10)
+                                check=True, timeout=10, creationflags=_hidden_console())
     except (OSError, subprocess.SubprocessError):
         return []
     return _parse_hipinfo(result.stdout)

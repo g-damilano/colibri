@@ -770,6 +770,17 @@ class ResourcePlanTest(unittest.TestCase):
         self.assertTrue(any("share one physical memory" in warning
                             for warning in plan["warnings"]))
 
+    def test_nvidia_probe_is_hidden_when_the_server_has_no_console(self):
+        from resource_plan import _discover_nvidia_gpus
+        ok = subprocess.CompletedProcess(args=[], returncode=0,
+                                         stdout="0, Quadro P2000, 5120, 5000, 6.1\n", stderr="")
+        with (
+                mock.patch("resource_plan.sys.platform", "win32"),
+                mock.patch("resource_plan.subprocess.CREATE_NO_WINDOW", 0x08000000, create=True),
+                mock.patch("resource_plan.subprocess.run", return_value=ok) as run):
+            _discover_nvidia_gpus()
+        self.assertEqual(run.call_args.kwargs["creationflags"], 0x08000000)
+
     def test_nvidia_compute_capability_is_read_when_the_driver_has_it(self):
         from resource_plan import _discover_nvidia_gpus
         ok = subprocess.CompletedProcess(args=[], returncode=0, stdout="0, Quadro P2000, 5120, 5000, 6.1\n", stderr="")
