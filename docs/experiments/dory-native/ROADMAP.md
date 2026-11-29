@@ -2,6 +2,11 @@
 
 ## Governing scope
 
+**Current disposition: development paused by user request.** Verified tooling
+and evidence retained on `feature/dory-native`;installed optimized engine and
+rollback unchanged. No experimental promotion, upstream PR or automatic next
+task. Remaining frontier is a handoff backlog,not an execution queue.
+
 Later user-requested installed repair:`dory-console-window-fix.md`.
 Only Windows Dory's process creation now suppresses its console, with45 tests/
 55 subtests and a real installed-gateway CPU stand-in check. Native artifacts,
@@ -93,6 +98,14 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 | X-combined-g5 | Source-frozen combined G5 3070 tests plus 10 byte-identical supplements, 4040 subtests, 806 remaining skips | Scope-specific regression evidence, **not** default promotion or assurance streak credit |
 
 ## Conditional frontier and handoff
+
+E153 parks M18native/compile work:review found no applicable documented scoped
+control;no guessedenv/globalpolicy/binary removal/grace waiver or compile
+retry.88tests/146subtests source-matched. NO_CHANGE wins deployment;practical
+diminishing-returns stop,no automatic follow-on experiments/audits. A new
+decision-relevant workload question may justify optional retained-evidence
+review,not repeated prefix-window/timing checks. See
+`vctip-control-deferral.md`;all native/performance gates remain unqualified.
 
 E152 completes scoped collector qualification+capture:actualCPU owned/member
 and nonmember fixtures;new compile0/0/0 with residual private MSVC vctip.exe

@@ -6,6 +6,14 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+E153 prevents control-scope transfer error:VsDevCmdtelemetry switch is not
+established for directMSVC14.44;registry collection opt-out is not a per-build
+process-retirement guarantee. Literalabsence is not control-impossibility.
+M18native compilation deferred,not optimistically retried. Rank NO_CHANGE
+over unmeasured byte/allocation work;practical diminishing-returns stop on
+current search branch,no automatic follow-up. This is engineering-budget
+closure,not a measured negligible residual or global/hardware convergence.
+
 E152 refines current residual identity,not cause:private MSVCvctip.exe,
 Jobmembership/held-handle creationtime/diskhash captured beforecleanup.
 All3compile exits0 yet residualJob gate remains FAIL. Earlier unidentified

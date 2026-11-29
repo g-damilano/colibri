@@ -5,6 +5,16 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-VCTIP-CONTROL-DEFERRAL-AND-PAUSE",
+      "path": "docs/experiments/dory-native/vctip-control-deferral.md",
+      "sha256": "470afc71678ab2736eb9cfc2ff445de1fbe71baad448a4f97a7ab1ae0fc62a2d",
+      "lf_normalized_sha256": "470afc71678ab2736eb9cfc2ff445de1fbe71baad448a4f97a7ab1ae0fc62a2d",
+      "bytes": 10194,
+      "procedural_passed": true,
+      "experiment_id": "EXP-VCTIP-CONTROL-REVIEW-001",
+      "interpretation": "E153 scoped control review published,88tests/146subtests source-matched,9bindings. No applicable documented direct14.44per-build control;no compile retry/global changes. Practical diminishing-returns stop,current search branch parked,not measured hardware/global convergence. User requested commit/integration and development pause;no automatic tasks. Requested engine update assessed:no newly qualified native delta,recent tooling/evidence committed only,unqualified artifacts not deployed. Runtime/reference/rollback unchanged;resume only on explicit user request."
+    },
+    {
       "id": "EVD-OWNED-JOB-IDENTITY",
       "path": "docs/experiments/dory-native/owned-job-identity-result.md",
       "sha256": "837811e0758745001f9de383cfef38beafd466c69527d8601746945e96810f51",

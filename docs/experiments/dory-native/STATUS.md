@@ -2,6 +2,25 @@
 
 Updated: 2026-11-29. Development branch: `feature/dory-native`.
 
+**Development paused at user request.** Recent verified tooling/evidence is
+retained;no unqualified engine experiment is promoted. Installed optimized
+runtime/strict reference/rollback unchanged. No active experiment or automatic
+follow-up is queued. Resume only on explicit user request;incomplete native/
+performance gates remain incomplete.
+
+Requested experimental-engine update assessed:no newly qualified runtime
+delta is available in recent work. Core native sources match qualified
+`1af3c5d5`;only verified tooling/tests/evidence are committed. Unqualified
+experimental artifacts are not deployed;other model engines remain unchanged.
+
+E153 publishes scoped vctip control review:88tests/146subtests source-matched,
+9local bindings. No applicable documented14.44per-build fix established:
+M18compile explicitly deferred,0newcompiler/GPU/timing,NO_CHANGE.
+Practical diminishing-returns stop on current search branch;no automatic
+follow-up/candidate campaign. Optional retained evidence audit needs a new
+decision-relevant question. Not measured engine/hardware convergence.
+`vctip-control-deferral.md`.
+
 E152/M18 Job-only identity collector CPU-qualified. One sealed compile:
 all3exits0,Job1aftergrace=>FAIL;held-handle member identified as private MSVC
 vctip.exe with creationtime/diskhash. No historical attribution/cause guess.

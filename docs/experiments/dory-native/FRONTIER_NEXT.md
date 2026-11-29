@@ -2,7 +2,28 @@
 
 ## Current queue
 
-NO_CHANGE remains deployment incumbent. Retained lifecycle mapping is now
+**PAUSED by user request. No active task, compiler retry, GPU run, timing
+campaign or automatic follow-up.** Backlog/reopen criteria below are archival
+handoff only;resume requires an explicit user request.
+
+NO_CHANGE is the deployment winner. E153 publishes the completed scoped
+vctip-control review: no applicable documented per-build control established,
+so M18 compilation/native work is parked. No unsupported flags, registry or
+binary changes, grace increase, compiler retry or candidate timing.
+
+Latest re-ranking and reopen conditions: `vctip-control-deferral.md`.
+Practical diminishing-returns stop on this search branch: recent engineering
+has produced qualification/tooling, not a new verified speedup. No automatic
+follow-on experiment or evidence audit is queued. A retained serving/workload
+audit (M13) is optional only when a new question makes it decision-relevant.
+Unknown component fractions stay UNKNOWN. Tokenizer G1/output-buffer G0
+retained, performance unaccepted; startup staging stays startup-only.
+88tests/146subtests source-matched; NO_CHANGE. This is an engineering stop,
+not measured engine/hardware convergence.
+
+## Historical decision sequence (superseded by current queue)
+
+Retained lifecycle mapping is now
 complete (E139/E140),`prefix-lifecycle-eligibility.md`,26tests/43subtests,
 32files/81diagnostics. No persistent invalid ownership window demonstrated:
 normal misses follow re-save,reported reuse protects checkpoints,API misses
@@ -11,8 +32,6 @@ Defer M16backend implementation/G1;checkedrelease ACKgap also remains.
 Next re-rank other feasible frontier information;reopen only on new
 decision-relevant owner/transition/idle evidence,not more timing or synthetic
 hit-rate guesses. No new collection/telemetry campaign queued.
-
-## Historical decision sequence (superseded by current queue)
 
 Current: single dual-counter diagnostic closed negative (E132/E133),
 longworker1wall11.264468%>2%,rawcycles11.062746% co-moving,not cause proof.
