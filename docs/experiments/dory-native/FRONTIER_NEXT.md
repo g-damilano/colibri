@@ -120,6 +120,13 @@ allocations. Neither establishes a uniform bandwidth or occupancy bottleneck.
 
 ## Pareto ranking: gain potential versus information/lifecycle cost
 
+E152/M18 collector CPU-qualified and applied once;residual private MSVC
+vctip.exe observed with held-handle generation/membership/disk identity.
+85tests/139subtests. Next supported per-build toolchain control research,
+explicit owner anchor,then justified repair before furthercompile. No guessing
+flags/globalservices/grace sweep;strict buildgate failed,G1HOLD/NO_CHANGE.
+`owned-job-identity-result.md`.
+
 E151/M18 sealed compile-only adapter actualattempt:all3exits0,ownedJob1
 afterfixedgrace=>FAIL.80tests/135subtests. Next CPU-qualify ownedJob
 membership/generation/identity collector before compiler retry;no guessed

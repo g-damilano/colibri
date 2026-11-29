@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+E152 refines current residual identity,not cause:private MSVCvctip.exe,
+Jobmembership/held-handle creationtime/diskhash captured beforecleanup.
+All3compile exits0 yet residualJob gate remains FAIL. Earlier unidentified
+residuals not retrospectively assigned. Supported scoped auxiliary-process
+control needs evidence before repair;no globalwhitelist/cleanup waiver.
+
 E151 current compile's separate statuses narrow failure:NVCC0,wrapper0,
 bootstrap0,ownedJob1aftergrace. Objectproduction/finalforcedcleanup do not
 satisfy zero-residual gate. Memberidentity/cause unknown;old E149 remains

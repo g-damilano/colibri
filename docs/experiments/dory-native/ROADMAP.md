@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+E152 completes scoped collector qualification+capture:actualCPU owned/member
+and nonmember fixtures;new compile0/0/0 with residual private MSVC vctip.exe
+identified before verified cleanup. Strict build gate stillnegative.
+85tests/139subtests. Next research supported per-build auxiliary-process
+control and retain owner anchor before targeted repair/retry;no guessed flags,
+global services or grace increase. G1unselected/NO_CHANGE.
+
 E151 adapts recorder to sealed strict object-only command and observes
 compiler0/wrapper0/bootstrap0 with1ownedJob member after grace;buildprocess
 gate negative despite verified final cleanup.80tests/135subtests.

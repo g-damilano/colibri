@@ -2,6 +2,13 @@
 
 Updated: 2026-11-29. Development branch: `feature/dory-native`.
 
+E152/M18 Job-only identity collector CPU-qualified. One sealed compile:
+all3exits0,Job1aftergrace=>FAIL;held-handle member identified as private MSVC
+vctip.exe with creationtime/diskhash. No historical attribution/cause guess.
+85tests/139subtests,49compile bindings. Next documented scoped toolchain fix,
+not grace/cleanup waiver;native pairing/admission/G1HOLD,NO_CHANGE.
+`owned-job-identity-result.md`.
+
 E151/M18 sealed compile adapter exercised once:compiler0/wrapper0/bootstrap0,
 ownedJob2at exit/1after fixedgrace. Strict buildprocess gate FAILS;owned
 cleanup verified,identity/cause UNKNOWN.80tests/135subtests,48bindings.

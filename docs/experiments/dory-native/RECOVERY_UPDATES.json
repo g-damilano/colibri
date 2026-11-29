@@ -5,6 +5,16 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-OWNED-JOB-IDENTITY",
+      "path": "docs/experiments/dory-native/owned-job-identity-result.md",
+      "sha256": "837811e0758745001f9de383cfef38beafd466c69527d8601746945e96810f51",
+      "lf_normalized_sha256": "837811e0758745001f9de383cfef38beafd466c69527d8601746945e96810f51",
+      "bytes": 6846,
+      "procedural_passed": true,
+      "experiment_id": "EXP-OWNED-JOB-IDENTITY-001",
+      "interpretation": "E152/M18 Job-only collector CPU-qualified with actual owned/nonmember fixtures and race/foreign/generation tests;85tests/139subtests. One sealed compile0/0/0 residualJob1=>strictFAIL;held-handle member private MSVCvctip.exe identified before verified cleanup,49compile bindings. No past-residual/cause attribution;owner anchor checked in-process but not separately serialized in compileJSON. Next supported scoped toolchain control research,not guessed flags/globalservices/grace waiver.0backendloads/GPU/timing,G1unselected/NO_CHANGE."
+    },
+    {
       "id": "EVD-RESTORE-SEALED-COMPILE",
       "path": "docs/experiments/dory-native/restore-sealed-compile-result.md",
       "sha256": "f04948887e1cb6c9158f23fe53218eec0b5dd78e9aec54f2691f7b7a2b16f7b2",
