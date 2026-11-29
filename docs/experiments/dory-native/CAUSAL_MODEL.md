@@ -6,6 +6,12 @@ experiment records, design constraints and current resource ownership.
 
 ## Current decomposition
 
+E151 current compile's separate statuses narrow failure:NVCC0,wrapper0,
+bootstrap0,ownedJob1aftergrace. Objectproduction/finalforcedcleanup do not
+satisfy zero-residual gate. Memberidentity/cause unknown;old E149 remains
+ambiguous,not retrospectively diagnosed. Need scoped ownedPID/generation
+evidence before controller repair/retry. No CUDAexecution/performance claim.
+
 E150 shows leaf0/parent0 can coexist with residual Job members;leaf7 can
 coexist with parent0. Separate counters prevent either being hidden by one
 generic failure. Cleanup can succeed while operation gate remains negative.

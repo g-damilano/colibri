@@ -94,6 +94,13 @@ labelled retrospective or unknown rather than reconstructed as preregistration.
 
 ## Conditional frontier and handoff
 
+E151 adapts recorder to sealed strict object-only command and observes
+compiler0/wrapper0/bootstrap0 with1ownedJob member after grace;buildprocess
+gate negative despite verified final cleanup.80tests/135subtests.
+Next qualify ownedJob membership/generation/executable identity collection
+before compiler retry;no process-name guessing or grace search.
+Native router/pairing/admission HOLD,G1unselected,NO_CHANGE.
+
 E150 separate process statuses qualified on4CPU fixtures,76tests/123subtests.
 No compiler retry or retroactive cause inference. Four-worker paired-entry
 proposal structurally fits unchanged cap,but router/identity contract not

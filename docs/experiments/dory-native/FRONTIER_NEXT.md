@@ -120,6 +120,12 @@ allocations. Neither establishes a uniform bandwidth or occupancy bottleneck.
 
 ## Pareto ranking: gain potential versus information/lifecycle cost
 
+E151/M18 sealed compile-only adapter actualattempt:all3exits0,ownedJob1
+afterfixedgrace=>FAIL.80tests/135subtests. Next CPU-qualify ownedJob
+membership/generation/identity collector before compiler retry;no guessed
+cause/grace search/cleanup waiver. Native four-worker router/pairing/device
+admission remain HOLD;NO_CHANGE. `restore-sealed-compile-result.md`.
+
 E150/M18 process recorder now separately observes leaf/parent/Job state on
 4CPU fixtures;76tests/123subtests. Next compile-only sealed adapter (no
 compiler retry yet) and native paired-role router/entrypoint identity review.

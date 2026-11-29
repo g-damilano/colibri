@@ -5,6 +5,16 @@
   "source_revision": "6e39487b9ff9c7c5b811b4298b944c81955da520",
   "evidence": [
     {
+      "id": "EVD-RESTORE-SEALED-COMPILE",
+      "path": "docs/experiments/dory-native/restore-sealed-compile-result.md",
+      "sha256": "f04948887e1cb6c9158f23fe53218eec0b5dd78e9aec54f2691f7b7a2b16f7b2",
+      "lf_normalized_sha256": "f04948887e1cb6c9158f23fe53218eec0b5dd78e9aec54f2691f7b7a2b16f7b2",
+      "bytes": 6249,
+      "procedural_passed": true,
+      "experiment_id": "EXP-RESTORE-SEALED-COMPILE-001",
+      "interpretation": "E151/M18 sealed object-only adapter observed one attempt:NVCC0/wrapper0/bootstrap0,ownedJob2at exit/1after unchanged grace=>strict buildprocess FAIL despite verified final cleanup.80tests/135subtests,48bindings. Current failure narrowed to residual Job accounting,memberidentity/cause unknown;historical failure not retrospectively inferred. No further retry/grace search;next CPU-qualify ownedJob identity collector.0backendloads/GPU/timing,G1unselected/NO_CHANGE."
+    },
+    {
       "id": "EVD-RESTORE-PROCESS-DIAGNOSTIC",
       "path": "docs/experiments/dory-native/restore-process-diagnostic.md",
       "sha256": "d0d702d8228b4d5f2dd54ca22f0c60ddc0efcb5e12d25cb75a16cb283efe0dc2",

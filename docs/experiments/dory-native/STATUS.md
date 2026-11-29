@@ -2,6 +2,13 @@
 
 Updated: 2026-11-29. Development branch: `feature/dory-native`.
 
+E151/M18 sealed compile adapter exercised once:compiler0/wrapper0/bootstrap0,
+ownedJob2at exit/1after fixedgrace. Strict buildprocess gate FAILS;owned
+cleanup verified,identity/cause UNKNOWN.80tests/135subtests,48bindings.
+Before retry qualify ownedJob identity collector;no grace/cleanup waiver.
+0backendloads/GPU/timing,G1unselected/NO_CHANGE.
+`restore-sealed-compile-result.md`.
+
 E150/M18 separate leaf/parent/ownedJob recorder CPU-qualified with4actual
 fixtures:clean,exit7,retained descendants,timeout.76tests/123subtests.
 Historical compilercause remains UNKNOWN;no compiler retry. Disabled paired
