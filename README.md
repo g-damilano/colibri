@@ -939,6 +939,15 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R14 update:** [verified original source recovery and Windows baseline failures](https://github.com/g-damilano/colibri/blob/9cbf0b6b771791d4532496b72c23958c746208ae/integrations/lmstudio/RECOVERY-R14.md).
+The user-supplied original archive passed all 84 manifest hashes. All original runnable
+source/tests and instructions are recovered byte-for-byte (41/85 remote original
+members; historical logs/fixture receipt retained privately). Full Windows replay:
+71 cases, 52 passed, 17 skipped, **2 cancellation failures**. A separate private
+180-second profile and read-only host preflight succeeded; SDK-aware supervisor
+preview is blocked on executable resolution. No real engine or plugin launched.
+Next: repair cancellable reads and explicit tool resolution before live inference.
+
 **R13 update:** [immutable Windows replay and SDK build receipt](https://github.com/g-damilano/colibri/blob/5b00f986deba9ee49b323386fa13a6de463f8a2a/integrations/lmstudio/RECOVERY-R13.md).
 Actual SDK 1.4.0 / TypeScript 5.9.3 compilation now passes with a
 [resolved dependency lock](https://github.com/g-damilano/colibri/blob/5b00f986deba9ee49b323386fa13a6de463f8a2a/integrations/lmstudio/plugin-overlay/package-lock.json);
