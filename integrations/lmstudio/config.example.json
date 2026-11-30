@@ -1,0 +1,13 @@
+{
+  "gateway_port": 8001,
+  "engine_port": 8000,
+  "idle_ttl": 180,
+  "startup_timeout": 180,
+  "request_timeout": 900,
+  "models": {
+    "qwen27-colibri": {
+      "cwd": "C:/path/to/colibri",
+      "argv": ["python", "c/coli", "serve", "--model", "C:/path/to/imported-model.colibri", "--model-id", "qwen27-colibri", "--host", "127.0.0.1", "--port", "8000", "--ctx", "32768"]
+    }
+  }
+}
