@@ -1,6 +1,17 @@
 # Experimental Colibri integration for LM Studio
 
-## Current checkpoint: R13
+## Current checkpoint: R14
+
+The supplied archive is now verified: **84/84 manifest hashes match**.
+Read [R14 source recovery and failing Windows baseline](RECOVERY-R14.md).
+All original runnable source/tests are recovered; the original README is kept
+separately as [archive-v0.9.README.md](archive-v0.9.README.md).
+The full Windows suite ran 71 cases: **52 passed, 17 skipped, 2 cancellation
+failures**. Do not launch a real model until these failures are resolved.
+Historical archive logs remain private; the exact source mapping and new
+redacted evidence are under `evidence/R14/`. R13 is historical context below.
+
+## R13 SDK checkpoint
 
 Read [R13 Windows replay and SDK build](RECOVERY-R13.md) first. SDK 1.4.0
 compilation now passes with a [resolved lockfile](plugin-overlay/package-lock.json).

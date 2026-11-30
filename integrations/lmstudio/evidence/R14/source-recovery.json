@@ -1,0 +1,207 @@
+[
+  {
+    "archive_path": "config.example.json",
+    "repository_path": "config.example.json",
+    "sha256": "0bcef38185fa0ffa5b50591e44f2dc84206003a8acc460ab45be988a09cb1021"
+  },
+  {
+    "archive_path": "gateway.py",
+    "repository_path": "gateway.py",
+    "sha256": "6873204b8a31e4760c1d89fb476cdae59ce2f4b75769eb04330d9567ad846d86"
+  },
+  {
+    "archive_path": "HOST-ACCEPTANCE.md",
+    "repository_path": "HOST-ACCEPTANCE.md",
+    "sha256": "dc63a404da90c78b6b08dd48db1de9677fba17f021786c274104273d3e22e24d"
+  },
+  {
+    "archive_path": "host_acceptance.py",
+    "repository_path": "host_acceptance.py",
+    "sha256": "82454e55db4fcd82a83aac2d34bee4cbf733a90832002dadf7efbc47d86c1e25"
+  },
+  {
+    "archive_path": "launch_session.py",
+    "repository_path": "launch_session.py",
+    "sha256": "04868020a667b16885b42156d5934a6fb980cb6653b75998dc8ba42f324394d7"
+  },
+  {
+    "archive_path": "lifecycle.py",
+    "repository_path": "lifecycle.py",
+    "sha256": "2286b4a99cc13e6e8de95651b740291b7788b217d70bd2675d591f60646636e5"
+  },
+  {
+    "archive_path": "plugin-overlay/manifest.json",
+    "repository_path": "plugin-overlay/manifest.json",
+    "sha256": "27faf528a6f93aa9c04f290e3503fd04c59856331254a7dfce3c48e44a713607"
+  },
+  {
+    "archive_path": "plugin-overlay/package.json",
+    "repository_path": "plugin-overlay/package.json",
+    "sha256": "89634d27253d400eae06f13303c806eb052b4f6a368c41655ccfa9186938a51e"
+  },
+  {
+    "archive_path": "plugin-overlay/README.md",
+    "repository_path": "plugin-overlay/README.md",
+    "sha256": "87b59937ddd304aa70782d408b74ad13f733ec5fb972e3a04abc6790c77910e1"
+  },
+  {
+    "archive_path": "plugin-overlay/src/catalogue.generated.ts",
+    "repository_path": "plugin-overlay/src/catalogue.generated.ts",
+    "sha256": "3f7d83885dfb71bd817cc57d9b2ecd5e5e2eb5ca9fae650709f6211f36a8d697"
+  },
+  {
+    "archive_path": "plugin-overlay/src/catalogue.ts",
+    "repository_path": "plugin-overlay/src/catalogue.ts",
+    "sha256": "c43ee9668f6d366e0ca25dc347f8cc48f7305838923ebe99bd17f78e8970fd08"
+  },
+  {
+    "archive_path": "plugin-overlay/src/config.ts",
+    "repository_path": "plugin-overlay/src/config.ts",
+    "sha256": "ac042b76f3a66408392c23ed58ce2511c557d5cb6f467e1556c0a291a8f5e1e6"
+  },
+  {
+    "archive_path": "plugin-overlay/src/generator.ts",
+    "repository_path": "plugin-overlay/src/generator.ts",
+    "sha256": "9a8eebdedb5320f81e81091d4e8b097c7e49ff063679564fa648a6c99ebfdd8c"
+  },
+  {
+    "archive_path": "plugin-overlay/src/index.ts",
+    "repository_path": "plugin-overlay/src/index.ts",
+    "sha256": "c9b9d326c1cf4fbac94c3b58cf2ff44254091ca695cdf236f4fceb6897ff9913"
+  },
+  {
+    "archive_path": "plugin-overlay/src/runtime.ts",
+    "repository_path": "plugin-overlay/src/runtime.ts",
+    "sha256": "dfe607e0ecf49a3eb2b322d1ddca17b14ab775b76556cd81e603784bfcddd4ef"
+  },
+  {
+    "archive_path": "plugin-overlay/tsconfig.json",
+    "repository_path": "plugin-overlay/tsconfig.json",
+    "sha256": "205dae67c9271643454e74d928a8faffc29e5b0a1b3428810460b0aef33657dd"
+  },
+  {
+    "archive_path": "plugin-tests/build/catalogue.js",
+    "repository_path": "plugin-tests/build/catalogue.js",
+    "sha256": "cb0c71272340ade0d275f3eaf89bbd2c0ed99b0725edea3dc5bdc5debee503f1"
+  },
+  {
+    "archive_path": "plugin-tests/build/runtime.js",
+    "repository_path": "plugin-tests/build/runtime.js",
+    "sha256": "ea350c825cc029a116bb2292bf1201e8ab84777bba3ffc224822fe683cb43904"
+  },
+  {
+    "archive_path": "plugin-tests/catalogue.test.cjs",
+    "repository_path": "plugin-tests/catalogue.test.cjs",
+    "sha256": "aec6d5e0ca1ff20e5a096eadb513fe5de91db3939ae8cedeb01e18c0b6cd0b3b"
+  },
+  {
+    "archive_path": "plugin-tests/gateway-live.cjs",
+    "repository_path": "plugin-tests/gateway-live.cjs",
+    "sha256": "bf89aa00a15ae000735435d4baac14eaff4e5c410e1bdb97938d76d0b385cfb6"
+  },
+  {
+    "archive_path": "plugin-tests/gateway_live.py",
+    "repository_path": "plugin-tests/gateway_live.py",
+    "sha256": "78c84f22f8d7bf8acb07460c612f02602ac15822d8afd5b60eacdeba01851c33"
+  },
+  {
+    "archive_path": "plugin-tests/runtime.test.cjs",
+    "repository_path": "plugin-tests/runtime.test.cjs",
+    "sha256": "450e62086d82ce0f38ef797fd06981741c06ac281f5eead3af7f1b61a82e7cf2"
+  },
+  {
+    "archive_path": "prepare_plugin.py",
+    "repository_path": "prepare_plugin.py",
+    "sha256": "ba2ad19f57ff0edcc6498c344704e29446856d47e6a03bd41e8f8735ed3bf7d5"
+  },
+  {
+    "archive_path": "profile_env.py",
+    "repository_path": "profile_env.py",
+    "sha256": "d4b08379c7add6206f1b58fc6cfd20758c739524f7625414c8220c0c24f5c19c"
+  },
+  {
+    "archive_path": "PROGRESSION.md",
+    "repository_path": "PROGRESSION.md",
+    "sha256": "b00997d1188e5047b0829ca3edb877406be05b1c59db32859bae40b432b6765f"
+  },
+  {
+    "archive_path": "QUICKSTART.md",
+    "repository_path": "QUICKSTART.md",
+    "sha256": "a71626fb043d8fa77c59d98dacc46139d25aad6c8cee1a6c3ef19e4e90ec15fc"
+  },
+  {
+    "archive_path": "README.md",
+    "repository_path": "archive-v0.9.README.md",
+    "sha256": "5fd3f1016ae7660f2837237f187877a7595ac4005c3f4396be672d13b19d2935"
+  },
+  {
+    "archive_path": "setup_bridge.py",
+    "repository_path": "setup_bridge.py",
+    "sha256": "727103066ded49c8769107834f2b9e6aab10570a0677ab90c7f0a99cb087adb7"
+  },
+  {
+    "archive_path": "SHA256SUMS.txt",
+    "repository_path": "archive-v0.9.SHA256SUMS.txt",
+    "sha256": "f663de348465be9aaec730b9e7b4e2470e1597e05841339f167e69d134927172"
+  },
+  {
+    "archive_path": "test_completion.py",
+    "repository_path": "test_completion.py",
+    "sha256": "f393db11a062669e04d6c872970bb91575d856af4796c178963e9a0b2f9fb1ab"
+  },
+  {
+    "archive_path": "test_gateway.py",
+    "repository_path": "test_gateway.py",
+    "sha256": "51b5c8a962862f76ff2e331325111e1bc4b9f0cae6eadb49e3dbad604f808511"
+  },
+  {
+    "archive_path": "test_host_acceptance.py",
+    "repository_path": "test_host_acceptance.py",
+    "sha256": "413435fcf0370823058afeac9e0be60e001e59a122145b7fc65a18acbfc57e23"
+  },
+  {
+    "archive_path": "test_launch_session.py",
+    "repository_path": "test_launch_session.py",
+    "sha256": "3b7ab6a07e9142c0aa05100f9a17222ab38fe216e1c9b7f61ba1baaf6df08a8d"
+  },
+  {
+    "archive_path": "test_lifecycle.py",
+    "repository_path": "test_lifecycle.py",
+    "sha256": "d0a6c9447edc63a444cdce4c690c40ba640a7ae8e5e85610e714e0180bcb493d"
+  },
+  {
+    "archive_path": "test_plugin_catalogue.py",
+    "repository_path": "test_plugin_catalogue.py",
+    "sha256": "0936a2146b18718206b5029acfeae781652a54dc5331063ea0e221fe47fb760a"
+  },
+  {
+    "archive_path": "test_process.py",
+    "repository_path": "test_process.py",
+    "sha256": "86b615ff66ce5dd4b34acf49ba89b4da50e13684ab93ff6d84c6d8fd2fb6209b"
+  },
+  {
+    "archive_path": "test_profile_environment.py",
+    "repository_path": "test_profile_environment.py",
+    "sha256": "c04277527fe98ba22a00d227bd47244aca21376aac2b38b31949068151688f3c"
+  },
+  {
+    "archive_path": "test_setup_bridge.py",
+    "repository_path": "test_setup_bridge.py",
+    "sha256": "fad59d89a18b9d80653c619c6dc7f4b524fd292215dc4ddf469473a28ac94837"
+  },
+  {
+    "archive_path": "test_shutdown.py",
+    "repository_path": "test_shutdown.py",
+    "sha256": "e9fba1e993ff1e67c903a08d60ae099937897abf3c88b3cf55ce699c926a8579"
+  },
+  {
+    "archive_path": "test_startup.py",
+    "repository_path": "test_startup.py",
+    "sha256": "b82d4f7b28cac0d75351567af52d1ec06aca67edb206b37565dfb19251b999fd"
+  },
+  {
+    "archive_path": "test_termination.py",
+    "repository_path": "test_termination.py",
+    "sha256": "0e331b02f09d7300a19fbe482ff88dcd7e98a94dc125980bbaea8bf9cf1dc35f"
+  }
+]

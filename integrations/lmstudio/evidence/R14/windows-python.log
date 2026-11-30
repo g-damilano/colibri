@@ -1,0 +1,106 @@
+test_done_marker_split_across_chunks (test_completion.CompletionTests.test_done_marker_split_across_chunks) ... ok
+test_no_false_terminal_from_large_data_line (test_completion.CompletionTests.test_no_false_terminal_from_large_data_line) ... ok
+test_remaining_content_length_is_incomplete (test_completion.CompletionTests.test_remaining_content_length_is_incomplete) ... ok
+test_catalogue_without_load (test_gateway.GatewayTests.test_catalogue_without_load) ... ok
+test_invalid_model (test_gateway.GatewayTests.test_invalid_model) ... ok
+test_jit_sse_and_reuse (test_gateway.GatewayTests.test_jit_sse_and_reuse) ... ok
+test_manual_management (test_gateway.GatewayTests.test_manual_management) ... ok
+test_consolidated_run_with_disposable_subprocess (test_host_acceptance.HostAcceptanceTests.test_consolidated_run_with_disposable_subprocess) ... skipped 'Live Windows process handling requires host validation'
+test_missing_or_wrong_config_refused (test_host_acceptance.HostAcceptanceTests.test_missing_or_wrong_config_refused) ... ok
+test_no_sdk_typecheck_does_not_install (test_host_acceptance.HostAcceptanceTests.test_no_sdk_typecheck_does_not_install) ... ok
+test_occupied_port_refusal (test_host_acceptance.HostAcceptanceTests.test_occupied_port_refusal) ... ok
+test_preflight_never_starts_engine (test_host_acceptance.HostAcceptanceTests.test_preflight_never_starts_engine) ... ok
+test_process_identity_not_pid_only (test_host_acceptance.HostAcceptanceTests.test_process_identity_not_pid_only) ... ok
+test_cli_fallback_without_path_changes (test_launch_session.SessionTests.test_cli_fallback_without_path_changes) ... ok
+test_exact_dependency_and_compiler_gate (test_launch_session.SessionTests.test_exact_dependency_and_compiler_gate) ... ok
+test_failed_sdk_build_cannot_start_session (test_launch_session.SessionTests.test_failed_sdk_build_cannot_start_session) ... Receipt: <PRIVATE_FIXTURE_TEMP>
+{
+  "ready_to_attempt_build": true
+}
+STOP: SDK typecheck failed
+ok
+test_occupied_port_never_spawns (test_launch_session.SessionTests.test_occupied_port_never_spawns) ... STOP: port occupied after preflight; no process started
+ok
+test_operator_signal_stops_both_owned_processes (test_launch_session.SessionTests.test_operator_signal_stops_both_owned_processes) ... skipped 'POSIX subprocess control qualification only'
+test_preview_preserves_files_and_blocks_missing_sdk (test_launch_session.SessionTests.test_preview_preserves_files_and_blocks_missing_sdk) ... ok
+test_watcher_exit_unloads_real_owned_fixture (test_launch_session.SessionTests.test_watcher_exit_unloads_real_owned_fixture) ... skipped 'POSIX subprocess control qualification only'
+test_active_lease_blocks_eviction (test_lifecycle.LifecycleTests.test_active_lease_blocks_eviction) ... ok
+test_dead_engine_reloads (test_lifecycle.LifecycleTests.test_dead_engine_reloads) ... ok
+test_exception_releases_lease (test_lifecycle.LifecycleTests.test_exception_releases_lease) ... ok
+test_expire_never_loaded (test_lifecycle.LifecycleTests.test_expire_never_loaded) ... ok
+test_explicit_load_and_unload (test_lifecycle.LifecycleTests.test_explicit_load_and_unload) ... ok
+test_failed_start_cleanup_and_retry (test_lifecycle.LifecycleTests.test_failed_start_cleanup_and_retry) ... ok
+test_jit_and_reuse (test_lifecycle.LifecycleTests.test_jit_and_reuse) ... ok
+test_stop_failure_blocks_replacement (test_lifecycle.LifecycleTests.test_stop_failure_blocks_replacement) ... ok
+test_ttl_from_completion (test_lifecycle.LifecycleTests.test_ttl_from_completion) ... ok
+test_unknown_model_has_no_side_effect (test_lifecycle.LifecycleTests.test_unknown_model_has_no_side_effect) ... ok
+test_exact_ids_distinct_from_auto_and_no_private_payload (test_plugin_catalogue.CatalogueTests.test_exact_ids_distinct_from_auto_and_no_private_payload) ... ok
+test_generated_content_escapes_arbitrary_text (test_plugin_catalogue.CatalogueTests.test_generated_content_escapes_arbitrary_text) ... ok
+test_preview_apply_refresh_preserve_source (test_plugin_catalogue.CatalogueTests.test_preview_apply_refresh_preserve_source) ... ok
+test_refuse_invalid_catalogue_and_ports (test_plugin_catalogue.CatalogueTests.test_refuse_invalid_catalogue_and_ports) ... ok
+test_refuse_symlink (test_plugin_catalogue.CatalogueTests.test_refuse_symlink) ... ok
+test_write_idempotent_and_refuse_non_generated_target (test_plugin_catalogue.CatalogueTests.test_write_idempotent_and_refuse_non_generated_target) ... ok
+test_prefill_abort_terminates_owned_process (test_process.ProcessCancellationTests.test_prefill_abort_terminates_owned_process) ... skipped 'Windows process containment is unverified'
+test_immediate_restart_same_port_after_http (test_process.ProcessPortReuseTests.test_immediate_restart_same_port_after_http) ... skipped 'POSIX reuse semantics only'
+test_refuse_reuseaddr_active_listener (test_process.ProcessPortReuseTests.test_refuse_reuseaddr_active_listener) ... skipped 'POSIX reuse semantics only'
+test_real_process_lifecycle (test_process.ProcessTests.test_real_process_lifecycle) ... skipped 'Windows process containment is unverified'
+test_refuse_occupied_port (test_process.ProcessTests.test_refuse_occupied_port) ... skipped 'Windows process containment is unverified'
+test_explicit_operator_environment_overrides_saved_default (test_profile_environment.ProfileEnvironmentTests.test_explicit_operator_environment_overrides_saved_default) ... ok
+test_saved_vulkan_default_reaches_owned_engine (test_profile_environment.ProfileEnvironmentTests.test_saved_vulkan_default_reaches_owned_engine) ... skipped 'real Windows process containment requires host acceptance'
+test_cuda_profile_retains_gpu_and_tiering (test_setup_bridge.SetupBridgeTests.test_cuda_profile_retains_gpu_and_tiering) ... ok
+test_import_to_real_owned_subprocess (test_setup_bridge.SetupBridgeTests.test_import_to_real_owned_subprocess) ... skipped 'real Windows process containment requires host acceptance'
+test_locate_explicit_native_setup_home (test_setup_bridge.SetupBridgeTests.test_locate_explicit_native_setup_home) ... ok
+test_preserves_native_runtime_parameters_and_restricts_listener (test_setup_bridge.SetupBridgeTests.test_preserves_native_runtime_parameters_and_restricts_listener) ... ok
+test_preview_and_no_overwrite_or_native_mutation (test_setup_bridge.SetupBridgeTests.test_preview_and_no_overwrite_or_native_mutation) ... ok
+test_refuse_invalid_or_incomplete_profiles (test_setup_bridge.SetupBridgeTests.test_refuse_invalid_or_incomplete_profiles) ... ok
+test_refuse_unknown_or_sensitive_native_options (test_setup_bridge.SetupBridgeTests.test_refuse_unknown_or_sensitive_native_options) ... ok
+test_interrupt_decode (test_shutdown.ShutdownTests.test_interrupt_decode) ... skipped 'POSIX signal and process experiments; Windows gate separate'
+test_interrupt_idle (test_shutdown.ShutdownTests.test_interrupt_idle) ... skipped 'POSIX signal and process experiments; Windows gate separate'
+test_interrupt_loading (test_shutdown.ShutdownTests.test_interrupt_loading) ... skipped 'POSIX signal and process experiments; Windows gate separate'
+test_interrupt_prefill (test_shutdown.ShutdownTests.test_interrupt_prefill) ... skipped 'POSIX signal and process experiments; Windows gate separate'
+test_terminate_idle (test_shutdown.ShutdownTests.test_terminate_idle) ... skipped 'POSIX signal and process experiments; Windows gate separate'
+test_terminate_prefill (test_shutdown.ShutdownTests.test_terminate_prefill) ... skipped 'POSIX signal and process experiments; Windows gate separate'
+test_cold_start_abort_terminates_subprocess (test_startup.ColdProcessTests.test_cold_start_abort_terminates_subprocess) ... skipped 'Windows ownership needs real host validation'
+test_cancelled_start_cleanup_failure_blocks_replacement (test_startup.StartupTests.test_cancelled_start_cleanup_failure_blocks_replacement) ... ok
+test_concurrent_load_rejected_not_delayed (test_startup.StartupTests.test_concurrent_load_rejected_not_delayed) ... ok
+test_disconnect_during_cold_generation (test_startup.StartupTests.test_disconnect_during_cold_generation) ... ok
+test_disconnect_during_manual_load (test_startup.StartupTests.test_disconnect_during_manual_load) ... ok
+test_expiry_skips_reserved_transition (test_startup.StartupTests.test_expiry_skips_reserved_transition) ... ok
+test_status_visible_during_start (test_startup.StartupTests.test_status_visible_during_start) ... ok
+test_status_visible_during_stop (test_startup.StartupTests.test_status_visible_during_stop) ... ok
+test_unload_during_start_is_busy (test_startup.StartupTests.test_unload_during_start_is_busy) ... ok
+test_abort_during_decode (test_termination.TerminationTests.test_abort_during_decode) ... FAIL
+test_abort_silent_prefill (test_termination.TerminationTests.test_abort_silent_prefill) ... FAIL
+test_explicit_rejection_keeps_model (test_termination.TerminationTests.test_explicit_rejection_keeps_model) ... ok
+test_failed_abort_cleanup_blocks_new_model (test_termination.TerminationTests.test_failed_abort_cleanup_blocks_new_model) ... ok
+test_truncated_json_cannot_reuse_engine (test_termination.TerminationTests.test_truncated_json_cannot_reuse_engine) ... ok
+test_truncated_sse_cannot_reuse_engine (test_termination.TerminationTests.test_truncated_sse_cannot_reuse_engine) ... ok
+
+======================================================================
+FAIL: test_abort_during_decode (test_termination.TerminationTests.test_abort_during_decode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<INTEGRATION_ROOT>\test_termination.py", line 79, in test_abort_during_decode
+    self.disconnect('decode'); self.wait_state('unloaded')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "<INTEGRATION_ROOT>\test_termination.py", line 68, in disconnect
+    self.assertTrue(self.engine.stopped.wait(1.5),'client abort did not initiate owned-engine cleanup promptly')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : client abort did not initiate owned-engine cleanup promptly
+
+======================================================================
+FAIL: test_abort_silent_prefill (test_termination.TerminationTests.test_abort_silent_prefill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<INTEGRATION_ROOT>\test_termination.py", line 77, in test_abort_silent_prefill
+    self.disconnect('prefill'); self.wait_state('unloaded')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<INTEGRATION_ROOT>\test_termination.py", line 68, in disconnect
+    self.assertTrue(self.engine.stopped.wait(1.5),'client abort did not initiate owned-engine cleanup promptly')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : client abort did not initiate owned-engine cleanup promptly
+
+----------------------------------------------------------------------
+Ran 71 tests in 9.872s
+
+FAILED (failures=2, skipped=17)
