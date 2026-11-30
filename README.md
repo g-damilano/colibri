@@ -939,6 +939,19 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R13 update:** [immutable Windows replay and SDK build receipt](https://github.com/g-damilano/colibri/blob/5b00f986deba9ee49b323386fa13a6de463f8a2a/integrations/lmstudio/RECOVERY-R13.md).
+Actual SDK 1.4.0 / TypeScript 5.9.3 compilation now passes with a
+[resolved dependency lock](https://github.com/g-damilano/colibri/blob/5b00f986deba9ee49b323386fa13a6de463f8a2a/integrations/lmstudio/plugin-overlay/package-lock.json);
+`npm ci` reproduced all six emitted module hashes.
+[Windows Python evidence](https://github.com/g-damilano/colibri/blob/5b00f986deba9ee49b323386fa13a6de463f8a2a/integrations/lmstudio/evidence/R13/python.log):
+24 passed, 6 explicitly skipped (Windows containment/process qualification remains held).
+[Node evidence](https://github.com/g-damilano/colibri/blob/5b00f986deba9ee49b323386fa13a6de463f8a2a/integrations/lmstudio/evidence/R13/node.log):
+17 passed. This is not an installed plugin, native runtime registration or host acceptance.
+The complete original ZIP is unavailable in the current environment; source custody remains
+partial (24/85 remote original members). Next: obtain the original archive by its recorded
+hash, recover missing supervisor/setup/acceptance source unchanged, then run authorized
+idle-host qualification. G17/full-product acceptance remain HOLD.
+
 The external-runtime integration is maintained separately on [feature/colibri-lmstudio](https://github.com/g-damilano/colibri/tree/feature/colibri-lmstudio/integrations/lmstudio). Start with [recovery checkpoint R10](https://github.com/g-damilano/colibri/blob/a3ef503f411657dbe01570316b736af1f35d2b7b/integrations/lmstudio/RECOVERY-R10.md) (immutable source and custody record). The published lifecycle module and fixture tests are exact recovered v0.9 source; complete gateway/plugin transfer and actual host acceptance remain on hold. This is not an upstream release, installed integration or native LM Studio lifecycle qualification.
 
 **R11 update:** [immutable gateway recovery receipt](https://github.com/g-damilano/colibri/blob/d28febb196bb9b68a04293728696ebe6ac846a8a/integrations/lmstudio/RECOVERY-R11.md) and [scoped replay evidence](https://github.com/g-damilano/colibri/blob/d28febb196bb9b68a04293728696ebe6ac846a8a/integrations/lmstudio/R11-gateway-tests.log). The gateway, environment mapping, example config and associated tests are now recovered verbatim, with 24/24 local fixture tests passing. Full archive custody remains partial; actual Windows/LM Studio SDK, GPU release and native lifecycle controls remain unqualified.
