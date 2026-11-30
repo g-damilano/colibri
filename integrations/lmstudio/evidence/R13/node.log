@@ -1,0 +1,25 @@
+✔ automatic is distinct from every real ID including auto and id:prefix (0.7975ms)
+✔ existing manual ID overrides selection without silent fallback (0.2873ms)
+✔ removed snapshot ID and stale manual override never generate against another model (36.6956ms)
+✔ single discovered model and configured parameters; no explicit pre-load or retry (38.6134ms)
+✔ multiple models require exact selection; unknown ID never generates (8.5206ms)
+✔ local URL only, no credentials or paths (0.2001ms)
+✔ manual lifecycle/status client uses existing gateway routes (6.146ms)
+✔ abort before discovery completes (38.5396ms)
+✔ abort before response headers during silent prefill; no retry (31.7317ms)
+✔ abort after text; no final tool callback (30.4827ms)
+✔ UTF-8 byte fragmentation, reasoning and CRLF SSE (4.8187ms)
+✔ interleaved tool fragments preserve both calls and exact JSON (2.9215ms)
+✔ missing DONE never emits tool actions (2.7482ms)
+✔ malformed second call prevents dispatch of first (2.7563ms)
+✔ busy is surfaced, never retried (2.6406ms)
+✔ reject unexpected media type and SSE error event (4.7332ms)
+✔ invalid sampling parameters cannot generate (0.7178ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 236.0571

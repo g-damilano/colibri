@@ -1,0 +1,7 @@
+__pycache__/
+plugin-overlay/node_modules/
+plugin-tests/build/
+evidence/*/sdk-build*/
+# Host profiles and original private evidence do not belong in Git.
+config.json
+*.private

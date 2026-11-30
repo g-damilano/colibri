@@ -1,5 +1,24 @@
 # Experimental Colibri integration for LM Studio
 
+## Current checkpoint: R13
+
+Read [R13 Windows replay and SDK build](RECOVERY-R13.md) first. SDK 1.4.0
+compilation now passes with a [resolved lockfile](plugin-overlay/package-lock.json).
+Windows replay: 24 passed / 6 skipped Python tests; Node: 17 passed.
+This is **not host acceptance**. The original archive remains unavailable in this
+environment; do not reconstruct its missing source or launch a real engine.
+The R12 description below is retained as historical recovery context.
+
+Replay the recovered subset after `npm ci --ignore-scripts --no-audit --no-fund`
+in `plugin-overlay/`:
+
+    python replay_recovery.py --node <node-executable> --output <new-evidence-directory>
+
+Use a fresh evidence directory. See [observed receipt](evidence/R13/receipt.json),
+[dependency and emitted-build hashes](evidence/R13/dependencies.json), and
+[Python](evidence/R13/python.log) / [Node](evidence/R13/node.log) logs.
+No host profile, private configuration, weights or credentials are included.
+
 Owner branch: feature/colibri-lmstudio. Start with [R12](RECOVERY-R12.md), then [R11](RECOVERY-R11.md) and [R10](RECOVERY-R10.md). Gateway, lifecycle and generator sources are recovered verbatim from v0.9. The original [archive manifest](archive-v0.9.SHA256SUMS.txt) covers the full archive, not just the mirrored 24/85 members. This index replaces the prior branch index, not the archive README.
 
 ## Reproduce the scoped gateway fixture suite

@@ -1,0 +1,35 @@
+test_active_lease_blocks_eviction (test_lifecycle.LifecycleTests.test_active_lease_blocks_eviction) ... ok
+test_dead_engine_reloads (test_lifecycle.LifecycleTests.test_dead_engine_reloads) ... ok
+test_exception_releases_lease (test_lifecycle.LifecycleTests.test_exception_releases_lease) ... ok
+test_expire_never_loaded (test_lifecycle.LifecycleTests.test_expire_never_loaded) ... ok
+test_explicit_load_and_unload (test_lifecycle.LifecycleTests.test_explicit_load_and_unload) ... ok
+test_failed_start_cleanup_and_retry (test_lifecycle.LifecycleTests.test_failed_start_cleanup_and_retry) ... ok
+test_jit_and_reuse (test_lifecycle.LifecycleTests.test_jit_and_reuse) ... ok
+test_stop_failure_blocks_replacement (test_lifecycle.LifecycleTests.test_stop_failure_blocks_replacement) ... ok
+test_ttl_from_completion (test_lifecycle.LifecycleTests.test_ttl_from_completion) ... ok
+test_unknown_model_has_no_side_effect (test_lifecycle.LifecycleTests.test_unknown_model_has_no_side_effect) ... ok
+test_done_marker_split_across_chunks (test_completion.CompletionTests.test_done_marker_split_across_chunks) ... ok
+test_no_false_terminal_from_large_data_line (test_completion.CompletionTests.test_no_false_terminal_from_large_data_line) ... ok
+test_remaining_content_length_is_incomplete (test_completion.CompletionTests.test_remaining_content_length_is_incomplete) ... ok
+test_catalogue_without_load (test_gateway.GatewayTests.test_catalogue_without_load) ... ok
+test_invalid_model (test_gateway.GatewayTests.test_invalid_model) ... ok
+test_jit_sse_and_reuse (test_gateway.GatewayTests.test_jit_sse_and_reuse) ... ok
+test_manual_management (test_gateway.GatewayTests.test_manual_management) ... ok
+test_prefill_abort_terminates_owned_process (test_process.ProcessCancellationTests.test_prefill_abort_terminates_owned_process) ... skipped 'Windows process containment is unverified'
+test_immediate_restart_same_port_after_http (test_process.ProcessPortReuseTests.test_immediate_restart_same_port_after_http) ... skipped 'POSIX reuse semantics only'
+test_refuse_reuseaddr_active_listener (test_process.ProcessPortReuseTests.test_refuse_reuseaddr_active_listener) ... skipped 'POSIX reuse semantics only'
+test_real_process_lifecycle (test_process.ProcessTests.test_real_process_lifecycle) ... skipped 'Windows process containment is unverified'
+test_refuse_occupied_port (test_process.ProcessTests.test_refuse_occupied_port) ... skipped 'Windows process containment is unverified'
+test_explicit_operator_environment_overrides_saved_default (test_profile_environment.ProfileEnvironmentTests.test_explicit_operator_environment_overrides_saved_default) ... ok
+test_saved_vulkan_default_reaches_owned_engine (test_profile_environment.ProfileEnvironmentTests.test_saved_vulkan_default_reaches_owned_engine) ... skipped 'real Windows process containment requires host acceptance'
+test_exact_ids_distinct_from_auto_and_no_private_payload (test_plugin_catalogue.CatalogueTests.test_exact_ids_distinct_from_auto_and_no_private_payload) ... ok
+test_generated_content_escapes_arbitrary_text (test_plugin_catalogue.CatalogueTests.test_generated_content_escapes_arbitrary_text) ... ok
+test_preview_apply_refresh_preserve_source (test_plugin_catalogue.CatalogueTests.test_preview_apply_refresh_preserve_source) ... ok
+test_refuse_invalid_catalogue_and_ports (test_plugin_catalogue.CatalogueTests.test_refuse_invalid_catalogue_and_ports) ... ok
+test_refuse_symlink (test_plugin_catalogue.CatalogueTests.test_refuse_symlink) ... ok
+test_write_idempotent_and_refuse_non_generated_target (test_plugin_catalogue.CatalogueTests.test_write_idempotent_and_refuse_non_generated_target) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 3.764s
+
+OK (skipped=6)

@@ -1,0 +1,19 @@
+{
+  "sdk": "1.4.0",
+  "typescript": "5.9.3",
+  "npm": "11.6.4",
+  "node": "25.5.0",
+  "lock_sha256": "8788a0a3967bc43f81772dba2b1b0b031f2cf2eed67056dbbc890f414209c82d",
+  "install_scripts": false,
+  "npm_ci_exit": 0,
+  "sdk_build_exit": 0,
+  "sdk_emitted_hashes": {
+    "catalogue.generated.js": "d7628fe5ce39999710348ee3d9c2426e990bcadf2c9afa797da18e1c84d157c9",
+    "catalogue.js": "cb0c71272340ade0d275f3eaf89bbd2c0ed99b0725edea3dc5bdc5debee503f1",
+    "config.js": "e01b8670db9e28d1c90882f3e61ff0efaab324f1239fd0688c24add66d5363fc",
+    "generator.js": "f196d924cf423d5f28e2640ded221e16c11ac07c0d289bf525b47aa3e8e102a4",
+    "index.js": "1ed6c1783b23f041dfd41804946cbf9aafdec6005ce41910066df49174268538",
+    "runtime.js": "ea350c825cc029a116bb2292bf1201e8ab84777bba3ffc224822fe683cb43904"
+  },
+  "locked_rebuild_identical": true
+}
