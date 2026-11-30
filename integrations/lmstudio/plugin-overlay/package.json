@@ -1,0 +1,10 @@
+{
+  "name": "lms-plugin-colibri-runtime",
+  "version": "0.8.0",
+  "private": true,
+  "description": "Experimental local Colibri generator for LM Studio",
+  "main": "index.js",
+  "scripts": {"dev": "lms dev", "typecheck": "tsc --noEmit"},
+  "dependencies": {"@lmstudio/sdk": "1.4.0", "zod": "3.24.1"},
+  "devDependencies": {"@types/node": "20.14.8", "typescript": "5.9.3"}
+}

@@ -1,0 +1,45 @@
+Observed R12 local replay, Linux, 2026-11-30
+v22.16.0
+Version 5.8.3
+Python 3.13.5
+cb0c71272340ade0d275f3eaf89bbd2c0ed99b0725edea3dc5bdc5debee503f1  plugin-tests/build/catalogue.js
+ea350c825cc029a116bb2292bf1201e8ab84777bba3ffc224822fe683cb43904  plugin-tests/build/runtime.js
+test_exact_ids_distinct_from_auto_and_no_private_payload (test_plugin_catalogue.CatalogueTests.test_exact_ids_distinct_from_auto_and_no_private_payload) ... ok
+test_generated_content_escapes_arbitrary_text (test_plugin_catalogue.CatalogueTests.test_generated_content_escapes_arbitrary_text) ... ok
+test_preview_apply_refresh_preserve_source (test_plugin_catalogue.CatalogueTests.test_preview_apply_refresh_preserve_source) ... ok
+test_refuse_invalid_catalogue_and_ports (test_plugin_catalogue.CatalogueTests.test_refuse_invalid_catalogue_and_ports) ... ok
+test_refuse_symlink (test_plugin_catalogue.CatalogueTests.test_refuse_symlink) ... ok
+test_write_idempotent_and_refuse_non_generated_target (test_plugin_catalogue.CatalogueTests.test_write_idempotent_and_refuse_non_generated_target) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.009s
+
+OK
+Node TAP output (test result lines and summary retained; per-test duration metadata omitted):
+TAP version 13
+ok 1 - automatic is distinct from every real ID including auto and id:prefix
+ok 2 - existing manual ID overrides selection without silent fallback
+ok 3 - removed snapshot ID and stale manual override never generate against another model
+ok 4 - single discovered model and configured parameters; no explicit pre-load or retry
+ok 5 - multiple models require exact selection; unknown ID never generates
+ok 6 - local URL only, no credentials or paths
+ok 7 - manual lifecycle/status client uses existing gateway routes
+ok 8 - abort before discovery completes
+ok 9 - abort before response headers during silent prefill; no retry
+ok 10 - abort after text; no final tool callback
+ok 11 - UTF-8 byte fragmentation, reasoning and CRLF SSE
+ok 12 - interleaved tool fragments preserve both calls and exact JSON
+ok 13 - missing DONE never emits tool actions
+ok 14 - malformed second call prevents dispatch of first
+ok 15 - busy is surfaced, never retried
+ok 16 - reject unexpected media type and SSE error event
+ok 17 - invalid sampling parameters cannot generate
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 430.220309
