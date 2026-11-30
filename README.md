@@ -935,3 +935,8 @@ these is used or reimplemented in the tree today:
 ## License
 
 Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Each model keeps the licence its authors gave it (GLM-5.2 weights are released by Z.ai under MIT; Qwen-Image-2.1 is for non-commercial use only).
+
+
+## Experimental LM Studio integration (fork development)
+
+The external-runtime integration is maintained separately on [feature/colibri-lmstudio](https://github.com/g-damilano/colibri/tree/feature/colibri-lmstudio/integrations/lmstudio). Start with [recovery checkpoint R10](https://github.com/g-damilano/colibri/blob/a3ef503f411657dbe01570316b736af1f35d2b7b/integrations/lmstudio/RECOVERY-R10.md) (immutable source and custody record). The published lifecycle module and fixture tests are exact recovered v0.9 source; complete gateway/plugin transfer and actual host acceptance remain on hold. This is not an upstream release, installed integration or native LM Studio lifecycle qualification.
