@@ -939,6 +939,14 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R16 update:** [actual Windows/Colibri API screening](https://github.com/g-damilano/colibri/blob/e2203e46fa6ea1905ec8dba668fecd1f9ecd66d0/integrations/lmstudio/RECOVERY-R16.md)
+and [redacted real-host receipt](https://github.com/g-damilano/colibri/blob/e2203e46fa6ea1905ec8dba668fecd1f9ecd66d0/integrations/lmstudio/evidence/R16/host-live-redacted.json).
+Direct/gateway streaming, JIT, warm reuse, short-TTL expiry, manual gateway
+load/unload and three owned process-tree stops passed. One-pair warm first-output
+delta: 5.726 ms (screening, not a benchmark). Native services were preserved.
+GUI/native controls, tools, targeted cancellation/shutdown, switching and
+attributable physical VRAM remain unqualified; no native-equivalent parity claim.
+
 **R15 update:** [Windows cancellation repair and explicit Node tooling](https://github.com/g-damilano/colibri/blob/12ddeda06b65c2067e3071e448eb57814e7df591/integrations/lmstudio/RECOVERY-R15.md).
 77 Python cases: 60 passed, 17 existing platform qualification skips; 17 Node
 cases passed. The Windows cross-language disposable-process experiment passed.
