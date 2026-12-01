@@ -939,6 +939,14 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R18 update:** [actual native LM Studio inference regression](https://github.com/g-damilano/colibri/blob/e2082f4eb8140ad9ace02917e1aa3a90118ca74b/integrations/lmstudio/RECOVERY-R18.md)
+and [redacted native receipt](https://github.com/g-damilano/colibri/blob/e2082f4eb8140ad9ace02917e1aa3a90118ca74b/integrations/lmstudio/evidence/R18/native-live-redacted.json).
+An existing native model loaded with no setting overrides, completed two streams,
+and unloaded by its unique test identifier. Loaded count returned to zero;
+runtime-list hash and 22-entry catalogue were unchanged. Six runner tests passed.
+LAN comparator revision-2 source is recovered privately, not installed or compared.
+GUI tests still require an empty disposable chat; full product/G17 remains HOLD.
+
 **R17 update:** [actual supervised SDK registration and protected GUI hold](https://github.com/g-damilano/colibri/blob/f0090e9ef7964e5e8c6e278d83669c509c4ec630/integrations/lmstudio/RECOVERY-R17.md).
 The real watcher bundled/registered the candidate; a reviewed native-window crop
 shows `dev/local/colibri-runtime` in LM Studio 0.4.28. Idle session exit was 0 and
