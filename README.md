@@ -939,6 +939,13 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R17 update:** [actual supervised SDK registration and protected GUI hold](https://github.com/g-damilano/colibri/blob/f0090e9ef7964e5e8c6e278d83669c509c4ec630/integrations/lmstudio/RECOVERY-R17.md).
+The real watcher bundled/registered the candidate; a reviewed native-window crop
+shows `dev/local/colibri-runtime` in LM Studio 0.4.28. Idle session exit was 0 and
+test listeners closed, without persistent plugin installation. GUI generation
+is held to protect an existing unsent draft; an empty disposable chat and safe
+interaction window are required. Full native parity/G17 product acceptance remain HOLD.
+
 **R16 update:** [actual Windows/Colibri API screening](https://github.com/g-damilano/colibri/blob/e2203e46fa6ea1905ec8dba668fecd1f9ecd66d0/integrations/lmstudio/RECOVERY-R16.md)
 and [redacted real-host receipt](https://github.com/g-damilano/colibri/blob/e2203e46fa6ea1905ec8dba668fecd1f9ecd66d0/integrations/lmstudio/evidence/R16/host-live-redacted.json).
 Direct/gateway streaming, JIT, warm reuse, short-TTL expiry, manual gateway
