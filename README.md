@@ -939,6 +939,16 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R24 update — switching HOLD:** [distinct installed-model attempt and diagnosis](https://github.com/g-damilano/colibri/blob/54b6e844e860830a83b2127fef6622055e135067/integrations/lmstudio/RECOVERY-R24.md)
+and [actual failed sequence](https://github.com/g-damilano/colibri/blob/54b6e844e860830a83b2127fef6622055e135067/integrations/lmstudio/evidence/R24/switch-live-redacted.json).
+A (Qwen3.5-9B) streamed and was reclaimed before B (Qwen3-30B-A3B) loaded;
+B returned an empty completion. A bounded B-only diagnostic confirmed HTTP 200,
+matching model IDs, finish/DONE, but zero output. B→A was not attempted.
+Both attempts cleaned up owned identities and test listeners; native services
+and saved setup remained intact. Alias-preparation refusal and negative receipts
+are retained, not relabelled as acceptance. Four focused tests passed.
+Real switching, tools, GUI, LAN/native integration and full G17 remain open.
+
 **R23 update:** [supervised active shutdown during real decode](https://github.com/g-damilano/colibri/blob/6be521964d18a15abded477867b18454648949bf/integrations/lmstudio/RECOVERY-R23.md)
 and [actual redacted receipt](https://github.com/g-damilano/colibri/blob/6be521964d18a15abded477867b18454648949bf/integrations/lmstudio/evidence/R23/shutdown-retry-redacted.json).
 Actual `launch_session.py` received a targeted supervisor-group CTRL_BREAK with
