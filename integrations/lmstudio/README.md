@@ -1,6 +1,16 @@
 # Experimental Colibri integration for LM Studio
 
-## Current checkpoint: R19
+## Current checkpoint: R20
+
+[Actual loading cancellation](RECOVERY-R20.md) passed its API scope: disconnected
+at 4.748 s while loading, before observed readiness/response; owned stop entered
+61 ms later and unloaded was observed after 5.667 s including telemetry.
+No owned creation identities survived; GPU-wide usage returned to its 2200 MiB
+baseline. [Actual redacted receipt](evidence/R20/loading-live-redacted.json).
+This is the existing process-termination fallback, not GUI cancellation or native
+acknowledgement. Prefill/decode, active shutdown and full G17 remain unqualified.
+
+## R19 idle expiry checkpoint
 
 [Actual 180-second expiry](RECOVERY-R19.md) passed: expiry stop entered at
 180.375 s; unloaded was observed at 185.499 s including telemetry/cleanup.

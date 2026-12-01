@@ -1,0 +1,15 @@
+{
+  "scope": "one actual API loading cancellation; not GUI/prefill/decode/shutdown",
+  "mode": "PREFLIGHT",
+  "created_at": "2026-12-01T00:32:59.688044+00:00",
+  "ports_free_before": {
+    "gateway_port": true,
+    "engine_port": true
+  },
+  "finished_at": "2026-12-01T00:33:00.207797+00:00",
+  "custody": {
+    "original": "RESTRICTED private host receipt",
+    "original_sha256": "d1f03d1a665a1047b90317c6da9280900fb4def6aeccb04c61f424477504662f",
+    "redactions": "Unrelated compute process IDs omitted. Test-owned identities, missing counters, phase and timing observations retained. No private config, credentials or generated text."
+  }
+}
