@@ -93,6 +93,38 @@ class CompletionEvidence:
     def confirmed(self, response):
         return (not self.sse or self.done) and (response.length is None or response.length==0)
 
+class CancellableReadSocket(socket.socket):
+    """Poll blocking HTTP reads without leaking polling timeouts into makefile.
+
+    Windows shutdown from another thread need not release a pending recv.
+    Keep the handler as the sole lease/cleanup owner and check cancellation
+    within each recv_into call, including before HTTP response headers arrive.
+    """
+    @classmethod
+    def adopt(cls, sock, cancelled):
+        timeout=sock.gettimeout()
+        wrapped=cls(sock.family,sock.type,sock.proto,fileno=sock.detach())
+        wrapped.cancelled=cancelled
+        wrapped.settimeout(timeout)
+        return wrapped
+
+    def recv_into(self, buffer, nbytes=0, flags=0):
+        timeout=self.gettimeout()
+        deadline=None if timeout is None else time.monotonic()+timeout
+        try:
+            while True:
+                if self.cancelled.is_set(): raise RequestCancelled()
+                remaining=None if deadline is None else deadline-time.monotonic()
+                if remaining is not None and remaining<=0: raise TimeoutError('upstream read deadline')
+                self.settimeout(.1 if remaining is None else min(.1,remaining))
+                try: return super().recv_into(buffer,nbytes,flags)
+                except TimeoutError:
+                    # A polling interval is not the HTTP response deadline.
+                    # SocketIO must not see it and mark its buffered file unusable.
+                    continue
+        finally:
+            self.settimeout(timeout)
+
 class DisconnectWatch:
     """Detect a closed local downstream socket, including during silent upstream I/O.
 
@@ -192,6 +224,7 @@ class Handler(BaseHTTPRequestHandler):
                         if watch.cancelled.is_set(): raise RequestCancelled()
                         upstream=self.server.engine.connection()
                         upstream.connect()
+                        upstream.sock=CancellableReadSocket.adopt(upstream.sock,watch.cancelled)
                         watch.bind(upstream.sock)
                         if watch.cancelled.is_set(): raise RequestCancelled()
                         headers={'Content-Type':'application/json',**self.server.engine.headers()}

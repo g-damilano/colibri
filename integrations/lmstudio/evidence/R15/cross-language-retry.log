@@ -1,0 +1,3 @@
+PASS: generated catalogue compiled and matched live models; selection drives JIT/switching, obsolete ID cannot load
+PASS: Node adapter -> Python gateway -> actual disposable inference subprocess; JIT, warm reuse, switch, TTL, cancellation, reload, manual unload
+PASS: exact engine start sequence and final owned-process release

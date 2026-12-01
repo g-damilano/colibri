@@ -1,9 +1,18 @@
 """Cross-language integration, no model weights or LM Studio required."""
-import json, pathlib, socket, subprocess, sys, threading, tempfile
+import argparse, json, pathlib, socket, subprocess, sys, threading, tempfile
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 from gateway import Gateway, ProcessEngine
 from lifecycle import Controller
 from test_process import FAKE
+from tool_paths import find_node
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--node',type=pathlib.Path)
+parser.add_argument('--catalogue',action='store_true')
+options=parser.parse_args()
+node=find_node(options.node)
+if node is None: parser.error('Node is absent; pass --node with an installed executable')
+compiler=pathlib.Path(__file__).resolve().parents[1]/'plugin-overlay/node_modules/typescript/bin/tsc'
+if options.catalogue and not compiler.is_file(): parser.error('Install the locked project dependencies before catalogue compilation')
 CODE=FAKE.replace("HTTPServer(('127.0.0.1',int(sys.argv[1])),H).serve_forever()",''' def do_POST(self):
   req=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
   if req['messages'][0]['content']=='hang':
@@ -29,13 +38,13 @@ def expire():
 t=threading.Thread(target=g.serve_forever,kwargs={'poll_interval':.05},daemon=True);t.start()
 x=threading.Thread(target=expire,daemon=True);x.start()
 try:
- args=['node',str(pathlib.Path(__file__).with_name('gateway-live.cjs')),f'http://127.0.0.1:{g.server_port}']
- if '--catalogue' in sys.argv:
+ args=[node,str(pathlib.Path(__file__).with_name('gateway-live.cjs')),f'http://127.0.0.1:{g.server_port}']
+ if options.catalogue:
   from prepare_plugin import build_snapshot,render_snapshot,write_snapshot
   with tempfile.TemporaryDirectory() as tmp:
    source=pathlib.Path(tmp)/'catalogue.generated.ts'
    write_snapshot(source,render_snapshot(build_snapshot({'gateway_port':g.server_port,'engine_port':port,'models':models})))
-   subprocess.run(['tsc',str(source),'--strict','--target','es2022','--module','commonjs','--outDir',tmp],check=True,timeout=20)
+   subprocess.run([node,str(compiler),str(source),'--strict','--target','es2022','--module','commonjs','--outDir',tmp],check=True,timeout=20)
    subprocess.run(args+[str(source.with_suffix('.js'))],check=True,timeout=25)
  else: subprocess.run(args,check=True,timeout=25)
  assert e.starts==['a','b','a','b'],e.starts

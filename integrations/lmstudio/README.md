@@ -1,6 +1,15 @@
 # Experimental Colibri integration for LM Studio
 
-## Current checkpoint: R14
+## Current checkpoint: R15
+
+[R15](RECOVERY-R15.md) repairs the demonstrated Windows upstream-read cancellation
+defect and supports explicit `--node` paths without PATH edits. Current replay:
+**60 passed / 17 skipped Python cases; 17/17 Node cases; cross-language Windows
+disposable-process experiment passed**. SDK-aware host preflight and supervisor
+preview pass. Real model/GUI/VRAM acceptance remains pending. Use R15 replay
+commands; R13's verifier deliberately checks the unchanged original archive.
+
+## R14 source recovery baseline
 
 The supplied archive is now verified: **84/84 manifest hashes match**.
 Read [R14 source recovery and failing Windows baseline](RECOVERY-R14.md).

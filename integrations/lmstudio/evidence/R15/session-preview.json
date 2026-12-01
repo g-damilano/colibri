@@ -1,0 +1,30 @@
+{
+  "models": [
+    "colibri-host-mvp"
+  ],
+  "gateway": "http://127.0.0.1:8001",
+  "ports_available": {
+    "gateway_port": true,
+    "engine_port": true
+  },
+  "lms_found": true,
+  "node_found": true,
+  "dependencies": {
+    "expected": {
+      "@lmstudio/sdk": "1.4.0",
+      "zod": "3.24.1",
+      "@types/node": "20.14.8",
+      "typescript": "5.9.3"
+    },
+    "installed": {
+      "@lmstudio/sdk": "1.4.0",
+      "zod": "3.24.1",
+      "@types/node": "20.14.8",
+      "typescript": "5.9.3"
+    },
+    "match": true,
+    "compiler_present": true
+  },
+  "ready_to_attempt_build": true
+}
+Preview only: no files changed and no processes started. SDK build and GUI are not verified.

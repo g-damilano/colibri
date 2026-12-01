@@ -20,6 +20,7 @@ import threading
 import time
 from gateway import Gateway, ProcessEngine
 from lifecycle import Controller
+from tool_paths import find_node
 
 ROOT = Path(__file__).resolve().parent
 PROMPT = 'Reply with a short greeting.'
@@ -111,19 +112,21 @@ def validate_config(cfg, model):
         if isinstance(v,bool) or not isinstance(v,(int,float)) or not 0<v<=3600: raise ValueError('invalid '+k)
 
 
-def sdk_check(run):
+def sdk_check(run, node=None):
     project=ROOT/'plugin-overlay'; manifest=project/'node_modules/@lmstudio/sdk/package.json'
     expected=json.loads((project/'package.json').read_text())['dependencies']['@lmstudio/sdk']
     actual=None
     try: actual=json.loads(manifest.read_text())['version']
     except (OSError, ValueError, KeyError): pass
-    result={'lms_found':bool(shutil.which('lms')), 'npm_found':bool(shutil.which('npm')), 'sdk_expected':expected,'sdk_installed':actual,'typecheck':'NOT_RUN'}
+    resolved_node=find_node(node)
+    compiler=project/'node_modules/typescript/bin/tsc'
+    result={'lms_found':bool(shutil.which('lms')), 'npm_found':bool(shutil.which('npm')), 'node_found':bool(resolved_node), 'sdk_expected':expected,'sdk_installed':actual,'typecheck':'NOT_RUN'}
     if run:
-        if actual!=expected or not result['npm_found']:
+        if actual!=expected or not resolved_node or not compiler.is_file():
             result['typecheck']='BLOCKED'
         else:
             # Use the actual installed SDK and compiler, not declarations invented for a test.
-            exe=shutil.which('npm'); args=[exe,'run','typecheck']
+            args=[resolved_node,str(compiler),'--noEmit']
             try:
                 r=subprocess.run(args,cwd=project,timeout=90)
                 result['typecheck']='PASS' if r.returncode==0 else 'FAIL'
@@ -268,6 +271,7 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__); p.add_argument('--config',type=Path,required=True); p.add_argument('--model',required=True); p.add_argument('--receipt',type=Path,required=True)
     p.add_argument('--run',action='store_true',help='explicitly launch configured disposable Colibri model; ensure no competing GPU workloads')
     p.add_argument('--check-sdk',action='store_true',help='typecheck using already installed dependencies; never install packages')
+    p.add_argument('--node',type=Path,help='explicit installed Node executable; no PATH changes')
     p.add_argument('--second-model',help='explicitly opt in to switching to a second configured model')
     p.add_argument('--ttl',type=float,default=15,help='temporary live acceptance TTL in seconds; config is not edited')
     a=p.parse_args(argv); receipt={'schema':1,'created_at':now(),'mode':'LIVE' if a.run else 'PREFLIGHT','platform':platform.platform(),'python':platform.python_version(),'model':a.model,'cases':[]}
@@ -277,7 +281,7 @@ def main(argv=None):
             cfg=json.loads(a.config.read_text(encoding='utf-8')); validate_config(cfg,a.model)
             if a.second_model is not None and (a.second_model == a.model or a.second_model not in cfg['models']): raise ValueError('invalid second model')
             if not 0<a.ttl<=180: raise ValueError('TTL must be positive and no more than 180 seconds')
-            receipt['preflight']={'gateway_port':cfg['gateway_port'],'engine_port':cfg['engine_port'],'ports_free':all(free_port(cfg[k]) for k in ('engine_port','gateway_port')),'gpu':gpu_snapshot(),'sdk':sdk_check(a.check_sdk)}
+            receipt['preflight']={'gateway_port':cfg['gateway_port'],'engine_port':cfg['engine_port'],'ports_free':all(free_port(cfg[k]) for k in ('engine_port','gateway_port')),'gpu':gpu_snapshot(),'sdk':sdk_check(a.check_sdk,a.node)}
             if a.run: run_live(cfg,a.model,a.ttl,receipt,a.second_model)
         except BaseException as exc:
             receipt['preflight_error_class']=type(exc).__name__

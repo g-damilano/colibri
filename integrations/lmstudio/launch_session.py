@@ -19,6 +19,7 @@ import sys
 import time
 from host_acceptance import validate_config, request_json
 from prepare_plugin import build_snapshot, render_snapshot, write_snapshot
+from tool_paths import find_node
 
 ROOT = Path(__file__).resolve().parent
 PROJECT = ROOT / 'plugin-overlay'
@@ -63,7 +64,7 @@ def port_available(port):
         return True
 
 
-def inspect(config, project=PROJECT, explicit_lms=None):
+def inspect(config, project=PROJECT, explicit_lms=None, explicit_node=None):
     cfg = json.loads(Path(config).read_text(encoding='utf-8'))
     snapshot = build_snapshot(cfg)
     validate_config(cfg, snapshot['models'][0])
@@ -75,7 +76,7 @@ def inspect(config, project=PROJECT, explicit_lms=None):
         raise ValueError('catalogue target is not a recognised generated file')
     deps = dependency_status(project)
     lms = find_lms(explicit_lms)
-    node = shutil.which('node')
+    node = find_node(explicit_node)
     ports = {k: port_available(cfg[k]) for k in ('gateway_port', 'engine_port')}
     return cfg, snapshot, {'models': snapshot['models'], 'gateway': snapshot['gateway'],
         'ports_available': ports, 'lms_found': bool(lms), 'node_found': bool(node),
@@ -178,10 +179,11 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('config', type=Path)
     p.add_argument('--lms', type=Path, help='explicit installed CLI path; no PATH changes')
+    p.add_argument('--node', type=Path, help='explicit installed Node executable; no PATH changes')
     p.add_argument('--run', action='store_true', help='explicitly prepare/typecheck and start a temporary dev session; confirm unique plugin identity and idle GPU first')
     a = p.parse_args(argv)
     try:
-        cfg, snapshot, report, lms, node = inspect(a.config, explicit_lms=a.lms)
+        cfg, snapshot, report, lms, node = inspect(a.config, explicit_lms=a.lms, explicit_node=a.node)
         print(json.dumps(report, indent=2), flush=True)
         if not report['ready_to_attempt_build']:
             print('STOP: resolve preflight blockers. See QUICKSTART.md; no process was started.', file=sys.stderr)
