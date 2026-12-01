@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": "switch-live",
+    "original_log_sha256": "2183aa5cc7f65c5b58a68b536d61a53ed1768908df863ca9016c869a15811add",
+    "selected_line_count": 5,
+    "scope": "Nonprivate native loaded-architecture/residency/HTTP evidence only; no generated text or private paths"
+  },
+  {
+    "attempt": "switch-diagnostic",
+    "original_log_sha256": "3e4cbeb7c949860442c8a92c8226e613e3da4cbad4eab86d9fa31ee59b85c2e3",
+    "selected_line_count": 4,
+    "scope": "Nonprivate native loaded-architecture/residency/HTTP evidence only; no generated text or private paths"
+  }
+]

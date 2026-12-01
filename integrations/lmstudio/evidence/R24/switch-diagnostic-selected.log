@@ -1,0 +1,4 @@
+[gguf] qwen3moe: 48 layers (all attention), hidden 2048, 128 experts top-8, inter 768, vocab 151936
+[CUDA] mode: routed experts (qwen36 VRAM tier)
+[qtier] warmstart (parallel): all 6144 experts in RAM (int8 container: all experts keep their weights in RAM), 4700 in VRAM -- 4.7 s
+[api] 127.0.0.1 - "POST /v1/chat/completions HTTP/1.1" 200 -

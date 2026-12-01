@@ -1,0 +1,13 @@
+{
+  "files_sha256": {
+    "switch_acceptance.py": "b78b09027de3766675ee752a59e9b48dcd69223d73ce54fc2626b53a410f0bde",
+    "test_switch_acceptance.py": "e32307555a780c8e164db45f1bec79c3b48c34db9217c56cae80f40f7dd3fe2d",
+    "gateway.py": "3ab375b1b7ba868fe0f0140c4454e58d832b3145633f45187a152777ccd543a0",
+    "lifecycle.py": "2286b4a99cc13e6e8de95651b740291b7788b217d70bd2675d591f60646636e5",
+    "host_acceptance.py": "ba6a79f46648d5e1721880a2f91b8604c2df9843deb44083ae1c38bcd4c185c7",
+    "idle_acceptance.py": "c132aca8c262b63274c722fcf785399845c3ce36c82847e0af7f9639ae231521",
+    "loading_cancel_acceptance.py": "e6a00f61bee0ba0b593c767a40ad857fb0e33aebc8f0c36ca16d3e859e5d25c1",
+    "windows_memory.py": "0bc5d3c233e055e7897a102ce23994c1a753b13ff33db17a98d1ea10ea83caad",
+    "profile_env.py": "d4b08379c7add6206f1b58fc6cfd20758c739524f7625414c8220c0c24f5c19c"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "existing installed distinct-model inputs; private generated profile only",
+  "models": [
+    {
+      "id": "colibri-host-mvp",
+      "model_type": "qwen3_5_text",
+      "config_sha256": "b4cb925f8ba3b7f59679e1b14f08e8e23bd2dae3c264119b15957874dee27169",
+      "linked_descriptor_sha256": "87f286d8367f25938988669ebac5c77048415c1879b2f0bdf2ed3e1fa964186b",
+      "weight_bytes": 7359259040
+    },
+    {
+      "id": "colibri-switch-qwen3-30b",
+      "model_type": "qwen3_moe",
+      "config_sha256": "398714a4548c9d293ccdeab079b965707157289efc8d471938846cefbe665e94",
+      "linked_descriptor_sha256": "66d9f761ab13a17e1a0a7b86ffc4dba20b057e900eb8d8bf706535bc9f25da5f",
+      "weight_bytes": 18556685824
+    }
+  ],
+  "distinct_model_directories": true,
+  "distinct_weights_paths": true,
+  "second_weight_format": "GGUF",
+  "second_weight_link_existing": true,
+  "backend": "cuda",
+  "context_inherited": 65536,
+  "native_setup_sha256": "57846168deaa45b1db38c1cf1412424ea72f1401679fb714d2efed1734213cd6",
+  "private_profile_sha256": "4dc1efe57fc7f2b6de78308b13b2e44c96b802091f92fd17580580374c744b09",
+  "native_registry_sha256": "15b8e05b884df2a15ac1bb6772613f5718c7a089c37c3357391894c817d95cb6",
+  "profile_derivation": "First R14 profile unchanged; second derived from saved native runtime defaults, changing only model descriptor/directory and exact public ID. Saved profile not modified; no duplicated weights."
+}

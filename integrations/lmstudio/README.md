@@ -1,6 +1,17 @@
 # Experimental Colibri integration for LM Studio
 
-## Current checkpoint: R23
+## Current checkpoint: R24 — switching HOLD
+
+[Distinct installed-model switching attempt](RECOVERY-R24.md) retained a real
+negative result. A (Qwen3.5-9B) streamed successfully and was reclaimed before
+B (Qwen3-30B-A3B) loaded. B returned a correctly identified but empty completion;
+a bounded B-only diagnostic reproduced zero output. No B→A acceptance is claimed.
+Both attempts cleaned up owned identities/listeners; native services and saved
+configuration remained intact. [Original failure](evidence/R24/switch-live-redacted.json)
+and [diagnostic](evidence/R24/switch-diagnostic-redacted.json).
+Four focused tests passed. Real switching and full G17 remain HOLD.
+
+## R23 supervised shutdown checkpoint
 
 [Actual supervised shutdown during decode](RECOVERY-R23.md) passed its API/session
 scope through `launch_session.py`: native writing with 52 tokens and 52 client

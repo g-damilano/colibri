@@ -1,0 +1,6 @@
+{
+  "scope": "read-only configuration/preparation guard, not real host attempt",
+  "result": "REFUSED_ALIAS_PAIR_BEFORE_LAUNCH",
+  "reason": "R14 established profile already uses qwen35-9b-q6; saved setup display name is not model identity",
+  "private_derived_candidate_sha256": "467a8a7c68d234a78efc571c9a0350da6270783fe588a648728f0a4106a62f00"
+}

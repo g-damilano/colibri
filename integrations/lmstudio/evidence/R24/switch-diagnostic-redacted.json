@@ -1,0 +1,206 @@
+{
+  "scope": "one second-model stream diagnosis; not switching acceptance",
+  "mode": "LIVE",
+  "created_at": "2026-12-01T01:14:48.850370+00:00",
+  "inputs": [
+    {
+      "id": "colibri-host-mvp",
+      "config_sha256": "b4cb925f8ba3b7f59679e1b14f08e8e23bd2dae3c264119b15957874dee27169",
+      "descriptor_sha256": "87f286d8367f25938988669ebac5c77048415c1879b2f0bdf2ed3e1fa964186b",
+      "weight_bytes": 7359259040,
+      "weight_full_hash": null,
+      "weight_hash_scope": "Existing path/file-identity/header/size checked, not a full multi-GB weight hash"
+    },
+    {
+      "id": "colibri-switch-qwen3-30b",
+      "config_sha256": "398714a4548c9d293ccdeab079b965707157289efc8d471938846cefbe665e94",
+      "descriptor_sha256": "66d9f761ab13a17e1a0a7b86ffc4dba20b057e900eb8d8bf706535bc9f25da5f",
+      "weight_bytes": 18556685824,
+      "weight_full_hash": null,
+      "weight_hash_scope": "Existing path/file-identity/header/size checked, not a full multi-GB weight hash"
+    }
+  ],
+  "ports_available": {
+    "gateway_port": true,
+    "engine_port": true
+  },
+  "reclaimed_stops": [
+    {
+      "at": "2026-12-01T01:14:58.291044+00:00",
+      "owned_identities": {
+        "14840": "/Date(1796087690873)/",
+        "55772": "/Date(1796087690531)/"
+      },
+      "before": {
+        "gpu_counter_available": true,
+        "gpu_counter_error_class": null,
+        "processes": [
+          {
+            "pid": 14840,
+            "expected_creation": "/Date(1796087690873)/",
+            "pid_present": true,
+            "owned_identity_present": true,
+            "working_set_bytes": 19631329280,
+            "dedicated_counter_bytes": 14831026176,
+            "dedicated_counter_samples": 1
+          },
+          {
+            "pid": 55772,
+            "expected_creation": "/Date(1796087690531)/",
+            "pid_present": true,
+            "owned_identity_present": true,
+            "working_set_bytes": 52576256,
+            "dedicated_counter_bytes": null,
+            "dedicated_counter_samples": 0
+          }
+        ],
+        "available": true
+      },
+      "gpu_before": [
+        [
+          0,
+          15607,
+          16303
+        ]
+      ],
+      "after": {
+        "gpu_counter_available": true,
+        "gpu_counter_error_class": null,
+        "processes": [
+          {
+            "pid": 14840,
+            "expected_creation": "/Date(1796087690873)/",
+            "pid_present": false,
+            "owned_identity_present": false,
+            "working_set_bytes": null,
+            "dedicated_counter_bytes": null,
+            "dedicated_counter_samples": 0
+          },
+          {
+            "pid": 55772,
+            "expected_creation": "/Date(1796087690531)/",
+            "pid_present": false,
+            "owned_identity_present": false,
+            "working_set_bytes": null,
+            "dedicated_counter_bytes": null,
+            "dedicated_counter_samples": 0
+          }
+        ],
+        "available": true
+      },
+      "gpu_after": [
+        [
+          0,
+          1528,
+          16303
+        ]
+      ],
+      "survivors": []
+    }
+  ],
+  "completed_phases": [],
+  "gpu_before": [
+    [
+      0,
+      1598,
+      16303
+    ]
+  ],
+  "engine_starts": [
+    {
+      "model": "colibri-switch-qwen3-30b",
+      "pid": 55772,
+      "ready_s": 6.105893,
+      "at": "2026-12-01T01:14:56.636783+00:00"
+    }
+  ],
+  "engine_stops": [
+    {
+      "pid": 55772,
+      "owned_pid_creation": {
+        "14840": "/Date(1796087690873)/",
+        "55772": "/Date(1796087690531)/"
+      },
+      "root_exited": true,
+      "observed_survivors": [],
+      "gpu_before": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            15607,
+            16303
+          ]
+        ],
+        "compute_process_count": 42,
+        "per_process_memory_available": false
+      },
+      "gpu_after": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            1528,
+            16303
+          ]
+        ],
+        "compute_process_count": 41,
+        "per_process_memory_available": false
+      },
+      "stop_s": 2.698798,
+      "at": "2026-12-01T01:15:03.271949+00:00"
+    }
+  ],
+  "catalogue_ids": [
+    "colibri-host-mvp",
+    "colibri-switch-qwen3-30b"
+  ],
+  "unknown_id_refused_without_start": true,
+  "phase_attempts": [
+    {
+      "model": "colibri-switch-qwen3-30b",
+      "mode": "manual",
+      "stream_diagnostic": {
+        "sse_events": 2,
+        "output_chunks": 0,
+        "done": true,
+        "finish": true,
+        "model_mismatch": false,
+        "error_event": false,
+        "http_status": 200
+      }
+    }
+  ],
+  "requests_drained": true,
+  "final_state": {
+    "state": "unloaded",
+    "model": null,
+    "target_model": null,
+    "active": 0,
+    "ttl_seconds": 180,
+    "fault": null
+  },
+  "cleanup_confirmed": true,
+  "owned_identities": {
+    "14840": "/Date(1796087690873)/",
+    "55772": "/Date(1796087690531)/"
+  },
+  "surviving_owned_identities": [],
+  "gpu_after": [
+    [
+      0,
+      1528,
+      16303
+    ]
+  ],
+  "ports_free_after": {
+    "gateway_port": true,
+    "engine_port": true
+  },
+  "failure_class": "RuntimeError",
+  "finished_at": "2026-12-01T01:15:06.458245+00:00",
+  "custody": {
+    "original": "RESTRICTED private diagnostic receipt",
+    "original_sha256": "4378240751095d54a89e80f34d068369ebf5967b9abde937f4368badbb01a8f5",
+    "redactions": "Unrelated compute PIDs omitted; owned identities, output counters and unavailable memory readings retained; no generated text, credentials or private paths."
+  },
+  "fresh_post_run_survivors": []
+}
