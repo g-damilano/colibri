@@ -939,6 +939,17 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R27 update — isolated cue repair / API switching:** [native checkpoint repair](https://github.com/g-damilano/colibri/blob/dfaff0f3f7ea4561e8d6beb787e021792f37d687/integrations/lmstudio/RECOVERY-R27.md)
+and [actual A/B/A receipt](https://github.com/g-damilano/colibri/blob/dfaff0f3f7ea4561e8d6beb787e021792f37d687/integrations/lmstudio/evidence/R27/cue-switch-redacted.json).
+The assistant-header-only candidate failed safely; using B's shipped single-user
+prompt cue restored real chat output without header suppression. Only then,
+manual A→B→JIT-A passed with exact IDs and 9 output fragments in each stream.
+All outgoing owned identities disappeared before the next load; GPU returned
+to 1536 MiB after every stop. Ten tests, 46 installed-filter fragmentation cases
+and five actual-template comparisons passed. This is an explicit experimental
+native-process shim, not an installed/native catalogue fix or GUI acceptance.
+Tools, GUI, LAN/supported native integration and full G17 remain open.
+
 **R26 update — leading-stop mechanism:** [native prompt/filter diagnosis](https://github.com/g-damilano/colibri/blob/002641620e2900abaffeeb4d7be341694109a390/integrations/lmstudio/RECOVERY-R26.md)
 and [actual filter evidence](https://github.com/g-damilano/colibri/blob/002641620e2900abaffeeb4d7be341694109a390/integrations/lmstudio/evidence/R26/filter-check-redacted.json).
 B's shipped prompt differs from the native renderer, but both generated raw output.
