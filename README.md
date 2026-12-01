@@ -939,6 +939,15 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R20 update:** [real loading-cancellation probe](https://github.com/g-damilano/colibri/blob/a9a74dbb9b889f7500ecf98e103cc87db7e26d17/integrations/lmstudio/RECOVERY-R20.md)
+and [actual redacted receipt](https://github.com/g-damilano/colibri/blob/a9a74dbb9b889f7500ecf98e103cc87db7e26d17/integrations/lmstudio/evidence/R20/loading-live-redacted.json).
+Request disconnected at 4.748 s while loading, before observed readiness/response.
+Owned stop entered 61 ms later; unloaded observed after 5.667 s with telemetry.
+No owned creation identities survived; GPU-wide usage returned to its 2200 MiB
+baseline. This qualifies one API loading-abort/process-termination case, not GUI
+or native cancellation acknowledgement. Prefill/decode, active shutdown, switching,
+tools, LAN comparison and full G17/native-equivalent operation remain open.
+
 **R19 update:** [actual 180-second idle expiry and memory release](https://github.com/g-damilano/colibri/blob/51e79a63d2259240ee98d4003722306fa1a0f20f/integrations/lmstudio/RECOVERY-R19.md)
 with [redacted real-host receipt](https://github.com/g-damilano/colibri/blob/51e79a63d2259240ee98d4003722306fa1a0f20f/integrations/lmstudio/evidence/R19/idle-live-redacted.json).
 Expiry stop began at 180.375 s; unloaded observed at 185.499 s with telemetry.
