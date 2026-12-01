@@ -1,0 +1,15 @@
+test_occupied_port_refuses_before_engine_creation (test_prompt_contract_diagnostic.PromptContractTests.test_occupied_port_refuses_before_engine_creation) ... ok
+test_only_exact_extra_think_difference_qualifies (test_prompt_contract_diagnostic.PromptContractTests.test_only_exact_extra_think_difference_qualifies) ... ok
+test_output_summary_retains_counts_not_generated_content (test_prompt_contract_diagnostic.PromptContractTests.test_output_summary_retains_counts_not_generated_content) ... ok
+test_complete_empty_evidence_required_not_just_zero_count (test_direct_native_diagnostic.DirectDiagnosticTests.test_complete_empty_evidence_required_not_just_zero_count) ... ok
+test_occupied_ports_cannot_create_engine (test_direct_native_diagnostic.DirectDiagnosticTests.test_occupied_ports_cannot_create_engine) ... ok
+test_reference_must_be_actual_empty_second_model (test_direct_native_diagnostic.DirectDiagnosticTests.test_reference_must_be_actual_empty_second_model) ... ok
+test_distinct_input_gate_refuses_same_weights_even_with_different_ids (test_switch_acceptance.SwitchTests.test_distinct_input_gate_refuses_same_weights_even_with_different_ids) ... ok
+test_exact_sse_requires_correct_model_output_and_completion (test_switch_acceptance.SwitchTests.test_exact_sse_requires_correct_model_output_and_completion) ... ok
+test_missing_or_false_reclamation_and_selection_cannot_pass (test_switch_acceptance.SwitchTests.test_missing_or_false_reclamation_and_selection_cannot_pass) ... ok
+test_occupied_port_does_not_create_engine (test_switch_acceptance.SwitchTests.test_occupied_port_does_not_create_engine) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.030s
+
+OK

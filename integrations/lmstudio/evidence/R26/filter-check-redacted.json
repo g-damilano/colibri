@@ -1,0 +1,153 @@
+{
+  "scope": "actual template comparison and optional paired raw-native diagnosis; not switching",
+  "created_at": "2026-12-01T01:26:06.153840+00:00",
+  "mode": "LIVE",
+  "rendering": {
+    "native_server_sha256": "69cd276237de973ff731a8d8bdf13215dee0d3f507b4e0ba4b6fb7fa4b3ace94",
+    "tokenizer_config_sha256": "37d34493d7a3e2ab0a49ab0c09c52f26b7fe8fb2471f274a5733f85c2ecc2d88",
+    "jinja_version": "3.1.6",
+    "native_arch": "qwen36",
+    "native_chat_flavor": null,
+    "mismatch_only_extra_think": true,
+    "native_prompt_sha256": "cd5914725b3b21fd018b1b979c66ded0a613e3deffc552b7e58453f1c7abf43e",
+    "shipped_prompt_sha256": "b16156174a3a3f1baa4be6ec31f885e5e53620cc591785cfd0a931411bd5ea9a",
+    "native_extra_suffix": "<think>\n\n</think>\n\n",
+    "shipped_generation_suffix": "<|im_start|>assistant\n",
+    "native_implicit_stops": [
+      "<|im_end|>",
+      "<|im_start|>"
+    ],
+    "ignore_leading_stop": false
+  },
+  "engine_starts": [
+    {
+      "model": "colibri-switch-qwen3-30b",
+      "pid": 18704,
+      "ready_s": 5.933103,
+      "at": "2026-12-01T01:26:12.731395+00:00"
+    }
+  ],
+  "engine_stops": [
+    {
+      "pid": 18704,
+      "owned_pid_creation": {
+        "18704": "/Date(1796088366800)/",
+        "22032": "/Date(1796088367130)/"
+      },
+      "root_exited": true,
+      "observed_survivors": [],
+      "gpu_before": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            15597,
+            16303
+          ]
+        ],
+        "compute_process_count": 42,
+        "per_process_memory_available": false
+      },
+      "gpu_after": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            1536,
+            16303
+          ]
+        ],
+        "compute_process_count": 41,
+        "per_process_memory_available": false
+      },
+      "stop_s": 2.73019,
+      "at": "2026-12-01T01:26:19.127451+00:00"
+    }
+  ],
+  "gpu_before": [
+    [
+      0,
+      1553,
+      16303
+    ]
+  ],
+  "memory_loaded": {
+    "gpu_counter_available": true,
+    "gpu_counter_error_class": null,
+    "processes": [
+      {
+        "pid": 18704,
+        "expected_creation": "/Date(1796088366800)/",
+        "pid_present": true,
+        "owned_identity_present": true,
+        "working_set_bytes": 52604928,
+        "dedicated_counter_bytes": null,
+        "dedicated_counter_samples": 0
+      },
+      {
+        "pid": 22032,
+        "expected_creation": "/Date(1796088367130)/",
+        "pid_present": true,
+        "owned_identity_present": true,
+        "working_set_bytes": 19512737792,
+        "dedicated_counter_bytes": 14682087424,
+        "dedicated_counter_samples": 1
+      }
+    ],
+    "available": true
+  },
+  "gpu_loaded": [
+    [
+      0,
+      15506,
+      16303
+    ]
+  ],
+  "raw_completions": [
+    {
+      "prompt_case": "native_rendered_control",
+      "http_status": 200,
+      "exact_model": true,
+      "text_bytes": 46,
+      "non_whitespace_output": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 18,
+        "completion_tokens": 10,
+        "total_tokens": 28
+      }
+    }
+  ],
+  "raw_filter_simulation": {
+    "raw_bytes": 46,
+    "chat_content_bytes": 0,
+    "chat_reasoning_bytes": 0,
+    "stop_triggered": true,
+    "stop_marker_offsets": {
+      "<|im_end|>": -1,
+      "<|im_start|>": 0
+    }
+  },
+  "owned_identities": {
+    "18704": "/Date(1796088366800)/",
+    "22032": "/Date(1796088367130)/"
+  },
+  "surviving_owned_identities": [],
+  "gpu_after": [
+    [
+      0,
+      1536,
+      16303
+    ]
+  ],
+  "ports_free_after": {
+    "gateway_port": true,
+    "engine_port": true
+  },
+  "cleanup_confirmed": true,
+  "finished_at": "2026-12-01T01:26:20.171660+00:00",
+  "custody": {
+    "original": "RESTRICTED private native prompt/filter receipt",
+    "original_sha256": "f143e82e25b01709190811115f2ccbc52cabc968fa1b8d58aafe9d704e71da15",
+    "redactions": "Unrelated compute PIDs omitted. Owned identities, hashes, public protocol-marker offsets and numeric counts retained. No generated strings, credentials or private paths."
+  },
+  "fresh_post_run_survivors": []
+}

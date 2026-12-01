@@ -1,6 +1,17 @@
 # Experimental Colibri integration for LM Studio
 
-## Current checkpoint: R25 — empty B completion reproduced natively
+## Current checkpoint: R26 — native leading-stop mechanism isolated
+
+[Actual prompt/filter diagnosis](RECOVERY-R26.md) found a shipped-template mismatch,
+but both native-rendered and shipped prompts generated raw output. A separate
+control response began with `<|im_start|>` at offset zero: the installed chat
+filters reduced 46 raw bytes to zero content/reasoning bytes and triggered stop.
+No global stop bypass, installed-engine edit or switching retry was made.
+[Actual filter evidence](evidence/R26/filter-check-redacted.json).
+Ten affected tests passed; owned processes/listeners cleaned up. Checkpoint-specific
+repair and real switching remain unqualified; full G17 remains HOLD.
+
+## R25 direct-native diagnosis
 
 [Direct-native diagnostic](RECOVERY-R25.md) reproduced R24 B's empty completion
 with the same public prompt/settings, bypassing the bridge entirely: HTTP 200,

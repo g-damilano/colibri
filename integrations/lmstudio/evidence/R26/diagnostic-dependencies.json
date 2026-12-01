@@ -1,0 +1,7 @@
+{
+  "scope": "optional offline template diagnostic only; no production gateway dependency added; pre-existing packages, no installation",
+  "installed_versions": {
+    "Jinja2": "3.1.6",
+    "MarkupSafe": "3.0.3"
+  }
+}

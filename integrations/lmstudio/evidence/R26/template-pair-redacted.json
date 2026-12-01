@@ -1,0 +1,157 @@
+{
+  "scope": "actual template comparison and optional paired raw-native diagnosis; not switching",
+  "created_at": "2026-12-01T01:24:01.842487+00:00",
+  "mode": "LIVE",
+  "rendering": {
+    "native_server_sha256": "69cd276237de973ff731a8d8bdf13215dee0d3f507b4e0ba4b6fb7fa4b3ace94",
+    "tokenizer_config_sha256": "37d34493d7a3e2ab0a49ab0c09c52f26b7fe8fb2471f274a5733f85c2ecc2d88",
+    "jinja_version": "3.1.6",
+    "native_arch": "qwen36",
+    "native_chat_flavor": null,
+    "mismatch_only_extra_think": true,
+    "native_prompt_sha256": "cd5914725b3b21fd018b1b979c66ded0a613e3deffc552b7e58453f1c7abf43e",
+    "shipped_prompt_sha256": "b16156174a3a3f1baa4be6ec31f885e5e53620cc591785cfd0a931411bd5ea9a",
+    "native_extra_suffix": "<think>\n\n</think>\n\n",
+    "shipped_generation_suffix": "<|im_start|>assistant\n",
+    "native_implicit_stops": [
+      "<|im_end|>",
+      "<|im_start|>"
+    ],
+    "ignore_leading_stop": false
+  },
+  "engine_starts": [
+    {
+      "model": "colibri-switch-qwen3-30b",
+      "pid": 53712,
+      "ready_s": 5.954917,
+      "at": "2026-12-01T01:24:08.457381+00:00"
+    }
+  ],
+  "engine_stops": [
+    {
+      "pid": 53712,
+      "owned_pid_creation": {
+        "53712": "/Date(1796088242503)/",
+        "57604": "/Date(1796088242835)/"
+      },
+      "root_exited": true,
+      "observed_survivors": [],
+      "gpu_before": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            15584,
+            16303
+          ]
+        ],
+        "compute_process_count": 42,
+        "per_process_memory_available": false
+      },
+      "gpu_after": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            1553,
+            16303
+          ]
+        ],
+        "compute_process_count": 41,
+        "per_process_memory_available": false
+      },
+      "stop_s": 2.786837,
+      "at": "2026-12-01T01:24:15.372537+00:00"
+    }
+  ],
+  "gpu_before": [
+    [
+      0,
+      1558,
+      16303
+    ]
+  ],
+  "memory_loaded": {
+    "gpu_counter_available": true,
+    "gpu_counter_error_class": null,
+    "processes": [
+      {
+        "pid": 53712,
+        "expected_creation": "/Date(1796088242503)/",
+        "pid_present": true,
+        "owned_identity_present": true,
+        "working_set_bytes": 52592640,
+        "dedicated_counter_bytes": null,
+        "dedicated_counter_samples": 0
+      },
+      {
+        "pid": 57604,
+        "expected_creation": "/Date(1796088242835)/",
+        "pid_present": true,
+        "owned_identity_present": true,
+        "working_set_bytes": 19446362112,
+        "dedicated_counter_bytes": 14682087424,
+        "dedicated_counter_samples": 1
+      }
+    ],
+    "available": true
+  },
+  "gpu_loaded": [
+    [
+      0,
+      15511,
+      16303
+    ]
+  ],
+  "raw_completions": [
+    {
+      "prompt_case": "native_rendered_control",
+      "http_status": 200,
+      "exact_model": true,
+      "text_bytes": 46,
+      "non_whitespace_output": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 18,
+        "completion_tokens": 10,
+        "total_tokens": 28
+      }
+    },
+    {
+      "prompt_case": "shipped_template",
+      "http_status": 200,
+      "exact_model": true,
+      "text_bytes": 32,
+      "non_whitespace_output": true,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 14,
+        "completion_tokens": 9,
+        "total_tokens": 23
+      }
+    }
+  ],
+  "prompt_suffix_causal_recovery": false,
+  "owned_identities": {
+    "53712": "/Date(1796088242503)/",
+    "57604": "/Date(1796088242835)/"
+  },
+  "surviving_owned_identities": [],
+  "gpu_after": [
+    [
+      0,
+      1553,
+      16303
+    ]
+  ],
+  "ports_free_after": {
+    "gateway_port": true,
+    "engine_port": true
+  },
+  "cleanup_confirmed": true,
+  "finished_at": "2026-12-01T01:24:16.372168+00:00",
+  "custody": {
+    "original": "RESTRICTED private native prompt/filter receipt",
+    "original_sha256": "a73181bcfca438abdba166e77d8d6b9a5ecd4c224f6d091dfa9b6771868900bf",
+    "redactions": "Unrelated compute PIDs omitted. Owned identities, hashes, public protocol-marker offsets and numeric counts retained. No generated strings, credentials or private paths."
+  },
+  "fresh_post_run_survivors": []
+}

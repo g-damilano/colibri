@@ -1,0 +1,12 @@
+{
+  "native": {
+    "http_status": 200,
+    "catalogue_count": 22,
+    "loaded_instances": 0
+  },
+  "ollama_loaded_models": 0,
+  "runtime_listing_sha256": "d168ff6075aa23436ff2bea8619e9891dbaf5abb5b5b599dc0878d2328bcffe5",
+  "native_setup_unchanged": true,
+  "private_profile_unchanged": true,
+  "installed_native_server_unchanged": true
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "actual template comparison and optional paired raw-native diagnosis; not switching",
+  "created_at": "2026-12-01T01:24:01.627781+00:00",
+  "mode": "OFFLINE",
+  "rendering": {
+    "native_server_sha256": "69cd276237de973ff731a8d8bdf13215dee0d3f507b4e0ba4b6fb7fa4b3ace94",
+    "tokenizer_config_sha256": "37d34493d7a3e2ab0a49ab0c09c52f26b7fe8fb2471f274a5733f85c2ecc2d88",
+    "jinja_version": "3.1.6",
+    "native_arch": "qwen36",
+    "native_chat_flavor": null,
+    "mismatch_only_extra_think": true,
+    "native_prompt_sha256": "cd5914725b3b21fd018b1b979c66ded0a613e3deffc552b7e58453f1c7abf43e",
+    "shipped_prompt_sha256": "b16156174a3a3f1baa4be6ec31f885e5e53620cc591785cfd0a931411bd5ea9a",
+    "native_extra_suffix": "<think>\n\n</think>\n\n",
+    "shipped_generation_suffix": "<|im_start|>assistant\n",
+    "native_implicit_stops": [
+      "<|im_end|>",
+      "<|im_start|>"
+    ],
+    "ignore_leading_stop": false
+  },
+  "finished_at": "2026-12-01T01:24:01.660286+00:00",
+  "custody": {
+    "original": "RESTRICTED private native prompt/filter receipt",
+    "original_sha256": "5c4243d72d11a91e550980e385e8609d7343ba9c113d890e4ba4b1a7013db271",
+    "redactions": "Unrelated compute PIDs omitted. Owned identities, hashes, public protocol-marker offsets and numeric counts retained. No generated strings, credentials or private paths."
+  }
+}
