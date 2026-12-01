@@ -1,0 +1,21 @@
+{
+  "scope": "R19 executed Python source; no native engine binary identity claim",
+  "python": "3.14.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "files_sha256": {
+    "idle_acceptance.py": "c132aca8c262b63274c722fcf785399845c3ce36c82847e0af7f9639ae231521",
+    "windows_memory.py": "0bc5d3c233e055e7897a102ce23994c1a753b13ff33db17a98d1ea10ea83caad",
+    "gateway.py": "3ab375b1b7ba868fe0f0140c4454e58d832b3145633f45187a152777ccd543a0",
+    "lifecycle.py": "2286b4a99cc13e6e8de95651b740291b7788b217d70bd2675d591f60646636e5",
+    "host_acceptance.py": "ba6a79f46648d5e1721880a2f91b8604c2df9843deb44083ae1c38bcd4c185c7",
+    "profile_env.py": "d4b08379c7add6206f1b58fc6cfd20758c739524f7625414c8220c0c24f5c19c",
+    "tool_paths.py": "fd1e741c8c86f35c8c611966d1f29fe418c6feeb34f4a818d912514b77794b96",
+    "test_idle_acceptance.py": "3ee0d469ab6eafbbd15d4ac9c7190e6cafe08120620fdee35cc5089c759c5910"
+  },
+  "method_authority": "Explicit supplied v0.3 recovery/experiment/persistence procedure; canonical standalone methods remain unavailable",
+  "memory_reference": {
+    "url": "https://devblogs.microsoft.com/directx/gpus-in-the-task-manager",
+    "publication_date": "2017-07-21",
+    "interpretation": "Per-process dedicated GPU memory may include cross-process sharing; do not sum it as unique private VRAM."
+  }
+}

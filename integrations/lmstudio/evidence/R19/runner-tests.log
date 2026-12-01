@@ -1,0 +1,11 @@
+test_boundary_requires_real_threshold_and_expiry_origin (test_idle_acceptance.IdleAcceptanceTests.test_boundary_requires_real_threshold_and_expiry_origin) ... ok
+test_preflight_never_launches_and_existing_receipt_is_preserved (test_idle_acceptance.IdleAcceptanceTests.test_preflight_never_launches_and_existing_receipt_is_preserved) ... ok
+test_short_ttl_cannot_stand_in_for_180_seconds (test_idle_acceptance.IdleAcceptanceTests.test_short_ttl_cannot_stand_in_for_180_seconds) ... ok
+test_memory_attribution_requires_creation_identity (test_idle_acceptance.WindowsMemoryTests.test_memory_attribution_requires_creation_identity) ... ok
+test_missing_counter_not_reported_as_zero (test_idle_acceptance.WindowsMemoryTests.test_missing_counter_not_reported_as_zero) ... ok
+test_only_positive_integer_process_ids_reach_powershell (test_idle_acceptance.WindowsMemoryTests.test_only_positive_integer_process_ids_reach_powershell) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.011s
+
+OK

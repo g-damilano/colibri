@@ -1,6 +1,16 @@
 # Experimental Colibri integration for LM Studio
 
-## Current checkpoint: R18
+## Current checkpoint: R19
+
+[Actual 180-second expiry](RECOVERY-R19.md) passed: expiry stop entered at
+180.375 s; unloaded was observed at 185.499 s including telemetry/cleanup.
+No owned process identities survived. Identity-qualified engine dedicated-GPU
+usage was 6735.586 MiB; GPU-wide usage returned from 8928 MiB to 2193 MiB,
+within 1 MiB of before-load usage. This qualifies **idle** reclamation on this
+host, not cancellation/active-shutdown or native GUI parity. Full G17 remains HOLD.
+See the [actual redacted receipt](evidence/R19/idle-live-redacted.json).
+
+## R18 native regression checkpoint
 
 [Native LM Studio regression](RECOVERY-R18.md) passed actual load, two complete
 streams and exact-instance unload using existing native defaults. Final native

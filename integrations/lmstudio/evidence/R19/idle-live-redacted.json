@@ -1,0 +1,294 @@
+{
+  "scope": "actual API idle expiry; not GUI or native parity",
+  "mode": "LIVE",
+  "created_at": "2026-12-01T00:23:11.435390+00:00",
+  "ports_free_before": {
+    "gateway_port": true,
+    "engine_port": true
+  },
+  "samples": [
+    {
+      "phase": "loaded_after_warm",
+      "at": "2026-12-01T00:23:21.730596+00:00",
+      "idle_s": 0.556612,
+      "global_gpu_mib": [
+        [
+          0,
+          8930,
+          16303
+        ]
+      ],
+      "owned_memory": {
+        "gpu_counter_available": true,
+        "gpu_counter_error_class": null,
+        "processes": [
+          {
+            "pid": 45160,
+            "expected_creation": "/Date(1796084592964)/",
+            "pid_present": true,
+            "owned_identity_present": true,
+            "working_set_bytes": 7858053120,
+            "dedicated_counter_bytes": 7062773760,
+            "dedicated_counter_samples": 1
+          },
+          {
+            "pid": 46284,
+            "expected_creation": "/Date(1796084592584)/",
+            "pid_present": true,
+            "owned_identity_present": true,
+            "working_set_bytes": 52748288,
+            "dedicated_counter_bytes": null,
+            "dedicated_counter_samples": 0
+          }
+        ],
+        "available": true
+      }
+    },
+    {
+      "phase": "retained_after_170_seconds",
+      "at": "2026-12-01T00:26:11.352477+00:00",
+      "idle_s": 170.178492,
+      "global_gpu_mib": [
+        [
+          0,
+          8928,
+          16303
+        ]
+      ],
+      "owned_memory": {
+        "gpu_counter_available": true,
+        "gpu_counter_error_class": null,
+        "processes": [
+          {
+            "pid": 45160,
+            "expected_creation": "/Date(1796084592964)/",
+            "pid_present": true,
+            "owned_identity_present": true,
+            "working_set_bytes": 7858016256,
+            "dedicated_counter_bytes": 7062773760,
+            "dedicated_counter_samples": 1
+          },
+          {
+            "pid": 46284,
+            "expected_creation": "/Date(1796084592584)/",
+            "pid_present": true,
+            "owned_identity_present": true,
+            "working_set_bytes": 52727808,
+            "dedicated_counter_bytes": null,
+            "dedicated_counter_samples": 0
+          }
+        ],
+        "available": true
+      }
+    },
+    {
+      "phase": "stop_entry",
+      "idle_s": 180.374949,
+      "owned_memory": {
+        "gpu_counter_available": true,
+        "gpu_counter_error_class": null,
+        "processes": [
+          {
+            "pid": 45160,
+            "expected_creation": "/Date(1796084592964)/",
+            "pid_present": true,
+            "owned_identity_present": true,
+            "working_set_bytes": 7858016256,
+            "dedicated_counter_bytes": 7062773760,
+            "dedicated_counter_samples": 1
+          },
+          {
+            "pid": 46284,
+            "expected_creation": "/Date(1796084592584)/",
+            "pid_present": true,
+            "owned_identity_present": true,
+            "working_set_bytes": 52727808,
+            "dedicated_counter_bytes": null,
+            "dedicated_counter_samples": 0
+          }
+        ],
+        "available": true
+      },
+      "global_gpu_mib": [
+        [
+          0,
+          8928,
+          16303
+        ]
+      ]
+    },
+    {
+      "phase": "after_expiry",
+      "at": "2026-12-01T00:26:27.331527+00:00",
+      "idle_s": 186.157557,
+      "global_gpu_mib": [
+        [
+          0,
+          2193,
+          16303
+        ]
+      ],
+      "owned_memory": {
+        "gpu_counter_available": true,
+        "gpu_counter_error_class": null,
+        "processes": [
+          {
+            "pid": 45160,
+            "expected_creation": "/Date(1796084592964)/",
+            "pid_present": false,
+            "owned_identity_present": false,
+            "working_set_bytes": null,
+            "dedicated_counter_bytes": null,
+            "dedicated_counter_samples": 0
+          },
+          {
+            "pid": 46284,
+            "expected_creation": "/Date(1796084592584)/",
+            "pid_present": false,
+            "owned_identity_present": false,
+            "working_set_bytes": null,
+            "dedicated_counter_bytes": null,
+            "dedicated_counter_samples": 0
+          }
+        ],
+        "available": true
+      }
+    }
+  ],
+  "gpu_before": [
+    [
+      0,
+      2194,
+      16303
+    ]
+  ],
+  "engine_starts": [
+    {
+      "model": "colibri-host-mvp",
+      "pid": 46284,
+      "ready_s": 7.946739,
+      "at": "2026-12-01T00:23:20.531029+00:00"
+    }
+  ],
+  "engine_stops": [
+    {
+      "pid": 46284,
+      "owned_pid_creation": {
+        "45160": "/Date(1796084592964)/",
+        "46284": "/Date(1796084592584)/"
+      },
+      "root_exited": true,
+      "observed_survivors": [],
+      "gpu_before": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            8928,
+            16303
+          ]
+        ],
+        "compute_process_count": 42,
+        "per_process_memory_available": false
+      },
+      "gpu_after": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            2193,
+            16303
+          ]
+        ],
+        "compute_process_count": 41,
+        "per_process_memory_available": false
+      },
+      "stop_s": 2.747919,
+      "at": "2026-12-01T00:26:26.596783+00:00"
+    }
+  ],
+  "initial_state": {
+    "state": "unloaded",
+    "model": null,
+    "target_model": null,
+    "active": 0,
+    "ttl_seconds": 180,
+    "fault": null
+  },
+  "probe_response_timeout_s": 120,
+  "cold": {
+    "first_output_s": 8.241107,
+    "total_s": 8.449107,
+    "sse_chunks": 11,
+    "output_chunks": 9,
+    "done": true,
+    "finish": true
+  },
+  "warm": {
+    "first_output_s": 0.031811,
+    "total_s": 0.215052,
+    "sse_chunks": 11,
+    "output_chunks": 9,
+    "done": true,
+    "finish": true
+  },
+  "owned_identities": {
+    "45160": "/Date(1796084592964)/",
+    "46284": "/Date(1796084592584)/"
+  },
+  "clock": "time.monotonic; no replacement or acceleration",
+  "state_transitions": [
+    {
+      "state": "idle",
+      "idle_s": 2.342724,
+      "at": "2026-12-01T00:23:23.516745+00:00"
+    },
+    {
+      "state": "unloading",
+      "idle_s": 180.578097,
+      "at": "2026-12-01T00:26:21.752143+00:00"
+    },
+    {
+      "state": "unloaded",
+      "idle_s": 185.49908,
+      "at": "2026-12-01T00:26:26.673110+00:00"
+    }
+  ],
+  "stop_entries": [
+    {
+      "at": "2026-12-01T00:26:21.548961+00:00",
+      "idle_seconds_at_stop_entry": 180.374949,
+      "requested_by_expiry": true
+    }
+  ],
+  "observed_unloaded_idle_s": 185.49908,
+  "surviving_owned_identities": [],
+  "expiry_result": "PASS_SCOPED",
+  "requests_drained": true,
+  "final_state": {
+    "state": "unloaded",
+    "model": null,
+    "target_model": null,
+    "active": 0,
+    "ttl_seconds": 180,
+    "fault": null
+  },
+  "cleanup_confirmed_by_controller": true,
+  "test_ports_free_after": {
+    "gateway_port": true,
+    "engine_port": true
+  },
+  "gpu_after": [
+    [
+      0,
+      2193,
+      16303
+    ]
+  ],
+  "physical_memory_scope": "GPU-wide nvidia-smi samples and owned WDDM dedicated-allocation counters; working sets may share pages. Do not equate allocations with exclusive physical residency.",
+  "finished_at": "2026-12-01T00:26:29.867309+00:00",
+  "custody": {
+    "original": "RESTRICTED private host receipt",
+    "original_sha256": "9f7a3cedf62b4adda1a9abc09a04aa2fd5bb447519efa2f350dd5d862317bda2",
+    "redactions": "Unrelated compute PIDs and raw system monotonic timestamp omitted; test-owned identities and elapsed times preserved."
+  },
+  "fresh_post_run_survivors": []
+}
