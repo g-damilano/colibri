@@ -939,6 +939,17 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R23 update:** [supervised active shutdown during real decode](https://github.com/g-damilano/colibri/blob/6be521964d18a15abded477867b18454648949bf/integrations/lmstudio/RECOVERY-R23.md)
+and [actual redacted receipt](https://github.com/g-damilano/colibri/blob/6be521964d18a15abded477867b18454648949bf/integrations/lmstudio/evidence/R23/shutdown-retry-redacted.json).
+Actual `launch_session.py` received a targeted supervisor-group CTRL_BREAK with
+native writing/52 tokens and 52 client fragments confirmed; client stayed connected.
+Gateway/supervisor exited 0; watcher reported Windows control-interruption status.
+All nine recorded owned identities disappeared, ports 8000/8001 closed and GPU
+usage returned 8878→2203 MiB. Startup failure and repaired retry are both retained.
+Affected tests: 24 passed, two POSIX-only skipped. This is scoped API/session
+evidence, not GUI/native registration. Switching, tools, LAN/native lifecycle
+integration and full G17 remain open.
+
 **R22 update:** [real decode-cancellation qualification](https://github.com/g-damilano/colibri/blob/f98fa634c31ec36e5482db5eb177bedc6a0586f5/integrations/lmstudio/RECOVERY-R22.md)
 and [actual redacted receipt](https://github.com/g-damilano/colibri/blob/f98fa634c31ec36e5482db5eb177bedc6a0586f5/integrations/lmstudio/evidence/R22/decode-live-redacted.json).
 Native writing with 6 output tokens and 6 client fragments was confirmed before
