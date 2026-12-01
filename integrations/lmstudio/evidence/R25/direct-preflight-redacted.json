@@ -1,0 +1,30 @@
+{
+  "scope": "one direct-native diagnosis; not switching acceptance",
+  "mode": "PREFLIGHT",
+  "created_at": "2026-12-01T01:19:12.206907+00:00",
+  "reference_sha256": "ea22f3f8789c6c6d3cc7a14643fe17e2cf2ef0b715c3934575c2b3c1edbf221a",
+  "inputs": [
+    {
+      "id": "colibri-host-mvp",
+      "config_sha256": "b4cb925f8ba3b7f59679e1b14f08e8e23bd2dae3c264119b15957874dee27169",
+      "descriptor_sha256": "87f286d8367f25938988669ebac5c77048415c1879b2f0bdf2ed3e1fa964186b",
+      "weight_bytes": 7359259040,
+      "weight_full_hash": null,
+      "weight_hash_scope": "Existing path/file-identity/header/size checked, not a full multi-GB weight hash"
+    },
+    {
+      "id": "colibri-switch-qwen3-30b",
+      "config_sha256": "398714a4548c9d293ccdeab079b965707157289efc8d471938846cefbe665e94",
+      "descriptor_sha256": "66d9f761ab13a17e1a0a7b86ffc4dba20b057e900eb8d8bf706535bc9f25da5f",
+      "weight_bytes": 18556685824,
+      "weight_full_hash": null,
+      "weight_hash_scope": "Existing path/file-identity/header/size checked, not a full multi-GB weight hash"
+    }
+  ],
+  "finished_at": "2026-12-01T01:19:12.208883+00:00",
+  "custody": {
+    "original": "RESTRICTED private direct-native receipt",
+    "original_sha256": "9754885dc435275f63f57c09a483eff4b22b37927728b51cab3e3920408e1c39",
+    "redactions": "Unrelated compute PIDs omitted; owned identities/counters retained. No generated text, credentials, private profiles or paths."
+  }
+}

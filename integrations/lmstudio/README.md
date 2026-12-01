@@ -1,6 +1,16 @@
 # Experimental Colibri integration for LM Studio
 
-## Current checkpoint: R24 — switching HOLD
+## Current checkpoint: R25 — empty B completion reproduced natively
+
+[Direct-native diagnostic](RECOVERY-R25.md) reproduced R24 B's empty completion
+with the same public prompt/settings, bypassing the bridge entirely: HTTP 200,
+correct ID, finish/DONE, zero output. The bridge is not needed to reproduce the
+failure; exact native/model root cause remains unproven. No switching retry.
+Owned identities disappeared, test listeners closed; GPU returned 15481→1528 MiB.
+Seven affected tests passed. [Actual receipt](evidence/R25/direct-live-redacted.json).
+Switching, useful B inference and full G17 remain HOLD.
+
+## R24 switching attempt — HOLD
 
 [Distinct installed-model switching attempt](RECOVERY-R24.md) retained a real
 negative result. A (Qwen3.5-9B) streamed successfully and was reclaimed before

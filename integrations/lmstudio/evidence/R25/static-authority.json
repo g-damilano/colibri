@@ -1,0 +1,51 @@
+{
+  "scope": "read-only static native/model evidence; not binary-equivalence or sampled-token proof",
+  "native_files_sha256": {
+    "openai_server.py": "69cd276237de973ff731a8d8bdf13215dee0d3f507b4e0ba4b6fb7fa4b3ace94",
+    "qwen36.c": "be89803cb284c4d23b4079f4a9420dee145d479f9791893cc8d2635cb009783b",
+    "family_registry.py": "15b8e05b884df2a15ac1bb6772613f5718c7a089c37c3357391894c817d95cb6"
+  },
+  "model_files_sha256": {
+    "generation_config.json": "ab2197171f2be9d200c2e010a084c36da370a9188040b4ccd8a7f0ca4fe4ee2b",
+    "tokenizer_config.json": "37d34493d7a3e2ab0a49ab0c09c52f26b7fe8fb2471f274a5733f85c2ecc2d88",
+    "tokenizer.json": "27d96b635f7eb7c6f061d26ec705b81da5c6ba36f58c7406bd54dfe96f00cc4b"
+  },
+  "configured_eos": {
+    "generation_config.json": {
+      "eos_token_id": [
+        151645,
+        151643
+      ],
+      "bos_token_id": 151643
+    },
+    "tokenizer_config.json": {
+      "eos_token": "<|im_end|>"
+    }
+  },
+  "template_markers": {
+    "generation_config.json": {
+      "chat_template_present": false,
+      "enable_thinking": false,
+      "qwen3_coder_marker": false
+    },
+    "tokenizer_config.json": {
+      "chat_template_present": true,
+      "enable_thinking": false,
+      "qwen3_coder_marker": false
+    }
+  },
+  "tokenizer_end_markers": [
+    {
+      "id": 151643,
+      "content": "<|endoftext|>"
+    },
+    {
+      "id": 151644,
+      "content": "<|im_start|>"
+    },
+    {
+      "id": 151645,
+      "content": "<|im_end|>"
+    }
+  ]
+}
