@@ -939,6 +939,15 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R19 update:** [actual 180-second idle expiry and memory release](https://github.com/g-damilano/colibri/blob/51e79a63d2259240ee98d4003722306fa1a0f20f/integrations/lmstudio/RECOVERY-R19.md)
+with [redacted real-host receipt](https://github.com/g-damilano/colibri/blob/51e79a63d2259240ee98d4003722306fa1a0f20f/integrations/lmstudio/evidence/R19/idle-live-redacted.json).
+Expiry stop began at 180.375 s; unloaded observed at 185.499 s with telemetry.
+No owned creation identities survived. Owned dedicated-GPU usage was 6735.586 MiB;
+GPU-wide usage returned from 8928 to 2193 MiB, within 1 MiB of baseline.
+Idle process-associated reclamation passes its stated host scope. Cancellation,
+active shutdown, switching, tools, GUI lifecycle and LAN comparison remain open;
+full G17/native-equivalent operation is not claimed.
+
 **R18 update:** [actual native LM Studio inference regression](https://github.com/g-damilano/colibri/blob/e2082f4eb8140ad9ace02917e1aa3a90118ca74b/integrations/lmstudio/RECOVERY-R18.md)
 and [redacted native receipt](https://github.com/g-damilano/colibri/blob/e2082f4eb8140ad9ace02917e1aa3a90118ca74b/integrations/lmstudio/evidence/R18/native-live-redacted.json).
 An existing native model loaded with no setting overrides, completed two streams,
