@@ -939,6 +939,15 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R22 update:** [real decode-cancellation qualification](https://github.com/g-damilano/colibri/blob/f98fa634c31ec36e5482db5eb177bedc6a0586f5/integrations/lmstudio/RECOVERY-R22.md)
+and [actual redacted receipt](https://github.com/g-damilano/colibri/blob/f98fa634c31ec36e5482db5eb177bedc6a0586f5/integrations/lmstudio/evidence/R22/decode-live-redacted.json).
+Native writing with 6 output tokens and 6 client fragments was confirmed before
+disconnect. Unloaded observed after 5.528 s with telemetry; no owned identities
+survived; GPU-wide usage returned from 8930 to 2195 MiB, within 4 MiB of baseline.
+The R21 probe was reused, with 12 affected unit tests passing. This is one API
+decode-abort case, not GUI/native-ack warm retention. Switching, tools, active
+shutdown, LAN/native lifecycle integration and full G17 remain open.
+
 **R21 update:** [real silent-prefill/native-reading cancellation](https://github.com/g-damilano/colibri/blob/a039ee59c00d745231869c10d430d6ec0c50001f/integrations/lmstudio/RECOVERY-R21.md)
 and [actual redacted receipt](https://github.com/g-damilano/colibri/blob/a039ee59c00d745231869c10d430d6ec0c50001f/integrations/lmstudio/evidence/R21/prefill-live-redacted.json).
 Native telemetry reported reading, 45093 prompt tokens and zero output tokens
