@@ -1,6 +1,15 @@
 # Experimental Colibri integration for LM Studio
 
-## Current checkpoint: R16
+## Current checkpoint: R17
+
+[Actual supervised development session](RECOVERY-R17.md) passed SDK bundling and
+generator registration; the [real GUI header](evidence/R17/gui-generator-header.png)
+shows `dev/local/colibri-runtime`. Idle session shutdown returned 0 and test
+listeners closed. No persistent install. **GUI generation is held to protect an
+existing unsent draft.** An empty disposable chat/user interaction window is
+required before continuing. Full native lifecycle parity remains unqualified.
+
+## R16 actual API screening
 
 [Actual Windows/Colibri API screening](RECOVERY-R16.md) passed direct/gateway
 streaming, JIT, warm reuse, short-TTL unload, manual gateway load/unload and owned

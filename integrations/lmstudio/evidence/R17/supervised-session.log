@@ -1,0 +1,36 @@
+{
+  "models": [
+    "colibri-host-mvp"
+  ],
+  "gateway": "http://127.0.0.1:8001",
+  "ports_available": {
+    "gateway_port": true,
+    "engine_port": true
+  },
+  "lms_found": true,
+  "node_found": true,
+  "dependencies": {
+    "expected": {
+      "@lmstudio/sdk": "1.4.0",
+      "zod": "3.24.1",
+      "@types/node": "20.14.8",
+      "typescript": "5.9.3"
+    },
+    "installed": {
+      "@lmstudio/sdk": "1.4.0",
+      "zod": "3.24.1",
+      "@types/node": "20.14.8",
+      "typescript": "5.9.3"
+    },
+    "match": true,
+    "compiler_present": true
+  },
+  "ready_to_attempt_build": true
+}
+Gateway: http://127.0.0.1:8001/v1
+Development session started. Verify the generator in LM Studio. Ctrl+C stops this session.
+Starting the development server for local/colibri-runtime...
+[esbuild] build finished, watching for changes...
+[Generator] Register with LM Studio
+Gateway stopped; owned engine cleanup confirmed by controller
+Session stopped; gateway reported successful cleanup. Physical VRAM release is not established.
