@@ -939,6 +939,15 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R25 update — native boundary isolated:** [direct-native diagnosis](https://github.com/g-damilano/colibri/blob/ebf665c1c148ad0a5cc6c8cf4774eebf571e984f/integrations/lmstudio/RECOVERY-R25.md)
+and [actual receipt](https://github.com/g-damilano/colibri/blob/ebf665c1c148ad0a5cc6c8cf4774eebf571e984f/integrations/lmstudio/evidence/R25/direct-live-redacted.json).
+One equivalent request directly to B reproduced HTTP 200, correct ID,
+finish/DONE and zero output, without the gateway. The bridge is not necessary
+to reproduce this failure; token/template/native-model root cause remains open.
+Owned identities/listeners disappeared, GPU usage returned 15481→1528 MiB;
+native services and saved setup were preserved. Seven affected tests passed.
+No switching retry or speculative engine change; switching and full G17 remain HOLD.
+
 **R24 update — switching HOLD:** [distinct installed-model attempt and diagnosis](https://github.com/g-damilano/colibri/blob/54b6e844e860830a83b2127fef6622055e135067/integrations/lmstudio/RECOVERY-R24.md)
 and [actual failed sequence](https://github.com/g-damilano/colibri/blob/54b6e844e860830a83b2127fef6622055e135067/integrations/lmstudio/evidence/R24/switch-live-redacted.json).
 A (Qwen3.5-9B) streamed and was reclaimed before B (Qwen3-30B-A3B) loaded;
