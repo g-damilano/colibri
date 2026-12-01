@@ -165,6 +165,8 @@ def supervise(gateway_argv, watcher_argv, cfg, ids, project=PROJECT, *, ready_ti
             if process is None: continue
             try:
                 rc = process.wait(timeout=max(0, deadline-time.monotonic()))
+                print(json.dumps({'session_owned_child': name, 'pid': process.pid,
+                                  'exit_code': rc}), flush=True)
                 if name == 'gateway' and rc != 0:
                     print(f'STOP: gateway cleanup unconfirmed (exit {rc})', file=sys.stderr, flush=True); ok = False
             except subprocess.TimeoutExpired:
@@ -180,10 +182,14 @@ def main(argv=None):
     p.add_argument('config', type=Path)
     p.add_argument('--lms', type=Path, help='explicit installed CLI path; no PATH changes')
     p.add_argument('--node', type=Path, help='explicit installed Node executable; no PATH changes')
+    p.add_argument('--project', type=Path, default=PROJECT,
+                   help='existing SDK project directory; default plugin-overlay')
     p.add_argument('--run', action='store_true', help='explicitly prepare/typecheck and start a temporary dev session; confirm unique plugin identity and idle GPU first')
     a = p.parse_args(argv)
     try:
-        cfg, snapshot, report, lms, node = inspect(a.config, explicit_lms=a.lms, explicit_node=a.node)
+        project = a.project.resolve()
+        cfg, snapshot, report, lms, node = inspect(a.config, project=project,
+                                                 explicit_lms=a.lms, explicit_node=a.node)
         print(json.dumps(report, indent=2), flush=True)
         if not report['ready_to_attempt_build']:
             print('STOP: resolve preflight blockers. See QUICKSTART.md; no process was started.', file=sys.stderr)
@@ -191,12 +197,13 @@ def main(argv=None):
         if not a.run:
             print('Preview only: no files changed and no processes started. SDK build and GUI are not verified.')
             return 0
-        write_snapshot(PROJECT/'src'/'catalogue.generated.ts', render_snapshot(snapshot))
-        typecheck(PROJECT, node)
+        write_snapshot(project/'src'/'catalogue.generated.ts', render_snapshot(snapshot))
+        typecheck(project, node)
         # Refuse changes between catalogue preparation and starting the gateway.
         if json.loads(a.config.read_text(encoding='utf-8')) != cfg:
             raise RuntimeError('configuration changed during preparation; repeat preflight')
-        return supervise([sys.executable, str(ROOT/'gateway.py'), str(a.config.resolve())], [lms, 'dev'], cfg, snapshot['models'])
+        return supervise([sys.executable, str(ROOT/'gateway.py'), str(a.config.resolve())],
+                         [lms, 'dev'], cfg, snapshot['models'], project=project)
     except KeyboardInterrupt:
         return 130
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as exc:

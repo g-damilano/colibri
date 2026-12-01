@@ -1,6 +1,17 @@
 # Experimental Colibri integration for LM Studio
 
-## Current checkpoint: R22
+## Current checkpoint: R23
+
+[Actual supervised shutdown during decode](RECOVERY-R23.md) passed its API/session
+scope through `launch_session.py`: native writing with 52 tokens and 52 client
+fragments immediately before a targeted supervisor CTRL_BREAK. Client stayed
+connected; gateway/supervisor exited 0, all nine recorded owned identities
+disappeared, test listeners closed and GPU-wide usage returned 8878→2203 MiB.
+Watcher exited with Windows control-interruption status, not zero. The earlier
+startup failure is retained. [Actual receipt](evidence/R23/shutdown-retry-redacted.json).
+Full G17, GUI lifecycle, switching, tools and native-equivalent operation remain open.
+
+## R22 decode cancellation checkpoint
 
 [Actual decode cancellation](RECOVERY-R22.md) passed its API scope: native
 `writing` with 6 output tokens and 6 client fragments before disconnect.

@@ -1,0 +1,55 @@
+{
+  "scope": "one actual launch_session decode-phase targeted shutdown; no GUI",
+  "mode": "LIVE",
+  "created_at": "2026-12-01T01:03:48.649213+00:00",
+  "preflight": {
+    "models": [
+      "colibri-host-mvp"
+    ],
+    "gateway": "http://127.0.0.1:8001",
+    "ports_available": {
+      "gateway_port": true,
+      "engine_port": true
+    },
+    "lms_found": true,
+    "node_found": true,
+    "dependencies": {
+      "expected": {
+        "@lmstudio/sdk": "1.4.0",
+        "zod": "3.24.1",
+        "@types/node": "20.14.8",
+        "typescript": "5.9.3"
+      },
+      "installed": {
+        "@lmstudio/sdk": "1.4.0",
+        "zod": "3.24.1",
+        "@types/node": "20.14.8",
+        "typescript": "5.9.3"
+      },
+      "match": true,
+      "compiler_present": true
+    },
+    "ready_to_attempt_build": true
+  },
+  "gpu_before": [
+    [
+      0,
+      2203,
+      16303
+    ]
+  ],
+  "failure_class": "RuntimeError",
+  "gpu_after": [
+    [
+      0,
+      2203,
+      16303
+    ]
+  ],
+  "finished_at": "2026-12-01T01:03:49.909578+00:00",
+  "custody": {
+    "original": "RESTRICTED private host receipt",
+    "original_sha256": "71ee6aac8d6648923245fff6dfae897ba8064b651e1ee2ff72b6de60161c934f",
+    "redactions": "No private paths, profiles, credentials or generated text. Only owned identity graph and numeric telemetry collected; no unrelated compute PID payload."
+  }
+}

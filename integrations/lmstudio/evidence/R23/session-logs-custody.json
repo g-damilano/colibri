@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": "shutdown-live",
+    "original_sha256": "0210c7efa04e2c143bdb67797c29b5d1b7f8350d095acdd0c8287035f17c9f03",
+    "selected_line_count": 2,
+    "scope": "Reviewed nonprivate exit/build/cancel lines; private project argument redacted in startup failure"
+  },
+  {
+    "attempt": "shutdown-retry",
+    "original_sha256": "faf8ef18fb6d58338e8eae179b157fb9549447c0fb1fa35c24927d22aa7adb57",
+    "selected_line_count": 8,
+    "scope": "Reviewed nonprivate exit/build/cancel lines; private project argument redacted in startup failure"
+  }
+]

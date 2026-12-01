@@ -1,0 +1,8 @@
+[esbuild] build finished, watching for changes...
+[api] 1: the client left while the engine was generating; cancelling, the slot frees when the engine stops
+[api] 1: the engine stopped 0.0 s after the cancel; the slot is free
+Gateway stopped; owned engine cleanup confirmed by controller
+{"session_owned_child": "gateway", "pid": 57192, "exit_code": 0}
+{"session_owned_child": "watcher", "pid": 39844, "exit_code": 3221225786}
+Session stopped; gateway reported successful cleanup. Physical VRAM release is not established.
+{"supervisor_pid": 40068, "supervisor_exit": 0}

@@ -1,0 +1,40 @@
+{
+  "scope": "one actual launch_session decode-phase targeted shutdown; no GUI",
+  "mode": "PREFLIGHT",
+  "created_at": "2026-12-01T01:03:48.447035+00:00",
+  "preflight": {
+    "models": [
+      "colibri-host-mvp"
+    ],
+    "gateway": "http://127.0.0.1:8001",
+    "ports_available": {
+      "gateway_port": true,
+      "engine_port": true
+    },
+    "lms_found": true,
+    "node_found": true,
+    "dependencies": {
+      "expected": {
+        "@lmstudio/sdk": "1.4.0",
+        "zod": "3.24.1",
+        "@types/node": "20.14.8",
+        "typescript": "5.9.3"
+      },
+      "installed": {
+        "@lmstudio/sdk": "1.4.0",
+        "zod": "3.24.1",
+        "@types/node": "20.14.8",
+        "typescript": "5.9.3"
+      },
+      "match": true,
+      "compiler_present": true
+    },
+    "ready_to_attempt_build": true
+  },
+  "finished_at": "2026-12-01T01:03:48.492821+00:00",
+  "custody": {
+    "original": "RESTRICTED private host receipt",
+    "original_sha256": "18a29a1cb93335c284a2f302bcc2aae13d5cb8b1105bcc0eda9e9bd95f80f685",
+    "redactions": "No private paths, profiles, credentials or generated text. Only owned identity graph and numeric telemetry collected; no unrelated compute PID payload."
+  }
+}

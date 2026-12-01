@@ -1,0 +1,23 @@
+{
+  "python": "3.14.6",
+  "files_sha256": {
+    "active_shutdown_acceptance.py": "c26ee4e53f461943fa754656111b35579ee8b99f298461476a8ac2a2af1a86ab",
+    "windows_session_control.py": "43d0cd7ff6d51e52857a218f3b3c59788f3932e62aa5a4a720269040b2c7ccfe",
+    "launch_session.py": "02fc27afed42d8ec3106ec0717b6b09f96000edf9034ca41b5c4471f81074d47",
+    "test_active_shutdown_acceptance.py": "1ada897452bf5f058cad6528687ab50eda60e096c4ca19eb615b62206a7cee32",
+    "test_windows_session_control.py": "c1b619fa2850453db50e104fdd13eda7e7a48f04d3eb1e460555f75c4d0161d8",
+    "test_session_exit_evidence.py": "27ec3c0a1851d87277b8d9c9e9d77d24477d24e2474ddb005054e97566c2db32",
+    "prefill_cancel_acceptance.py": "569bd6e53c3994d0e3613b874ed09f13c54f6af2e32fa66465415cf586f6a01d",
+    "gateway.py": "3ab375b1b7ba868fe0f0140c4454e58d832b3145633f45187a152777ccd543a0",
+    "lifecycle.py": "2286b4a99cc13e6e8de95651b740291b7788b217d70bd2675d591f60646636e5",
+    "host_acceptance.py": "ba6a79f46648d5e1721880a2f91b8604c2df9843deb44083ae1c38bcd4c185c7",
+    "idle_acceptance.py": "c132aca8c262b63274c722fcf785399845c3ce36c82847e0af7f9639ae231521",
+    "loading_cancel_acceptance.py": "e6a00f61bee0ba0b593c767a40ad857fb0e33aebc8f0c36ca16d3e859e5d25c1",
+    "windows_memory.py": "0bc5d3c233e055e7897a102ce23994c1a753b13ff33db17a98d1ea10ea83caad",
+    "profile_env.py": "d4b08379c7add6206f1b58fc6cfd20758c739524f7625414c8220c0c24f5c19c",
+    "prepare_plugin.py": "ba2ad19f57ff0edcc6498c344704e29446856d47e6a03bd41e8f8735ed3bf7d5",
+    "tool_paths.py": "fd1e741c8c86f35c8c611966d1f29fe418c6feeb34f4a818d912514b77794b96"
+  },
+  "private_project_copy": "existing plugin-overlay including installed pinned dependencies; no npm install",
+  "package_lock_sha256": "8788a0a3967bc43f81772dba2b1b0b031f2cf2eed67056dbbc890f414209c82d"
+}

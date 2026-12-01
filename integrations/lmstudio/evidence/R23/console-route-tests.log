@@ -1,0 +1,8 @@
+test_native_delivery_never_uses_broadcast_group (test_windows_session_control.ConsoleTargetTests.test_native_delivery_never_uses_broadcast_group) ... ok
+test_only_separate_owned_member_group_is_accepted (test_windows_session_control.ConsoleTargetTests.test_only_separate_owned_member_group_is_accepted) ... ok
+test_real_targeted_signal_reaches_group_in_owned_console (test_windows_session_control.ConsoleTargetTests.test_real_targeted_signal_reaches_group_in_owned_console) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.589s
+
+OK

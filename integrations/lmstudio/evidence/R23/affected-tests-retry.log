@@ -1,0 +1,36 @@
+{
+  "ready_to_attempt_build": true
+}
+test_cli_fallback_without_path_changes (test_launch_session.SessionTests.test_cli_fallback_without_path_changes) ... ok
+test_exact_dependency_and_compiler_gate (test_launch_session.SessionTests.test_exact_dependency_and_compiler_gate) ... ok
+test_failed_sdk_build_cannot_start_session (test_launch_session.SessionTests.test_failed_sdk_build_cannot_start_session) ... STOP: SDK typecheck failed
+ok
+test_occupied_port_never_spawns (test_launch_session.SessionTests.test_occupied_port_never_spawns) ... STOP: port occupied after preflight; no process started
+ok
+test_operator_signal_stops_both_owned_processes (test_launch_session.SessionTests.test_operator_signal_stops_both_owned_processes) ... skipped 'POSIX subprocess control qualification only'
+test_preview_preserves_files_and_blocks_missing_sdk (test_launch_session.SessionTests.test_preview_preserves_files_and_blocks_missing_sdk) ... ok
+test_watcher_exit_unloads_real_owned_fixture (test_launch_session.SessionTests.test_watcher_exit_unloads_real_owned_fixture) ... skipped 'POSIX subprocess control qualification only'
+test_native_delivery_never_uses_broadcast_group (test_windows_session_control.ConsoleTargetTests.test_native_delivery_never_uses_broadcast_group) ... ok
+test_only_separate_owned_member_group_is_accepted (test_windows_session_control.ConsoleTargetTests.test_only_separate_owned_member_group_is_accepted) ... ok
+test_real_targeted_signal_reaches_group_in_owned_console (test_windows_session_control.ConsoleTargetTests.test_real_targeted_signal_reaches_group_in_owned_console) ... ok
+test_child_exit_codes_are_reported_without_commands_or_config (test_session_exit_evidence.SessionExitEvidenceTests.test_child_exit_codes_are_reported_without_commands_or_config) ... ok
+test_project_cli_is_forwarded_in_preview_without_starting (test_session_exit_evidence.SessionExitEvidenceTests.test_project_cli_is_forwarded_in_preview_without_starting) ... ok
+test_live_decode_open_client_targeted_signal_and_cleanup_all_required (test_active_shutdown_acceptance.ActiveShutdownTests.test_live_decode_open_client_targeted_signal_and_cleanup_all_required) ... ok
+test_session_graph_requires_real_direct_gateway_and_watcher (test_active_shutdown_acceptance.ActiveShutdownTests.test_session_graph_requires_real_direct_gateway_and_watcher) ... ok
+test_fragmented_headers_and_empty_role_are_not_output (test_prefill_cancel_acceptance.PrefillCancelTests.test_fragmented_headers_and_empty_role_are_not_output) ... ok
+test_native_reading_not_gateway_silence_alone_qualifies (test_prefill_cancel_acceptance.PrefillCancelTests.test_native_reading_not_gateway_silence_alone_qualifies) ... ok
+test_occupied_port_does_not_create_engine (test_prefill_cancel_acceptance.PrefillCancelTests.test_occupied_port_does_not_create_engine) ... ok
+test_preflight_never_runs_and_receipt_is_not_overwritten (test_prefill_cancel_acceptance.PrefillCancelTests.test_preflight_never_runs_and_receipt_is_not_overwritten) ... ok
+test_prompt_is_deterministic_bounded_and_nonprivate (test_prefill_cancel_acceptance.PrefillCancelTests.test_prompt_is_deterministic_bounded_and_nonprivate) ... ok
+test_stop_before_disconnect_or_after_decode_cannot_pass (test_prefill_cancel_acceptance.PrefillCancelTests.test_stop_before_disconnect_or_after_decode_cannot_pass) ... ok
+test_text_reasoning_tools_terminal_errors_and_malformed_events_not_silent (test_prefill_cancel_acceptance.PrefillCancelTests.test_text_reasoning_tools_terminal_errors_and_malformed_events_not_silent) ... ok
+test_cleanup_requires_cancellation_and_exclusive_lease (test_decode_cancel_acceptance.DecodeCancelTests.test_cleanup_requires_cancellation_and_exclusive_lease) ... ok
+test_completed_or_error_stream_is_not_a_decode_abort (test_decode_cancel_acceptance.DecodeCancelTests.test_completed_or_error_stream_is_not_a_decode_abort) ... ok
+test_native_writing_and_received_output_both_required (test_decode_cancel_acceptance.DecodeCancelTests.test_native_writing_and_received_output_both_required) ... ok
+test_public_prompt_is_short_and_deterministic (test_decode_cancel_acceptance.DecodeCancelTests.test_public_prompt_is_short_and_deterministic) ... ok
+test_unknown_phase_refused_before_any_config_or_engine_work (test_decode_cancel_acceptance.DecodeCancelTests.test_unknown_phase_refused_before_any_config_or_engine_work) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.571s
+
+OK (skipped=2)
