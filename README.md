@@ -939,6 +939,16 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R26 update — leading-stop mechanism:** [native prompt/filter diagnosis](https://github.com/g-damilano/colibri/blob/002641620e2900abaffeeb4d7be341694109a390/integrations/lmstudio/RECOVERY-R26.md)
+and [actual filter evidence](https://github.com/g-damilano/colibri/blob/002641620e2900abaffeeb4d7be341694109a390/integrations/lmstudio/evidence/R26/filter-check-redacted.json).
+B's shipped prompt differs from the native renderer, but both generated raw output.
+A control response began with im_start at offset zero; applying installed chat
+filters reduced 46 raw bytes to zero content/reasoning and triggered stop.
+The immediate failure mechanism is leading-role suppression, not absent generation.
+No global stop bypass, installed-engine edit or switching retry. Ten affected tests
+passed; owned cleanup and native preservation confirmed. A safe checkpoint-specific
+repair, switching and full G17 remain HOLD.
+
 **R25 update — native boundary isolated:** [direct-native diagnosis](https://github.com/g-damilano/colibri/blob/ebf665c1c148ad0a5cc6c8cf4774eebf571e984f/integrations/lmstudio/RECOVERY-R25.md)
 and [actual receipt](https://github.com/g-damilano/colibri/blob/ebf665c1c148ad0a5cc6c8cf4774eebf571e984f/integrations/lmstudio/evidence/R25/direct-live-redacted.json).
 One equivalent request directly to B reproduced HTTP 200, correct ID,
