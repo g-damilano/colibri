@@ -1,0 +1,4 @@
+{"experimental_native_repair": "shipped-single-user-cue-and-exact-assistant-once", "checkpoint_guard_verified": true, "installed_files_modified": false}
+{"native_checkpoint_renderer": "shipped-single-user-cue"}
+{"native_guard_policy_eligible": true, "chat": true, "request_keys": ["max_tokens", "messages", "model", "stream", "temperature", "top_p"]}
+{"native_guard_decision": "ordinary_or_partial_mismatch", "header_suppressed": false, "strict_stop_triggered": false}

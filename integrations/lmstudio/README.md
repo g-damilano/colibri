@@ -1,6 +1,19 @@
 # Experimental Colibri integration for LM Studio
 
-## Current checkpoint: R26 — native leading-stop mechanism isolated
+## Current checkpoint: R27 — isolated cue repair and API switching
+
+[Checkpoint-specific native cue repair](RECOVERY-R27.md) restored B's real chat
+output, then a conditional manual A→B→JIT-A sequence passed: all three streams
+had exact IDs, 9 output fragments and completion evidence. Outgoing owned
+identities disappeared before each next load; GPU returned to 1536 MiB after
+every stop. [Actual switching receipt](evidence/R27/cue-switch-redacted.json).
+The assistant-header-only candidate failed safely and is retained; the successful
+cue case needed no header suppression. Ten tests plus actual fragmented-stop
+and shipped-template checks passed. Installed files were not changed: this is an
+explicit experimental native-process shim, not a persistent native fix or GUI
+acceptance. Full G17, tools, GUI and supported native integration remain open.
+
+## R26 native leading-stop diagnosis
 
 [Actual prompt/filter diagnosis](RECOVERY-R26.md) found a shipped-template mismatch,
 but both native-rendered and shipped prompts generated raw output. A separate

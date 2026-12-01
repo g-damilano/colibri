@@ -1,0 +1,6 @@
+{
+  "scope": "actual shipped-template byte-equivalence for five public single-user inputs; offline, not product inference",
+  "passed": 5,
+  "tokenizer_config_sha256": "37d34493d7a3e2ab0a49ab0c09c52f26b7fe8fb2471f274a5733f85c2ecc2d88",
+  "native_source_unmodified": true
+}

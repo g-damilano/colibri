@@ -1,0 +1,22 @@
+{
+  "scope": "experimental process-local native repair for B only; no installed-file changes",
+  "base_private_profile_sha256": "4dc1efe57fc7f2b6de78308b13b2e44c96b802091f92fd17580580374c744b09",
+  "experimental_private_profile_sha256": "26828f390403a048917125afcc68b82785aea9d53f0b0bfc6158c42cc1e3cd66",
+  "files_sha256": {
+    "native_leading_role_repair.py": "4f8e4e476890affc5bf7fcb117cdc1a62b731feb2fecc4a916a76a73fbfd6ee3",
+    "native_repair_launcher.py": "77bb1d625925a91b136f3ef8888510f22d6ddbd566641ae32fd8aaabc790fb6a",
+    "test_native_leading_role_repair.py": "cd7a17a140a479c28deb9ad0ba9bbce8e6093242dc836b69c9421b7442663ca1",
+    "direct_native_diagnostic.py": "01a06097aa7fb9f0ee945adb8d0fe203c3d0c6d500f3ea5c6e3953e9244b744d",
+    "switch_acceptance.py": "3c8fced39a93953700e11a83f30337657962bd078f3d8e38040a4cf037d3c3db",
+    "test_switch_acceptance.py": "807177f5334f8ef75e83bbf9015e2d1d56dcb752518505d252b08f89107f4eb3",
+    "gateway.py": "3ab375b1b7ba868fe0f0140c4454e58d832b3145633f45187a152777ccd543a0",
+    "lifecycle.py": "2286b4a99cc13e6e8de95651b740291b7788b217d70bd2675d591f60646636e5",
+    "host_acceptance.py": "ba6a79f46648d5e1721880a2f91b8604c2df9843deb44083ae1c38bcd4c185c7",
+    "profile_env.py": "d4b08379c7add6206f1b58fc6cfd20758c739524f7625414c8220c0c24f5c19c",
+    "idle_acceptance.py": "c132aca8c262b63274c722fcf785399845c3ce36c82847e0af7f9639ae231521",
+    "loading_cancel_acceptance.py": "e6a00f61bee0ba0b593c767a40ad857fb0e33aebc8f0c36ca16d3e859e5d25c1",
+    "windows_memory.py": "0bc5d3c233e055e7897a102ce23994c1a753b13ff33db17a98d1ea10ea83caad"
+  },
+  "native_server_sha256": "69cd276237de973ff731a8d8bdf13215dee0d3f507b4e0ba4b6fb7fa4b3ace94",
+  "repository_StopFilter_source_sha256": "d130046f2721a5036f08d6cd24e6721861964c99205b174e09226a6530a2d82f"
+}

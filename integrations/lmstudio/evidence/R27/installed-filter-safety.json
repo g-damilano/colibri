@@ -1,0 +1,6 @@
+{
+  "scope": "actual installed StopFilter, synthetic fragmented output; not product acceptance",
+  "cases": 46,
+  "passed": 46,
+  "native_server_sha256": "69cd276237de973ff731a8d8bdf13215dee0d3f507b4e0ba4b6fb7fa4b3ace94"
+}

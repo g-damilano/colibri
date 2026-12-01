@@ -1,0 +1,3 @@
+{"experimental_native_repair": "exact-leading-assistant-once", "checkpoint_guard_verified": true, "installed_files_modified": false}
+{"native_guard_policy_eligible": true, "chat": true, "request_keys": ["max_tokens", "messages", "model", "stream", "temperature", "top_p"]}
+{"native_guard_decision": "different_role_header", "header_suppressed": false, "strict_stop_triggered": true}

@@ -1,0 +1,26 @@
+[
+  {
+    "attempt": "repair-chat",
+    "original_log_sha256": "f0e6669b5e544682ea674bd8051d1432578a330f5722aca73fdf07ea9ee8f5c9",
+    "selected_line_count": 1,
+    "scope": "Nonprivate experimental native activation/policy/render/guard counters only"
+  },
+  {
+    "attempt": "repair-telemetry",
+    "original_log_sha256": "13b4a587407bd1d91824e9a0c32a1e3cdcfb00776b2e41a9a976741309dd30f2",
+    "selected_line_count": 3,
+    "scope": "Nonprivate experimental native activation/policy/render/guard counters only"
+  },
+  {
+    "attempt": "cue-chat",
+    "original_log_sha256": "37b11b001ba56931b3791a124435dcc5c3a287369001da7468eeddba014f712c",
+    "selected_line_count": 4,
+    "scope": "Nonprivate experimental native activation/policy/render/guard counters only"
+  },
+  {
+    "attempt": "cue-switch",
+    "original_log_sha256": "715c157f12ff280d3742ea5d688499fc63ff47dbd528a28bd72da51844770fbe",
+    "selected_line_count": 4,
+    "scope": "Nonprivate experimental native activation/policy/render/guard counters only"
+  }
+]
