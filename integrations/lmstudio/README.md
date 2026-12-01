@@ -1,6 +1,15 @@
 # Experimental Colibri integration for LM Studio
 
-## Current checkpoint: R15
+## Current checkpoint: R16
+
+[Actual Windows/Colibri API screening](RECOVERY-R16.md) passed direct/gateway
+streaming, JIT, warm reuse, short-TTL unload, manual gateway load/unload and owned
+process cleanup. [Redacted host receipt](evidence/R16/host-live-redacted.json)
+contains actual measurements, not a fixture. Warm first-output screening delta
+was 5.726 ms for one pair. **GUI/native-control, tool, phase cancellation, console
+shutdown and attributable physical VRAM gates remain open.** No full parity claim.
+
+## R15 repair checkpoint
 
 [R15](RECOVERY-R15.md) repairs the demonstrated Windows upstream-read cancellation
 defect and supports explicit `--node` paths without PATH edits. Current replay:

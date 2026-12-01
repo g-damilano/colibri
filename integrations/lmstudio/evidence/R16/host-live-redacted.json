@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "created_at": "2026-12-01T00:01:02.342302+00:00",
+  "mode": "LIVE",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.6",
+  "model": "colibri-host-mvp",
+  "cases": [
+    {
+      "id": "H01",
+      "result": "PASS",
+      "at": "2026-12-01T00:01:04.175259+00:00",
+      "scope": "ports and telemetry only; native model ownership not established"
+    },
+    {
+      "id": "H02",
+      "result": "PASS",
+      "at": "2026-12-01T00:01:18.982394+00:00",
+      "direct_first": {
+        "first_output_s": 0.258554,
+        "total_s": 0.377829,
+        "sse_chunks": 11,
+        "output_chunks": 9,
+        "done": true,
+        "finish": true
+      },
+      "direct_warm": {
+        "first_output_s": 0.029165,
+        "total_s": 0.139993,
+        "sse_chunks": 11,
+        "output_chunks": 9,
+        "done": true,
+        "finish": true
+      }
+    },
+    {
+      "id": "H03",
+      "result": "PASS",
+      "at": "2026-12-01T00:01:18.987313+00:00",
+      "scope": "gateway catalogue only; GUI not tested"
+    },
+    {
+      "id": "H04",
+      "result": "PASS",
+      "at": "2026-12-01T00:01:27.163122+00:00",
+      "cold": {
+        "first_output_s": 7.983723,
+        "total_s": 8.175769,
+        "sse_chunks": 11,
+        "output_chunks": 9,
+        "done": true,
+        "finish": true
+      },
+      "pid": 46984
+    },
+    {
+      "id": "H05",
+      "result": "PASS",
+      "at": "2026-12-01T00:01:27.379628+00:00",
+      "warm": {
+        "first_output_s": 0.034891,
+        "total_s": 0.216447,
+        "sse_chunks": 11,
+        "output_chunks": 9,
+        "done": true,
+        "finish": true
+      },
+      "pid": 46984,
+      "first_output_delta_s": 0.005726
+    },
+    {
+      "id": "H06",
+      "result": "PASS",
+      "at": "2026-12-01T00:01:46.303335+00:00",
+      "scope": "controller, listener and owned-process evidence; physical VRAM gate separate"
+    },
+    {
+      "id": "H10",
+      "result": "PASS",
+      "at": "2026-12-01T00:01:59.242311+00:00",
+      "scope": "gateway management only; GUI controls not tested",
+      "second_model_tested": false
+    },
+    {
+      "id": "H12",
+      "result": "PASS",
+      "at": "2026-12-01T00:01:59.274829+00:00",
+      "scope": "normal idle/failed-case cleanup only",
+      "final_state": "unloaded"
+    },
+    {
+      "id": "H07",
+      "result": "BLOCKED",
+      "reason": "requires targeted observed phase or actual LM Studio interaction"
+    },
+    {
+      "id": "H08",
+      "result": "BLOCKED",
+      "reason": "requires targeted observed phase or actual LM Studio interaction"
+    },
+    {
+      "id": "H09",
+      "result": "BLOCKED",
+      "reason": "requires targeted observed phase or actual LM Studio interaction"
+    },
+    {
+      "id": "H11",
+      "result": "BLOCKED",
+      "reason": "requires targeted observed phase or actual LM Studio interaction"
+    }
+  ],
+  "preflight": {
+    "gateway_port": 8001,
+    "engine_port": 8000,
+    "ports_free": true,
+    "gpu": {
+      "gpu_index_used_total_mib": [
+        [
+          0,
+          2960,
+          16303
+        ]
+      ],
+      "compute_process_count": 35,
+      "per_process_memory_available": false
+    },
+    "sdk": {
+      "lms_found": true,
+      "npm_found": false,
+      "node_found": true,
+      "sdk_expected": "1.4.0",
+      "sdk_installed": "1.4.0",
+      "typecheck": "PASS"
+    }
+  },
+  "engine_starts": [
+    {
+      "model": "colibri-host-mvp",
+      "pid": 49056,
+      "ready_s": 10.967874,
+      "at": "2026-12-01T00:01:15.143196+00:00"
+    },
+    {
+      "model": "colibri-host-mvp",
+      "pid": 46984,
+      "ready_s": 7.772096,
+      "at": "2026-12-01T00:01:26.760188+00:00"
+    },
+    {
+      "model": "colibri-host-mvp",
+      "pid": 36188,
+      "ready_s": 8.89778,
+      "at": "2026-12-01T00:01:55.202974+00:00"
+    }
+  ],
+  "engine_stops": [
+    {
+      "pid": 49056,
+      "owned_pid_creation": {
+        "49056": "/Date(1796083264177)/",
+        "42804": "/Date(1796083264695)/"
+      },
+      "root_exited": true,
+      "observed_survivors": [],
+      "gpu_before": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            9690,
+            16303
+          ]
+        ],
+        "compute_process_count": 36,
+        "per_process_memory_available": false
+      },
+      "gpu_after": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            2955,
+            16303
+          ]
+        ],
+        "compute_process_count": 35,
+        "per_process_memory_available": false
+      },
+      "stop_s": 2.747964,
+      "at": "2026-12-01T00:01:18.982284+00:00"
+    },
+    {
+      "pid": 46984,
+      "owned_pid_creation": {
+        "46984": "/Date(1796083278988)/",
+        "51192": "/Date(1796083279331)/"
+      },
+      "root_exited": true,
+      "observed_survivors": [],
+      "gpu_before": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            9177,
+            16303
+          ]
+        ],
+        "compute_process_count": 36,
+        "per_process_memory_available": false
+      },
+      "gpu_after": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            2383,
+            16303
+          ]
+        ],
+        "compute_process_count": 35,
+        "per_process_memory_available": false
+      },
+      "stop_s": 3.022899,
+      "at": "2026-12-01T00:01:46.036401+00:00"
+    },
+    {
+      "pid": 36188,
+      "owned_pid_creation": {
+        "36188": "/Date(1796083306306)/",
+        "50188": "/Date(1796083306689)/"
+      },
+      "root_exited": true,
+      "observed_survivors": [],
+      "gpu_before": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            9383,
+            16303
+          ]
+        ],
+        "compute_process_count": 44,
+        "per_process_memory_available": false
+      },
+      "gpu_after": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            2774,
+            16303
+          ]
+        ],
+        "compute_process_count": 43,
+        "per_process_memory_available": false
+      },
+      "stop_s": 3.035932,
+      "at": "2026-12-01T00:01:59.241446+00:00"
+    }
+  ],
+  "gpu_baseline": {
+    "gpu_index_used_total_mib": [
+      [
+        0,
+        2960,
+        16303
+      ]
+    ],
+    "compute_process_count": 35,
+    "per_process_memory_available": false
+  },
+  "final_state": "unloaded",
+  "cleanup_confirmed_by_controller": true,
+  "gpu_final": {
+    "gpu_index_used_total_mib": [
+      [
+        0,
+        2774,
+        16303
+      ]
+    ],
+    "compute_process_count": 43,
+    "per_process_memory_available": false
+  },
+  "physical_vram_gate": "UNVERIFIED: inspect samples and ownership; no automatic global-memory pass",
+  "lmstudio_gui_gate": "UNVERIFIED",
+  "finished_at": "2026-12-01T00:01:59.378804+00:00",
+  "evidence_custody": {
+    "source": "RESTRICTED original host receipt",
+    "source_sha256": "fa731e23f3edf429e9a5c597bdc538db219e557904ba1deaecc5c002f30ea56e",
+    "redaction": "Unrelated GPU process IDs omitted. Test-owned process identities retained. No generated text recorded."
+  },
+  "post_run_surviving_owned_identities": []
+}
