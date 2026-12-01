@@ -939,6 +939,16 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R21 update:** [real silent-prefill/native-reading cancellation](https://github.com/g-damilano/colibri/blob/a039ee59c00d745231869c10d430d6ec0c50001f/integrations/lmstudio/RECOVERY-R21.md)
+and [actual redacted receipt](https://github.com/g-damilano/colibri/blob/a039ee59c00d745231869c10d430d6ec0c50001f/integrations/lmstudio/evidence/R21/prefill-live-redacted.json).
+Native telemetry reported reading, 45093 prompt tokens and zero output tokens
+before abort and at stop entry. Unloaded observed after 5.416 s with telemetry;
+no owned identities survived; GPU-wide usage returned from 11853 to 2200 MiB.
+Native terminal cancellation was also reported after 0.9 s, but gateway policy
+still terminated the owned process. This is API phase evidence, not GUI or
+native-ack warm retention. Decode, switching, tools, active shutdown, LAN/native
+lifecycle integration and full G17 remain open.
+
 **R20 update:** [real loading-cancellation probe](https://github.com/g-damilano/colibri/blob/a9a74dbb9b889f7500ecf98e103cc87db7e26d17/integrations/lmstudio/RECOVERY-R20.md)
 and [actual redacted receipt](https://github.com/g-damilano/colibri/blob/a9a74dbb9b889f7500ecf98e103cc87db7e26d17/integrations/lmstudio/evidence/R20/loading-live-redacted.json).
 Request disconnected at 4.748 s while loading, before observed readiness/response.
