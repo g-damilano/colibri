@@ -1,0 +1,6 @@
+{
+  "source": "RESTRICTED original native/runner log",
+  "source_sha256": "5fa6226b70c06fafd798e2064a0db41579cac5214e804e5668e73fc95cc4398b",
+  "selected_line_count": 2,
+  "scope": "Native frontend reports CANCEL submission during reading and terminal acknowledgement; gateway still used owned-process termination. Not a machine-readable reusable gateway cancellation contract."
+}

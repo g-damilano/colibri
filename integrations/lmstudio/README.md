@@ -1,6 +1,17 @@
 # Experimental Colibri integration for LM Studio
 
-## Current checkpoint: R20
+## Current checkpoint: R21
+
+[Real silent-prefill cancellation](RECOVERY-R21.md) passed its API scope:
+native telemetry reported `reading`, 45093 prompt tokens and zero output tokens
+before disconnect and at owned-stop entry. No owned identities survived; GPU-wide
+usage returned from 11853 MiB before termination to its 2200 MiB baseline.
+The native log also reported terminal cancellation acknowledgement after 0.9 s;
+gateway still used its conservative process-termination fallback.
+[Actual receipt](evidence/R21/prefill-live-redacted.json). GUI/decode cancellation,
+warm retention on abort and full G17/native-equivalent operation remain unqualified.
+
+## R20 loading cancellation checkpoint
 
 [Actual loading cancellation](RECOVERY-R20.md) passed its API scope: disconnected
 at 4.748 s while loading, before observed readiness/response; owned stop entered

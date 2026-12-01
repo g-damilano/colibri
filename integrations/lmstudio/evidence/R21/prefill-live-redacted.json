@@ -1,0 +1,393 @@
+{
+  "scope": "one source-defined native-reading/silent-prefill API abort; not GUI/decode",
+  "mode": "LIVE",
+  "created_at": "2026-12-01T00:43:37.160424+00:00",
+  "ports_free_before": {
+    "gateway_port": true,
+    "engine_port": true
+  },
+  "stop_entries": [
+    {
+      "at": "2026-12-01T00:43:47.305718+00:00",
+      "controller": {
+        "state": "unloading",
+        "model": "colibri-host-mvp",
+        "target_model": null,
+        "active": 1,
+        "ttl_seconds": 180,
+        "fault": null
+      },
+      "cancel_event_observed": true,
+      "seconds_after_disconnect": 0.014114,
+      "client_stream": {
+        "http_status": 200,
+        "sse": true,
+        "role_events": 1,
+        "output_fragments": 0,
+        "terminal": false,
+        "error": false
+      },
+      "native_at_stop": {
+        "http_status": 200,
+        "status": "ok",
+        "live": [
+          {
+            "state": "reading",
+            "elapsed_s": 0.114,
+            "read_s": 0.114,
+            "prompt_tokens": 45093,
+            "tokens": 0,
+            "forwards": 0
+          }
+        ]
+      }
+    }
+  ],
+  "memory_samples": [
+    {
+      "phase": "preloaded",
+      "at": "2026-12-01T00:43:46.978036+00:00",
+      "owned_memory": {
+        "gpu_counter_available": true,
+        "gpu_counter_error_class": null,
+        "processes": [
+          {
+            "pid": 55000,
+            "expected_creation": "/Date(1796085818306)/",
+            "pid_present": true,
+            "owned_identity_present": true,
+            "working_set_bytes": 52682752,
+            "dedicated_counter_bytes": null,
+            "dedicated_counter_samples": 0
+          },
+          {
+            "pid": 56004,
+            "expected_creation": "/Date(1796085818632)/",
+            "pid_present": true,
+            "owned_identity_present": true,
+            "working_set_bytes": 7616847872,
+            "dedicated_counter_bytes": 6964178944,
+            "dedicated_counter_samples": 1
+          }
+        ],
+        "available": true
+      },
+      "global_gpu_mib": [
+        [
+          0,
+          8841,
+          16303
+        ]
+      ]
+    },
+    {
+      "phase": "before_owned_stop",
+      "at": "2026-12-01T00:43:47.700062+00:00",
+      "owned_memory": {
+        "gpu_counter_available": true,
+        "gpu_counter_error_class": null,
+        "processes": [
+          {
+            "pid": 55000,
+            "expected_creation": "/Date(1796085818306)/",
+            "pid_present": true,
+            "owned_identity_present": true,
+            "working_set_bytes": 53501952,
+            "dedicated_counter_bytes": null,
+            "dedicated_counter_samples": 0
+          },
+          {
+            "pid": 56004,
+            "expected_creation": "/Date(1796085818632)/",
+            "pid_present": true,
+            "owned_identity_present": true,
+            "working_set_bytes": 8940191744,
+            "dedicated_counter_bytes": 10123317248,
+            "dedicated_counter_samples": 1
+          }
+        ],
+        "available": true
+      },
+      "global_gpu_mib": [
+        [
+          0,
+          11853,
+          16303
+        ]
+      ]
+    },
+    {
+      "phase": "after_cleanup",
+      "at": "2026-12-01T00:43:53.124235+00:00",
+      "owned_memory": {
+        "gpu_counter_available": true,
+        "gpu_counter_error_class": null,
+        "processes": [
+          {
+            "pid": 55000,
+            "expected_creation": "/Date(1796085818306)/",
+            "pid_present": false,
+            "owned_identity_present": false,
+            "working_set_bytes": null,
+            "dedicated_counter_bytes": null,
+            "dedicated_counter_samples": 0
+          },
+          {
+            "pid": 56004,
+            "expected_creation": "/Date(1796085818632)/",
+            "pid_present": false,
+            "owned_identity_present": false,
+            "working_set_bytes": null,
+            "dedicated_counter_bytes": null,
+            "dedicated_counter_samples": 0
+          }
+        ],
+        "available": true
+      },
+      "global_gpu_mib": [
+        [
+          0,
+          2200,
+          16303
+        ]
+      ]
+    }
+  ],
+  "gpu_before": [
+    [
+      0,
+      2200,
+      16303
+    ]
+  ],
+  "engine_starts": [
+    {
+      "model": "colibri-host-mvp",
+      "pid": 55000,
+      "ready_s": 6.511633,
+      "at": "2026-12-01T00:43:44.817818+00:00"
+    }
+  ],
+  "engine_stops": [
+    {
+      "pid": 55000,
+      "owned_pid_creation": {
+        "55000": "/Date(1796085818306)/",
+        "56004": "/Date(1796085818632)/"
+      },
+      "root_exited": true,
+      "observed_survivors": [],
+      "gpu_before": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            11853,
+            16303
+          ]
+        ],
+        "compute_process_count": 42,
+        "per_process_memory_available": false
+      },
+      "gpu_after": {
+        "gpu_index_used_total_mib": [
+          [
+            0,
+            2200,
+            16303
+          ]
+        ],
+        "compute_process_count": 41,
+        "per_process_memory_available": false
+      },
+      "stop_s": 2.727162,
+      "at": "2026-12-01T00:43:52.703665+00:00"
+    }
+  ],
+  "native_before_request": {
+    "http_status": 200,
+    "status": "ok",
+    "live": []
+  },
+  "input": {
+    "kind": "deterministic public test records",
+    "bytes_utf8": 125044,
+    "sha256": "762712fd8f3f7677d9670e21734c990cb8c393570475011525efa9655a0ba9b9",
+    "max_tokens": 32,
+    "temperature": 0,
+    "top_p": 1
+  },
+  "phase_observations": [
+    {
+      "at": "2026-12-01T00:43:47.136239+00:00",
+      "seconds_since_request": 0.002622,
+      "controller": {
+        "state": "loading",
+        "model": "colibri-host-mvp",
+        "target_model": "colibri-host-mvp",
+        "active": 0,
+        "ttl_seconds": 180,
+        "fault": null
+      },
+      "native": {
+        "http_status": 200,
+        "status": "ok",
+        "live": []
+      },
+      "client_stream": {
+        "http_status": null,
+        "sse": false,
+        "role_events": 0,
+        "output_fragments": 0,
+        "terminal": false,
+        "error": false
+      }
+    },
+    {
+      "at": "2026-12-01T00:43:47.215072+00:00",
+      "seconds_since_request": 0.08148,
+      "controller": {
+        "state": "generating",
+        "model": "colibri-host-mvp",
+        "target_model": null,
+        "active": 1,
+        "ttl_seconds": 180,
+        "fault": null
+      },
+      "native": {
+        "http_status": 200,
+        "status": "ok",
+        "live": [
+          {
+            "state": "reading",
+            "elapsed_s": 0.021,
+            "read_s": 0.021,
+            "prompt_tokens": 45093,
+            "tokens": 0,
+            "forwards": 0
+          }
+        ]
+      },
+      "client_stream": {
+        "http_status": 200,
+        "sse": true,
+        "role_events": 1,
+        "output_fragments": 0,
+        "terminal": false,
+        "error": false
+      }
+    },
+    {
+      "at": "2026-12-01T00:43:47.291574+00:00",
+      "seconds_since_request": 0.157958,
+      "controller": {
+        "state": "generating",
+        "model": "colibri-host-mvp",
+        "target_model": null,
+        "active": 1,
+        "ttl_seconds": 180,
+        "fault": null
+      },
+      "native": {
+        "http_status": 200,
+        "status": "ok",
+        "live": [
+          {
+            "state": "reading",
+            "elapsed_s": 0.098,
+            "read_s": 0.098,
+            "prompt_tokens": 45093,
+            "tokens": 0,
+            "forwards": 0
+          }
+        ]
+      },
+      "client_stream": {
+        "http_status": 200,
+        "sse": true,
+        "role_events": 1,
+        "output_fragments": 0,
+        "terminal": false,
+        "error": false
+      }
+    }
+  ],
+  "phase_at_disconnect": {
+    "at": "2026-12-01T00:43:47.291574+00:00",
+    "seconds_since_request": 0.157958,
+    "controller": {
+      "state": "generating",
+      "model": "colibri-host-mvp",
+      "target_model": null,
+      "active": 1,
+      "ttl_seconds": 180,
+      "fault": null
+    },
+    "native": {
+      "http_status": 200,
+      "status": "ok",
+      "live": [
+        {
+          "state": "reading",
+          "elapsed_s": 0.098,
+          "read_s": 0.098,
+          "prompt_tokens": 45093,
+          "tokens": 0,
+          "forwards": 0
+        }
+      ]
+    },
+    "client_stream": {
+      "http_status": 200,
+      "sse": true,
+      "role_events": 1,
+      "output_fragments": 0,
+      "terminal": false,
+      "error": false
+    }
+  },
+  "qualified_prefill_disconnect": true,
+  "reader_drained": true,
+  "unloaded_after_disconnect_s": 5.41601,
+  "surviving_owned_identities": [],
+  "client_stream_after": {
+    "http_status": 200,
+    "sse": true,
+    "role_events": 1,
+    "output_fragments": 0,
+    "terminal": false,
+    "error": false
+  },
+  "prefill_cancel_result": "PASS_SCOPED",
+  "requests_drained": true,
+  "owned_identities": {
+    "55000": "/Date(1796085818306)/",
+    "56004": "/Date(1796085818632)/"
+  },
+  "final_state": {
+    "state": "unloaded",
+    "model": null,
+    "target_model": null,
+    "active": 0,
+    "ttl_seconds": 180,
+    "fault": null
+  },
+  "cleanup_confirmed_by_controller": true,
+  "test_ports_free_after": {
+    "gateway_port": true,
+    "engine_port": true
+  },
+  "gpu_after": [
+    [
+      0,
+      2200,
+      16303
+    ]
+  ],
+  "finished_at": "2026-12-01T00:43:55.761559+00:00",
+  "custody": {
+    "original": "RESTRICTED private host receipt",
+    "original_sha256": "5bc8f83b1f24b7fc9b196dbacc4cabf66e1bcd6ca4c3309957e4d7fc258949ad",
+    "redactions": "Unrelated compute PIDs omitted; test-owned identities and numeric native phase evidence retained. No private configuration, credentials, model paths or generated text."
+  },
+  "fresh_post_run_survivors": []
+}

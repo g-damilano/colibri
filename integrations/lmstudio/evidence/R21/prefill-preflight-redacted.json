@@ -1,0 +1,15 @@
+{
+  "scope": "one source-defined native-reading/silent-prefill API abort; not GUI/decode",
+  "mode": "PREFLIGHT",
+  "created_at": "2026-12-01T00:43:36.481877+00:00",
+  "ports_free_before": {
+    "gateway_port": true,
+    "engine_port": true
+  },
+  "finished_at": "2026-12-01T00:43:36.998085+00:00",
+  "custody": {
+    "original": "RESTRICTED private host receipt",
+    "original_sha256": "11797a0f54a392134efe497ceaca732d707cb00e6ce789b6446de50214905e01",
+    "redactions": "Unrelated compute PIDs omitted; test-owned identities and numeric native phase evidence retained. No private configuration, credentials, model paths or generated text."
+  }
+}

@@ -1,0 +1,12 @@
+test_fragmented_headers_and_empty_role_are_not_output (test_prefill_cancel_acceptance.PrefillCancelTests.test_fragmented_headers_and_empty_role_are_not_output) ... ok
+test_native_reading_not_gateway_silence_alone_qualifies (test_prefill_cancel_acceptance.PrefillCancelTests.test_native_reading_not_gateway_silence_alone_qualifies) ... ok
+test_occupied_port_does_not_create_engine (test_prefill_cancel_acceptance.PrefillCancelTests.test_occupied_port_does_not_create_engine) ... ok
+test_preflight_never_runs_and_receipt_is_not_overwritten (test_prefill_cancel_acceptance.PrefillCancelTests.test_preflight_never_runs_and_receipt_is_not_overwritten) ... ok
+test_prompt_is_deterministic_bounded_and_nonprivate (test_prefill_cancel_acceptance.PrefillCancelTests.test_prompt_is_deterministic_bounded_and_nonprivate) ... ok
+test_stop_before_disconnect_or_after_decode_cannot_pass (test_prefill_cancel_acceptance.PrefillCancelTests.test_stop_before_disconnect_or_after_decode_cannot_pass) ... ok
+test_text_reasoning_tools_terminal_errors_and_malformed_events_not_silent (test_prefill_cancel_acceptance.PrefillCancelTests.test_text_reasoning_tools_terminal_errors_and_malformed_events_not_silent) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.022s
+
+OK
