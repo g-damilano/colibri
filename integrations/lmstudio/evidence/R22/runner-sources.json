@@ -1,0 +1,18 @@
+{
+  "scope": "R22 writing/decode gate; R21 reading default retained",
+  "python": "3.14.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "files_sha256": {
+    "prefill_cancel_acceptance.py": "569bd6e53c3994d0e3613b874ed09f13c54f6af2e32fa66465415cf586f6a01d",
+    "test_prefill_cancel_acceptance.py": "70b52a1cc7e280b8261b0edd265b52f45ba6e02b3fc51d4214f282e3e0a32366",
+    "test_decode_cancel_acceptance.py": "ac508ed6b401c5aff4b56b884455c4c57a855bf65726f77411a6e21e226fdf74",
+    "gateway.py": "3ab375b1b7ba868fe0f0140c4454e58d832b3145633f45187a152777ccd543a0",
+    "lifecycle.py": "2286b4a99cc13e6e8de95651b740291b7788b217d70bd2675d591f60646636e5",
+    "host_acceptance.py": "ba6a79f46648d5e1721880a2f91b8604c2df9843deb44083ae1c38bcd4c185c7",
+    "idle_acceptance.py": "c132aca8c262b63274c722fcf785399845c3ce36c82847e0af7f9639ae231521",
+    "loading_cancel_acceptance.py": "e6a00f61bee0ba0b593c767a40ad857fb0e33aebc8f0c36ca16d3e859e5d25c1",
+    "windows_memory.py": "0bc5d3c233e055e7897a102ce23994c1a753b13ff33db17a98d1ea10ea83caad",
+    "profile_env.py": "d4b08379c7add6206f1b58fc6cfd20758c739524f7625414c8220c0c24f5c19c"
+  },
+  "native_phase_authority": "R21 installed source and live_snapshot: writing follows native DATA; counts retain engine output-frame/token progress. No engine binary/source equivalence claim."
+}

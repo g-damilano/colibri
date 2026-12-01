@@ -1,0 +1,2 @@
+[api] 1: the client left while the engine was generating; cancelling, the slot frees when the engine stops
+[api] 1: the engine stopped 0.0 s after the cancel; the slot is free

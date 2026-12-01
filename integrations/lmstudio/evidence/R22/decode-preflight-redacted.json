@@ -1,0 +1,15 @@
+{
+  "scope": "one source-defined native decode API abort; not GUI/shutdown",
+  "mode": "PREFLIGHT",
+  "created_at": "2026-12-01T00:51:46.630495+00:00",
+  "ports_free_before": {
+    "gateway_port": true,
+    "engine_port": true
+  },
+  "finished_at": "2026-12-01T00:51:47.148311+00:00",
+  "custody": {
+    "original": "RESTRICTED private host receipt",
+    "original_sha256": "5298f2a5bd879d198cffd230c428e3431812be98026d2bb04d660b596c1c684b",
+    "redactions": "Unrelated compute PIDs omitted; owned identities, native writing/output counts and metrics retained. No credentials, model paths, private config or generated text."
+  }
+}

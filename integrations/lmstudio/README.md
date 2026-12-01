@@ -1,6 +1,16 @@
 # Experimental Colibri integration for LM Studio
 
-## Current checkpoint: R21
+## Current checkpoint: R22
+
+[Actual decode cancellation](RECOVERY-R22.md) passed its API scope: native
+`writing` with 6 output tokens and 6 client fragments before disconnect.
+Unloaded observed after 5.528 s including telemetry; no owned identities survived.
+GPU-wide usage returned from 8930 to 2195 MiB, within 4 MiB of before-load usage.
+The R21 probe is reused via `--phase decode`; default prefill gate remains.
+[Actual receipt](evidence/R22/decode-live-redacted.json). Full G17, GUI lifecycle,
+switching, tools, active shutdown and native-equivalent operation remain open.
+
+## R21 prefill cancellation checkpoint
 
 [Real silent-prefill cancellation](RECOVERY-R21.md) passed its API scope:
 native telemetry reported `reading`, 45093 prompt tokens and zero output tokens

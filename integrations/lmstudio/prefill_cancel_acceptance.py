@@ -1,7 +1,7 @@
-"""One opt-in native-reading/silent-prefill API cancellation experiment.
+"""One opt-in native-reading or native-writing API cancellation experiment.
 
-Preload the real model, submit a deterministic nonprivate long prompt, require
-native ACCEPT-derived reading telemetry and no generated output, then disconnect.
+Default: the original silent-prefill gate. --phase decode requires native writing
+and positive output evidence. Preload the real model and use a bounded public prompt.
 No inference delay injection, model/setting mutation or GUI automation.
 """
 import argparse
@@ -29,6 +29,11 @@ def controlled_prompt():
             for i in range(2048)]
     return ('Read the following nonprivate test records. After the last record, '
             'reply only with a short greeting.\n'+'\n'.join(rows)+'\nEnd of records.')
+
+
+def decode_prompt():
+    return ('Write a numbered list of 200 distinct simple household objects, '
+            'one item per line. Continue the list without commentary.')
 
 
 class StreamEvidence:
@@ -117,6 +122,39 @@ def qualified_prefill_stop(entries, stream):
             and stream.get('error') is False)
 
 
+def decode_window(controller, native, stream):
+    live = native.get('live', [])
+    if len(live) != 1:
+        return False
+    row = live[0]
+    return (controller.get('state') == 'generating' and controller.get('active') == 1
+            and native.get('http_status') == 200 and native.get('status') == 'ok'
+            and row.get('state') == 'writing'
+            and type(row.get('tokens')) is int and row['tokens'] >= 4
+            and type(row.get('prompt_tokens')) is int and row['prompt_tokens'] > 0
+            and stream.get('http_status') == 200 and stream.get('sse') is True
+            and stream.get('output_fragments', 0) > 0
+            and stream.get('terminal') is False and stream.get('error') is False)
+
+
+def qualified_decode_stop(entries, stream):
+    if not entries:
+        return False
+    entry = entries[0]
+    # A cleared native live list can mean a fast acknowledgement. A surviving
+    # live record must not contradict the observed writing phase.
+    native_live = entry.get('native_at_stop', {}).get('live', [])
+    contradiction = any(row.get('state') != 'writing' or (row.get('tokens') or 0) < 4
+                        for row in native_live)
+    return (entry.get('cancel_event_observed') is True
+            and entry.get('controller', {}).get('state') == 'unloading'
+            and entry.get('controller', {}).get('active') == 1
+            and entry.get('seconds_after_disconnect') is not None
+            and entry['seconds_after_disconnect'] >= 0 and not contradiction
+            and stream.get('output_fragments', 0) > 0
+            and stream.get('terminal') is False and stream.get('error') is False)
+
+
 def native_reading_snapshot(engine):
     connection = engine.connection(.75)
     try:
@@ -133,7 +171,9 @@ def native_reading_snapshot(engine):
         connection.close()
 
 
-def run(cfg, model, receipt):
+def run(cfg, model, receipt, phase='prefill'):
+    if phase not in ('prefill', 'decode'):
+        raise ValueError('unsupported cancellation phase')
     validate_config(cfg, model)
     if not all(free_port(cfg[key]) for key in ('gateway_port', 'engine_port')):
         raise RuntimeError('test port occupied; no adoption')
@@ -214,13 +254,15 @@ def run(cfg, model, receipt):
         receipt['native_before_request'] = initial_native
         if initial_native.get('status') != 'ok' or initial_native.get('live'):
             raise RuntimeError('native request already active or health unavailable')
-        prompt = controlled_prompt()
-        receipt['input'] = {'kind': 'deterministic public test records',
+        prompt = controlled_prompt() if phase == 'prefill' else decode_prompt()
+        output_limit = 32 if phase == 'prefill' else 512
+        receipt['requested_phase'] = phase
+        receipt['input'] = {'kind': 'deterministic public '+phase+' test',
                            'bytes_utf8': len(prompt.encode()),
                            'sha256': hashlib.sha256(prompt.encode()).hexdigest(),
-                           'max_tokens': 32, 'temperature': 0, 'top_p': 1}
+                           'max_tokens': output_limit, 'temperature': 0, 'top_p': 1}
         body = json.dumps({'model': model, 'messages': [{'role': 'user', 'content': prompt}],
-                           'stream': True, 'max_tokens': 32,
+                           'stream': True, 'max_tokens': output_limit,
                            'temperature': 0, 'top_p': 1}).encode()
         client = socket.create_connection(('127.0.0.1', gateway.server_port), timeout=2)
         sent_at = time.monotonic()
@@ -239,16 +281,18 @@ def run(cfg, model, receipt):
             observations.append({'at': now(), 'seconds_since_request':
                 round(time.monotonic()-sent_at, 6), 'controller': state,
                 'native': native, 'client_stream': stream})
-            if prefill_window(state, native, stream):
+            window = prefill_window if phase == 'prefill' else decode_window
+            if window(state, native, stream):
                 receipt['phase_at_disconnect'] = observations[-1]
                 qualified = True
                 break
-            if (stream['output_fragments'] or stream['terminal'] or stream['error']
+            if ((phase == 'prefill' and stream['output_fragments'])
+                    or stream['terminal'] or stream['error']
                     or state['state'] == 'fault'):
                 break
             reader_stop.wait(.05)
         abort_at = time.monotonic()
-        receipt['qualified_prefill_disconnect'] = qualified
+        receipt['qualified_'+phase+'_disconnect'] = qualified
         reader_stop.set()
         client.shutdown(socket.SHUT_RDWR)
         if reader is not None:
@@ -257,7 +301,7 @@ def run(cfg, model, receipt):
         client.close()
         client = None
         if not qualified:
-            receipt['phase_result'] = 'HOLD: native reading with silent accepted stream not established'
+            receipt['phase_result'] = 'HOLD: qualified native '+phase+' window not established'
         deadline = abort_at+60
         while time.monotonic() < deadline:
             state = controller.status()['state']
@@ -268,7 +312,7 @@ def run(cfg, model, receipt):
                 break
             threading.Event().wait(.05)
         else:
-            raise TimeoutError('prefill cancellation cleanup unconfirmed after 60 seconds')
+            raise TimeoutError('generation cancellation cleanup unconfirmed after 60 seconds')
         survivors = surviving_identities(owned, process_table())
         receipt['surviving_owned_identities'] = survivors
         if survivors is None or survivors:
@@ -277,10 +321,11 @@ def run(cfg, model, receipt):
             'owned_memory': owned_memory(owned), 'global_gpu_mib': global_memory()})
         receipt['client_stream_after'] = evidence.snapshot()
         entries = receipt['stop_entries']
-        if (qualified and qualified_prefill_stop(entries, evidence.snapshot())
+        stopped = qualified_prefill_stop if phase == 'prefill' else qualified_decode_stop
+        if (qualified and stopped(entries, evidence.snapshot())
                 and engine.stops and all(row['observed_survivors'] == [] for row in engine.stops)
                 and free_port(cfg['engine_port'])):
-            receipt['prefill_cancel_result'] = 'PASS_SCOPED'
+            receipt[phase+'_cancel_result'] = 'PASS_SCOPED'
     except Exception as exc:
         receipt['failure_class'] = type(exc).__name__
     finally:
@@ -325,9 +370,10 @@ def main():
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--model', required=True)
     parser.add_argument('--receipt', type=Path, required=True)
+    parser.add_argument('--phase', choices=('prefill', 'decode'), default='prefill')
     parser.add_argument('--run', action='store_true')
     args = parser.parse_args()
-    receipt = {'scope': 'one source-defined native-reading/silent-prefill API abort; not GUI/decode',
+    receipt = {'scope': 'one source-defined native '+args.phase+' API abort; not GUI/shutdown',
                'mode': 'LIVE' if args.run else 'PREFLIGHT', 'created_at': now()}
     with args.receipt.open('x', encoding='utf-8') as output:
         try:
@@ -338,7 +384,7 @@ def main():
             if not all(receipt['ports_free_before'].values()):
                 raise RuntimeError('occupied test port')
             if args.run:
-                run(cfg, args.model, receipt)
+                run(cfg, args.model, receipt, args.phase)
         except Exception as exc:
             receipt['failure_class'] = type(exc).__name__
         finally:
@@ -347,13 +393,13 @@ def main():
             output.write('\n')
     ok = not any(key.endswith('error_class') or key == 'failure_class' for key in receipt)
     if args.run:
-        ok &= (receipt.get('prefill_cancel_result') == 'PASS_SCOPED'
+        ok &= (receipt.get(args.phase+'_cancel_result') == 'PASS_SCOPED'
                and receipt.get('cleanup_confirmed_by_controller') is True
                and receipt.get('requests_drained') is True
                and receipt.get('reader_drained') is True
                and all(receipt.get('test_ports_free_after', {}).values()))
     print(json.dumps({key: receipt.get(key) for key in (
-        'prefill_cancel_result', 'phase_result', 'phase_at_disconnect',
+        'prefill_cancel_result', 'decode_cancel_result', 'phase_result', 'phase_at_disconnect',
         'unloaded_after_disconnect_s', 'surviving_owned_identities',
         'cleanup_confirmed_by_controller', 'failure_class', 'cleanup_hold')}))
     return 0 if ok else 1

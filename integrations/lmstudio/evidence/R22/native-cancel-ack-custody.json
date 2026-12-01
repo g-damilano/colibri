@@ -1,0 +1,6 @@
+{
+  "source": "RESTRICTED original native/runner log",
+  "source_sha256": "72e645f088e4d24e3ea6f0708506fb6162cc19affd0e9f63ea263851d12205cc",
+  "selected_line_count": 2,
+  "scope": "Native generating-phase cancellation report; not gateway warm retention."
+}
