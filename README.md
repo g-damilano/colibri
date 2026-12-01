@@ -939,6 +939,13 @@ Apache 2.0, Copyright 2026 Vincenzo Fornaro. See [LICENSE](LICENSE) and [NOTICE]
 
 ## Experimental LM Studio integration (fork development)
 
+**R15 update:** [Windows cancellation repair and explicit Node tooling](https://github.com/g-damilano/colibri/blob/12ddeda06b65c2067e3071e448eb57814e7df591/integrations/lmstudio/RECOVERY-R15.md).
+77 Python cases: 60 passed, 17 existing platform qualification skips; 17 Node
+cases passed. The Windows cross-language disposable-process experiment passed.
+Actual SDK-aware host preflight and supervised-session preview now pass without
+PATH edits. Real model/GUI/physical VRAM and native-registration gates remain open;
+these fixture and preflight results are not product acceptance.
+
 **R14 update:** [verified original source recovery and Windows baseline failures](https://github.com/g-damilano/colibri/blob/9cbf0b6b771791d4532496b72c23958c746208ae/integrations/lmstudio/RECOVERY-R14.md).
 The user-supplied original archive passed all 84 manifest hashes. All original runnable
 source/tests and instructions are recovered byte-for-byte (41/85 remote original
