@@ -1,0 +1,58 @@
+{
+  "scope": "native LM Studio API regression; not GUI or Colibri parity",
+  "started_at": "2026-12-01T00:12:22.156978+00:00",
+  "mode": "LIVE",
+  "test_identifier": "colibri-native-regression-07839b45688a4f5389961bc5720dc72e",
+  "native_model_key_sha256": "de2ea3156d2ca43f9c6643eb853f4feb64abaa522f8df9b1d9689e32ca95dc58",
+  "settings_overrides_supplied": false,
+  "cases": [
+    {
+      "id": "native_first",
+      "result": "PASS",
+      "first_output_s": 0.138686,
+      "total_s": 0.288736,
+      "output_chunks": 2,
+      "done": true,
+      "finish": true
+    },
+    {
+      "id": "native_warm",
+      "result": "PASS",
+      "first_output_s": 0.086399,
+      "total_s": 0.216705,
+      "output_chunks": 2,
+      "done": true,
+      "finish": true
+    }
+  ],
+  "model": {
+    "architecture": "qwen3",
+    "format": "gguf",
+    "size_bytes": 4669552000,
+    "quantization": {
+      "name": "Q4_K_M",
+      "bits_per_weight": 4
+    }
+  },
+  "runtime_listing_before_sha256": "d168ff6075aa23436ff2bea8619e9891dbaf5abb5b5b599dc0878d2328bcffe5",
+  "catalogue_count_before": 22,
+  "load_elapsed_s": 59.963012,
+  "instance_config": {
+    "context_length": 262144,
+    "eval_batch_size": 2048,
+    "parallel": 4,
+    "flash_attention": true,
+    "offload_kv_cache_to_gpu": true
+  },
+  "test_instance_absent_after": true,
+  "loaded_instances_after": 0,
+  "catalogue_count_after": 22,
+  "runtime_listing_after_sha256": "d168ff6075aa23436ff2bea8619e9891dbaf5abb5b5b599dc0878d2328bcffe5",
+  "runtime_listing_unchanged": true,
+  "finished_at": "2026-12-01T00:13:31.076727+00:00",
+  "custody": {
+    "original": "RESTRICTED private host receipt",
+    "original_sha256": "5c2f3f439915b7e320c4d952d7c877615de3a205efcd13a856179ccc9b2ef4b1",
+    "public_coverage": "No credential, model key, model path, inference text or unrelated process IDs. Instance config uses documented numeric/boolean fields only."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "owner": "cyberjack/lan-inference-endpoint",
+  "acquisition": "Installed lms clone from official Hub",
+  "revision": 2,
+  "package_license": "ISC",
+  "source_custody": "LOCAL_ONLY exact downloaded snapshot; no persistent installation; future immutable remote recovery not yet verified",
+  "source_page": "https://lmstudio.ai/cyberjack/lan-inference-endpoint",
+  "files_sha256": {
+    ".gitignore": "45ff1cf8ebe111d73c9307db36099fd3e6a6b125dd6c54c1cb1eb944d9a6a6f3",
+    "manifest.json": "4484561dcfd300139bc5292c3b6579597149d21a9d3e4f55ee9e266f8db93b32",
+    "package-lock.json": "7664d882faaf667d10bdf8eb2729a9f4b47cecad688b27ebbcc714e16c5478b5",
+    "package.json": "9f39430d6c285c650e0592657530130e2b10fe292b368e9ea5f937971f52372e",
+    "README.md": "689a160b42ce24f1080643b5795419b7db214497439222b40f8b33a418dab31b",
+    "src/config.ts": "195902a8b9c0559cfadb7d43e2164a1bee0d5d21c9c3ec0e61dd63c8c9d6a195",
+    "src/generator.ts": "f4c022b800c1ee55b649087814bda05bb27ccd086ed25ae59df4cfdd30fa8422",
+    "src/index.ts": "0498df2792983744716a1992f2314b382acf3a886249ef4eebc2a46a4b823730",
+    "tsconfig.json": "8cb35d9da741e7c4441b3cd01da0035cfa386a2f94402078c449df4718c4b640"
+  },
+  "qualification": "NOT_RUN; not a completed comparison",
+  "observations": [
+    "Response chunks are logged by generator.ts; use only nonprivate disposable test conversation.",
+    "Abort wiring occurs after awaiting response headers.",
+    "Generation request does not specify a matching max_tokens, temperature or top_p; do not claim controlled performance equivalence without examining defaults."
+  ]
+}

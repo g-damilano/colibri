@@ -1,6 +1,15 @@
 # Experimental Colibri integration for LM Studio
 
-## Current checkpoint: R17
+## Current checkpoint: R18
+
+[Native LM Studio regression](RECOVERY-R18.md) passed actual load, two complete
+streams and exact-instance unload using existing native defaults. Final native
+loaded count is zero, catalogue remains 22 entries and runtime-list hash is
+unchanged. The official LAN comparator revision-2 source is recovered privately
+and fingerprinted, but not installed or compared. **The empty-disposable-chat
+requirement still holds; no existing draft was changed.** Full G17 remains HOLD.
+
+## R17 supervised registration checkpoint
 
 [Actual supervised development session](RECOVERY-R17.md) passed SDK bundling and
 generator registration; the [real GUI header](evidence/R17/gui-generator-header.png)

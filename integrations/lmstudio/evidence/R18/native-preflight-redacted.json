@@ -1,0 +1,30 @@
+{
+  "scope": "native LM Studio API regression; not GUI or Colibri parity",
+  "started_at": "2026-12-01T00:12:21.385025+00:00",
+  "mode": "PREFLIGHT",
+  "test_identifier": "colibri-native-regression-eeba328d2079410c923982ad9ef883d9",
+  "native_model_key_sha256": "de2ea3156d2ca43f9c6643eb853f4feb64abaa522f8df9b1d9689e32ca95dc58",
+  "settings_overrides_supplied": false,
+  "cases": [],
+  "model": {
+    "architecture": "qwen3",
+    "format": "gguf",
+    "size_bytes": 4669552000,
+    "quantization": {
+      "name": "Q4_K_M",
+      "bits_per_weight": 4
+    }
+  },
+  "runtime_listing_before_sha256": "d168ff6075aa23436ff2bea8619e9891dbaf5abb5b5b599dc0878d2328bcffe5",
+  "catalogue_count_before": 22,
+  "loaded_instances_after": 0,
+  "catalogue_count_after": 22,
+  "runtime_listing_after_sha256": "d168ff6075aa23436ff2bea8619e9891dbaf5abb5b5b599dc0878d2328bcffe5",
+  "runtime_listing_unchanged": true,
+  "finished_at": "2026-12-01T00:12:21.997098+00:00",
+  "custody": {
+    "original": "RESTRICTED private host receipt",
+    "original_sha256": "84f042f063945acbd0ce5e8fae50831b1653a62dfdccf54269a57e331992eb83",
+    "public_coverage": "No credential, model key, model path, inference text or unrelated process IDs. Instance config uses documented numeric/boolean fields only."
+  }
+}
